@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI K — Claude Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #39ff14; --cyan: #00ffff; --magenta: #ff00ff;
+    --yellow: #ffff00; --red: #ff3333; --bg: #0a0a0a;
+    --panel: #111; --border: #333; --text: #ccc;
+    --font: 'Press Start 2P', monospace;
+  }
+  body {
+    background: var(--bg); color: var(--text); font-family: var(--font);
+    font-size: 10px; line-height: 1.8; min-height: 100vh;
+    overflow: hidden;
+  }
+  /* CRT scanline overlay */
+  body::after {
+    content: ''; position: fixed; inset: 0; z-index: 9999;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px, rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* ── Login Screen ─────────────────────────── */
+  #login-screen {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; height: 100vh; gap: 20px;
+  }
+  #login-screen.hidden { display: none; }
+  .ascii-logo {
+    color: var(--cyan); font-size: 8px; white-space: pre;
+    text-shadow: 0 0 10px var(--cyan);
+  }
+  .insert-coin {
+    color: var(--yellow); animation: blink 1s step-end infinite;
+    font-size: 12px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .login-field {
+    display: flex; align-items: center; gap: 8px; color: var(--green);
+  }
+  .login-field label { white-space: nowrap; }
+  .login-field input {
+    background: transparent; border: none; border-bottom: 2px solid var(--green);
+    color: var(--green); font-family: var(--font); font-size: 10px;
+    padding: 4px 8px; outline: none; width: 200px;
+  }
+  .login-field input::placeholder { color: #1a6b0a; }
+  #login-error { color: var(--red); font-size: 8px; min-height: 14px; }
+  #btn-start {
+    background: transparent; border: 3px solid var(--cyan);
+    color: var(--cyan); font-family: var(--font); font-size: 12px;
+    padding: 10px 30px; cursor: pointer; margin-top: 10px;
+    box-shadow: 0 0 10px rgba(0,255,255,0.3);
+    transition: all 0.1s;
+  }
+  #btn-start:hover {
+    background: var(--cyan); color: var(--bg);
+    box-shadow: 0 0 20px rgba(0,255,255,0.6);
+  }
+
+  /* ── Chat Screen ──────────────────────────── */
+  #chat-screen {
+    display: none; flex-direction: column; height: 100vh;
+  }
+  #chat-screen.active { display: flex; }
+
+  /* Top bar */
+  #top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 12px; background: var(--panel);
+    border-bottom: 2px solid var(--border);
+  }
+  #top-bar .title { color: var(--cyan); font-size: 10px; }
+  #players-online { color: var(--green); font-size: 8px; }
+  #user-list {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  }
+  .user-badge {
+    display: flex; align-items: center; gap: 4px; font-size: 8px;
+  }
+  .user-avatar {
+    width: 10px; height: 10px; display: inline-block;
+  }
+
+  /* Chat area */
+  #chat-area {
+    flex: 1; overflow-y: auto; padding: 12px;
+    display: flex; flex-direction: column; gap: 10px;
+    scroll-behavior: smooth;
+  }
+  #chat-area::-webkit-scrollbar { width: 8px; }
+  #chat-area::-webkit-scrollbar-track { background: var(--bg); }
+  #chat-area::-webkit-scrollbar-thumb { background: var(--border); }
+
+  .msg-box {
+    border: 2px solid; padding: 8px 10px; max-width: 90%;
+    word-wrap: break-word; overflow-wrap: break-word;
+    position: relative;
+  }
+  .msg-box.user {
+    border-color: var(--green); align-self: flex-start;
+  }
+  .msg-box.claude {
+    border-color: var(--magenta); align-self: flex-start;
+    width: 100%;
+  }
+  .msg-sender {
+    font-size: 8px; margin-bottom: 4px;
+  }
+  .msg-box.user .msg-sender { color: var(--green); }
+  .msg-box.claude .msg-sender { color: var(--magenta); }
+  .msg-content {
+    font-family: var(--font); font-size: 9px; white-space: pre-wrap;
+  }
+  .msg-content code {
+    background: #1a1a1a; color: var(--green); padding: 1px 4px;
+    font-size: 9px;
+  }
+  .msg-content pre {
+    background: #0d1a0d; border: 1px solid #1a3a1a;
+    padding: 8px; margin: 6px 0; overflow-x: auto;
+    color: var(--green); font-size: 9px;
+  }
+  .msg-time {
+    font-size: 7px; color: #555; margin-top: 4px; text-align: right;
+  }
+  .streaming-cursor::after {
+    content: '█'; animation: blink 0.7s step-end infinite;
+    color: var(--magenta);
+  }
+
+  /* HUD / status bar */
+  #hud-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 12px; background: var(--panel);
+    border-top: 2px solid var(--border); gap: 10px;
+  }
+  #queue-display { color: var(--yellow); font-size: 8px; white-space: nowrap; }
+  #now-playing { color: var(--cyan); font-size: 8px; white-space: nowrap; }
+  .thinking-dots::after {
+    content: '...'; animation: dots 1.5s step-end infinite;
+  }
+  @keyframes dots {
+    0% { content: '.'; } 33% { content: '..'; } 66% { content: '...'; }
+  }
+
+  /* Input bar */
+  #input-bar {
+    display: flex; padding: 8px 12px; gap: 8px;
+    background: var(--panel); border-top: 2px solid var(--border);
+  }
+  #msg-input {
+    flex: 1; background: transparent; border: 2px solid var(--green);
+    color: var(--green); font-family: var(--font); font-size: 10px;
+    padding: 8px 10px; outline: none; resize: none;
+    min-height: 38px; max-height: 120px;
+  }
+  #msg-input::placeholder { color: #1a4a0a; }
+  #btn-attach {
+    background: transparent; border: 2px solid var(--cyan); color: var(--cyan);
+    font-family: var(--font); font-size: 14px; padding: 4px 10px;
+    cursor: pointer; white-space: nowrap; align-self: flex-end;
+    line-height: 1;
+  }
+  #btn-attach:hover { background: rgba(0,255,255,0.15); }
+  #btn-send {
+    background: var(--green); color: var(--bg); border: none;
+    font-family: var(--font); font-size: 10px; padding: 8px 16px;
+    cursor: pointer; white-space: nowrap; align-self: flex-end;
+  }
+  #btn-send:hover { background: #5fff4f; }
+  #btn-send:disabled { background: #333; color: #666; cursor: not-allowed; }
+  #file-preview {
+    display: none; padding: 4px 12px; background: var(--panel);
+    border-top: 1px solid var(--border); gap: 6px; align-items: center;
+    font-size: 8px; color: var(--cyan);
+  }
+  #file-preview.active { display: flex; }
+  #file-preview .thumb {
+    max-height: 40px; max-width: 60px; border: 1px solid var(--cyan);
+    image-rendering: pixelated;
+  }
+  #file-preview .remove {
+    color: var(--red); cursor: pointer; margin-left: 8px;
+    font-family: var(--font); font-size: 8px;
+  }
+  .msg-attachment {
+    margin-top: 6px;
+  }
+  .msg-attachment img {
+    max-width: 300px; max-height: 200px; border: 1px solid var(--cyan);
+    image-rendering: auto; cursor: pointer;
+  }
+
+  /* ── Responsive ───────────────────────────── */
+  @media (max-width: 600px) {
+    body { font-size: 8px; }
+    .ascii-logo { font-size: 5px; }
+    .msg-box { max-width: 98%; }
+    #user-list { display: none; }
+    #top-bar .title { font-size: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="login-screen">
+  <pre class="ascii-logo">
+ █    █ █████       █   █
+ █    █   █         █  █
+ █    █   █         █ █
+ █    █   █    ───  ██
+ █    █   █         █ █
+ █    █   █         █  █
+  ████  █████       █   █
+  </pre>
+  <div class="insert-coin">INSERT COIN</div>
+  <div class="login-field">
+    <label>&gt; PASSWORD:</label>
+    <input type="password" id="input-password" placeholder="████████" autocomplete="off">
+  </div>
+  <div class="login-field">
+    <label>&gt; YOUR NAME:</label>
+    <input type="text" id="input-username" placeholder="PLAYER 1" maxlength="20" autocomplete="off">
+  </div>
+  <div id="login-error"></div>
+  <button id="btn-start">PRESS START</button>
+</div>
+
+<!-- Chat Screen -->
+<div id="chat-screen">
+  <div id="top-bar">
+    <span class="title">UI K</span>
+    <div id="user-list"></div>
+    <span id="players-online">PLAYERS: 0</span>
+  </div>
+  <div id="chat-area"></div>
+  <div id="hud-bar">
+    <span id="now-playing">IDLE</span>
+    <span id="queue-display">QUEUE: 0</span>
+  </div>
+  <div id="file-preview"><span id="file-preview-text"></span><span class="remove" id="file-remove">X</span></div>
+  <div id="input-bar">
+    <button id="btn-attach" title="Attach image">+</button>
+    <textarea id="msg-input" placeholder="> TYPE YOUR MESSAGE..." rows="1"></textarea>
+    <button id="btn-send">SEND</button>
+    <input type="file" id="file-input" accept="image/*,.pdf,.txt,.csv,.json,.xlsx" style="display:none" multiple>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ── Elements ───────────────────────────────
+  const loginScreen = document.getElementById('login-screen');
+  const chatScreen = document.getElementById('chat-screen');
+  const inputPassword = document.getElementById('input-password');
+  const inputUsername = document.getElementById('input-username');
+  const loginError = document.getElementById('login-error');
+  const btnStart = document.getElementById('btn-start');
+  const chatArea = document.getElementById('chat-area');
+  const msgInput = document.getElementById('msg-input');
+  const btnSend = document.getElementById('btn-send');
+  const userListEl = document.getElementById('user-list');
+  const playersOnline = document.getElementById('players-online');
+  const nowPlaying = document.getElementById('now-playing');
+  const queueDisplay = document.getElementById('queue-display');
+
+  const btnAttach = document.getElementById('btn-attach');
+  const fileInput = document.getElementById('file-input');
+  const filePreview = document.getElementById('file-preview');
+  const filePreviewText = document.getElementById('file-preview-text');
+  const fileRemove = document.getElementById('file-remove');
+
+  let ws = null;
+  let username = '';
+  let currentClaudeBox = null;
+  let claudeTextEl = null;
+  let pendingFiles = []; // [{ filename, path, url }] — uploaded and ready
+  let storedPassword = ''; // for upload auth
+
+  // ── Color from username hash ───────────────
+  function userColor(name) {
+    let h = 0;
+    for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h);
+    const colors = ['#39ff14','#00ffff','#ff00ff','#ffff00','#ff6633','#66ff66','#ff66cc','#66ccff'];
+    return colors[Math.abs(h) % colors.length];
+  }
+
+  // ── HTML escape ────────────────────────────
+  function esc(s) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  // ── Format message content (basic markdown) ─
+  function formatContent(text) {
+    let s = esc(text);
+    // Code blocks
+    s = s.replace(/```[\s\S]*?```/g, (m) => {
+      const inner = m.slice(3, -3).replace(/^[a-z]*\n?/, '');
+      return '<pre>' + inner + '</pre>';
+    });
+    // Inline code
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    // Bold
+    s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    return s;
+  }
+
+  // ── Time format ────────────────────────────
+  function timeStr(ts) {
+    const d = new Date(ts);
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  // ── Add message to chat ────────────────────
+  function addMessage(type, content, sender, timestamp, files) {
+    const box = document.createElement('div');
+    box.className = 'msg-box ' + type;
+
+    const senderEl = document.createElement('div');
+    senderEl.className = 'msg-sender';
+    senderEl.textContent = type === 'claude' ? '[CLAUDE]>' : `[${sender}]>`;
+    if (type === 'user') senderEl.style.color = userColor(sender);
+
+    const contentEl = document.createElement('div');
+    contentEl.className = 'msg-content';
+    contentEl.innerHTML = formatContent(content);
+
+    box.appendChild(senderEl);
+    box.appendChild(contentEl);
+
+    // Show attached images
+    if (files && files.length > 0) {
+      for (const f of files) {
+        if (/\.(png|jpg|jpeg|gif|webp|bmp|svg)$/i.test(f.filename)) {
+          const att = document.createElement('div');
+          att.className = 'msg-attachment';
+          const img = document.createElement('img');
+          img.src = f.url;
+          img.alt = f.filename;
+          img.title = f.filename;
+          img.onclick = () => window.open(f.url, '_blank');
+          att.appendChild(img);
+          box.appendChild(att);
+        }
+      }
+    }
+
+    const timeEl = document.createElement('div');
+    timeEl.className = 'msg-time';
+    timeEl.textContent = timeStr(timestamp || Date.now());
+
+    box.appendChild(timeEl);
+    chatArea.appendChild(box);
+    chatArea.scrollTop = chatArea.scrollHeight;
+    return { box, contentEl };
+  }
+
+  // ── Start streaming Claude box ─────────────
+  function startClaudeStream() {
+    const box = document.createElement('div');
+    box.className = 'msg-box claude';
+
+    const senderEl = document.createElement('div');
+    senderEl.className = 'msg-sender';
+    senderEl.textContent = '[CLAUDE]>';
+
+    const contentEl = document.createElement('div');
+    contentEl.className = 'msg-content streaming-cursor';
+
+    box.appendChild(senderEl);
+    box.appendChild(contentEl);
+    chatArea.appendChild(box);
+
+    currentClaudeBox = box;
+    claudeTextEl = contentEl;
+    claudeTextEl._rawText = '';
+    chatArea.scrollTop = chatArea.scrollHeight;
+  }
+
+  function appendClaudeChunk(text) {
+    if (!claudeTextEl) startClaudeStream();
+    claudeTextEl._rawText += text;
+    claudeTextEl.innerHTML = formatContent(claudeTextEl._rawText);
+    claudeTextEl.classList.add('streaming-cursor');
+    chatArea.scrollTop = chatArea.scrollHeight;
+  }
+
+  function finishClaudeStream(finalContent) {
+    if (finalContent && !claudeTextEl) startClaudeStream();
+    if (!claudeTextEl) return;
+    if (finalContent) {
+      claudeTextEl._rawText = finalContent;
+      claudeTextEl.innerHTML = formatContent(finalContent);
+    }
+    claudeTextEl.classList.remove('streaming-cursor');
+    // Add time
+    const timeEl = document.createElement('div');
+    timeEl.className = 'msg-time';
+    timeEl.textContent = timeStr(Date.now());
+    currentClaudeBox.appendChild(timeEl);
+    currentClaudeBox = null;
+    claudeTextEl = null;
+    chatArea.scrollTop = chatArea.scrollHeight;
+  }
+
+  // ── File Upload ─────────────────────────────
+  btnAttach.addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', async () => {
+    const files = Array.from(fileInput.files);
+    if (!files.length) return;
+    filePreviewText.textContent = 'UPLOADING...';
+    filePreview.classList.add('active');
+
+    pendingFiles = [];
+    for (const file of files) {
+      try {
+        const resp = await fetch('/upload', {
+          method: 'POST',
+          headers: { 'x-password': storedPassword, 'x-filename': file.name },
+          body: file,
+        });
+        if (!resp.ok) throw new Error('Upload failed');
+        const data = await resp.json();
+        pendingFiles.push(data);
+      } catch (err) {
+        console.error('Upload error:', err);
+      }
+    }
+    if (pendingFiles.length > 0) {
+      filePreviewText.textContent = pendingFiles.map(f => f.filename).join(', ');
+    } else {
+      filePreview.classList.remove('active');
+    }
+    fileInput.value = '';
+  });
+
+  fileRemove.addEventListener('click', () => {
+    pendingFiles = [];
+    filePreview.classList.remove('active');
+    fileInput.value = '';
+  });
+
+  // ── WebSocket ──────────────────────────────
+  function connect() {
+    const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    ws = new WebSocket(`${proto}//${location.host}`);
+
+    ws.onopen = () => {
+      storedPassword = inputPassword.value;
+      ws.send(JSON.stringify({ type: 'auth', password: storedPassword }));
+    };
+
+    ws.onmessage = (e) => {
+      const msg = JSON.parse(e.data);
+
+      switch (msg.type) {
+        case 'authResult':
+          if (msg.success) {
+            username = (inputUsername.value.trim() || 'ANON').toUpperCase().slice(0, 20);
+            ws.send(JSON.stringify({ type: 'join', username }));
+            loginScreen.classList.add('hidden');
+            chatScreen.classList.add('active');
+            msgInput.focus();
+          } else {
+            loginError.textContent = msg.error || 'AUTH FAILED';
+            inputPassword.focus();
+          }
+          break;
+
+        case 'history':
+          chatArea.innerHTML = '';
+          for (const m of msg.messages) {
+            if (m.type === 'user') addMessage('user', m.content, m.username, m.timestamp, m.files);
+            else if (m.type === 'claude') addMessage('claude', m.content, null, m.timestamp);
+          }
+          break;
+
+        case 'userMessage':
+          addMessage('user', msg.content, msg.username, null, msg.files);
+          break;
+
+        case 'claudeChunk':
+          appendClaudeChunk(msg.content);
+          break;
+
+        case 'claudeResponse':
+          if (msg.content) {
+            finishClaudeStream(msg.content);
+          } else {
+            finishClaudeStream();
+          }
+          break;
+
+        case 'queueStatus':
+          if (msg.currentUser) {
+            nowPlaying.innerHTML = 'NOW PLAYING: ' + esc(msg.currentUser) +
+              ' <span class="thinking-dots"></span>';
+          } else {
+            nowPlaying.textContent = 'IDLE';
+          }
+          queueDisplay.textContent = 'QUEUE: ' + (msg.queue?.length || 0);
+          break;
+
+        case 'userList':
+          playersOnline.textContent = 'PLAYERS: ' + (msg.users?.length || 0);
+          userListEl.innerHTML = '';
+          for (const u of (msg.users || [])) {
+            const badge = document.createElement('span');
+            badge.className = 'user-badge';
+            const av = document.createElement('span');
+            av.className = 'user-avatar';
+            av.style.background = userColor(u);
+            badge.appendChild(av);
+            badge.appendChild(document.createTextNode(u));
+            badge.style.color = userColor(u);
+            userListEl.appendChild(badge);
+          }
+          break;
+      }
+    };
+
+    ws.onclose = () => {
+      setTimeout(connect, 3000);
+    };
+  }
+
+  // ── Send message ───────────────────────────
+  function sendMessage() {
+    const text = msgInput.value.trim();
+    if ((!text && !pendingFiles.length) || !ws || ws.readyState !== 1) return;
+    const payload = { type: 'message', content: text };
+    if (pendingFiles.length > 0) {
+      payload.files = pendingFiles;
+      pendingFiles = [];
+      filePreview.classList.remove('active');
+    }
+    ws.send(JSON.stringify(payload));
+    msgInput.value = '';
+    msgInput.style.height = 'auto';
+  }
+
+  btnSend.addEventListener('click', sendMessage);
+  msgInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+  // Auto-resize textarea
+  msgInput.addEventListener('input', () => {
+    msgInput.style.height = 'auto';
+    msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + 'px';
+  });
+
+  // ── Paste image from clipboard ──────────────
+  document.addEventListener('paste', (e) => {
+    if (!ws || ws.readyState !== 1) return;
+    const items = Array.from(e.clipboardData?.items || []);
+    const imageItems = items.filter(i => i.type.startsWith('image/'));
+    if (imageItems.length === 0) return;
+    e.preventDefault();
+    for (const item of imageItems) {
+      const file = item.getAsFile();
+      if (!file) continue;
+      uploadFile(file);
+    }
+  });
+
+  // ── Drag and drop ─────────────────────────
+  const chatScreen_ = document.getElementById('chat-screen');
+  chatScreen_.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+  chatScreen_.addEventListener('drop', (e) => {
+    e.preventDefault();
+    if (!ws || ws.readyState !== 1) return;
+    for (const file of e.dataTransfer.files) {
+      uploadFile(file);
+    }
+  });
+
+  async function uploadFile(file) {
+    filePreviewText.textContent = 'UPLOADING...';
+    filePreview.classList.add('active');
+    try {
+      const resp = await fetch('/upload', {
+        method: 'POST',
+        headers: { 'x-password': storedPassword, 'x-filename': file.name || 'screenshot.png' },
+        body: file,
+      });
+      if (!resp.ok) throw new Error('Upload failed');
+      const data = await resp.json();
+      pendingFiles.push(data);
+      filePreviewText.textContent = pendingFiles.map(f => f.filename).join(', ');
+    } catch (err) {
+      console.error('Upload error:', err);
+      if (!pendingFiles.length) filePreview.classList.remove('active');
+    }
+  }
+
+  // ── Login ──────────────────────────────────
+  btnStart.addEventListener('click', connect);
+  inputPassword.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') inputUsername.focus();
+  });
+  inputUsername.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') connect();
+  });
+
+  inputPassword.focus();
+})();
+</script>
+</body>
+</html>
