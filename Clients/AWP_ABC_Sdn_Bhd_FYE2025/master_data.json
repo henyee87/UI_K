@@ -1,0 +1,360 @@
+{
+  "company": {
+    "name": "ABC Sdn. Bhd.",
+    "registration_no": "To be confirmed",
+    "date_of_incorporation": "20 December 2023",
+    "registered_address": "To be confirmed",
+    "business_address": "No.1, Jalan Eko Botani 2/12, Taman Eko Botani, Johor",
+    "nature_of_business": "Property investment and holding",
+    "financial_year_end": "31 May 2025",
+    "reporting_framework": "MPERS",
+    "auditor": "To be confirmed",
+    "company_secretary": "Themis Corporate Secretary PLT",
+    "tax_agent": "YYC Management Services Sdn Bhd",
+    "accounting_firm": "YYC Management Services Sdn Bhd",
+    "bankers": "RHB Bank",
+    "currency": "RM",
+    "first_year_audit": true,
+    "period_covered": "20 December 2023 to 31 May 2025 (approximately 17 months)"
+  },
+  "directors": {
+    "director_1": {
+      "name": "Tan Leng Zai",
+      "designation": "Director",
+      "nric": "To be confirmed"
+    }
+  },
+  "shareholders": {
+    "shareholder_1": {
+      "name": "ABC Holding Co, Ltd",
+      "type": "Holding Company (Foreign)",
+      "shares": 2000,
+      "percentage": 100,
+      "amount": 2000
+    }
+  },
+  "sofp": {
+    "non_current_assets": {
+      "ppe_property_cost": 1985020.00,
+      "ppe_property_accum_depr": 25474.42,
+      "ppe_property_nbv": 1959545.58,
+      "ppe_land_cost": 595506.00,
+      "ppe_land_nbv": 595506.00,
+      "ppe_building_cost": 1389514.00,
+      "ppe_building_accum_depr": 25474.42,
+      "ppe_building_nbv": 1364039.58,
+      "ppe_motor_vehicle_cost": 280600.00,
+      "ppe_motor_vehicle_accum_depr": 51443.33,
+      "ppe_motor_vehicle_nbv": 229156.67,
+      "total_ppe_cost": 2265620.00,
+      "total_ppe_accum_depr": 76917.75,
+      "total_ppe_nbv": 2188702.25,
+      "total_non_current_assets": 2188702.25
+    },
+    "current_assets": {
+      "other_receivables": 269699.00,
+      "deposits_and_prepayments": 14421.12,
+      "deposits": 12600.00,
+      "prepayments": 1821.12,
+      "amount_due_from_related_company": 3914933.00,
+      "amount_due_from_related_company_name": "ABC Related Co Sdn. Bhd.",
+      "amount_due_from_director": 25000.00,
+      "amount_due_from_director_name": "Tan Leng Zai",
+      "cash_at_bank": 401872.20,
+      "cash_in_hand": 2000.00,
+      "cash_and_bank_balances": 403872.20,
+      "total_current_assets": 4627925.32
+    },
+    "total_assets": 6816627.57,
+    "equity": {
+      "share_capital": 2000.00,
+      "share_capital_ordinary_shares": 2000,
+      "retained_earnings": -159760.59,
+      "total_equity": -157760.59
+    },
+    "non_current_liabilities": {
+      "amount_due_to_holding_company": 6974388.16,
+      "amount_due_to_holding_company_name": "ABC Holding Co, Ltd",
+      "total_non_current_liabilities": 6974388.16
+    },
+    "current_liabilities": {
+      "trade_payables": 0,
+      "other_payables_and_accruals": 0,
+      "total_current_liabilities": 0
+    },
+    "total_liabilities": 6974388.16,
+    "total_equity_and_liabilities": 6816627.57,
+    "net_assets": -157760.59,
+    "net_current_assets": 4627925.32
+  },
+  "soci": {
+    "revenue": 0,
+    "cost_of_sales": 0,
+    "gross_profit": 0,
+    "other_income": {
+      "interest_income": 4280.16,
+      "total_other_income": 4280.16
+    },
+    "administrative_expenses": {
+      "agent_fee": 20680.00,
+      "bank_charges": 118.80,
+      "depreciation": 76917.75,
+      "design_fee": 7560.00,
+      "general_expenses": 4657.00,
+      "hostel_rental": 9800.00,
+      "legal_and_professional_fees": 200.00,
+      "maintenance_and_sinking_fund": 1669.80,
+      "penalty_charges": 12.35,
+      "quit_rent_and_assessment": 915.84,
+      "rental_of_motor_vehicle": 5200.00,
+      "road_tax_and_insurance": 8340.81,
+      "secretarial_fee": 20985.00,
+      "subscription_fee": 3500.00,
+      "telephone_and_internet": 621.60,
+      "tax_fee": 648.00,
+      "upkeep_of_motor_vehicle": 2150.00,
+      "water_and_electricity": 63.80,
+      "total_administrative_expenses": 164040.75
+    },
+    "loss_before_tax": -159760.59,
+    "tax_expense": 0,
+    "loss_for_the_period": -159760.59,
+    "total_comprehensive_loss": -159760.59
+  },
+  "audit": {
+    "materiality": {
+      "benchmark": "total_assets",
+      "benchmark_amount": 6816627.57,
+      "planning_materiality_percentage": 1.0,
+      "planning_materiality": 68166.00,
+      "performance_materiality_percentage": 75,
+      "performance_materiality": 51125.00,
+      "trivial_threshold_percentage": 5,
+      "trivial_threshold": 3408.00
+    },
+    "risk_level": "Higher",
+    "risk_factors": [
+      "First year audit - no prior year audit history",
+      "Net liability position (negative equity) - going concern risk",
+      "Significant related party transactions and balances",
+      "Foreign holding company as sole shareholder",
+      "Large intercompany balances relative to total assets",
+      "No operating revenue - entity relies on holding company funding",
+      "Director advance - potential S228 Companies Act 2016 issue"
+    ],
+    "going_concern": {
+      "negative_equity": true,
+      "equity_amount": -157760.59,
+      "dependent_on_holding_company": true,
+      "holding_company_balance": 6974388.16,
+      "assessment": "Material uncertainty exists - entity has negative equity and is dependent on continued financial support from ABC Holding Co, Ltd"
+    }
+  },
+  "ppe_schedule": {
+    "land": {
+      "description": "Land - Double Storey Cluster House, No.1 Jalan Eko Botani 2/12",
+      "date_of_purchase": "22/07/2024",
+      "opening_cost": 0,
+      "additions": 595506.00,
+      "disposals": 0,
+      "closing_cost": 595506.00,
+      "depr_rate": 0,
+      "opening_depr": 0,
+      "depr_charge": 0,
+      "closing_depr": 0,
+      "nbv_current": 595506.00,
+      "nbv_prior": 0
+    },
+    "building": {
+      "description": "Building - Double Storey Cluster House, No.1 Jalan Eko Botani 2/12",
+      "date_of_purchase": "22/07/2024",
+      "opening_cost": 0,
+      "additions": 1389514.00,
+      "disposals": 0,
+      "closing_cost": 1389514.00,
+      "depr_rate": 2,
+      "opening_depr": 0,
+      "depr_charge": 25474.42,
+      "closing_depr": 25474.42,
+      "nbv_current": 1364039.58,
+      "nbv_prior": 0
+    },
+    "motor_vehicle": {
+      "description": "1 Unit Toyota Alphard VG7733 + Car Plate",
+      "date_of_purchase": "16/06/2024",
+      "opening_cost": 0,
+      "additions": 280600.00,
+      "disposals": 0,
+      "closing_cost": 280600.00,
+      "depr_rate": 20,
+      "opening_depr": 0,
+      "depr_charge": 51443.33,
+      "closing_depr": 51443.33,
+      "nbv_current": 229156.67,
+      "nbv_prior": 0
+    },
+    "total": {
+      "opening_cost": 0,
+      "additions": 2265620.00,
+      "disposals": 0,
+      "closing_cost": 2265620.00,
+      "opening_depr": 0,
+      "depr_charge": 76917.75,
+      "closing_depr": 76917.75,
+      "nbv_current": 2188702.25,
+      "nbv_prior": 0
+    }
+  },
+  "bank": {
+    "rhb_bank": {
+      "bank_name": "RHB Bank",
+      "account_number": "To be confirmed",
+      "balance_per_bank_statement": 401872.20,
+      "outstanding_cheques": 0,
+      "outstanding_deposits": 0,
+      "balance_per_books": 401872.20,
+      "reconciled": true
+    }
+  },
+  "related_parties": {
+    "holding_company": {
+      "name": "ABC Holding Co, Ltd",
+      "relationship": "Holding company (100% shareholder)",
+      "country": "Foreign (to be confirmed)",
+      "balance_due_to": 6974388.16,
+      "nature": "Advances/capital injection to fund operations and property purchase"
+    },
+    "related_company": {
+      "name": "ABC Related Co Sdn. Bhd.",
+      "relationship": "Related company (common ownership)",
+      "balance_due_from": 3914933.00,
+      "nature": "Intercompany loan and advances"
+    },
+    "director": {
+      "name": "Tan Leng Zai",
+      "relationship": "Director",
+      "balance_due_from": 25000.00,
+      "nature": "Advance to director"
+    }
+  },
+  "director_account": {
+    "tan_leng_zai": {
+      "opening_balance": 0,
+      "advances_to_director": -25000.00,
+      "closing_balance": -25000.00,
+      "note": "Amount due from director - potential S228 Companies Act 2016 compliance issue"
+    }
+  },
+  "related_company_account": {
+    "abc_related_co": {
+      "name": "ABC Related Co Sdn. Bhd.",
+      "opening_balance": 0,
+      "cash_injected": 1000.00,
+      "payment": -200.00,
+      "payment_on_behalf_tax": 26167.00,
+      "loan": -3950000.00,
+      "closing_balance": -3923033.00,
+      "tb_balance": 3914933.00,
+      "note": "Difference between L3 schedule (-3,923,033) and TB (3,914,933) = 8,100 to be investigated"
+    },
+    "abc_holding_co": {
+      "name": "ABC Holding Co, Ltd",
+      "opening_balance": 0,
+      "cash_injected": 6974388.16,
+      "closing_balance": 6974388.16
+    }
+  },
+  "deposits_prepayments": {
+    "deposits": {
+      "elegant_professional_fee": 6000.00,
+      "security_deposit_renovation": 3000.00,
+      "deposit_water_meter": 100.00,
+      "security_deposit_block_c": 2800.00,
+      "utility_deposit_block_c": 700.00,
+      "total_deposits": 12600.00
+    },
+    "prepayments": {
+      "elegant_retainer_fee": 810.00,
+      "quit_rent_jun_dec": 576.33,
+      "assessment_tax_jun": 100.83,
+      "eco_maintenance_jun": 333.96,
+      "total_prepayments": 1821.12
+    },
+    "total": 14421.12
+  },
+  "other_creditors_accruals": {
+    "accruals": {
+      "salary": 19035.10,
+      "epf": 3170.00,
+      "socso_eis": 349.80,
+      "pcb": 88.00,
+      "others": 0.90,
+      "accounting_fee": 3240.00,
+      "audit_fee": 8200.00,
+      "tax_fee": 4200.00,
+      "total_accruals": 38283.80
+    },
+    "other_creditors": {
+      "geave_enterprise": 400.00,
+      "sunway_digital_wave": 20.55,
+      "long_xiongying": 4399.00,
+      "total_other_creditors": 4819.55
+    },
+    "total": 43103.35,
+    "note": "TB shows 405-0000 Other Creditors DR 269,699 - this appears to be a receivable (amount due from other parties) rather than payable. Needs reclassification review."
+  },
+  "payroll": {
+    "total_gross": 265052.95,
+    "total_epf_employer": 23142.00,
+    "total_socso_employer": 3062.95,
+    "total_eis_employer": 350.10,
+    "total_epf_employee": 18855.00,
+    "total_socso_employee": 875.25,
+    "total_eis_employee": 350.10,
+    "total_pcb": 331.00,
+    "total_net": 244641.60,
+    "number_of_employees": 13,
+    "note": "Payroll data from Payroll Recon sheet covers full period. Some employees appear to be part-time or casual workers with no EPF/SOCSO contributions - potential compliance issue."
+  },
+  "prior_year": {
+    "note": "First financial year - no prior year comparatives available",
+    "total_assets": 0,
+    "total_liabilities": 0,
+    "total_equity": 0,
+    "revenue": 0,
+    "profit_loss": 0
+  },
+  "tax": {
+    "current_tax": 0,
+    "deferred_tax": 0,
+    "tax_note": "Company incurred a loss for the period. No tax payable. Review potential deferred tax asset on unused tax losses and unabsorbed capital allowances.",
+    "estimated_capital_allowance": {
+      "building_ia": 0,
+      "building_aa": 27790.28,
+      "motor_vehicle_ia": 56120.00,
+      "motor_vehicle_aa": 56120.00,
+      "total_ca": 140030.28,
+      "note": "Estimated capital allowances - to be verified with tax computation"
+    }
+  },
+  "scf": {
+    "operating_loss_before_wcc": -87123.00,
+    "working_capital_changes": -4224053.12,
+    "cash_used_in_operations": -4311176.12,
+    "net_cash_used_in_operating": -4306895.96,
+    "net_cash_used_in_investing": -2265620.00,
+    "net_cash_from_financing": 6976388.16,
+    "net_increase_in_cash": 403872.20
+  },
+  "metadata": {
+    "generated_date": "2026-03-15",
+    "generated_by": "Claude Audit Assistant",
+    "version": "1.0",
+    "source_documents": [
+      "ABC SDN BHD - Trial Balance 31.05.2025.xlsx",
+      "ABC SDN BHD - Ledger 31.05.2025.xlsx",
+      "ABC SDN BHD - Creditor Aging Report 31.05.2025.xlsx",
+      "FYE2025 - ABC Sdn. Bhd..xlsx"
+    ]
+  }
+}
