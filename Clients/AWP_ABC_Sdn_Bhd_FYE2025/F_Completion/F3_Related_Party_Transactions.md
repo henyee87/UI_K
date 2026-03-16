@@ -1,286 +1,238 @@
-# F3 — Related Party Transactions and Balances (ISA 550)
+# F3 - Related Party Transactions
 
-| Field | Details |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Subject** | Related Party Transactions — ISA 550 / MPERS Section 33 |
-| **W/P Ref** | F3 |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
-| **Date** | [Date] |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To obtain sufficient appropriate audit evidence about whether related party relationships and transactions have been properly identified, accounted for, and disclosed in the financial statements in accordance with MPERS Section 33, and to evaluate whether identified related party transactions were conducted on terms equivalent to those prevailing in arm's length transactions (ISA 550.6).
+To obtain sufficient appropriate audit evidence that:
+- All related parties and related party transactions (RPTs) have been identified
+- RPTs are properly authorised, recorded at appropriate amounts, and adequately disclosed
+- ISA 550 requirements for related parties are fully addressed
+- MPERS Section 33 disclosure requirements are met
+- Companies Act 2016 s.228 requirements for RPTs are complied with
+
+## 2. Scope & Standards
+
+| Standard | Requirement |
+|----------|-------------|
+| ISA 550 | Related parties |
+| ISA 240 | Fraud risk — RPTs as potential fraud indicators |
+| ISA 315 | Risk assessment — understanding the entity's related party relationships |
+| MPERS Section 33 | Related party disclosures |
+| Companies Act 2016 s.228 | Related party transactions |
+
+## 3. Risk Assessment
+
+| Risk | Level | Assertion | Response |
+|------|-------|-----------|----------|
+| **Undisclosed related parties** | Moderate | Completeness | SSM search; management representations; review of unusual transactions |
+| **Transactions not at arm's length** | High | Accuracy & Valuation | Assess terms; consider TP implications for cross-border RPT |
+| **Dominant related party influence** | High | — | Holding company is sole funder — assess management override risk |
+| **Incomplete RPT disclosures** | Moderate | Presentation & Disclosure | Verify all MPERS s.33 requirements met |
+| **Previously unidentified RPTs** | Moderate | Completeness | Review bank statements and GL for unusual flows |
+
+**Cross-reference:** Risk assessment per A4_Risk_Assessment.md
+
+## 4. Identification of Related Parties
+
+### 4.1 Related Party Register
+
+| # | Related Party | Relationship | Nature of Relationship | How Identified |
+|---|--------------|-------------|----------------------|----------------|
+| 1 | {{related_parties.holding_company.name}} | {{related_parties.holding_company.relationship}} | Parent company — controls {{company.name}} | SSM search, management enquiry |
+| 2 | {{related_parties.related_company.name}} | {{related_parties.related_company.relationship}} | Fellow subsidiary / related entity | Management enquiry, TB analysis |
+| 3 | {{related_parties.director.name}} | {{related_parties.director.relationship}} | Director of {{company.name}} | SSM search, Form 49 |
+
+### 4.2 Procedures to Identify Related Parties
+
+| Procedure | Result |
+|-----------|--------|
+| Reviewed SSM company profile — directors, shareholders | Identified above parties |
+| Enquired of management re: related parties | [Response to be documented] |
+| Reviewed TB for intercompany accounts (450-xxxx series) | Identified holding company, related company, director accounts |
+| Reviewed bank statements for recurring flows to/from same parties | [Result] |
+| Searched for previously unidentified RPTs per ISA 550.21 | [Result] |
+| Reviewed board minutes for RPT approvals | [Result] |
+| Checked for common directors/shareholders with other entities | [Result] |
+
+## 5. Related Party Transactions and Balances
+
+### 5.1 Summary of RPT Balances
+
+| Related Party | Nature | Balance (RM) | Direction | WP Ref |
+|--------------|--------|-------------|-----------|--------|
+| {{related_parties.holding_company.name}} | Advances from holding company | {{related_parties.holding_company.balance_due_to|rm}} | Due **TO** holding company | D5 |
+| {{related_parties.related_company.name}} | Loan to related company / payments on behalf | {{related_parties.related_company.balance_due_from|rm}} | Due **FROM** related company | C5 |
+| {{related_parties.director.name}} | Advance to director | {{related_parties.director.balance_due_from|rm}} | Due **FROM** director | C5 |
+
+### 5.2 Detailed RPT Analysis
+
+#### A. Amount Due to Holding Company — {{related_parties.holding_company.name}}
+
+| Detail | Information |
+|--------|-------------|
+| Opening balance | Nil (maiden year) |
+| Cash injected by holding company | {{holding_company_account.abc_holding_co.cash_injected_by_holding|rm}} |
+| Repayments | Nil |
+| Closing balance | {{sofp.amount_due_to_holding_company|rm}} |
+| Nature | {{related_parties.holding_company.nature}} |
+| Terms — Interest | Interest-free |
+| Terms — Repayment | No fixed repayment schedule; repayable on demand |
+| Terms — Security | Unsecured |
+| Arm's length? | **No** — interest-free; market rate would apply |
+| TP implications | Potential s.140A ITA adjustment — deemed interest |
+| Formal agreement? | [ ] Yes / [ ] No |
+| Board authorisation? | [ ] Yes / [ ] No |
+| Confirmation obtained? | [ ] Yes / [ ] No |
+| Cross-reference | D5_Amount_Due_To_Holding_Company.md |
+
+#### B. Amount Due from Related Company — {{related_parties.related_company.name}}
+
+| Detail | Information |
+|--------|-------------|
+| Opening balance | Nil (maiden year) |
+| Movements: | |
+| — Cash injected | {{related_company_account.abc_related_co.cash_injected|rm}} |
+| — Payment received | {{related_company_account.abc_related_co.payment|rm}} |
+| — Payment on behalf (tax) | {{related_company_account.abc_related_co.payment_on_behalf_tax|rm}} |
+| — Loan to related company | {{related_company_account.abc_related_co.loan_to_related_co|rm}} |
+| Closing balance | {{sofp.amount_due_from_related_company|rm}} |
+| Nature | {{related_parties.related_company.nature}} |
+| Terms — Interest | Interest-free |
+| Terms — Repayment | No fixed repayment schedule |
+| Terms — Security | Unsecured |
+| Arm's length? | **No** — interest-free loan |
+| Recoverability assessment | Assess ability of related company to repay |
+| Impairment considered? | [ ] Yes — [Amount] / [ ] No — [Justification] |
+| Formal agreement? | [ ] Yes / [ ] No |
+| Board authorisation? | [ ] Yes / [ ] No |
+| Confirmation obtained? | [ ] Yes / [ ] No |
+| Cross-reference | C5_Related_Party_Receivables.md |
+
+#### C. Amount Due from Director — {{related_parties.director.name}}
+
+| Detail | Information |
+|--------|-------------|
+| Opening balance | Nil (maiden year) |
+| Advance to director | {{related_parties.director.balance_due_from|rm}} |
+| Repayments | Nil |
+| Closing balance | {{sofp.amount_due_from_director|rm}} (Dr balance — owing by director) |
+| Nature | {{related_parties.director.nature}} |
+| Terms — Interest | Interest-free |
+| Terms — Repayment | No fixed repayment schedule |
+| Companies Act 2016 s.224 | Loan to directors — verify compliance |
+| Board resolution? | [ ] Yes / [ ] No |
+| BIK/deemed income implications? | Consider whether deemed interest applies |
+| Cross-reference | C5_Related_Party_Receivables.md |
+
+**Companies Act 2016 s.224 — Loans to Directors:** Section 224 generally prohibits a company from making loans to its directors unless exempted. Verify whether this advance complies with the exceptions under s.224(2) or whether it requires disclosure/approval.
+
+## 6. RPT Transactions During the Period
+
+### 6.1 Transaction Summary
+
+| # | Related Party | Transaction Type | Amount (RM) | Business Rationale | Arm's Length? |
+|---|--------------|-----------------|-------------|--------------------|----|
+| 1 | {{related_parties.holding_company.name}} | Cash injections for property acquisition and working capital | {{holding_company_account.abc_holding_co.cash_injected_by_holding|rm}} | Funding investment holding activities | No (interest-free) |
+| 2 | {{related_parties.related_company.name}} | Loan advanced / payments on behalf | {{sofp.amount_due_from_related_company|rm}} | Inter-group funding | No (interest-free) |
+| 3 | {{related_parties.director.name}} | Advance to director | {{related_parties.director.balance_due_from|rm}} | [To be confirmed] | No (interest-free) |
+
+### 6.2 Significant RPT — Assessment
+
+| ISA 550 Requirement | Assessment |
+|---------------------|------------|
+| **Outside normal course of business?** | Holding company funding — within normal course for investment holding structure. Director advance — verify business purpose. |
+| **Unusual terms or conditions?** | All RPTs are interest-free and unsecured — not at arm's length terms |
+| **Business rationale** | Property holding funded by holding company — commercially rational for group structure |
+| **Fraud risk indicators** | Dominant influence by holding company; director advance without clear business purpose — exercise professional skepticism |
+| **Significant RPTs outside normal course** per ISA 550.23 | Director advance — assess whether this is outside normal business operations |
+
+## 7. Transfer Pricing Summary
+
+| RPT | TP Risk | Action Required |
+|-----|---------|-----------------|
+| Amount due to holding company (foreign entity — interest-free) | **High** — cross-border, interest-free, material amount | TP documentation; discuss with tax agent |
+| Amount due from related company (local — interest-free) | **Moderate** — interest-free loan | Assess TP exposure |
+| Amount due from director (interest-free) | **Low** — BIK/deemed income issue rather than TP | Verify compliance |
+
+## 8. Assertion-Level Testing
+
+| Assertion | Procedure | Result | Conclusion |
+|-----------|-----------|--------|------------|
+| **Existence** | Confirmed balances through GL analysis and tracing to bank statements | [Result] | [Satisfactory / Exception] |
+| **Completeness** | Searched for unidentified related parties and undisclosed RPTs | [Result] | [Satisfactory / Exception] |
+| **Accuracy & Valuation** | Agreed balances to sub-ledger, GL, and confirmations | [Result] | [Satisfactory / Exception] |
+| **Rights & Obligations** | Assessed legal nature of each RPT; Companies Act compliance | [Result] | [Satisfactory / Exception] |
+| **Classification** | Due to holding company as current liability; due from related company and director as current assets | [Result] | [Satisfactory / Exception] |
+| **Presentation & Disclosure** | Verified MPERS s.33 disclosures — name, relationship, amount, terms | [Result] | [Satisfactory / Exception] |
+
+## 9. Evidence Evaluation
+
+| Evidence | Source | Reliability | Sufficiency |
+|----------|--------|-------------|-------------|
+| SSM company profile | External | High | Sufficient |
+| Bank statements (transaction tracing) | External | High | Sufficient |
+| Confirmations from related parties | External | High | Critical — pending |
+| Board minutes (RPT authorisation) | Internal | Moderate | Corroborative |
+| Management representations | Internal | Low | Supplementary |
+| Loan agreements (if any) | Internal | Moderate | Corroborative |
+
+## 10. MPERS Section 33 Disclosure Checklist
+
+| Disclosure Requirement | Party 1: Holding Co | Party 2: Related Co | Party 3: Director |
+|------------------------|---------------------|--------------------|--------------------|
+| Name of related party | [ ] | [ ] | [ ] |
+| Nature of relationship | [ ] | [ ] | [ ] |
+| Description of transaction | [ ] | [ ] | [ ] |
+| Amount of transaction during period | [ ] | [ ] | [ ] |
+| Outstanding balance at YE | [ ] | [ ] | [ ] |
+| Terms and conditions | [ ] | [ ] | [ ] |
+| Provisions for doubtful debts | N/A | [ ] | [ ] |
+| Expense for bad/doubtful debts | N/A | [ ] | [ ] |
+| Key management compensation | N/A | N/A | [ ] |
+
+**Key management personnel compensation:**
+- Director's remuneration: [TO BE CONFIRMED — check if Tan Leng Zai receives remuneration]
+- Fees: [TO BE CONFIRMED]
+- Other benefits: [TO BE CONFIRMED]
+
+## 11. Issues & Findings
+
+| # | Issue | Impact | Status | Resolution |
+|---|-------|--------|--------|------------|
+| 1 | **All RPTs are interest-free** — not at arm's length | High — TP risk | Open | Discuss with tax agent; consider TP documentation |
+| 2 | **No formal loan agreements** for any RPT balance | Moderate | Open | Recommend management formalise arrangements |
+| 3 | **Director advance ({{related_parties.director.balance_due_from|rm}})** — CA 2016 s.224 compliance | Moderate | Open | Verify exemption or approval |
+| 4 | **Confirmations pending** from all three related parties | High | Open | Issue confirmations |
+| 5 | **Holding company is foreign entity** — additional TP scrutiny for cross-border RPT | Moderate | Open | See D5 |
+| 6 | **Dominant influence** — holding company funds all operations | Noted | — | Exercise professional skepticism per ISA 550 |
+
+## 12. Conclusion
+
+Based on the audit procedures performed, three related parties have been identified:
+
+1. **{{related_parties.holding_company.name}}** (holding company) — {{sofp.amount_due_to_holding_company|rm}} due to
+2. **{{related_parties.related_company.name}}** (related company) — {{sofp.amount_due_from_related_company|rm}} due from
+3. **{{related_parties.director.name}}** (director) — {{sofp.amount_due_from_director|rm}} due from
+
+All RPTs are **interest-free and unsecured**, which is not at arm's length terms. Transfer pricing implications exist, particularly for the cross-border balance with the holding company.
+
+Subject to obtaining confirmations and verifying compliance with CA 2016 s.224 (director advance), the RPT balances appear to be fairly stated.
+
+**Adequate disclosure** must be made in the financial statements per MPERS Section 33, including the name and relationship of each party, the nature and amount of transactions, outstanding balances, and the terms and conditions.
 
 ---
 
-## 2. Identification of Related Parties
-
-### 2.1 Related Parties Register
-
-| # | Related Party | Relationship | Nature of Transactions | Outstanding Balance | Direction | W/P Ref |
-|---|---------------|-------------|----------------------|--------------------|-----------|---------|
-| 1 | {{related_parties.holding_company.name}} | Holding company — 100% shareholder | Advances/funding for operations and property purchase | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | Due TO (payable) | D10 |
-| 2 | {{related_parties.related_company.name}} | Related company — common ownership/control | Intercompany loan and advances | {{sofp.current_assets.amount_due_from_related_company|rm}} | Due FROM (receivable) | C8 |
-| 3 | {{related_parties.director.name}} | Director | Advance to director | {{sofp.current_assets.amount_due_from_director|rm}} | Due FROM (receivable) | C8 |
-
-### 2.2 Sources of Related Party Information
-
-| # | Source | Reviewed | Findings |
-|---|--------|----------|----------|
-| 1 | SSM Company Search — directors and shareholders | [ ] | {{related_parties.holding_company.name}} — 100% shareholder; {{directors.director_1.name}} — sole director |
-| 2 | SSM search on directors' other directorships | [ ] | [To be confirmed — any other companies where {{directors.director_1.name}} is a director?] |
-| 3 | Prior year audit files | N/A | First year audit — no prior year files |
-| 4 | Management inquiry | [ ] | [To be documented] |
-| 5 | Board minutes | [ ] | [To be documented] |
-| 6 | Trial balance review for related party accounts | [ ] | Related party codes identified in TB — amount due from related company, amount due to holding company, amount due from director |
-| 7 | Bank statements — review for related party cash flows | [ ] | [Cross-ref: C9 — Cash & Bank] |
-| 8 | Written representation from management on completeness | [ ] | [Cross-ref: F7 — MRL] |
-
----
-
-## 3. Detailed Analysis of Related Party Balances and Transactions
-
-### 3.1 ABC Holding Co, Ltd — Amount Due to Holding Company
-
-| Item | Details |
-|------|---------|
-| **Party** | {{related_parties.holding_company.name}} |
-| **Relationship** | {{related_parties.holding_company.relationship}} |
-| **Country** | {{related_parties.holding_company.country}} |
-| **Nature** | {{related_parties.holding_company.nature}} |
-| **Closing balance** | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} (payable) |
-| **Classification** | Non-current liability — repayment not expected within 12 months, subject to letter of financial support |
-| **Interest terms** | [To be confirmed — is interest charged on the advance? If yes, at what rate?] |
-| **Repayment terms** | [To be confirmed — no fixed repayment schedule; repayable on demand unless supported by letter of financial support] |
-| **Security** | [To be confirmed — any charges or guarantees?] |
-
-**Movement schedule:**
-
-| Description | Amount |
-|-------------|--------|
-| Opening balance (incorporation) | Nil |
-| Advances received during the period | {{related_company_account.abc_holding_co.cash_injected|rm}} |
-| Repayments during the period | Nil |
-| **Closing balance** | **{{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}** |
-
-**Audit procedures performed:**
-
-| # | Procedure | Done | Result |
-|---|-----------|------|--------|
-| 1 | Agreed opening balance to nil (first year) | [ ] | Confirmed — new company |
-| 2 | Traced advances to bank statements | [ ] | [Cross-ref: C9] |
-| 3 | Confirmed balance with holding company | [ ] | [Intercompany confirmation — Cross-ref: H2 Query Log] |
-| 4 | Reviewed terms of arrangement / loan agreement | [ ] | [To be obtained] |
-| 5 | Assessed classification as non-current (requires letter of support confirming no demand for 12 months) | [ ] | [Cross-ref: F1 — Going Concern] |
-| 6 | Reviewed for transfer pricing implications | [ ] | See Section 5 below |
-| 7 | Assessed disclosure under MPERS Section 33 | [ ] | See Section 6 below |
-
-**Key issues:**
-- **Going concern dependency** — the Company is entirely dependent on this funding. Cross-ref F1.
-- **Classification** — if the letter of financial support is not obtained, the balance should be classified as current liability, which would worsen the current ratio
-- **Transfer pricing** — cross-border related party transaction; interest-free loan from foreign holding company may have transfer pricing implications
-
----
-
-### 3.2 ABC Related Co Sdn. Bhd. — Amount Due from Related Company
-
-| Item | Details |
-|------|---------|
-| **Party** | {{related_parties.related_company.name}} |
-| **Relationship** | {{related_parties.related_company.relationship}} |
-| **Nature** | {{related_parties.related_company.nature}} |
-| **Closing balance (per TB)** | {{related_company_account.abc_related_co.tb_balance|rm}} (receivable) |
-| **Interest terms** | [To be confirmed — is interest charged?] |
-| **Repayment terms** | [To be confirmed — no fixed repayment schedule] |
-| **Security** | [To be confirmed] |
-
-**Movement schedule:**
-
-| Description | Amount |
-|-------------|--------|
-| Opening balance (incorporation) | Nil |
-| Cash injected | {{related_company_account.abc_related_co.cash_injected|rm}} |
-| Payments received | {{related_company_account.abc_related_co.payment|rm}} |
-| Tax payments on behalf | {{related_company_account.abc_related_co.payment_on_behalf_tax|rm}} |
-| Loan advanced | {{related_company_account.abc_related_co.loan|rm}} |
-| **Closing balance per L3 schedule** | **{{related_company_account.abc_related_co.closing_balance|rm}}** |
-| **Closing balance per TB** | **{{related_company_account.abc_related_co.tb_balance|rm}}** |
-
-**Reconciliation difference:** {{related_company_account.abc_related_co.note}}
-
-**Audit procedures performed:**
-
-| # | Procedure | Done | Result |
-|---|-----------|------|--------|
-| 1 | Agreed opening balance to nil (first year) | [ ] | Confirmed — new company |
-| 2 | Traced major transactions to bank statements and supporting documents | [ ] | [Cross-ref: C9] |
-| 3 | Confirmed balance with {{related_parties.related_company.name}} | [ ] | [Intercompany confirmation required — Cross-ref: H2] |
-| 4 | Investigated reconciliation difference between L3 schedule and TB | [ ] | **OUTSTANDING — difference to be resolved** |
-| 5 | Assessed recoverability of the receivable | [ ] | [Obtain financial statements of {{related_parties.related_company.name}} to assess ability to repay] |
-| 6 | Reviewed terms of arrangement / loan agreement | [ ] | [To be obtained] |
-| 7 | Assessed classification (current vs non-current) | [ ] | [Classified as current — confirm repayment expected within 12 months] |
-| 8 | Reviewed for transfer pricing implications | [ ] | See Section 5 below |
-
-**Key issues:**
-- **Reconciliation difference** — the difference between the L3 schedule and TB must be investigated and resolved
-- **Recoverability** — assess whether {{related_parties.related_company.name}} has the financial capacity to repay
-- **Impairment** — consider whether an impairment allowance is required under MPERS Section 11
-- **S228 Companies Act 2016** — if this is a loan to a connected person, assess compliance
-
----
-
-### 3.3 Tan Leng Zai — Amount Due from Director
-
-| Item | Details |
-|------|---------|
-| **Party** | {{related_parties.director.name}} |
-| **Relationship** | {{related_parties.director.relationship}} |
-| **Nature** | {{related_parties.director.nature}} |
-| **Closing balance** | {{sofp.current_assets.amount_due_from_director|rm}} (receivable) |
-| **Interest terms** | [To be confirmed] |
-| **Repayment terms** | [To be confirmed] |
-
-**Movement schedule:**
-
-| Description | Amount |
-|-------------|--------|
-| Opening balance (incorporation) | Nil |
-| Advances to director | {{director_account.tan_leng_zai.advances_to_director|rm}} |
-| Repayments by director | Nil |
-| **Closing balance** | **{{sofp.current_assets.amount_due_from_director|rm}}** |
-
-**Audit procedures performed:**
-
-| # | Procedure | Done | Result |
-|---|-----------|------|--------|
-| 1 | Agreed opening balance to nil | [ ] | Confirmed — new company |
-| 2 | Traced advance to bank statements | [ ] | [Cross-ref: C9] |
-| 3 | Confirmed balance with {{related_parties.director.name}} | [ ] | [Director confirmation / representation required] |
-| 4 | Reviewed terms and conditions of the advance | [ ] | [To be obtained — is there a formal loan agreement?] |
-| 5 | Assessed compliance with S228 Companies Act 2016 | [ ] | See Section 4 below |
-| 6 | Verified recoverability | [ ] | [Assess director's ability to repay] |
-| 7 | Reviewed for post year-end repayment | [ ] | [Cross-ref: F2 — Subsequent Events] |
-
----
-
-## 4. Companies Act 2016 Compliance — Section 228
-
-### S228 — Prohibition of Loans to Directors
-
-| Requirement | Assessment |
-|-------------|------------|
-| S228(1) prohibits a company from making loans to its directors or directors of related companies | The advance of {{sofp.current_assets.amount_due_from_director|rm}} to {{related_parties.director.name}} may constitute a loan to a director |
-| Exceptions under S228(2) | [Assess whether any exceptions apply — e.g., advance for company expenses, indemnity, approved scheme] |
-| Nature of the advance | [To be confirmed — is this a personal loan or advance for company expenses?] |
-| Resolution | [Check board minutes for director's resolution approving the advance] |
-
-**Audit implications:**
-- If the advance constitutes a prohibited loan under S228, this is a **contravention of the Companies Act 2016**
-- The director and officers who authorized the loan may be liable to penalties
-- Consider disclosure requirements and impact on the auditor's report
-- Obtain management representation on the nature of the advance (F7)
-
----
-
-## 5. Transfer Pricing Considerations
-
-### 5.1 Overview
-
-{{company.name}} has significant cross-border related party transactions with {{related_parties.holding_company.name}} (foreign holding company). Malaysian transfer pricing rules under the Income Tax Act 1967 (S140A) and Transfer Pricing Guidelines apply.
-
-### 5.2 Assessment
-
-| Transaction | TP Consideration | Risk Level |
-|-------------|-----------------|------------|
-| Amount due to {{related_parties.holding_company.name}} — {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | If the advance is interest-free, the arm's length interest that should have been charged may be deemed income to the holding company and deductible to {{company.name}}. LHDN may impute interest. | **High** — significant cross-border balance |
-| Amount due from {{related_parties.related_company.name}} — {{sofp.current_assets.amount_due_from_related_company|rm}} | If the loan is interest-free, consider whether arm's length interest should be imputed. Domestic TP rules also apply. | **Medium** — domestic related party |
-
-### 5.3 Transfer Pricing Documentation
-
-| Requirement | Status |
-|-------------|--------|
-| TP documentation required? | Likely yes — exceeds the threshold for related party transactions. [Confirm with tax team] |
-| TP documentation prepared? | [To be confirmed — Cross-ref: H2 Query Log] |
-| Benchmarking study conducted? | [To be confirmed] |
-
----
-
-## 6. Disclosure Requirements — MPERS Section 33
-
-### 6.1 Required Disclosures
-
-Under MPERS Section 33 (Related Party Disclosures), the following must be disclosed:
-
-| # | Disclosure Requirement | Status |
-|---|----------------------|--------|
-| 1 | Parent-subsidiary relationship (even if no transactions) — disclose {{related_parties.holding_company.name}} as 100% holding company | [ ] Included in draft FS |
-| 2 | Key management personnel compensation — {{directors.director_1.name}} (director) | [ ] Included in draft FS |
-| 3 | Related party transactions — nature, amounts, outstanding balances, terms | [ ] Included in draft FS |
-| 4 | Amount due to {{related_parties.holding_company.name}} — {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | [ ] Included in draft FS |
-| 5 | Amount due from {{related_parties.related_company.name}} — {{sofp.current_assets.amount_due_from_related_company|rm}} | [ ] Included in draft FS |
-| 6 | Amount due from {{related_parties.director.name}} — {{sofp.current_assets.amount_due_from_director|rm}} | [ ] Included in draft FS |
-| 7 | Terms and conditions of related party balances (interest rate, repayment terms, secured/unsecured) | [ ] Included in draft FS |
-| 8 | Provision for doubtful debts on related party balances | [ ] Included in draft FS |
-
-### 6.2 Assessment of Arm's Length Terms
-
-| Transaction | Arm's Length Assessment |
-|-------------|----------------------|
-| Amount due to holding company | Advance appears to be interest-free and unsecured. **Not at arm's length** — a third party would not provide funding of this magnitude without interest and security. However, this is consistent with intra-group funding arrangements. Disclosure of terms is required. |
-| Amount due from related company | Loan/advance appears to be interest-free. **Not at arm's length** — a third party loan would carry interest. Disclosure of terms is required. |
-| Amount due from director | Advance appears to be interest-free. **Not at arm's length**. Consider S228 implications. |
-
----
-
-## 7. Assertion-Level Testing Summary
-
-| Assertion | Risk | Procedure | Result |
-|-----------|------|-----------|--------|
-| **Completeness** | All related parties and transactions identified | Management inquiry, SSM search, TB review, bank statement review | [To be completed] |
-| **Existence/Occurrence** | Related party transactions actually occurred | Trace to bank statements and supporting documents | [To be completed] |
-| **Accuracy** | Balances are correctly recorded | Confirm with counterparties; reconcile to supporting schedules | [Reconciliation difference noted for ABC Related Co — Section 3.2] |
-| **Valuation** | Receivables are recoverable; no impairment needed | Assess financial capacity of counterparties; review post year-end receipts | [To be completed] |
-| **Classification** | Properly classified as current/non-current; proper segregation between trade and non-trade | Review repayment terms; assess letter of financial support for non-current classification | [To be completed] |
-| **Disclosure** | MPERS Section 33 disclosure requirements met | Review draft financial statements for completeness of RPT disclosures | [To be completed] |
-| **Rights & Obligations** | Entity has right to receivables; obligation for payables is valid | Review agreements and confirmations | [To be completed] |
-
----
-
-## 8. Conclusion
-
-### Summary of Findings
-
-1. **Related parties identified:** Three related parties have been identified with significant balances relative to the Company's total assets of {{sofp.total_assets|rm}}.
-
-2. **Holding company dependence:** The Company is entirely dependent on funding from {{related_parties.holding_company.name}} ({{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}). This is a going concern matter (Cross-ref: F1).
-
-3. **Intercompany receivable:** The amount due from {{related_parties.related_company.name}} of {{sofp.current_assets.amount_due_from_related_company|rm}} requires confirmation and recoverability assessment. A reconciliation difference exists that must be resolved.
-
-4. **Director advance:** The advance to {{related_parties.director.name}} of {{sofp.current_assets.amount_due_from_director|rm}} requires assessment of S228 Companies Act 2016 compliance.
-
-5. **Transfer pricing:** Significant cross-border related party balance with the foreign holding company requires TP documentation assessment.
-
-6. **Arm's length:** None of the related party balances appear to be on arm's length terms (all interest-free). Adequate disclosure is required.
-
-### Outstanding Items
-
-- [ ] Intercompany confirmations from {{related_parties.holding_company.name}} and {{related_parties.related_company.name}}
-- [ ] Resolve reconciliation difference on ABC Related Co balance
-- [ ] Assess S228 compliance for director advance
-- [ ] Confirm TP documentation status
-- [ ] Review completeness of RPT disclosures in draft financial statements
-- [ ] Obtain management representation on completeness of related party information (F7)
-
----
-
-| Prepared By | Date | Reviewed By | Date |
-|---|---|---|---|
-| [Preparer] | [Date] | [Reviewer] | [Date] |
-
-**Cross-references:** A4 — Risk Assessment | C8 — RPT Receivables | D10 — Amount Due to Holding Co | F1 — Going Concern | F2 — Subsequent Events | F7 — MRL | G6 — Notes to FS | H2 — Query Log
+| **Prepared by** | **Reviewed by** |
+|-----------------|-----------------|
+| {{audit.preparer}} | {{audit.reviewer}} |
+| Date: {{current_date}} | Date: |

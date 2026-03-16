@@ -1,174 +1,118 @@
-# C1-S — PPE Additions: Audit Sampling
+# C1-S — PPE Additions Sampling
 
 | Field | Detail |
 |-------|--------|
 | **Client** | {{company.name}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Subject** | ISA 530 — Sampling: PPE Additions |
-| **W/P Ref** | C1-S |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To design and execute an audit sampling plan for PPE additions during the period ended {{company.financial_year_end}}, in accordance with **ISA 530 (Audit Sampling)**, to obtain sufficient appropriate audit evidence that:
+To determine whether sampling is applicable to the testing of property, plant and equipment (PPE) additions for the financial period ending {{company.financial_year_end}}, and to document the rationale for the testing approach adopted per **ISA 530 (Audit Sampling)**.
 
-- All additions are **real transactions** (Existence / Occurrence)
-- Additions are recorded at **correct amounts** (Accuracy / Valuation)
-- The entity holds **legal title** to the assets (Rights and Obligations)
-- Additions meet **capitalisation criteria** under MPERS Section 17 (Classification)
-- All additions that should be recorded **have been recorded** (Completeness)
-
-**Cross-reference:** C1 (PPE Main Working Paper), A4 (Risk Assessment)
+**Cross-reference:** PPE substantive testing — C1, Risk Assessment — A4
 
 ---
 
 ## 2. Population Definition
 
-### 2.1 Population Description
-
 | Parameter | Detail |
 |-----------|--------|
-| **Population** | All PPE additions recorded during the period 20 December 2023 to {{company.financial_year_end}} |
-| **Source** | General Ledger — PPE accounts, Trial Balance, Fixed Asset Register |
-| **Population Size (items)** | 3 distinct asset additions |
-| **Population Value** | RM {{ppe_schedule.total.additions|rm}} |
-| **Completeness of Population** | Agreed to TB total PPE cost of RM {{sofp.non_current_assets.total_ppe_cost|rm}} — all additions as this is the first financial period (no opening balances) |
+| **Population** | All PPE additions during the financial period |
+| **Total population value** | {{sofp.ppe_total_cost|rm}} |
+| **Period covered** | Incorporation to {{company.financial_year_end}} (maiden financial period) |
+| **Source** | Fixed asset register, trial balance, general ledger |
 
-### 2.2 Population Breakdown
+### 2.1 PPE Additions — Complete Population
 
-| # | Asset Description | Date Acquired | Cost (RM) | W/P Ref |
-|---|-------------------|---------------|-----------|---------|
-| 1 | {{ppe_schedule.land.description}} | {{ppe_schedule.land.date_of_purchase}} | {{ppe_schedule.land.additions|rm}} | C1 |
-| 2 | {{ppe_schedule.building.description}} | {{ppe_schedule.building.date_of_purchase}} | {{ppe_schedule.building.additions|rm}} | C1 |
-| 3 | {{ppe_schedule.motor_vehicle.description}} | {{ppe_schedule.motor_vehicle.date_of_purchase}} | {{ppe_schedule.motor_vehicle.additions|rm}} | C1 |
-| | **Total Additions** | | **{{ppe_schedule.total.additions|rm}}** | |
+As this is a **maiden financial period**, all PPE balances represent additions (no opening balances exist).
 
----
+| # | Asset Description | Account Code | Date Acquired | Cost (RM) |
+|---|------------------|-------------|---------------|-----------|
+| 1 | Double Storey Cluster House — No.1, Jalan Eko Botani 2/12 (Land component) | 200-1000 | 22/07/2024 | {{sofp.ppe_property_land_cost|rm}} |
+| 2 | Double Storey Cluster House — No.1, Jalan Eko Botani 2/12 (Building component) | 200-1000 | 22/07/2024 | {{sofp.ppe_property_building_cost|rm}} |
+| 3 | 1 Unit Toyota Alphard VG7733 | 200-4000 | 16/06/2024 | {{sofp.ppe_mv_cost|rm}} |
+| | **Total PPE additions** | | | **{{sofp.ppe_total_cost|rm}}** |
 
-## 3. Sampling Methodology
-
-### 3.1 Sampling Approach — 100% Testing (Non-Sampling)
-
-| Parameter | Detail |
-|-----------|--------|
-| **Method** | 100% examination (non-sampling approach per ISA 530.10) |
-| **Rationale** | Population consists of only **3 items**, all of which are individually significant (each exceeds performance materiality of RM {{audit.materiality.performance_materiality|rm}}). Statistical or non-statistical sampling is unnecessary when the population is small and all items are individually material. |
-| **ISA 530 Basis** | ISA 530.10 — "The auditor may decide to examine the entire population... when the population constitutes a small number of large value items." |
-
-### 3.2 Justification for 100% Coverage
-
-| Item | Cost (RM) | Exceeds PM? | Exceeds Overall Materiality? |
-|------|-----------|-------------|-------------------------------|
-| Land | {{ppe_schedule.land.additions|rm}} | Yes — exceeds RM {{audit.materiality.performance_materiality|rm}} | Yes — exceeds RM {{audit.materiality.planning_materiality|rm}} |
-| Building | {{ppe_schedule.building.additions|rm}} | Yes — exceeds RM {{audit.materiality.performance_materiality|rm}} | Yes — exceeds RM {{audit.materiality.planning_materiality|rm}} |
-| Motor Vehicle | {{ppe_schedule.motor_vehicle.additions|rm}} | Yes — exceeds RM {{audit.materiality.performance_materiality|rm}} | Yes — exceeds RM {{audit.materiality.planning_materiality|rm}} |
-
-**Conclusion:** All 3 items individually exceed both planning materiality (RM {{audit.materiality.planning_materiality|rm}}) and performance materiality (RM {{audit.materiality.performance_materiality|rm}}). 100% testing is the only appropriate approach. No sampling risk exists.
+**Total number of items in population: 3 items** (or 2 assets with the property split into land and building components)
 
 ---
 
-## 4. Testing Procedures and Results
+## 3. Sampling Assessment — NOT APPLICABLE
 
-### 4.1 Land — {{ppe_schedule.land.description}}
+### 3.1 Decision: 100% Testing
 
-| Procedure | Expected Evidence | Result | Ref |
-|-----------|-------------------|--------|-----|
-| Inspect Sale and Purchase Agreement (SPA) | SPA in company's name, purchase price = RM {{ppe_schedule.land.additions|rm}} | [Result] | C1/1 |
-| Verify land title / grant | Title registered to {{company.name}} or transfer in progress | [Result] | C1/2 |
-| Agree purchase price to GL posting | GL debit = RM {{ppe_schedule.land.additions|rm}} | [Result] | C1/3 |
-| Verify allocation between land and building | Land component = RM {{ppe_schedule.land.additions|rm}}, Building = RM {{ppe_schedule.building.additions|rm}} per SPA | [Result] | C1/4 |
-| Confirm no depreciation on freehold land | Depreciation = RM {{ppe_schedule.land.depr_charge|rm}} (nil) | [Result] | C1/5 |
-| Inspect bank statement for payment | Payment trace to RHB Bank (or holding company funding) | [Result] | C9 |
-| Verify capitalisation criteria per MPERS S17 | Asset held for use, future economic benefits probable, cost reliably measured | [Result] | C1/6 |
+Per **ISA 530.5**, audit sampling is one means of obtaining audit evidence, but it is not the only means. When the population is small, **100% examination** (also known as complete testing) is more appropriate and efficient.
 
-**Land — Testing Conclusion:** [To be completed]
+### 3.2 Rationale for 100% Testing
 
-### 4.2 Building — {{ppe_schedule.building.description}}
+| Factor | Assessment |
+|--------|-----------|
+| **Population size** | 3 items (2 assets) — significantly below the threshold where sampling becomes necessary (typically > 25 items) |
+| **Individual significance** | Each item individually exceeds planning materiality of {{audit.materiality.planning_materiality|rm}} |
+| **Percentage of total assets** | PPE represents {{sofp.ppe_total_cost}} / {{sofp.total_assets}} = 33.2% of total assets — individually material |
+| **Risk assessment** | Property acquisition identified as a **significant risk** in A4 — large acquisition in maiden year requires 100% verification |
+| **Cost-benefit** | Testing 3 items is more efficient than designing and executing a sampling plan |
+| **Maiden audit** | No prior year tested balances to rely on — heightened assurance required |
 
-| Procedure | Expected Evidence | Result | Ref |
-|-----------|-------------------|--------|-----|
-| Inspect SPA (same property as land) | Building component = RM {{ppe_schedule.building.additions|rm}} | [Result] | C1/1 |
-| Verify title / building ownership | Consistent with land title documentation | [Result] | C1/2 |
-| Agree cost to GL | GL debit = RM {{ppe_schedule.building.additions|rm}} | [Result] | C1/3 |
-| Verify depreciation rate | {{ppe_schedule.building.depr_rate}}% straight-line per MPERS S17 | [Result] | C1/7 |
-| Recalculate depreciation charge | Expected: RM {{ppe_schedule.building.depr_charge|rm}} for period | [Result] | C1/8 |
-| Verify accumulated depreciation | Closing accum depr = RM {{ppe_schedule.building.closing_depr|rm}} | [Result] | C1/8 |
-| Physical existence — site visit or photos | Building at {{company.business_address}} exists and is in use | [Result] | C1/9 |
+### 3.3 ISA 530 Reference
 
-**Building — Testing Conclusion:** [To be completed]
+Per ISA 530.A3: *"The auditor's decision about whether to use audit sampling, or other means of testing, is made on the basis of the circumstances."*
 
-### 4.3 Motor Vehicle — {{ppe_schedule.motor_vehicle.description}}
+Per ISA 530.A9: *"Audit sampling is not appropriate when the population is so small that it is more effective to examine the entire population."*
 
-| Procedure | Expected Evidence | Result | Ref |
-|-----------|-------------------|--------|-----|
-| Inspect purchase invoice / agreement | Purchase price = RM {{ppe_schedule.motor_vehicle.additions|rm}} | [Result] | C1/10 |
-| Verify vehicle registration (JPJ record) | Registered to {{company.name}} | [Result] | C1/11 |
-| Inspect road tax and insurance documents | Insurance in company's name, vehicle details match | [Result] | C1/12 |
-| Agree cost to GL | GL debit = RM {{ppe_schedule.motor_vehicle.additions|rm}} | [Result] | C1/3 |
-| Verify depreciation rate | {{ppe_schedule.motor_vehicle.depr_rate}}% straight-line per MPERS S17 | [Result] | C1/7 |
-| Recalculate depreciation charge | Expected: RM {{ppe_schedule.motor_vehicle.depr_charge|rm}} for period | [Result] | C1/13 |
-| Verify accumulated depreciation | Closing accum depr = RM {{ppe_schedule.motor_vehicle.closing_depr|rm}} | [Result] | C1/13 |
-| Inspect bank statement for payment | Payment trace to RHB Bank (or holding company funding) | [Result] | C9 |
-| Verify capitalisation criteria (MPERS S17) | Not lease; owned outright; future economic benefits expected | [Result] | C1/14 |
-
-**Motor Vehicle — Testing Conclusion:** [To be completed]
+**Conclusion: Sampling is NOT applicable. 100% testing of all PPE additions will be performed.**
 
 ---
 
-## 5. Summary of Results
+## 4. Testing Approach — 100% Examination
 
-### 5.1 Items Tested vs Population
+All 3 PPE items will be tested in full under substantive working paper **C1 — Property, Plant and Equipment**. The following procedures apply to each item:
 
-| Metric | Value |
-|--------|-------|
-| **Population (total additions)** | RM {{ppe_schedule.total.additions|rm}} |
-| **Items tested** | 3 of 3 (100%) |
-| **Value tested** | RM {{ppe_schedule.total.additions|rm}} |
-| **Coverage** | 100% |
-| **Misstatements identified** | [Nil / Details] |
-| **Projected misstatement** | N/A (100% testing — no projection required per ISA 530.14) |
+### 4.1 Test of Details — All Items
 
-### 5.2 Misstatement Evaluation
+| # | Procedure | Assertion | ISA Ref |
+|---|-----------|-----------|---------|
+| 1 | Inspect **Sale and Purchase Agreement (SPA)** / purchase invoice — agree cost to GL | Existence, Accuracy | ISA 500 |
+| 2 | Verify **ownership** — inspect title deed / vehicle registration (JPJ) | Rights & Obligations | ISA 500 |
+| 3 | Verify **capitalisation criteria** under MPERS Section 17 — cost includes purchase price and directly attributable costs | Accuracy, Classification | MPERS 17.10 |
+| 4 | Verify **cost components** — legal fees, stamp duty, levies appropriately capitalised | Accuracy | MPERS 17.10 |
+| 5 | Verify **land/building split** — allocation methodology is reasonable | Accuracy | MPERS 17 |
+| 6 | **Physical verification** — inspect property (site visit) and motor vehicle | Existence | ISA 501 |
+| 7 | Recalculate **depreciation** — verify rates, methods, useful life assumptions | Accuracy, Valuation | MPERS 17.22 |
+| 8 | Verify **date of acquisition** — when asset was available for use (depreciation commencement) | Cut-off | MPERS 17.20 |
+| 9 | Review for **impairment indicators** — compare NBV to recoverable amount | Valuation | MPERS 27 |
+| 10 | Verify **disclosure** requirements under MPERS 17.31 | Presentation | MPERS 17.31 |
 
-| # | Item | Nature of Misstatement | Amount (RM) | Factual / Judgmental / Projected | Impact on Opinion |
-|---|------|------------------------|-------------|----------------------------------|-------------------|
-| | | | | | |
-| | **Total misstatements** | | **[Amount]** | | |
+### 4.2 Depreciation Verification
 
-**Comparison to materiality:**
-- Total misstatements vs planning materiality (RM {{audit.materiality.planning_materiality|rm}}): [Below / Above]
-- Total misstatements vs trivial threshold (RM {{audit.materiality.trivial_threshold|rm}}): [Below / Above]
-
----
-
-## 6. Matters Arising
-
-| # | Matter | Risk Level | Status | Resolution |
-|---|--------|------------|--------|------------|
-| 1 | Verify land title transfer has been completed | Medium | Open | Request copy of title from client |
-| 2 | Confirm property purchase funded by holding company (RM {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} total due) | Medium | Open | Cross-ref to D5/RPT working papers |
-| 3 | Verify motor vehicle registration in company name | Low | Open | Request JPJ registration document |
-| 4 | Confirm allocation of SPA price between land and building is reasonable | Medium | Open | Review SPA and obtain valuation support |
+| Asset | Cost (RM) | Method | Rate | Period | Expected Deprn (RM) | Per Books (RM) | Difference |
+|-------|----------|--------|------|--------|---------------------|----------------|------------|
+| Land | {{sofp.ppe_property_land_cost|rm}} | Not depreciated | N/A | N/A | Nil | Nil | — |
+| Building | {{sofp.ppe_property_building_cost|rm}} | Straight line | 2% | ~11 months | {{sofp.ppe_property_building_deprn|rm}} | {{sofp.ppe_property_building_deprn|rm}} | To verify |
+| Motor Vehicle | {{sofp.ppe_mv_cost|rm}} | Reducing balance | 20% | ~11.5 months | {{sofp.ppe_mv_accum_deprn|rm}} | {{sofp.ppe_mv_accum_deprn|rm}} | To verify |
 
 ---
 
-## 7. Conclusion
+## 5. Conclusion
 
-Based on the 100% testing of all PPE additions totalling RM {{ppe_schedule.total.additions|rm}}:
+Sampling is **not applicable** for PPE additions testing due to the small population size (3 items / 2 assets). All PPE additions will be subjected to **100% examination** as documented in substantive working paper C1.
 
-**[To be concluded upon completion of testing]**
-
-Preliminary assessment: The population of PPE additions consists of 3 individually significant items, all exceeding planning materiality. 100% examination was performed in accordance with ISA 530.10. Subject to satisfactory completion of all procedures above and resolution of matters arising, the PPE additions balance as at {{company.financial_year_end}} [is/is not] materially misstated.
+This approach provides a **higher level of assurance** than sampling and is consistent with ISA 530 guidance on small populations.
 
 ---
 
-**Cross-references:**
-- C1 — PPE Main Working Paper
-- C9 — Cash and Bank (payment verification)
-- A4 — Risk Assessment (PPE assertion-level risks)
-- A5 — Audit Strategy
-- F6 — Summary of Audit Differences
+## 6. Cross-References
+
+| Reference | Working Paper |
+|-----------|--------------|
+| PPE substantive testing | C1 — Property, Plant and Equipment |
+| Risk assessment — property valuation | A4 — Risk Assessment |
+| Depreciation expense | E4 — Administrative Expenses |
+| Materiality | A5 — Audit Strategy (Materiality) |
+| Physical verification | C1 — PPE (site visit) |

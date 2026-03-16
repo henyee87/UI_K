@@ -1,120 +1,104 @@
-# H3 — Engagement Tracker Dashboard
+# H3 - Engagement Dashboard
 
-| | |
-|---|---|
-| **Client** | ABC Sdn. Bhd. |
-| **Financial Year End** | 31 May 2025 |
-| **Engagement Type** | First Year Statutory Audit |
-| **Framework** | MPERS |
-| **Last Updated** | {{current_date}} |
+| Field | Detail |
+|-------|--------|
+| **Client** | {{company.name}} |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
----
+## Engagement Overview
 
-## PBC Document Status
-
-| Status | Count | % |
-|--------|-------|---|
-| Received | 0 | 0% |
-| Not Received | 60 | 100% |
-| N/A | 0 | 0% |
-| **Total** | **60** | |
-
-**PBC Completion: 0%**
-
-### PBC by Category
-
-| Category | Total Items | Received | Outstanding |
-|----------|-------------|----------|-------------|
-| Statutory Documents | 10 | 0 | 10 |
-| Financial Records | 11 | 0 | 11 |
-| Supporting Docs — PPE | 9 | 0 | 9 |
-| Supporting Docs — Other | 9 | 0 | 9 |
-| Tax & Compliance | 8 | 0 | 8 |
-| Payroll & Employee Records | 7 | 0 | 7 |
-| Confirmations | 6 | 0 | 6 |
+| Item | Detail |
+|------|--------|
+| Client | {{company.name}} |
+| Registration No | {{company.registration_number}} |
+| Financial Year End | {{company.financial_year_end}} |
+| Framework | {{company.reporting_framework}} |
+| Engagement Type | Statutory Audit (Maiden Audit) |
+| Planning Materiality | {{audit.materiality.planning_materiality|rm}} |
+| Performance Materiality | {{audit.materiality.performance_materiality|rm}} |
+| Trivial Threshold | {{audit.materiality.trivial_threshold|rm}} |
 
 ---
 
-## Audit Query Status
+## PBC Status
 
-| Priority | Total | Open | Pending | Closed |
-|----------|-------|------|---------|--------|
-| High | 8 | 8 | 0 | 0 |
-| Medium | 5 | 5 | 0 | 0 |
-| Low | 2 | 2 | 0 | 0 |
-| **Total** | **15** | **15** | **0** | **0** |
+| Category | Total | Received | Outstanding | % Complete |
+|----------|-------|----------|-------------|------------|
+| Statutory Documents | 7 | 0 | 7 | 0% |
+| Financial Records | 7 | 3 | 4 | 43% |
+| Supporting Documents | 7 | 0 | 7 | 0% |
+| Tax & Compliance | 4 | 0 | 4 | 0% |
+| Confirmations | 4 | 0 | 4 | 0% |
+| Going Concern Items | 4 | 0 | 4 | 0% |
+| **Total** | **33** | **3** | **30** | **9%** |
 
-**Open Queries: 15 / 15**
+---
 
-### Critical Open Queries (High Priority)
+## Query Status
 
-| Query # | Description | W/P Ref |
-|---------|-------------|---------|
-| Q-001 | Going concern — letter of financial support from holding company | F1 |
-| Q-002 | Related party transactions — intercompany terms | C8/D10 |
-| Q-003 | Director's advance — S228 compliance | D9 |
-| Q-004 | PPE — property title transfer status | C1 |
-| Q-007 | Other receivables — nature and recoverability (RM 269,699) | C7 |
-| Q-008 | Payroll — employees without EPF/SOCSO | E4 |
-| Q-013 | Tax computation and capital allowance | C10 |
-| Q-014 | Opening balances — first year audit | A3 |
+| Priority | Open | Pending | Closed | Total |
+|----------|------|---------|--------|-------|
+| High | 8 | 0 | 0 | 8 |
+| Medium | 6 | 0 | 0 | 6 |
+| Low | 0 | 0 | 0 | 0 |
+| **Total** | **14** | **0** | **0** | **14** |
 
 ---
 
 ## Working Paper Sign-Off Status
 
-| Section | Ref | Area | Preparer | Date | Reviewer | Date |
-|---------|-----|------|----------|------|----------|------|
-| A | A1–A7 | Planning | | | | |
-| B | B1–B4 | Internal Control | | | | |
-| C1 | C1 | PPE | | | | |
-| C6 | C6 | Deposits & Prepayments | | | | |
-| C7 | C7 | Other Receivables | | | | |
-| C8 | C8 | Related Party Balances | | | | |
-| C9 | C9 | Cash & Bank (RHB) | | | | |
-| C10 | C10 | Tax Recoverable | | | | |
-| D1 | D1 | Share Capital | | | | |
-| D7 | D7 | Trade Payables | | | | |
-| D8 | D8 | Other Payables & Accruals | | | | |
-| D9 | D9 | Director's Account | | | | |
-| D10 | D10 | Related Party Payables | | | | |
-| E1 | E1 | Revenue | | | | |
-| E4 | E4 | Administrative Expenses | | | | |
-| E7 | E7 | Finance Costs | | | | |
-| E8 | E8 | Tax Expense | | | | |
-| F | F1–F9 | Completion | | | | |
-
-**Working Papers Signed Off: 0 / 18 sections**
+| Section | Ref | Preparer | Date | Reviewer | Date | Status |
+|---------|-----|----------|------|----------|------|--------|
+| Planning | A1-A7 | | | | | Draft |
+| Internal Control | B1-B4 | | | | | Draft |
+| PPE | C1 | | | | | Draft |
+| Deposits & Prepayments | C4 | | | | | Draft |
+| Related Party Receivables | C5 | | | | | Draft |
+| Other Receivables | C6 | | | | | Draft |
+| Cash & Bank | C9 | | | | | Draft |
+| Share Capital | D1 | | | | | Draft |
+| Retained Earnings | D3 | | | | | Draft |
+| Amount Due to Holding Co | D5 | | | | | Draft |
+| Other Payables & Accruals | D8 | | | | | Draft |
+| Other Income | E3 | | | | | Draft |
+| Administrative Expenses | E4 | | | | | Draft |
+| Tax Expense | E8 | | | | | Draft |
+| Going Concern | F1 | | | | | Draft |
+| Subsequent Events | F2 | | | | | Draft |
+| Related Party Transactions | F3 | | | | | Draft |
+| Commitments & Contingencies | F4 | | | | | Draft |
+| Analytical Review | F5 | | | | | Draft |
+| Summary of Differences | F6 | | | | | Draft |
+| Management Rep Letter | F7 | | | | | Draft |
+| Completion Checklist | F8 | | | | | Draft |
+| Audit Report | F9 | | | | | Pending |
 
 ---
 
-## Engagement Milestones
+## Key Risks & Issues
+
+| # | Issue | Impact | Status | Action Required |
+|---|-------|--------|--------|-----------------|
+| 1 | **Going Concern** — Net liability position {{sofp.net_assets|rm}} | High | Open | Financial support letter required from holding company |
+| 2 | **Related Party Balances** — Material RPT balances totalling >RM10M | High | Open | ISA 550 procedures, confirmations pending |
+| 3 | **Proposed Accruals** — YYC proposed RM38,284 accruals not booked | Medium | Open | Assess as potential audit adjustment |
+| 4 | **Creditor Dr Balance** — DE Creative RM275,699 debit balance | Medium | Open | Reclassification and verification needed |
+| 5 | **Maiden Audit** — No prior year comparatives, opening balances | Medium | Open | ISA 510 procedures for opening balances |
+
+---
+
+## Timeline
 
 | Milestone | Target Date | Actual Date | Status |
 |-----------|-------------|-------------|--------|
-| Engagement acceptance & planning | | | Not Started |
-| PBC list issued to client | | | Not Started |
-| PBC documents received (>80%) | | | Not Started |
-| Fieldwork commencement | | | Not Started |
-| Fieldwork completion | | | Not Started |
-| All queries resolved | | | Not Started |
-| Manager review | | | Not Started |
-| Partner review | | | Not Started |
-| Draft FS issued to client | | | Not Started |
-| Management representation letter signed | | | Not Started |
-| Audit report signed | | | Not Started |
-
----
-
-## Key Risks / Attention Items
-
-1. **First Year Audit** — Opening balances require ISA 510 procedures; no predecessor auditor identified
-2. **Going Concern** — Property holding company; assess dependency on holding company support
-3. **S228 Compliance** — Director's advance requires immediate clarification
-4. **EPF/SOCSO Non-Compliance** — Potential statutory exposure for employees without contributions
-5. **Other Receivables RM 269,699** — Material balance requiring recoverability assessment
-6. **Related Party Dominance** — Significant intercompany balances with holding company and related company
-
----
-
-*This dashboard should be updated weekly during the engagement. All sections must show "Completed" or "N/A" before the audit report is signed.*
+| Planning completed | | | In Progress |
+| Fieldwork commenced | | | Pending |
+| PBC 80% received | | | Pending |
+| Fieldwork completed | | | Pending |
+| Draft report to partner | | | Pending |
+| Management letter issued | | | Pending |
+| Final report signed | | | Pending |

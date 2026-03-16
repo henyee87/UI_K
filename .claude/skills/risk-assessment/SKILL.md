@@ -1,6 +1,7 @@
 ---
 name: risk-assessment
-description: Perform audit risk assessment and identify red flags for Malaysian statutory audits
+description: Perform ISA 315 audit risk assessment and identify red flags for Malaysian statutory audits. Use when the user requests /risk-assessment, asks about assertion-level risks, inherent risk factors, control risk evaluation, or needs the A4 risk assessment working paper.
+user-invocable: true
 ---
 
 # Risk Assessment

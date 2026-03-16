@@ -1,183 +1,150 @@
-# E3 — Other Income
+# E3 - Other Income
 
-| | |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
 | **Year End** | {{company.financial_year_end}} |
-| **Subject** | Other Income — Interest Income |
-| **W/P Ref** | E3 |
-| **Prepared By** | [Preparer] |
-| **Date** | 2026-03-15 |
-| **Reviewed By** | [Reviewer] |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
 To obtain sufficient appropriate audit evidence that:
-- Other income is complete — all income earned during the period is recorded;
-- Income recognised relates to the current period (occurrence and cut-off);
-- Amounts are accurately stated;
-- Presentation and disclosure comply with {{company.reporting_framework}}.
+- Other income of {{soci.other_income|rm}} is complete, accurate, and relates to the reporting period
+- Interest income of {{soci.interest_income|rm}} is properly recognised per MPERS Section 23
+- Income is classified correctly and adequately disclosed
+
+## 2. Scope & Standards
+
+| Standard | Requirement |
+|----------|-------------|
+| ISA 500 | Sufficient appropriate audit evidence |
+| ISA 520 | Analytical procedures |
+| MPERS Section 23 | Revenue — interest income recognition |
+
+## 3. Risk Assessment
+
+| Risk | Level | Assertion | Response |
+|------|-------|-----------|----------|
+| Interest income not recorded or understated | Low | Completeness | Independent recalculation from bank statements |
+| Income recorded in wrong period | Low | Cut-off | Verify accrued interest at year end |
+| Fictitious income | Low | Occurrence | Verify to external bank records |
+
+**Inherent Risk:** Low — interest income is verifiable to external bank records and is a straightforward calculation.
+
+**Note:** Revenue fraud presumption per ISA 240 — the company has **no revenue**. Interest income is classified as other income. The revenue fraud risk is rebutted for this entity as it has no revenue stream. However, interest income is still tested for completeness and accuracy.
+
+**Cross-reference:** Risk assessment per A4_Risk_Assessment.md
+
+## 4. Procedures Performed
+
+### 4.1 Composition of Other Income
+
+| Income Category | Amount (RM) | % of Total | TB Reference |
+|-----------------|-------------|------------|-------------|
+| Interest income — RHB Bank | {{soci.interest_income|rm}} | 100% | 550-0000 |
+| **Total other income** | **{{soci.other_income|rm}}** | **100%** | |
+
+### 4.2 Interest Income Testing
+
+#### Source Verification
+
+| Procedure | Detail |
+|-----------|--------|
+| Bank | {{bank.bank_name}} |
+| Account number | {{bank.account_number}} |
+| Interest income per GL | {{soci.interest_income|rm}} |
+| Interest income per bank statements (12 months) | [TO BE TOTALLED FROM BANK STATEMENTS] |
+| Difference | [AMOUNT] |
+
+#### Monthly Interest Analysis
+
+| Month | Interest per GL (RM) | Interest per Bank Statement (RM) | Difference (RM) |
+|-------|---------------------|----------------------------------|-----------------|
+| Jun 2024 | | | |
+| Jul 2024 | | | |
+| Aug 2024 | | | |
+| Sep 2024 | | | |
+| Oct 2024 | | | |
+| Nov 2024 | | | |
+| Dec 2024 | | | |
+| Jan 2025 | | | |
+| Feb 2025 | | | |
+| Mar 2025 | | | |
+| Apr 2025 | | | |
+| May 2025 | | | |
+| **Total** | **{{soci.interest_income|rm}}** | **[TOTAL]** | **[DIFF]** |
+
+### 4.3 Reasonableness Test (Independent Estimate)
+
+| Parameter | Value |
+|-----------|-------|
+| Average bank balance during the period | [CALCULATE from monthly bank statements] |
+| Prevailing interest rate (RHB savings/current account) | [RATE — approx 0.25%-2.5% depending on account type] |
+| Expected interest income (average balance x rate x period) | [CALCULATED AMOUNT] |
+| Actual interest income per GL | {{soci.interest_income|rm}} |
+| Difference from expectation | [AMOUNT] |
+| Within acceptable threshold? | [ ] Yes / [ ] No |
+
+### 4.4 Cut-off Testing
+
+| Procedure | Result |
+|-----------|--------|
+| Interest accrued but not received at 31 May 2025 | [AMOUNT — verify if any accrued interest] |
+| June 2025 bank statement — interest relating to May | [Check for any interest credit in June relating to May] |
+| Interest correctly apportioned to period | [ ] Yes / [ ] No |
+
+### 4.5 Completeness — Other Sources of Income
+
+| Procedure | Result |
+|-----------|--------|
+| Enquiry of management — any other income sources? | [Result] |
+| Review bank statements for non-operating receipts | [Result] |
+| Review GL for miscellaneous credits | [Result] |
+| Rental income from property? | Not identified — property appears to be for own use / investment holding |
+| Dividend income? | None |
+| Gain on disposal of assets? | None |
+
+## 5. Assertion-Level Testing
+
+| Assertion | Procedure | Result | Conclusion |
+|-----------|-----------|--------|------------|
+| **Occurrence** | Verified interest income to bank statements | [Result] | [Satisfactory / Exception] |
+| **Completeness** | Totalled bank interest from all 12 months; no other income sources identified | [Result] | [Satisfactory / Exception] |
+| **Accuracy** | Agreed GL total to sum of bank statement interest credits | [Result] | [Satisfactory / Exception] |
+| **Cut-off** | Verified interest in correct reporting period | [Result] | [Satisfactory / Exception] |
+| **Classification** | Classified as other income (interest income) — appropriate per MPERS s.23 | [Result] | [Satisfactory / Exception] |
+
+## 6. Evidence Evaluation
+
+| Evidence | Source | Reliability | Sufficiency |
+|----------|--------|-------------|-------------|
+| Bank statements (12 months) | External (RHB Bank) | High | Sufficient |
+| General ledger — interest income | Internal | Moderate | Sufficient |
+| Bank confirmation (interest earned) | External | High | Corroborative |
+
+## 7. Issues & Findings
+
+| # | Issue | Impact | Resolution |
+|---|-------|--------|------------|
+| 1 | Monthly breakdown to be completed from bank statements | Low | Pending bank statement review |
+| 2 | Consider whether interest income on large bank balance is reasonable given deposit rates | Low | Perform reasonableness test above |
+
+## 8. Conclusion
+
+Based on the audit procedures performed, other income comprising interest income of {{soci.other_income|rm}} for the period ended {{company.financial_year_end}} appears to be fairly stated in all material respects.
+
+Interest income is the sole source of income for the company and has been verified to RHB Bank statements. The amount is below the trivial threshold of {{audit.materiality.trivial_threshold|rm}} and is not individually material.
+
+No other sources of income have been identified or are expected given the company's nature of business as an investment and property holding entity with no active revenue operations.
 
 ---
 
-## 2. Risk Assessment & Assertion Linkage (ISA 315 / ISA 330)
-
-| Assertion | Risk Level | Risk Description | Ref to A4 |
-|---|---|---|---|
-| **Occurrence** | Low | Income may not have been earned | A4-E3-1 |
-| **Completeness** | Medium | Not all interest earned may be recorded | A4-E3-2 |
-| **Accuracy** | Medium | Interest amount may be misstated | A4-E3-3 |
-| **Cut-off** | Medium | Interest may be recorded in the wrong period (17-month first period) | A4-E3-4 |
-| **Classification** | Low | Income may be misclassified | A4-E3-5 |
-
-**Overall Risk Assessment:** Low-Medium — Interest income is a verifiable, external-evidence-based income stream. The amount of {{soci.other_income.interest_income|rm}} is below planning materiality ({{audit.materiality.planning_materiality|rm}}). However, completeness testing is important as this is the entity's only income source.
-
----
-
-## 3. Other Income Summary
-
-| # | Description | Amount (RM) | Reference |
-|---|---|---|---|
-| 1 | Interest income — bank deposits ({{bank.rhb_bank.bank_name}}) | {{soci.other_income.interest_income|rm}} | Bank statements / GL |
-| | **Total Other Income** | **{{soci.other_income.total_other_income|rm}}** | |
-
-**Note:** The entity has **no operating revenue** ({{soci.revenue|nil}}). Interest income from bank deposits is the sole income source during the period.
-
----
-
-## 4. Audit Procedures Performed
-
-### 4.1 Occurrence
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Agreed total interest income of {{soci.other_income.interest_income|rm}} to general ledger | [ ] | [Result] |
-| 2 | Traced interest income to bank statements — verify interest credited by {{bank.rhb_bank.bank_name}} | [ ] | [Result] |
-| 3 | Reviewed bank advices / interest certificates for the period | [ ] | [Result] |
-| 4 | Confirmed interest earned on current account / fixed deposit balance of {{bank.rhb_bank.balance_per_bank_statement|rm}} | [ ] | [Result] |
-
-### 4.2 Completeness
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Obtained bank statements for the full period ({{company.period_covered}}) and extracted all interest credits | [ ] | [Result] |
-| 2 | Compared total interest per bank statements to total per GL | [ ] | [Result] |
-| 3 | Verified no interest income from other sources (no FD certificates, no loan receivables bearing interest) | [ ] | [Result] |
-| 4 | Considered whether intercompany balances should bear interest: | | |
-| | — Amount due from related company ({{sofp.current_assets.amount_due_from_related_company|rm}}) — interest-free | [ ] | No interest income expected |
-| | — Amount due from director ({{sofp.current_assets.amount_due_from_director|rm}}) — interest-free | [ ] | No interest income expected |
-| 5 | Confirmed no other income sources exist (no rental income, no management fees, no dividend income) | [ ] | Entity is dormant for revenue purposes |
-
-### 4.3 Accuracy
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Agreed monthly interest credits per bank statements to GL postings | [ ] | [Result] |
-| 2 | Performed independent estimate of interest income: | | |
-| | Average bank balance x estimated interest rate x period = expected interest | [ ] | [Result] |
-| 3 | Investigated any significant variance between expected and actual interest income | [ ] | [Result] |
-
-### 4.4 Cut-off
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Verified interest income relates to the period ending {{company.financial_year_end}} | [ ] | [Result] |
-| 2 | Checked whether accrued interest at period-end has been recorded (if material) | [ ] | [Result] |
-| 3 | Reviewed June 2025 bank statement for interest relating to May 2025 but credited in June | [ ] | [Result] |
-
-### 4.5 Classification & Presentation
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Verified interest income classified as "Other Income" in SOCI (not revenue) | [ ] | [Result] |
-| 2 | Confirmed separate disclosure of interest income in notes to financial statements | [ ] | [Result] |
-| 3 | Verified interest income is not netted against finance costs | [ ] | No finance costs — refer E7 |
-
----
-
-## 5. Independent Estimate of Interest Income
-
-| Detail | Amount / Rate |
-|---|---|
-| Average bank balance (estimated) | {{sofp.current_assets.cash_at_bank|rm}} (period-end — actual average to be computed) |
-| Period | {{company.period_covered}} (~17 months) |
-| Estimated interest rate (RHB current account) | ~1.5%–2.5% p.a. (to be confirmed with bank) |
-| **Expected interest range** | [Low estimate] to [High estimate] |
-| **Actual interest income** | {{soci.other_income.interest_income|rm}} |
-| **Within expected range?** | [ ] Yes / [ ] No — investigate |
-
-**Note:** The cash balance varied throughout the period as funds were received from the holding company and deployed for property acquisition and operating expenses. A detailed month-by-month estimate would provide better precision.
-
----
-
-## 6. Interest Income — Monthly Analysis
-
-| Month | Interest Credited (RM) | Bank Balance (RM) | Consistent? |
-|---|---|---|---|
-| Dec 2023 | [Amount] | [Balance] | [ ] |
-| Jan 2024 | [Amount] | [Balance] | [ ] |
-| ... | ... | ... | ... |
-| May 2025 | [Amount] | [Balance] | [ ] |
-| **Total** | **{{soci.other_income.interest_income|rm}}** | | |
-
-*To be completed from bank statements*
-
----
-
-## 7. Tax Treatment
-
-| Item | Treatment | Reference |
-|---|---|---|
-| Interest income | Taxable under S.4(c) Income Tax Act 1967 | E8 — Tax computation |
-| Withholding tax | N/A — domestic bank interest not subject to WHT | |
-| Exemption | Interest from current account / savings — may be exempt if within threshold | Verify with {{company.tax_agent}} |
-
----
-
-## 8. Materiality Assessment
-
-| Item | Amount | vs PM | vs Trivial |
-|---|---|---|---|
-| Interest income | {{soci.other_income.interest_income|rm}} | Below PM ({{audit.materiality.planning_materiality|rm}}) | Above trivial ({{audit.materiality.trivial_threshold|rm}}) |
-
----
-
-## 9. Evidence Evaluation (ISA 500)
-
-| Evidence | Source | Reliability | Obtained |
-|---|---|---|---|
-| Bank statements — interest credits | External ({{bank.rhb_bank.bank_name}}) | High | [ ] |
-| Bank interest certificates / advices | External (bank) | High | [ ] |
-| General ledger — interest income account | Client records | Moderate | [ ] |
-| Bank confirmation (ISA 505) | External (bank) | High | [ ] — refer C9 |
-
----
-
-## 10. Issues & Matters Arising
-
-| # | Issue | Impact | Action Required | Status |
-|---|---|---|---|---|
-| 1 | Completeness — verify all interest credits in bank statements are recorded in GL | Low | Complete bank-to-GL reconciliation for interest | Open |
-| 2 | Accrued interest at period-end — if any, confirm recorded | Low | Check May 2025 bank statement for timing of interest credit | Open |
-| 3 | Tax treatment — confirm whether interest is taxable or exempt | Low | Discuss with {{company.tax_agent}} | Open |
-
----
-
-## 11. Conclusion
-
-Based on the audit procedures performed:
-
-- Other income of {{soci.other_income.total_other_income|rm}} comprises solely interest income from bank deposits with {{bank.rhb_bank.bank_name}}.
-- The entity has no operating revenue (property investment / holding company with no rental income in the period).
-- Interest income is verifiable against external bank evidence and is below planning materiality.
-
-**Subject to** completion of the bank statement reconciliation for interest and cut-off verification, other income of {{soci.other_income.total_other_income|rm}} is **fairly stated** in accordance with {{company.reporting_framework}}.
-
-| | |
-|---|---|
-| **Prepared by** | [Signature] |
-| **Date** | [Date] |
-| **Reviewed by** | [Signature] |
-| **Date** | [Date] |
+| **Prepared by** | **Reviewed by** |
+|-----------------|-----------------|
+| {{audit.preparer}} | {{audit.reviewer}} |
+| Date: {{current_date}} | Date: |

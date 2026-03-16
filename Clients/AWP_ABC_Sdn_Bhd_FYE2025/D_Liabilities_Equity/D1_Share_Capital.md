@@ -1,164 +1,155 @@
-# D1 — Share Capital
+# D1 - Share Capital
 
-| | |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
 | **Year End** | {{company.financial_year_end}} |
-| **Subject** | Share Capital — Verification & Compliance |
-| **W/P Ref** | D1 |
-| **Prepared By** | [Preparer] |
-| **Date** | 2026-03-15 |
-| **Reviewed By** | [Reviewer] |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
 To obtain sufficient appropriate audit evidence that:
-- Share capital is properly authorised, issued, and fully paid;
-- Share capital is correctly presented and disclosed in accordance with {{company.reporting_framework}} and the Companies Act 2016;
-- All changes in share capital during the period have been properly recorded.
+- Share capital of {{sofp.share_capital|rm}} is properly recorded and classified
+- All shares issued are authorised and validly allotted
+- Share capital is completely and accurately disclosed in accordance with MPERS Section 22 and the Companies Act 2016
+- SSM records agree to the company's books
 
----
+## 2. Scope & Standards
 
-## 2. Risk Assessment & Assertion Linkage (ISA 315 / ISA 330)
+| Standard | Requirement |
+|----------|-------------|
+| ISA 500 | Sufficient appropriate audit evidence |
+| ISA 505 | External confirmation — SSM company search |
+| Companies Act 2016, s.74-96 | Share capital requirements |
+| MPERS Section 22 | Equity — recognition, measurement, disclosure |
 
-| Assertion | Risk Level | Risk Description | Ref to A4 |
-|---|---|---|---|
-| **Existence/Occurrence** | Low | Shares may not have been validly issued | A4-D1-1 |
-| **Completeness** | Low | Not all share issuances may be recorded | A4-D1-2 |
-| **Rights & Obligations** | Low | Shares may not be validly owned by recorded shareholders | A4-D1-3 |
-| **Accuracy/Valuation** | Low | Par value may be incorrectly stated | A4-D1-4 |
-| **Presentation & Disclosure** | Medium | Share capital may not be disclosed per MPERS/CA 2016 | A4-D1-5 |
+## 3. Risk Assessment
 
-**Overall Risk Assessment:** Low — Simple share capital structure, single issuance at incorporation, no changes during the period.
+| Risk | Level | Assertion | Response |
+|------|-------|-----------|----------|
+| Unauthorised share issuance | Low | Rights & Obligations | Verify against SSM records and board resolutions |
+| Incorrect classification | Low | Classification | Review nature of shares — ordinary vs preference |
+| Incomplete disclosure | Low | Presentation & Disclosure | Check MPERS s.22 disclosure requirements |
 
----
+**Inherent Risk:** Low — share capital is a simple, infrequent transaction for a newly incorporated private company.
 
-## 3. Share Capital Summary
+**Control Risk:** Low — SSM filing requirements provide external verification.
 
-| Detail | Current Period |
-|---|---|
-| **Authorised share capital** | No limit (Companies Act 2016 abolished authorised capital concept) |
-| **Issued and fully paid** | {{sofp.equity.share_capital_ordinary_shares}} ordinary shares of RM1.00 each |
-| **Total share capital** | {{sofp.equity.share_capital|rm}} |
-| **Opening balance** | Nil (first financial period — incorporated {{company.date_of_incorporation}}) |
-| **Shares issued during period** | {{sofp.equity.share_capital_ordinary_shares}} ordinary shares |
-| **Closing balance** | {{sofp.equity.share_capital|rm}} |
+**Cross-reference:** Risk assessment per A4_Risk_Assessment.md
 
----
+## 4. Procedures Performed
 
-## 4. Shareholder Details
+### 4.1 SSM Company Search
 
-| Shareholder | No. of Shares | % Holding | Amount (RM) | Relationship |
-|---|---|---|---|---|
-| {{shareholders.shareholder_1.name}} | {{shareholders.shareholder_1.shares}} | {{shareholders.shareholder_1.percentage}}% | {{shareholders.shareholder_1.amount|rm}} | Holding company (foreign) |
-| **Total** | **{{sofp.equity.share_capital_ordinary_shares}}** | **100%** | **{{sofp.equity.share_capital|rm}}** | |
+| Procedure | Detail |
+|-----------|--------|
+| Obtained SSM company profile (Section 14) | [Date obtained: ____________] |
+| Company name per SSM | {{company.name}} |
+| Registration number per SSM | {{company.registration_number}} |
+| Date of incorporation per SSM | {{company.date_of_incorporation}} |
+| Nature of business per SSM | {{company.nature_of_business}} |
+| Registered address per SSM | {{company.registered_address}} |
+| Agrees to books? | [ ] Yes / [ ] No — exceptions noted below |
 
----
+### 4.2 Authorised and Issued Share Capital
 
-## 5. Audit Procedures Performed
+| Detail | Per SSM | Per Books | Difference |
+|--------|---------|-----------|------------|
+| Authorised share capital | N/A (post-CA2016 — no par value regime) | N/A | N/A |
+| Number of shares issued | [TO BE CONFIRMED FROM SSM] | {{sofp.share_capital_shares}} | |
+| Total paid-up capital | [TO BE CONFIRMED FROM SSM] | {{sofp.share_capital|rm}} | |
+| Share type | Ordinary shares | Ordinary shares | Nil |
+| Par value | N/A (no par value per CA 2016 s.74) | N/A | N/A |
 
-### 5.1 Existence & Occurrence
+**Note:** Under the Companies Act 2016, the concept of par value and authorised share capital has been abolished. Shares are issued with no par value.
 
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Obtained and reviewed SSM company profile (Form 9 / Section 14 information) | [ ] | [Result] |
-| 2 | Verified date of incorporation ({{company.date_of_incorporation}}) with SSM records | [ ] | [Result] |
-| 3 | Confirmed number of shares issued per SSM return matches TB balance | [ ] | [Result] |
-| 4 | Inspected Constitution / Memorandum & Articles of Association | [ ] | [Result] |
+### 4.3 Shareholder Verification
 
-### 5.2 Completeness
+| Shareholder | Shares Held | Percentage | Verified to SSM? |
+|-------------|-------------|------------|-------------------|
+| {{shareholders[0].name}} | {{shareholders[0].shares}} | {{shareholders[0].percentage}} | [ ] Yes / [ ] No |
+| {{shareholders[1].name}} | {{shareholders[1].shares}} | {{shareholders[1].percentage}} | [ ] Yes / [ ] No |
 
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Reviewed SSM annual return for any share allotments during the period | [ ] | [Result] |
-| 2 | Confirmed no additional share issuances, buy-backs, or cancellations during the period | [ ] | [Result] |
-| 3 | Reviewed board minutes for any resolutions related to share capital changes | [ ] | [Result] |
+### 4.4 Constitutional Documents
 
-### 5.3 Rights & Obligations
+| Document | Obtained? | Key Findings |
+|----------|-----------|--------------|
+| Constitution (formerly M&A) | [ ] Yes / [ ] No | Review for restrictions on share transfers, class rights |
+| Board resolution for share allotment | [ ] Yes / [ ] No | Verify authority to allot shares |
+| Form 24 (Return of allotment) / Form 49 (Register of directors, managers and secretaries) | [ ] Yes / [ ] No | Cross-reference to SSM records |
+| Share certificate(s) | [ ] Yes / [ ] No | Verify serial numbers and denominations |
 
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Verified sole shareholder is {{shareholders.shareholder_1.name}} per SSM records | [ ] | [Result] |
-| 2 | Confirmed foreign ownership — {{shareholders.shareholder_1.name}} is a foreign holding company | [ ] | [Result] |
-| 3 | Reviewed any share transfer forms (Form 32A) — expect none for first year | [ ] | [Result] |
+### 4.5 Movement Schedule
 
-### 5.4 Accuracy & Valuation
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Verified shares issued at par value of RM1.00 each | [ ] | [Result] |
-| 2 | Confirmed total share capital = {{sofp.equity.share_capital_ordinary_shares}} shares x RM1.00 = {{sofp.equity.share_capital|rm}} | [ ] | [Result] |
-| 3 | Confirmed payment received for shares issued — trace to bank statement | [ ] | [Result] |
-
-### 5.5 Presentation & Disclosure
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Verified share capital disclosed separately in equity section of SOFP | [ ] | [Result] |
-| 2 | Confirmed note disclosure includes: number of shares, par value, rights attached | [ ] | [Result] |
-| 3 | Verified disclosure of foreign ownership (100% by {{shareholders.shareholder_1.name}}) | [ ] | [Result] |
-| 4 | Confirmed compliance with Section 74–95 of Companies Act 2016 | [ ] | [Result] |
-
----
-
-## 6. Companies Act 2016 — Key Compliance Points
-
-| Requirement | Status | Remarks |
+| | Number of Shares | Amount (RM) |
 |---|---|---|
-| S.14 — Company incorporated under CA 2016 | To verify | Incorporation date: {{company.date_of_incorporation}} |
-| S.74 — No par value concept (effective 31 Jan 2017) | Noted | Shares stated at RM1.00 each — this represents the issue price, not par value under CA 2016 |
-| S.61 — Share certificates to be issued within 60 days | To verify | Obtain share certificate for inspection |
-| S.58 — Register of members maintained | To verify | Inspect register of members |
-| S.56 — Annual return lodged with SSM | To verify | Confirm AR filed |
+| **Opening balance (at incorporation)** | — | — |
+| Shares issued on incorporation | {{sofp.share_capital_shares}} | {{sofp.share_capital|rm}} |
+| Shares issued during the period | Nil | Nil |
+| Share buyback | Nil | Nil |
+| **Closing balance at {{company.financial_year_end}}** | {{sofp.share_capital_shares}} | {{sofp.share_capital|rm}} |
+
+**Note:** This is the maiden financial period — opening balance is nil (pre-incorporation). All shares were issued at incorporation.
+
+## 5. Assertion-Level Testing
+
+| Assertion | Procedure | Result | Conclusion |
+|-----------|-----------|--------|------------|
+| **Existence** | Verified share capital per SSM company search | [Result] | [Satisfactory / Exception] |
+| **Completeness** | Confirmed no additional share issuances post-incorporation via SSM search and board minutes review | [Result] | [Satisfactory / Exception] |
+| **Rights & Obligations** | Verified shareholders are correctly recorded; shares validly allotted per Companies Act 2016 | [Result] | [Satisfactory / Exception] |
+| **Accuracy & Valuation** | Agreed paid-up capital of {{sofp.share_capital|rm}} to SSM records and bank statements (cash received for shares) | [Result] | [Satisfactory / Exception] |
+| **Classification** | Classified as equity per MPERS Section 22; ordinary shares, no par value | [Result] | [Satisfactory / Exception] |
+| **Presentation & Disclosure** | Verified disclosure of number of shares, paid-up capital, shareholder details per MPERS s.22 and CA 2016 | [Result] | [Satisfactory / Exception] |
+
+## 6. Evidence Evaluation
+
+| Evidence | Source | Reliability | Sufficiency |
+|----------|--------|-------------|-------------|
+| SSM company profile | External (SSM) | High | Sufficient |
+| Constitution / M&A | Internal (client) | Moderate | Sufficient |
+| Board resolutions | Internal (client) | Moderate | Sufficient |
+| Bank statement (share capital injection) | External (bank) | High | Sufficient |
+| Share certificates | Internal (client) | Moderate | Corroborative |
+
+## 7. Issues & Findings
+
+| # | Issue | Impact | Resolution |
+|---|-------|--------|------------|
+| 1 | Number of shares and percentage shareholding to be confirmed from SSM search | Low | Pending receipt of SSM company profile |
+| 2 | Date of incorporation to be confirmed | Low | Pending SSM verification |
+
+## 8. Disclosure Checklist (MPERS Section 22)
+
+| Disclosure Requirement | Included? | Reference |
+|------------------------|-----------|-----------|
+| Number of shares authorised (N/A post-CA2016) | N/A | |
+| Number of shares issued and fully paid | [ ] | Note [X] to FS |
+| Number of shares issued and not fully paid | N/A (all fully paid) | |
+| Rights, preferences and restrictions of each class | [ ] | Note [X] to FS |
+| Shares held by subsidiaries or associates | N/A | |
+| Shares reserved for issue under options and contracts | N/A | |
+| Reconciliation of shares outstanding at beginning and end | [ ] | Note [X] to FS |
+
+## 9. Conclusion
+
+Based on the audit procedures performed, the share capital balance of {{sofp.share_capital|rm}} as at {{company.financial_year_end}} is fairly stated in all material respects, subject to completion of outstanding procedures noted above.
+
+The share capital is correctly classified as equity and disclosed in accordance with MPERS Section 22 and the Companies Act 2016.
+
+**This working paper is subject to completion of the following outstanding items:**
+- [ ] SSM company search to confirm shareholder details and number of shares
+- [ ] Inspection of share certificates
+- [ ] Review of constitution for restrictions
 
 ---
 
-## 7. Foreign Ownership Considerations
-
-- {{company.name}} is 100% owned by {{shareholders.shareholder_1.name}}, a foreign company.
-- **FIC/EPU approval** — Verify if the property acquisition required Foreign Investment Committee approval (property value exceeds RM1 million threshold for foreign ownership).
-- **Transfer pricing** — Related party transactions with foreign holding company must comply with Malaysian transfer pricing rules (S.140A Income Tax Act 1967). Refer to D5 for amount due to holding company.
-- **Thin capitalisation** — While S.140C has been deferred, the debt/equity structure (amount due to holding company {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} vs equity {{sofp.equity.total_equity|rm}}) should be assessed.
-
----
-
-## 8. Evidence Evaluation (ISA 500)
-
-| Evidence | Source | Reliability | Obtained |
-|---|---|---|---|
-| SSM company profile / Form 9 | External (SSM) | High | [ ] |
-| Constitution / M&A | Client document | Moderate-High | [ ] |
-| Share certificates | Client document | Moderate | [ ] |
-| Board resolutions (incorporation) | Client document | Moderate | [ ] |
-| Bank statement (receipt of share capital) | External (bank) | High | [ ] |
-
----
-
-## 9. Issues & Matters Arising
-
-| # | Issue | Impact | Action Required | Status |
-|---|---|---|---|---|
-| 1 | Share certificate — not yet sighted | Low | Request share certificate for inspection | Open |
-| 2 | Foreign ownership — FIC/EPU approval for property | Medium | Confirm if FIC approval was obtained for property acquisition | Open |
-| 3 | SSM annual return — confirm filing status | Low | Verify with company secretary ({{company.company_secretary}}) | Open |
-
----
-
-## 10. Conclusion
-
-Based on the audit procedures performed:
-
-- Share capital of {{sofp.equity.share_capital|rm}} ({{sofp.equity.share_capital_ordinary_shares}} ordinary shares) is correctly stated in the trial balance.
-- The company was incorporated on {{company.date_of_incorporation}} with {{shareholders.shareholder_1.name}} as sole shareholder.
-- This is the first financial period — share capital was issued at incorporation and no changes occurred during the period.
-
-**Subject to** the completion of the open items above (share certificate inspection, FIC verification, SSM filing confirmation), the share capital balance of {{sofp.equity.share_capital|rm}} is **fairly stated** in accordance with {{company.reporting_framework}} and the Companies Act 2016.
-
-| | |
-|---|---|
-| **Prepared by** | [Signature] |
-| **Date** | [Date] |
-| **Reviewed by** | [Signature] |
-| **Date** | [Date] |
+| **Prepared by** | **Reviewed by** |
+|-----------------|-----------------|
+| {{audit.preparer}} | {{audit.reviewer}} |
+| Date: {{current_date}} | Date: |

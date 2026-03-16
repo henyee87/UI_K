@@ -1,209 +1,255 @@
-# A7 — Permanent File
+# A7 - Permanent File
 
-| | |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
 | **Year End** | {{company.financial_year_end}} |
-| **Subject** | Permanent File Information |
-| **W/P Ref** | A7 |
-| **Prepared By** | [Preparer] |
-| **Date** | 2026-03-15 |
-| **Reviewed By** | [Reviewer] |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
-## 1. Company Incorporation Details
+## 1. Objective
 
-| Item | Detail |
-|---|---|
-| **Company Name** | {{company.name}} |
-| **Company Registration No.** | {{company.registration_no}} |
-| **Date of Incorporation** | {{company.date_of_incorporation}} |
-| **Place of Incorporation** | Malaysia |
-| **Type of Company** | Private company limited by shares (Sdn. Bhd.) |
-| **Registered Address** | {{company.registered_address}} |
-| **Business Address** | {{company.business_address}} |
-| **Principal Activities** | {{company.nature_of_business}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Reporting Framework** | {{company.reporting_framework}} |
+To maintain a permanent file of information of continuing significance to the audit of {{company.name}}, including constitutional documents, key agreements, and statutory information that will be referenced across multiple audit periods.
 
----
+## 2. Company Information
 
-## 2. Constitution / Memorandum & Articles
+### 2.1 Corporate Details
 
-| Item | Status | Remarks |
-|---|---|---|
-| Constitution adopted | [ ] Yes / [ ] No | Obtain copy for permanent file |
-| Special provisions noted | [ ] To review | Review for any restrictions on borrowing, director powers, share transfer |
-| Objects clause | {{company.nature_of_business}} | Verify principal activities are within objects |
+| Field | Detail |
+|-------|--------|
+| **Company name** | {{company.name}} |
+| **Registration number** | {{company.registration_number}} |
+| **Date of incorporation** | {{company.date_of_incorporation}} |
+| **Registered address** | {{company.registered_address}} |
+| **Business address** | {{company.business_address}} |
+| **Nature of business** | {{company.nature_of_business}} |
+| **Financial year end** | {{company.financial_year_end}} |
+| **First financial period** | {{company.period_description}} |
+| **Reporting framework** | {{company.reporting_framework}} |
+| **Functional currency** | {{company.functional_currency}} |
+| **Tax ID** | {{company.tax_id}} |
 
----
+### 2.2 Statutory Service Providers
+
+| Service | Provider |
+|---------|----------|
+| **External auditor** | {{company.external_auditor}} |
+| **Company secretary** | {{company.company_secretary}} |
+| **External accountant** | {{company.accountant}} |
+| **Banker** | {{company.banker}} |
+| **Bank account number** | {{company.bank_account_number}} |
 
 ## 3. Directors
 
-| # | Name | Designation | NRIC / Passport | Date Appointed | Date Resigned | Remarks |
-|---|---|---|---|---|---|---|
-| 1 | {{directors.director_1.name}} | {{directors.director_1.designation}} | {{directors.director_1.nric}} | {{company.date_of_incorporation}} | — | Sole director |
+| # | Name | IC Number | Designation | Date Appointed | Nationality |
+|---|------|-----------|-------------|---------------|-------------|
+| 1 | Tan Leng Zai | [IC NUMBER - TO BE CONFIRMED] | Director | [DATE - TO BE CONFIRMED] | Malaysian |
 
-### 3.1 Director's Interests
+### Directors' Other Directorships (to be confirmed via SSM search)
 
-| Director | Shares Held | % | Other Interests |
-|---|---|---|---|
-| {{directors.director_1.name}} | Nil directly | 0% | Assess whether nominee of holding company |
-
-### 3.2 Director Remuneration
-
-| Director | Fees | Salary | Benefits | Total |
-|---|---|---|---|---|
-| {{directors.director_1.name}} | To be confirmed | To be confirmed | To be confirmed | To be confirmed |
-
----
+| Director | Other Companies | Nature |
+|----------|----------------|--------|
+| Tan Leng Zai | [TO BE CONFIRMED VIA SSM SEARCH] | [TO BE CONFIRMED] |
 
 ## 4. Shareholders
 
-| # | Shareholder | Type | No. of Shares | Par Value | Total (RM) | % |
-|---|---|---|---|---|---|---|
-| 1 | {{shareholders.shareholder_1.name}} | {{shareholders.shareholder_1.type}} | {{shareholders.shareholder_1.shares}} | RM 1.00 | {{shareholders.shareholder_1.amount}} | {{shareholders.shareholder_1.percentage}}% |
-| | **Total** | | **{{shareholders.shareholder_1.shares}}** | | **{{sofp.equity.share_capital\|rm}}** | **100%** |
+| # | Name | Type | Number of Shares | Percentage |
+|---|------|------|-----------------|------------|
+| 1 | ABC Holding Co., Ltd | Holding company | [TO BE CONFIRMED] | [TO BE CONFIRMED] |
+| 2 | Long Xiongying | Individual | [TO BE CONFIRMED] | [TO BE CONFIRMED] |
 
-### 4.1 Share Capital Structure
-
-| Item | Detail |
-|---|---|
-| Authorised share capital | N/A — Companies Act 2016 abolished authorised share capital |
-| Issued and paid-up capital | {{sofp.equity.share_capital|rm}} ({{shareholders.shareholder_1.shares}} ordinary shares of RM 1.00 each) |
-| Share class | Ordinary shares |
-| Voting rights | One vote per share |
-
-### 4.2 Ownership Structure
+### Shareholding Structure
 
 ```
-ABC Holding Co, Ltd
-(Foreign Holding Company)
-         |
-         | 100% ownership
-         | {{shareholders.shareholder_1.shares}} ordinary shares
-         |
-   {{company.name}}
-   (Malaysian Sdn. Bhd.)
-         |
-         | Related company (common ownership)
-         |
-   {{related_parties.related_company.name}}
-   (Malaysian Sdn. Bhd.)
+ABC Holding Co., Ltd ──[%]──► ABC Sdn. Bhd.
+Long Xiongying ─────[%]──► ABC Sdn. Bhd.
 ```
 
-### 4.3 Ultimate Holding Company
+**Ultimate beneficial owner:** [TO BE CONFIRMED]
+
+## 5. Constitutional Documents
+
+### 5.1 Documents to Obtain/Verify
+
+| # | Document | Status | Date Obtained | Location |
+|---|----------|--------|---------------|----------|
+| 1 | Certificate of Incorporation (Section 14) | [ ] To obtain | | |
+| 2 | Constitution (Memorandum & Articles) | [ ] To obtain | | |
+| 3 | Form 24 (Return of Allotment of Shares) | [ ] To obtain | | |
+| 4 | Form 49 (Notification of Director) | [ ] To obtain | | |
+| 5 | Business registration certificate | [ ] To obtain | | |
+| 6 | SSM Company Profile | [ ] To obtain | | |
+| 7 | Board resolutions — appointment of auditor | [ ] To obtain | | |
+| 8 | Board resolutions — opening of bank account | [ ] To obtain | | |
+| 9 | Tax registration letter (LHDN) | [ ] To obtain | | |
+| 10 | EPF registration | [ ] To obtain | | |
+| 11 | SOCSO/EIS registration | [ ] To obtain | | |
+
+### 5.2 Key Provisions from Constitution
+
+| Provision | Detail |
+|-----------|--------|
+| Authorised share capital | [TO BE CONFIRMED] |
+| Restrictions on share transfer | [TO BE CONFIRMED] |
+| Directors' powers | [TO BE CONFIRMED] |
+| Borrowing powers | [TO BE CONFIRMED] |
+| Dividend provisions | [TO BE CONFIRMED] |
+| Quorum for meetings | [TO BE CONFIRMED] |
+
+## 6. Key Agreements and Contracts
+
+### 6.1 Property — No. 1, Jalan Eko Botani 2/12
+
+| Document | Detail | Status |
+|----------|--------|--------|
+| **Sale and Purchase Agreement (SPA)** | Double storey cluster house, Taman Eko Botani, 79100 Iskandar Puteri, Johor | [ ] To obtain copy |
+| **Purchase date** | 22 July 2024 | Per GL |
+| **Purchase price** | Land: {{sofp.ppe_property_land_cost|rm}}, Building: {{sofp.ppe_property_building_cost|rm}} | Per working papers |
+| **Total cost (incl. fees)** | {{sofp.ppe_property_cost|rm}} | Per TB |
+| **Title** | [INDIVIDUAL/STRATA/MASTER — TO BE CONFIRMED] | [ ] Title search required |
+| **Encumbrances** | [TO BE CONFIRMED] | |
+| **Land office** | [TO BE CONFIRMED — Johor land office] | |
+
+### 6.2 Motor Vehicle
+
+| Document | Detail | Status |
+|----------|--------|--------|
+| **Vehicle** | Toyota Alphard, Registration VG7733 | Per GL |
+| **Purchase date** | 16 June 2024 | Per working papers |
+| **Total cost** | {{sofp.ppe_mv_cost|rm}} | Per TB |
+| **JPJ registration** | [ ] To verify — confirm registered to {{company.name}} | |
+| **Insurance** | [ ] To obtain copy of policy | |
+| **Road tax** | Included in expenses — {{soci.expenses_detail.road_tax_insurance|rm}} | |
+
+### 6.3 Related Party Agreements
+
+| Agreement | Parties | Status |
+|-----------|---------|--------|
+| **Intercompany funding agreement** | {{company.name}} and {{related_parties.holding_company.name}} | [ ] To obtain — if formalised |
+| **Intercompany loan agreement** | {{company.name}} and {{related_parties.related_company.name}} | [ ] To obtain — if formalised |
+| **Director's advance agreement** | {{company.name}} and {{related_parties.director.name}} | [ ] To obtain — if formalised |
+
+**Note:** If no formal agreements exist, this must be flagged as a control deficiency (B4) and addressed in the management letter.
+
+### 6.4 Service Agreements
+
+| Agreement | Provider | Amount | Status |
+|-----------|----------|--------|--------|
+| Accounting services | {{company.accountant}} | [TO BE CONFIRMED] | [ ] To obtain |
+| Secretarial services | {{company.company_secretary}} | {{soci.expenses_detail.secretarial_fee|rm}} (current period) | [ ] To obtain |
+| Property management | Perbadanan Pengurusan Presint 1 Eko Botanic | {{soci.expenses_detail.maintenance_sinking_fund|rm}} (current period) | [ ] To obtain |
+| Advisory services | Elegant Management | {{deposits_detail}} ref deposit | [ ] To obtain |
+
+### 6.5 Tenancy / Rental Agreements
+
+| Agreement | Detail | Status |
+|-----------|--------|--------|
+| Hostel rental | {{soci.expenses_detail.hostel_rental|rm}} incurred during period | [ ] To obtain — verify nature and arm's length |
+| Motor vehicle rental | {{soci.expenses_detail.rental_motor_vehicle|rm}} incurred during period | [ ] To obtain — verify nature (company already owns MV) |
+| Nusa Height Apartment (deposit) | Security deposit held | [ ] To obtain — verify purpose |
+
+## 7. Tax Information
 
 | Item | Detail |
-|---|---|
-| Immediate holding company | {{shareholders.shareholder_1.name}} |
-| Country of incorporation | Foreign — to be confirmed |
-| Ultimate beneficial owner | To be confirmed — inquire of {{directors.director_1.name}} |
+|------|--------|
+| **Tax reference number** | {{company.tax_id}} |
+| **Tax filing status** | First financial period — first tax return due |
+| **Tax computation** | Loss position — estimated tax loss of {{soci.loss_before_tax|rm}} |
+| **Capital allowances** | Available on building (IBA) and motor vehicle (CA) |
+| **Withholding tax** | Consider if applicable to cross-border payments to holding company |
+| **Transfer pricing** | Related party transactions with foreign holding company — TP documentation may be required |
+| **SST registration** | [ ] To confirm — unlikely given no revenue |
+
+## 8. Banking Information
+
+| Bank | Account Type | Account Number | Signatories |
+|------|-------------|---------------|-------------|
+| {{company.banker}} | Current account | {{company.bank_account_number}} | [TO BE CONFIRMED] |
+
+**Facilities:** [TO BE CONFIRMED via bank confirmation]
+
+## 9. Insurance Coverage
+
+| Type | Provider | Policy Number | Coverage Period | Status |
+|------|----------|---------------|----------------|--------|
+| Motor insurance | [TO BE CONFIRMED] | [TO BE CONFIRMED] | [TO BE CONFIRMED] | [ ] To obtain |
+| Property insurance | [TO BE CONFIRMED] | [TO BE CONFIRMED] | [TO BE CONFIRMED] | [ ] Assess if obtained |
+| Professional indemnity | [TO BE CONFIRMED] | [TO BE CONFIRMED] | [TO BE CONFIRMED] | [ ] Assess if applicable |
+
+**Note:** Verify whether property at {{sofp.ppe_property_nbv|rm}} is adequately insured. Absence of property insurance may be a going concern or control deficiency matter.
+
+## 10. Employees and Payroll
+
+| # | Name | Designation | Basic Salary |
+|---|------|------------|-------------|
+| 1 | Lai Lian Yee | Package | RM 3,000 |
+| 2 | Tan Kai Xiang | Host | RM 3,216 |
+| 3 | Mohd Azid Bin Sanif | Host | RM 2,475 |
+| 4 | Eap Chen Yang | Package | RM 1,653 |
+| 5 | Lim Suit Wan | Package | RM 1,699 |
+| 6 | Au Suet Yin | Order Assistant | RM 1,697 |
+| 7 | Etty Susanty | Package | RM 738 |
+| 8 | Ng Choon Yeng | Package | RM 711 |
+| 9 | Lim Siew Lan | Package | RM 1,289 |
+| 10 | Lim May Chiau | [TO BE CONFIRMED] | [TO BE CONFIRMED] |
+
+**Total employees:** {{payroll.total_employees}}
+
+**Statutory compliance:**
+
+| Requirement | Registration | Status |
+|-------------|-------------|--------|
+| EPF | [ ] To confirm | |
+| SOCSO | [ ] To confirm | |
+| EIS | [ ] To confirm | |
+| PCB (monthly tax deduction) | [ ] To confirm | |
+
+## 11. Significant Accounting Policies (First-Time Adoption)
+
+| Policy | Basis | MPERS Section |
+|--------|-------|---------------|
+| **PPE — Land** | Cost model, no depreciation (freehold assumed) | Section 17 |
+| **PPE — Building** | Cost model, straight line, 2% (50-year useful life) | Section 17 |
+| **PPE — Motor vehicle** | Cost model, reducing balance, 20% | Section 17 |
+| **Financial instruments** | Amortised cost for receivables and payables | Section 11 |
+| **Employee benefits** | Short-term — recognised when obligation arises | Section 28 |
+| **Revenue** | Not applicable currently | Section 23 |
+| **Foreign currency** | Functional currency: MYR | Section 30 |
+| **Income tax** | Current tax only (no deferred tax recognised) | Section 29 |
+
+## 12. Permanent File Checklist
+
+| # | Document | Obtained | Filed |
+|---|----------|----------|-------|
+| 1 | Certificate of Incorporation | [ ] | [ ] |
+| 2 | Constitution / M&A | [ ] | [ ] |
+| 3 | SSM Company Profile | [ ] | [ ] |
+| 4 | Form 24 | [ ] | [ ] |
+| 5 | Form 49 | [ ] | [ ] |
+| 6 | SPA — Property | [ ] | [ ] |
+| 7 | Title search — Property | [ ] | [ ] |
+| 8 | Vehicle registration (JPJ) | [ ] | [ ] |
+| 9 | Vehicle insurance policy | [ ] | [ ] |
+| 10 | Bank mandate / account opening | [ ] | [ ] |
+| 11 | Tax registration letter | [ ] | [ ] |
+| 12 | EPF registration | [ ] | [ ] |
+| 13 | SOCSO/EIS registration | [ ] | [ ] |
+| 14 | Intercompany agreements (if any) | [ ] | [ ] |
+| 15 | Service agreements | [ ] | [ ] |
+| 16 | Board resolutions (key) | [ ] | [ ] |
 
 ---
 
-## 5. Registered Charges
+**Cross-references:**
+- A1 — Engagement Letter
+- A3 — Entity Understanding
+- C1 — PPE Working Paper
+- C5 — Related Party Receivables
+- D5 — Amount Due to Holding Company
+- H1 — PBC Checklist
 
-| # | Chargee | Type | Amount | Date Created | Property Charged | Status |
-|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | Nil per SSM search — to be confirmed |
-
-**Note:** Perform SSM charge search to confirm no registered charges exist. The property at {{company.business_address}} was acquired for {{sofp.non_current_assets.ppe_property_cost|rm}} — verify whether any mortgage or charge is registered.
-
----
-
-## 6. Principal Activities
-
-### 6.1 Business Description
-
-{{company.name}} is engaged in {{company.nature_of_business}}. During the financial period from {{company.date_of_incorporation}} to {{company.financial_year_end}}, the company's activities consisted of:
-
-1. **Property acquisition** — Acquired a double-storey cluster house at {{company.business_address}} for {{sofp.non_current_assets.ppe_property_cost|rm}} (land: {{sofp.non_current_assets.ppe_land_cost|rm}}, building: {{sofp.non_current_assets.ppe_building_cost|rm}})
-2. **Motor vehicle acquisition** — Acquired Toyota Alphard for {{sofp.non_current_assets.ppe_motor_vehicle_cost|rm}}
-3. **Intercompany funding** — Received funding of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} from holding company; advanced {{sofp.current_assets.amount_due_from_related_company|rm}} to related company
-4. **No trading revenue** — The company did not generate any operating revenue during the period
-
-### 6.2 No Change in Principal Activities
-
-There has been no change in the principal activities of the company during the financial period. This is the first financial period since incorporation.
-
----
-
-## 7. Key Service Providers
-
-| Service | Provider | Contact | Remarks |
-|---|---|---|---|
-| Company Secretary | {{company.company_secretary}} | To be confirmed | Statutory compliance, AGM, filings |
-| Tax Agent | {{company.tax_agent}} | To be confirmed | Tax computation, filing |
-| Accounting | {{company.accounting_firm}} | To be confirmed | Outsourced bookkeeping |
-| Banker | {{company.bankers}} | To be confirmed | Operating bank account |
-| Auditor | {{company.auditor}} | — | First year appointment |
-| Legal Counsel | To be confirmed | — | Property matters |
-| Valuer | Not appointed | — | May be required for PPE impairment |
-
----
-
-## 8. Related Parties
-
-| # | Related Party | Relationship | Nature of Transactions | Balance at FYE |
-|---|---|---|---|---|
-| 1 | {{related_parties.holding_company.name}} | {{related_parties.holding_company.relationship}} | {{related_parties.holding_company.nature}} | Due to: {{related_parties.holding_company.balance_due_to\|rm}} |
-| 2 | {{related_parties.related_company.name}} | {{related_parties.related_company.relationship}} | {{related_parties.related_company.nature}} | Due from: {{related_parties.related_company.balance_due_from\|rm}} |
-| 3 | {{related_parties.director.name}} | {{related_parties.director.relationship}} | {{related_parties.director.nature}} | Due from: {{related_parties.director.balance_due_from\|rm}} |
-
----
-
-## 9. Key Agreements and Contracts
-
-| # | Document | Parties | Date | Key Terms | Status |
-|---|---|---|---|---|---|
-| 1 | Sale and Purchase Agreement (Property) | {{company.name}} / [Vendor] | [Date of SPA] | Purchase of property at {{sofp.non_current_assets.ppe_property_cost\|rm}} | To obtain copy |
-| 2 | Motor vehicle purchase agreement | {{company.name}} / [Dealer] | [Date] | Toyota Alphard at {{sofp.non_current_assets.ppe_motor_vehicle_cost\|rm}} | To obtain copy |
-| 3 | Intercompany loan agreement | {{company.name}} / {{related_parties.related_company.name}} | [Date] | Advance of {{sofp.current_assets.amount_due_from_related_company\|rm}} | To obtain — may not exist |
-| 4 | Funding agreement | {{company.name}} / {{related_parties.holding_company.name}} | [Date] | Funding of {{sofp.non_current_liabilities.amount_due_to_holding_company\|rm}} | To obtain — may not exist |
-
----
-
-## 10. Regulatory Filings
-
-| Filing | Due Date | Status | Remarks |
-|---|---|---|---|
-| Annual return (SSM) | Within 30 days of AGM | [ ] Filed / [ ] Pending | Verify with {{company.company_secretary}} |
-| Financial statements filing (SSM) | Within 6 months of FYE | [ ] Filed / [ ] Pending | Deadline: November 2025 |
-| Tax return (Form C) | Within 7 months of FYE | [ ] Filed / [ ] Pending | Deadline: December 2025 |
-| Tax estimate (CP204) | 30 days before start of basis period | [ ] Filed / [ ] Pending | Verify with {{company.tax_agent}} |
-| EPF monthly contributions | 15th of following month | [ ] Current / [ ] Arrears | Verify compliance |
-| SOCSO/EIS monthly contributions | 15th of following month | [ ] Current / [ ] Arrears | Verify compliance |
-
----
-
-## 11. Documents Retained in Permanent File
-
-| # | Document | Obtained | Date |
-|---|---|---|---|
-| 1 | SSM Company Profile / Form 9 | [ ] | |
-| 2 | Constitution / M&A | [ ] | |
-| 3 | Business Registration Certificate | [ ] | |
-| 4 | Sale and Purchase Agreement (Property) | [ ] | |
-| 5 | Land Title / Strata Title | [ ] | |
-| 6 | Motor Vehicle Registration (JPJ) | [ ] | |
-| 7 | SSM Charge Search | [ ] | |
-| 8 | Intercompany Agreements | [ ] | |
-| 9 | Board Resolutions (director advance, etc.) | [ ] | |
-| 10 | Tax Correspondence | [ ] | |
-| 11 | Bank Mandate | [ ] | |
-| 12 | Insurance Policies | [ ] | |
-
----
-
-## 12. Conclusion
-
-The permanent file has been established for {{company.name}} in connection with the first statutory audit for the period ended {{company.financial_year_end}}. Key information regarding the entity's incorporation, ownership structure, directors, principal activities, related parties, and key agreements has been documented.
-
-Outstanding items for the permanent file are tracked in the PBC Checklist (H1).
-
-| | |
-|---|---|
-| **Prepared by** | [Signature / Date] |
-| **Reviewed by** | [Signature / Date] |
+**Status:** [ ] Draft | [ ] Reviewed | [ ] Approved

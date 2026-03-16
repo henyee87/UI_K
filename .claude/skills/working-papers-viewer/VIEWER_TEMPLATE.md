@@ -1771,7 +1771,7 @@ var SECTION_TITLES = {
     'D_Liabilities_Equity': 'D - Liabilities & Equity',
     'E_Income_Statement': 'E - Income Statement',
     'F_Completion': 'F - Completion',
-    'G_Outstanding': 'G - Outstanding Items'
+    'G_Financial_Statements': 'G - Financial Statements'
 };
 
 function folderToTitle(folder) {

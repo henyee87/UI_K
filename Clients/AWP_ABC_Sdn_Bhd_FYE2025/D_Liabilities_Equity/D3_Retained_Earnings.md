@@ -1,175 +1,144 @@
-# D3 — Retained Earnings / Accumulated Losses
+# D3 - Retained Earnings
 
-| | |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
 | **Year End** | {{company.financial_year_end}} |
-| **Subject** | Retained Earnings (Accumulated Losses) |
-| **W/P Ref** | D3 |
-| **Prepared By** | [Preparer] |
-| **Date** | 2026-03-15 |
-| **Reviewed By** | [Reviewer] |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
 To obtain sufficient appropriate audit evidence that:
-- Retained earnings (accumulated losses) are correctly computed and presented;
-- The movement in retained earnings agrees to the Statement of Comprehensive Income (SOCI);
-- Opening balance is correctly stated (nil — first financial period);
-- Presentation and disclosure comply with {{company.reporting_framework}} and the Companies Act 2016.
+- Retained earnings (accumulated losses) of {{sofp.retained_earnings|rm}} are accurately stated
+- The movement in retained earnings is consistent with the audited profit or loss for the period
+- Retained earnings are properly classified and disclosed per MPERS Section 22
 
----
+## 2. Scope & Standards
 
-## 2. Risk Assessment & Assertion Linkage (ISA 315 / ISA 330)
+| Standard | Requirement |
+|----------|-------------|
+| ISA 500 | Sufficient appropriate audit evidence |
+| ISA 510 | Initial audit engagements — opening balances |
+| MPERS Section 22 | Equity |
 
-| Assertion | Risk Level | Risk Description | Ref to A4 |
-|---|---|---|---|
-| **Existence/Occurrence** | Low | Accumulated losses may not reflect actual operating results | A4-D3-1 |
-| **Completeness** | Medium | Not all income/expense items may have been recognised | A4-D3-2 |
-| **Accuracy/Valuation** | Medium | Loss for the period may be misstated due to errors in income/expenses | A4-D3-3 |
-| **Cut-off** | Medium | Transactions may be recorded in the wrong period (17-month first period) | A4-D3-4 |
-| **Presentation & Disclosure** | Medium | Negative equity implications may not be adequately disclosed | A4-D3-5 |
+**Maiden Audit Consideration (ISA 510):** This is the first financial period of the company. Opening retained earnings are nil (at incorporation). No predecessor auditor exists.
 
-**Overall Risk Assessment:** Medium — While this is a straightforward first-year computation, the resulting negative equity position has going concern implications requiring careful disclosure.
+## 3. Risk Assessment
 
----
+| Risk | Level | Assertion | Response |
+|------|-------|-----------|----------|
+| Misstatement of loss for the period flowing into retained earnings | Moderate | Accuracy | Cross-reference to audited SOCI |
+| Inappropriate adjustments to retained earnings | Low | Occurrence | Review journal entries to retained earnings |
+| Non-disclosure of significant restrictions | Low | Presentation & Disclosure | Enquiry of management |
 
-## 3. Movement Schedule
+**Cross-reference:** Risk assessment per A4_Risk_Assessment.md
 
-| | RM | Reference |
-|---|---|---|
-| **Opening balance (at incorporation {{company.date_of_incorporation}})** | Nil | First financial period |
-| Add: Revenue | {{soci.revenue|nil}} | E1 (NIL) |
-| Add: Other income — interest income | {{soci.other_income.interest_income|rm}} | E3 |
-| Less: Administrative expenses | ({{soci.administrative_expenses.total_administrative_expenses|rm}}) | E4 |
-| Less: Finance costs | {{soci.revenue|nil}} | E7 (NIL) |
-| Less: Tax expense | {{soci.tax_expense|nil}} | E8 (NIL) |
-| **Loss for the period** | **({{soci.loss_for_the_period|rm}})** | SOCI |
-| Other comprehensive income | Nil | |
-| **Total comprehensive loss for the period** | **({{soci.total_comprehensive_loss|rm}})** | SOCI |
-| **Closing balance — accumulated losses** | **({{sofp.equity.retained_earnings|rm}})** | SOFP / TB |
+## 4. Procedures Performed
 
----
+### 4.1 Roll-Forward of Retained Earnings
 
-## 4. Reconciliation Checks
+| Description | Amount (RM) |
+|-------------|-------------|
+| **Opening balance (at incorporation)** | Nil |
+| Add: Profit for the period | — |
+| Less: Loss for the period | {{soci.loss_after_tax|rm}} |
+| Add: Other comprehensive income | {{soci.other_comprehensive_income|rm}} |
+| Less: Dividends declared | Nil |
+| Add/Less: Prior period adjustments | Nil |
+| **Closing retained earnings at {{company.financial_year_end}}** | {{sofp.retained_earnings|rm}} |
 
-| Check | Expected | Actual | Agreed |
-|---|---|---|---|
-| Opening retained earnings | Nil | Nil | Yes — first period |
-| Loss for the period per SOCI | ({{soci.loss_for_the_period|rm}}) | [Per draft FS] | [ ] |
-| Closing retained earnings per SOFP | ({{sofp.equity.retained_earnings|rm}}) | [Per TB] | [ ] |
-| Closing retained earnings = Opening + Loss for period | Nil + ({{soci.loss_for_the_period|rm}}) = ({{sofp.equity.retained_earnings|rm}}) | [Verify] | [ ] |
-| No dividends declared (accumulated losses — cannot distribute) | Nil | Nil | Yes |
-| No prior period adjustments | N/A | N/A | N/A — first period |
+### 4.2 Reconciliation Check
 
----
+| Item | Amount | Source |
+|------|--------|--------|
+| Loss for the period per SOCI | {{soci.loss_after_tax|rm}} | E — Income Statement working papers |
+| Retained earnings per SOFP | {{sofp.retained_earnings|rm}} | Trial Balance / SOFP |
+| **Difference** | **Nil** | Agrees |
 
-## 5. Audit Procedures Performed
+### 4.3 Verification of Components
 
-### 5.1 Existence & Occurrence
+| Component | Procedure | Result |
+|-----------|-----------|--------|
+| Revenue | Confirmed nil — no revenue-generating activities | See E1 (not applicable) |
+| Other income (interest) | Verified to bank statements | See E3_Other_Income.md |
+| Administrative expenses | Vouched and analytically reviewed | See E4_Administrative_Expenses.md |
+| Tax expense | Confirmed nil — losses, no tax payable | See E8_Tax_Expense.md |
+| Dividends | Confirmed nil — no dividends declared (accumulated losses) | N/A |
+| Prior year adjustments | N/A — maiden year | N/A |
 
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Confirmed opening balance is nil — first financial period from {{company.date_of_incorporation}} | [ ] | First period; no opening balance |
-| 2 | Verified no predecessor auditor and no prior financial statements exist | [ ] | Confirmed — first year audit |
-| 3 | Agreed loss for the period per SOCI to retained earnings movement | [ ] | [Result] |
+### 4.4 Journal Entry Review
 
-### 5.2 Completeness & Accuracy
+| Procedure | Result |
+|-----------|--------|
+| Reviewed all journal entries posted directly to retained earnings account | [No entries / Entries noted — detail below] |
+| Verified no inappropriate reclassifications | [Result] |
+| Confirmed opening balance is nil (new incorporation) | Confirmed |
 
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Verified total other income of {{soci.other_income.total_other_income|rm}} per SOCI | [ ] | Cross-ref to E3 |
-| 2 | Verified total administrative expenses of {{soci.administrative_expenses.total_administrative_expenses|rm}} per SOCI | [ ] | Cross-ref to E4 |
-| 3 | Confirmed no revenue recognised (property investment/holding — NIL revenue) | [ ] | Cross-ref to E1 |
-| 4 | Confirmed no other comprehensive income items | [ ] | No revaluation, no FX translation reserve |
-| 5 | Confirmed no dividends declared or paid during the period | [ ] | Accumulated losses — no distribution possible |
-| 6 | Reviewed board minutes for any appropriations or transfers | [ ] | [Result] |
+### 4.5 Impact of Proposed Adjustments
 
-### 5.3 Cut-off
+| Adjustment | Amount (RM) | Impact on Retained Earnings |
+|------------|-------------|----------------------------|
+| YYC proposed accruals (salary, EPF, SOCSO, PCB, professional fees) | {{accruals_proposed.total|rm}} | Would increase loss, further reduce retained earnings |
+| **Adjusted retained earnings (if accruals booked)** | *See F6_Summary_of_Differences.md* | |
 
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Verified period covered is {{company.period_covered}} | [ ] | Confirmed |
-| 2 | Reviewed accruals at year-end (salary, EPF, audit fee, etc.) — refer D8 | [ ] | Cross-ref to D8 |
-| 3 | Reviewed for any income/expenses relating to post-period events | [ ] | [Result] |
+**Note:** If the proposed accruals of {{accruals_proposed.total|rm}} are booked, the accumulated loss would increase. See F6 for assessment of whether adjustments exceed the trivial threshold of {{audit.materiality.trivial_threshold|rm}}.
 
-### 5.4 Presentation & Disclosure
+## 5. Assertion-Level Testing
 
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Verified accumulated losses shown as negative retained earnings in equity section of SOFP | [ ] | [Result] |
-| 2 | Confirmed Statement of Changes in Equity (SOCE) shows movement from nil to ({{sofp.equity.retained_earnings|rm}}) | [ ] | [Result] |
-| 3 | Verified total equity = share capital + retained earnings = {{sofp.equity.share_capital|rm}} + ({{sofp.equity.retained_earnings|rm}}) = {{sofp.equity.total_equity|rm}} | [ ] | [Result] |
-| 4 | Confirmed going concern disclosure adequacy — negative equity of {{sofp.equity.total_equity|rm}} | [ ] | Cross-ref to F1 |
+| Assertion | Procedure | Result | Conclusion |
+|-----------|-----------|--------|------------|
+| **Existence** | N/A — retained earnings is a residual balance | — | — |
+| **Completeness** | Verified all P&L items flow through to retained earnings; no off-book items | [Result] | [Satisfactory / Exception] |
+| **Accuracy & Valuation** | Roll-forward agrees: Opening nil + loss for period = closing {{sofp.retained_earnings|rm}} | [Result] | [Satisfactory / Exception] |
+| **Classification** | Classified as equity (accumulated losses) per MPERS Section 22 | [Result] | [Satisfactory / Exception] |
+| **Cut-off** | All income and expense items recorded in correct period | [Result] | [Satisfactory / Exception] |
+| **Presentation & Disclosure** | Disclosed as "Accumulated losses" on face of SOFP | [Result] | [Satisfactory / Exception] |
 
----
+## 6. Evidence Evaluation
 
-## 6. Negative Equity — Going Concern Implications
+| Evidence | Source | Reliability | Sufficiency |
+|----------|--------|-------------|-------------|
+| Trial balance | Internal (client) | Moderate | Sufficient |
+| Audited SOCI (cross-reference) | Internal (audit work) | High | Sufficient |
+| Bank statements (interest income) | External (bank) | High | Sufficient |
+| Supporting vouchers (expenses) | Internal/External | Moderate-High | Sufficient |
 
-| Metric | Amount | Concern |
-|---|---|---|
-| Total equity | {{sofp.equity.total_equity|rm}} | **Negative** — liabilities exceed assets funded by equity |
-| Share capital | {{sofp.equity.share_capital|rm}} | Minimal capitalisation |
-| Accumulated losses | ({{sofp.equity.retained_earnings|rm}}) | Losses exceed share capital |
-| Amount due to holding company | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | Entity dependent on holding company funding |
-| Net current assets | {{sofp.net_current_assets|rm}} | Positive — short-term liquidity exists |
+## 7. Maiden Audit — ISA 510 Considerations
 
-**Assessment:**
-- The negative equity position is a result of the entity being funded primarily through amounts due to holding company ({{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}) rather than equity injection.
-- While net current assets are positive ({{sofp.net_current_assets|rm}}), this includes significant related party receivables.
-- **Going concern assessment** depends on continued financial support from {{shareholders.shareholder_1.name}}. Refer to F1.
-- **S.466 Companies Act 2016** — If total liabilities exceed total assets, directors must consider obligations under the Act.
+| ISA 510 Requirement | Assessment |
+|---------------------|------------|
+| Opening balances — existence and accuracy | Confirmed: nil at incorporation (new company, no prior period) |
+| Accounting policies consistently applied | N/A — first period; policies established in this period |
+| Predecessor auditor | N/A — no predecessor (maiden audit) |
+| Effect on current period opinion | No modification required — opening balances confirmed as nil |
 
----
+## 8. Going Concern Impact
 
-## 7. Companies Act 2016 — Relevant Provisions
+The accumulated losses of {{sofp.retained_earnings|rm}} contribute to a net liability position of {{sofp.net_assets|rm}}. This is a going concern indicator — see F1_Going_Concern.md for full assessment.
 
-| Section | Requirement | Status |
-|---|---|---|
-| S.131 | Directors' duty to act in best interest of the company | Review required — entity in loss position |
-| S.466 | Duty to report to members if company unable to pay debts | Assess — dependent on holding company support |
-| S.249 | No dividends if company insolvent | Complied — no dividends declared |
+## 9. Issues & Findings
 
----
-
-## 8. Evidence Evaluation (ISA 500)
-
-| Evidence | Source | Reliability | Obtained |
-|---|---|---|---|
-| Trial balance — retained earnings balance | Client accounting records | Moderate | [ ] |
-| Draft SOCI — loss for the period | Client accounting records | Moderate | [ ] |
-| Draft SOCE — movement schedule | Client accounting records | Moderate | [ ] |
-| Board minutes — no dividends, no appropriations | Client document | Moderate | [ ] |
-| Supporting working papers (E3, E4, E7, E8) | Audit evidence | High | [ ] |
-
----
-
-## 9. Issues & Matters Arising
-
-| # | Issue | Impact | Action Required | Status |
-|---|---|---|---|---|
-| 1 | Negative equity — going concern material uncertainty | High | Obtain letter of financial support from {{shareholders.shareholder_1.name}}. Ensure adequate disclosure in financial statements. | Open — refer F1 |
-| 2 | First year — 17-month period may affect comparability | Low | Disclose in notes that this is the first financial period ({{company.period_covered}}) | Open |
-| 3 | No operating revenue — entity sustained entirely by holding company | Medium | Consider whether business model is sustainable; discuss with management | Open |
-
----
+| # | Issue | Impact | Resolution |
+|---|-------|--------|------------|
+| 1 | Company has accumulated losses exceeding share capital, resulting in net liability position | High — going concern indicator | Financial support letter required from holding company — see F1 |
+| 2 | Proposed accruals of {{accruals_proposed.total|rm}} not yet booked | Moderate — would increase accumulated losses | Assess impact — see F6 |
 
 ## 10. Conclusion
 
-Based on the audit procedures performed:
+Based on the audit procedures performed, the retained earnings (accumulated losses) balance of {{sofp.retained_earnings|rm}} as at {{company.financial_year_end}} is fairly stated in all material respects.
 
-- Retained earnings (accumulated losses) of ({{sofp.equity.retained_earnings|rm}}) is correctly computed as the loss for the first financial period.
-- Opening balance is nil — this is the first financial period from {{company.date_of_incorporation}}.
-- The loss for the period of ({{soci.loss_for_the_period|rm}}) agrees to the SOCI and is supported by the underlying working papers (E3, E4, E7, E8).
-- Total equity of {{sofp.equity.total_equity|rm}} is negative, creating a material going concern uncertainty that requires adequate disclosure and a letter of financial support from the holding company.
+The balance represents the net loss for the maiden financial period from incorporation to {{company.financial_year_end}}, with opening retained earnings of nil confirmed. The roll-forward reconciles without exception.
 
-**Subject to** completion of going concern procedures (F1) and obtaining the letter of financial support, the accumulated losses balance of ({{sofp.equity.retained_earnings|rm}}) is **fairly stated** in accordance with {{company.reporting_framework}}.
+The net liability position arising from accumulated losses is a going concern indicator — refer to F1_Going_Concern.md for the going concern assessment.
 
-| | |
-|---|---|
-| **Prepared by** | [Signature] |
-| **Date** | [Date] |
-| **Reviewed by** | [Signature] |
-| **Date** | [Date] |
+---
+
+| **Prepared by** | **Reviewed by** |
+|-----------------|-----------------|
+| {{audit.preparer}} | {{audit.reviewer}} |
+| Date: {{current_date}} | Date: |

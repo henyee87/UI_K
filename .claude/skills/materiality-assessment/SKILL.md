@@ -1,6 +1,7 @@
 ---
-name: materiality
-description: Calculate planning materiality, performance materiality, and trivial threshold for audits
+name: materiality-assessment
+description: Calculate planning materiality, performance materiality, and trivial threshold for audits. Use when the user requests /materiality, asks about materiality benchmarks, or when starting a new engagement and materiality thresholds need to be determined or recalculated.
+user-invocable: true
 ---
 
 # Materiality Assessment

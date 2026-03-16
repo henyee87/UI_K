@@ -1,6 +1,8 @@
 ---
-name: pbc
-description: Manage PBC checklists and audit query tracking for Malaysian statutory audits
+name: pbc-query-management
+description: Manage PBC checklists and audit query tracking for Malaysian statutory audits. Use when the user requests /pbc or /query, asks about outstanding documents, PBC status, audit queries, or needs to generate, update, or track PBC items and client queries.
+user-invocable: true
+argument-hint: "[action]"
 ---
 
 # PBC & Query Management
@@ -196,3 +198,136 @@ When PBC items remain outstanding at completion stage, document:
 | PBC item not received; alternatives insufficient; immaterial | Document limitation; no report modification |
 | PBC item not received; alternatives insufficient; material but not pervasive | Qualified opinion (scope limitation) |
 | PBC item not received; alternatives insufficient; material and pervasive | Disclaimer of opinion |
+
+---
+
+## Excel (.xlsx) Generation — MANDATORY Dual Output
+
+Every engagement MUST produce BOTH markdown (.md) for the HTML viewer AND Excel (.xlsx) for client/team sharing. Use Python with openpyxl.
+
+### H1_PBC_Checklist.xlsx
+
+Generate using openpyxl with the following structure:
+
+```python
+import openpyxl
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.datavalidation import DataValidation
+
+wb = openpyxl.Workbook()
+ws = wb.active
+ws.title = "PBC Checklist"
+
+# Headers
+headers = ["#", "Document", "Category", "Working Paper Ref", "Status", "Date Received", "Notes"]
+header_fill = PatternFill(start_color="1F4E79", end_color="1F4E79", fill_type="solid")
+header_font = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
+
+for col, header in enumerate(headers, 1):
+    cell = ws.cell(row=1, column=col, value=header)
+    cell.fill = header_fill
+    cell.font = header_font
+    cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+
+# Status dropdown validation
+status_validation = DataValidation(
+    type="list",
+    formula1='"Not Received,Received,N/A"',
+    allow_blank=True
+)
+status_validation.error = "Please select: Not Received, Received, or N/A"
+ws.add_data_validation(status_validation)
+# Apply to Status column (E2:E200)
+status_validation.add("E2:E200")
+
+# Populate rows from PBC checklist categories above
+# Each row: [item_no, document_name, category, wp_ref, "Not Received", "", ""]
+
+# Column widths
+ws.column_dimensions["A"].width = 5
+ws.column_dimensions["B"].width = 40
+ws.column_dimensions["C"].width = 20
+ws.column_dimensions["D"].width = 20
+ws.column_dimensions["E"].width = 15
+ws.column_dimensions["F"].width = 15
+ws.column_dimensions["G"].width = 30
+
+# Auto-filter
+ws.auto_filter.ref = f"A1:G{ws.max_row}"
+
+wb.save("H_Engagement_Tracker/H1_PBC_Checklist.xlsx")
+```
+
+**Categories to populate:** Statutory Documents, Financial Records, Supporting Documents, Tax & Compliance, Confirmations (from tables above). Skip items where the related WP area has zero balance in master_data.json.
+
+### H2_Query_Log.xlsx
+
+```python
+wb = openpyxl.Workbook()
+ws = wb.active
+ws.title = "Query Log"
+
+headers = ["Query #", "Date Raised", "Working Paper Ref", "Query Description",
+           "Raised By", "Assigned To", "Priority", "Status", "Response", "Date Resolved"]
+
+# Same header styling as H1
+
+# Priority dropdown: High / Medium / Low
+priority_validation = DataValidation(
+    type="list",
+    formula1='"High,Medium,Low"',
+    allow_blank=True
+)
+ws.add_data_validation(priority_validation)
+priority_validation.add("G2:G200")
+
+# Status dropdown: Open / Pending / Closed
+status_validation = DataValidation(
+    type="list",
+    formula1='"Open,Pending,Closed"',
+    allow_blank=True
+)
+ws.add_data_validation(status_validation)
+status_validation.add("H2:H200")
+
+# Conditional formatting for Priority
+from openpyxl.formatting.rule import CellIsRule
+ws.conditional_formatting.add("G2:G200",
+    CellIsRule(operator="equal", formula=['"High"'],
+              fill=PatternFill(start_color="FF0000", end_color="FF0000", fill_type="solid"),
+              font=Font(color="FFFFFF", bold=True)))
+ws.conditional_formatting.add("G2:G200",
+    CellIsRule(operator="equal", formula=['"Medium"'],
+              fill=PatternFill(start_color="FFA500", end_color="FFA500", fill_type="solid")))
+ws.conditional_formatting.add("G2:G200",
+    CellIsRule(operator="equal", formula=['"Low"'],
+              fill=PatternFill(start_color="92D050", end_color="92D050", fill_type="solid")))
+
+# Conditional formatting for Status
+ws.conditional_formatting.add("H2:H200",
+    CellIsRule(operator="equal", formula=['"Open"'],
+              fill=PatternFill(start_color="FF0000", end_color="FF0000", fill_type="solid"),
+              font=Font(color="FFFFFF")))
+ws.conditional_formatting.add("H2:H200",
+    CellIsRule(operator="equal", formula=['"Closed"'],
+              fill=PatternFill(start_color="92D050", end_color="92D050", fill_type="solid")))
+
+# Column widths
+widths = {"A": 10, "B": 14, "C": 18, "D": 45, "E": 15, "F": 15, "G": 12, "H": 12, "I": 40, "J": 14}
+for col, w in widths.items():
+    ws.column_dimensions[col].width = w
+
+ws.auto_filter.ref = f"A1:J{ws.max_row}"
+
+wb.save("H_Engagement_Tracker/H2_Query_Log.xlsx")
+```
+
+**Pre-populate queries:** Standard queries arising from working papers — unexplained variances >5% in analytical review, missing supporting documents for sampled items, unconfirmed bank/debtor/creditor balances, unusual journal entries identified in B2, related party transaction disclosures, tax computation differences, subsequent events requiring adjustment.
+
+### Integration Rules
+
+1. **Generate .md FIRST** — the markdown versions are the source of truth for the HTML viewer
+2. **Generate .xlsx SECOND** — Excel files must contain the SAME data as the markdown versions
+3. **Both files go in** `H_Engagement_Tracker/`
+4. **File names are fixed:** `H1_PBC_Checklist.xlsx` and `H2_Query_Log.xlsx` — do not rename

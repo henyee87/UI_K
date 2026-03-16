@@ -1,71 +1,54 @@
-# F9 — INDEPENDENT AUDITORS' REPORT
+# F9 - Audit Report
 
 | Field | Detail |
 |-------|--------|
-| **Client** | ABC Sdn. Bhd. |
-| **Year End** | 31 May 2025 |
-| **Subject** | Independent Auditors' Report |
-| **W/P Ref** | F9 |
-| **Prepared by** | [Staff] |
-| **Date** | [Date] |
-| **Reviewed by** | [Manager/Partner] |
+| **Client** | {{company.name}} |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
-> **This is a draft template prepared for review. It does not constitute a professional opinion.**
+## To be drafted manually by engagement partner.
 
-## Status
+This working paper is a **placeholder only**. The independent auditor's report must be drafted, reviewed, and signed by the engagement partner.
 
-**To be drafted manually by the engagement partner.**
+### Key Considerations for the Audit Report
 
-The independent auditors' report is a formal professional opinion document that must be:
+| Item | Detail |
+|------|--------|
+| **Type of opinion expected** | Unmodified with Emphasis of Matter paragraph |
+| **Emphasis of Matter — Going Concern** | Material uncertainty related to going concern per ISA 570.22 |
+| **Basis** | Net liability position of {{sofp.net_assets|rm}}; no revenue; dependent on holding company support |
+| **Going concern note reference** | Refer to Note [X] — Going Concern in the financial statements |
+| **Financial support letter** | Must be obtained from {{related_parties.holding_company.name}} before opinion is issued |
+| **Framework** | MPERS (Malaysian Private Entities Reporting Standard) |
+| **Applicable auditing standards** | ISAs as adopted in Malaysia |
+| **Companies Act 2016** | s.266 — auditor's report requirements |
+| **Maiden audit** | First financial period — no comparatives; ISA 510 considerations |
+| **Management representation letter** | Must be dated same as audit report — see F7 |
 
-1. **Drafted** by the engagement partner based on the conclusions reached in working papers F1–F8
-2. **Reviewed** for compliance with ISA 700/705/706 as adopted in Malaysia
-3. **Signed** by the engagement partner with the firm's name and AF number
+### Draft Report Structure (for partner's reference)
 
-## Key Considerations for the Partner
-
-Based on the audit working papers, the following matters should be considered when drafting the report:
-
-### Going Concern (ISA 570 / F1)
-- The Company has **negative equity** (accumulated losses of {{accumulated_losses}} against share capital of {{share_capital}})
-- The Company is **dependent on continued financial support** from its holding company, ABC Holding Co, Ltd
-- A **Material Uncertainty Related to Going Concern** paragraph is likely required (ISA 570.22)
-- Obtain the **letter of financial support** from the holding company before signing (see T10)
-
-### Report Type Considerations
-| Scenario | Report Type | ISA Reference |
-|----------|-------------|---------------|
-| Financial support letter obtained, adequate disclosures made | Unmodified with Material Uncertainty paragraph | ISA 570.22 |
-| Financial support letter NOT obtained | Qualified or Disclaimer | ISA 570.23-24 |
-| Inadequate going concern disclosures | Qualified (adverse if pervasive) | ISA 570.23 |
-
-### Other Matters for Disclosure
-- **First period financial statements** — period from incorporation (20 December 2023) to 31 May 2025 (~17 months)
-- **No comparative figures** — first financial period (ISA 710)
-- **Section 228 Companies Act 2016** — director advance of {{amount_due_from_director}} to be assessed for compliance
-- **Related party concentration** — amount due to holding company represents the primary funding source
+1. Opinion paragraph
+2. Basis for Opinion paragraph
+3. **Material Uncertainty Related to Going Concern** (EOM paragraph per ISA 570.22)
+4. Responsibilities of Directors for the Financial Statements
+5. Auditor's Responsibilities for the Audit of the Financial Statements
+6. Signature: [SIGNING PARTNER]
+7. Firm: [FIRM NAME]
+8. Date: [DATE OF AUDIT REPORT]
+9. Address: [FIRM ADDRESS]
 
 ### Template Reference
-A draft .docx template has been prepared at **T9_Audit_Report.docx** in the `T_Templates/` folder for the partner's review and customisation.
 
-## Cross-References
-
-| Reference | Working Paper |
-|-----------|---------------|
-| Going concern assessment | F1 |
-| Subsequent events | F2 |
-| Related party transactions | F3 |
-| Summary of audit differences | F6 |
-| Management representation letter | F7 / T2 |
-| Completion checklist | F8 |
-| Draft report template (.docx) | T9 |
+See **T9_Audit_Report.docx** for the .docx template (to be populated by engagement partner).
 
 ---
 
-**Conclusion:** The auditors' report cannot be finalised until all outstanding matters in F8 (Completion Checklist) are resolved and the engagement partner has reviewed all working papers. The draft template at T9 provides the recommended report format including the Material Uncertainty Related to Going Concern paragraph.
-
----
-*[FIRM NAME] | [SIGNING PARTNER] | AF: [Number]*
-*This working paper is the property of [FIRM NAME] and is confidential.*
+| **Prepared by** | **Reviewed by** |
+|-----------------|-----------------|
+| {{audit.preparer}} | {{audit.reviewer}} |
+| Date: {{current_date}} | Date: |

@@ -1,234 +1,233 @@
 {
   "company": {
     "name": "ABC Sdn. Bhd.",
-    "registration_no": "To be confirmed",
-    "date_of_incorporation": "20 December 2023",
-    "registered_address": "To be confirmed",
-    "business_address": "No.1, Jalan Eko Botani 2/12, Taman Eko Botani, Johor",
-    "nature_of_business": "Property investment and holding",
+    "registration_number": "202512345678 (1178871-D)",
+    "registered_address": "[REGISTERED ADDRESS - TO BE CONFIRMED]",
+    "business_address": "No. 1, Jalan Eko Botani 2/12, Taman Eko Botani, 79100 Iskandar Puteri, Johor",
+    "nature_of_business": "Investment holding and property holding",
+    "date_of_incorporation": "[DATE OF INCORPORATION - TO BE CONFIRMED]",
     "financial_year_end": "31 May 2025",
     "reporting_framework": "MPERS",
-    "auditor": "To be confirmed",
+    "functional_currency": "MYR",
+    "tax_id": "[TAX ID - TO BE CONFIRMED]",
     "company_secretary": "Themis Corporate Secretary PLT",
-    "tax_agent": "YYC Management Services Sdn Bhd",
-    "accounting_firm": "YYC Management Services Sdn Bhd",
-    "bankers": "RHB Bank",
-    "currency": "RM",
-    "first_year_audit": true,
-    "period_covered": "20 December 2023 to 31 May 2025 (approximately 17 months)"
+    "external_auditor": "[FIRM NAME]",
+    "accountant": "YYC Management Services Sdn Bhd",
+    "banker": "RHB Bank",
+    "bank_account_number": "[BANK ACCOUNT NUMBER - TO BE CONFIRMED]",
+    "maiden_audit": true,
+    "first_financial_period": true,
+    "period_description": "Financial period from incorporation to 31 May 2025"
   },
-  "directors": {
-    "director_1": {
+  "directors": [
+    {
       "name": "Tan Leng Zai",
+      "ic_number": "[IC NUMBER - TO BE CONFIRMED]",
       "designation": "Director",
-      "nric": "To be confirmed"
+      "date_appointed": "[DATE - TO BE CONFIRMED]",
+      "nationality": "Malaysian"
     }
-  },
-  "shareholders": {
-    "shareholder_1": {
-      "name": "ABC Holding Co, Ltd",
-      "type": "Holding Company (Foreign)",
-      "shares": 2000,
-      "percentage": 100,
-      "amount": 2000
+  ],
+  "shareholders": [
+    {
+      "name": "ABC Holding Co., Ltd",
+      "shares": "[NUMBER OF SHARES - TO BE CONFIRMED]",
+      "percentage": "[PERCENTAGE - TO BE CONFIRMED]",
+      "type": "Holding company"
+    },
+    {
+      "name": "Long Xiongying",
+      "shares": "[NUMBER OF SHARES - TO BE CONFIRMED]",
+      "percentage": "[PERCENTAGE - TO BE CONFIRMED]",
+      "type": "Individual"
     }
-  },
+  ],
   "sofp": {
-    "non_current_assets": {
-      "ppe_property_cost": 1985020.00,
-      "ppe_property_accum_depr": 25474.42,
-      "ppe_property_nbv": 1959545.58,
-      "ppe_land_cost": 595506.00,
-      "ppe_land_nbv": 595506.00,
-      "ppe_building_cost": 1389514.00,
-      "ppe_building_accum_depr": 25474.42,
-      "ppe_building_nbv": 1364039.58,
-      "ppe_motor_vehicle_cost": 280600.00,
-      "ppe_motor_vehicle_accum_depr": 51443.33,
-      "ppe_motor_vehicle_nbv": 229156.67,
-      "total_ppe_cost": 2265620.00,
-      "total_ppe_accum_depr": 76917.75,
-      "total_ppe_nbv": 2188702.25,
-      "total_non_current_assets": 2188702.25
-    },
-    "current_assets": {
-      "other_receivables": 269699.00,
-      "deposits_and_prepayments": 14421.12,
-      "deposits": 12600.00,
-      "prepayments": 1821.12,
-      "amount_due_from_related_company": 3914933.00,
-      "amount_due_from_related_company_name": "ABC Related Co Sdn. Bhd.",
-      "amount_due_from_director": 25000.00,
-      "amount_due_from_director_name": "Tan Leng Zai",
-      "cash_at_bank": 401872.20,
-      "cash_in_hand": 2000.00,
-      "cash_and_bank_balances": 403872.20,
-      "total_current_assets": 4627925.32
-    },
+    "ppe_property_cost": 1985020.00,
+    "ppe_property_accum_deprn": 25474.42,
+    "ppe_property_nbv": 1959545.58,
+    "ppe_property_land_cost": 595506.00,
+    "ppe_property_land_nbv": 595506.00,
+    "ppe_property_building_cost": 1389514.00,
+    "ppe_property_building_deprn": 25474.42,
+    "ppe_property_building_nbv": 1364039.58,
+    "ppe_mv_cost": 280600.00,
+    "ppe_mv_accum_deprn": 51443.33,
+    "ppe_mv_nbv": 229156.67,
+    "ppe_total_cost": 2265620.00,
+    "ppe_total_accum_deprn": 76917.75,
+    "ppe_total_nbv": 2188702.25,
+    "total_non_current_assets": 2188702.25,
+    "amount_due_from_related_company": 3914933.00,
+    "amount_due_from_director": 25000.00,
+    "other_receivables": 269699.00,
+    "other_receivables_note": "Debit balance in creditor account - DE Creative Art Design (overpayment/advance)",
+    "deposits_and_prepayments": 14421.12,
+    "deposits": 12600.00,
+    "prepayments": 1821.12,
+    "cash_at_bank": 401872.20,
+    "cash_in_hand": 2000.00,
+    "cash_and_bank_balances": 403872.20,
+    "total_current_assets": 4627925.32,
     "total_assets": 6816627.57,
-    "equity": {
-      "share_capital": 2000.00,
-      "share_capital_ordinary_shares": 2000,
-      "retained_earnings": -159760.59,
-      "total_equity": -157760.59
-    },
-    "non_current_liabilities": {
-      "amount_due_to_holding_company": 6974388.16,
-      "amount_due_to_holding_company_name": "ABC Holding Co, Ltd",
-      "total_non_current_liabilities": 6974388.16
-    },
-    "current_liabilities": {
-      "trade_payables": 0,
-      "other_payables_and_accruals": 0,
-      "total_current_liabilities": 0
-    },
+    "share_capital": 2000.00,
+    "share_capital_shares": "[NUMBER OF SHARES - TO BE CONFIRMED]",
+    "retained_earnings": -159760.59,
+    "total_equity": -157760.59,
+    "amount_due_to_holding_company": 6974388.16,
+    "total_current_liabilities": 6974388.16,
+    "total_non_current_liabilities": 0,
     "total_liabilities": 6974388.16,
-    "total_equity_and_liabilities": 6816627.57,
     "net_assets": -157760.59,
-    "net_current_assets": 4627925.32
+    "total_equity_and_liabilities": 6816627.57
   },
   "soci": {
     "revenue": 0,
     "cost_of_sales": 0,
     "gross_profit": 0,
-    "other_income": {
-      "interest_income": 4280.16,
-      "total_other_income": 4280.16
-    },
-    "administrative_expenses": {
+    "other_income": 4280.16,
+    "interest_income": 4280.16,
+    "administrative_expenses": 164040.75,
+    "selling_distribution_expenses": 0,
+    "other_expenses": 0,
+    "finance_costs": 0,
+    "loss_before_tax": -159760.59,
+    "profit_before_tax": -159760.59,
+    "tax_expense": 0,
+    "loss_after_tax": -159760.59,
+    "profit_after_tax": -159760.59,
+    "other_comprehensive_income": 0,
+    "total_comprehensive_income": -159760.59,
+    "expenses_detail": {
       "agent_fee": 20680.00,
       "bank_charges": 118.80,
       "depreciation": 76917.75,
       "design_fee": 7560.00,
       "general_expenses": 4657.00,
       "hostel_rental": 9800.00,
-      "legal_and_professional_fees": 200.00,
-      "maintenance_and_sinking_fund": 1669.80,
+      "legal_professional_fees": 200.00,
+      "maintenance_sinking_fund": 1669.80,
       "penalty_charges": 12.35,
-      "quit_rent_and_assessment": 915.84,
-      "rental_of_motor_vehicle": 5200.00,
-      "road_tax_and_insurance": 8340.81,
+      "quit_rent_assessment": 915.84,
+      "rental_motor_vehicle": 5200.00,
+      "road_tax_insurance": 8340.81,
       "secretarial_fee": 20985.00,
       "subscription_fee": 3500.00,
-      "telephone_and_internet": 621.60,
+      "telephone_internet": 621.60,
       "tax_fee": 648.00,
-      "upkeep_of_motor_vehicle": 2150.00,
-      "water_and_electricity": 63.80,
-      "total_administrative_expenses": 164040.75
-    },
-    "loss_before_tax": -159760.59,
-    "tax_expense": 0,
-    "loss_for_the_period": -159760.59,
-    "total_comprehensive_loss": -159760.59
-  },
-  "audit": {
-    "materiality": {
-      "benchmark": "total_assets",
-      "benchmark_amount": 6816627.57,
-      "planning_materiality_percentage": 1.0,
-      "planning_materiality": 68166.00,
-      "performance_materiality_percentage": 75,
-      "performance_materiality": 51125.00,
-      "trivial_threshold_percentage": 5,
-      "trivial_threshold": 3408.00
-    },
-    "risk_level": "Higher",
-    "risk_factors": [
-      "First year audit - no prior year audit history",
-      "Net liability position (negative equity) - going concern risk",
-      "Significant related party transactions and balances",
-      "Foreign holding company as sole shareholder",
-      "Large intercompany balances relative to total assets",
-      "No operating revenue - entity relies on holding company funding",
-      "Director advance - potential S228 Companies Act 2016 issue"
-    ],
-    "going_concern": {
-      "negative_equity": true,
-      "equity_amount": -157760.59,
-      "dependent_on_holding_company": true,
-      "holding_company_balance": 6974388.16,
-      "assessment": "Material uncertainty exists - entity has negative equity and is dependent on continued financial support from ABC Holding Co, Ltd"
+      "upkeep_motor_vehicle": 2150.00,
+      "water_electricity": 63.80
     }
   },
-  "ppe_schedule": {
-    "land": {
-      "description": "Land - Double Storey Cluster House, No.1 Jalan Eko Botani 2/12",
-      "date_of_purchase": "22/07/2024",
-      "opening_cost": 0,
-      "additions": 595506.00,
-      "disposals": 0,
-      "closing_cost": 595506.00,
-      "depr_rate": 0,
-      "opening_depr": 0,
-      "depr_charge": 0,
-      "closing_depr": 0,
-      "nbv_current": 595506.00,
-      "nbv_prior": 0
-    },
-    "building": {
-      "description": "Building - Double Storey Cluster House, No.1 Jalan Eko Botani 2/12",
-      "date_of_purchase": "22/07/2024",
-      "opening_cost": 0,
-      "additions": 1389514.00,
-      "disposals": 0,
-      "closing_cost": 1389514.00,
-      "depr_rate": 2,
-      "opening_depr": 0,
-      "depr_charge": 25474.42,
-      "closing_depr": 25474.42,
-      "nbv_current": 1364039.58,
-      "nbv_prior": 0
+  "trial_balance": {
+    "100-0000": { "description": "Capital", "debit": 0, "credit": 2000.00 },
+    "200-1000": { "description": "Property - No.1, Jalan Eko Botani 2/12", "debit": 1985020.00, "credit": 0 },
+    "200-1005": { "description": "Accum. Deprn. Property", "debit": 0, "credit": 25474.42 },
+    "200-4000": { "description": "Motor Vehicles", "debit": 280600.00, "credit": 0 },
+    "200-4005": { "description": "Accum. Deprn. Motor Vehicles", "debit": 0, "credit": 51443.33 },
+    "310-1000": { "description": "Cash at Bank (RHB)", "debit": 401872.20, "credit": 0 },
+    "320-0000": { "description": "Cash in Hand", "debit": 2000.00, "credit": 0 },
+    "340-0000": { "description": "Deposit & Prepayment", "debit": 14421.12, "credit": 0 },
+    "405-0000": { "description": "Other Creditors (Dr balance)", "debit": 269699.00, "credit": 0 },
+    "450-0000": { "description": "Amount Due to Related Co - ABC Related Co Sdn. Bhd.", "debit": 3914933.00, "credit": 0 },
+    "450-0002": { "description": "Amount Due to Holding Co - ABC Holding Co., Ltd", "debit": 0, "credit": 6974388.16 },
+    "450-0003": { "description": "Amount Due to Director - Tan Leng Zai", "debit": 25000.00, "credit": 0 },
+    "550-0000": { "description": "Interest Income", "debit": 0, "credit": 4280.16 },
+    "9A4-0000": { "description": "Agent Fee", "debit": 20680.00, "credit": 0 },
+    "9B1-0000": { "description": "Bank Charges", "debit": 118.80, "credit": 0 },
+    "9D1-0000": { "description": "Depreciation of Fixed Assets", "debit": 76917.75, "credit": 0 },
+    "9D2-0000": { "description": "Design Fee", "debit": 7560.00, "credit": 0 },
+    "9G1-0000": { "description": "General Expenses", "debit": 4657.00, "credit": 0 },
+    "9H1-0000": { "description": "Hostel Rental", "debit": 9800.00, "credit": 0 },
+    "9L2-0000": { "description": "Legal & Professional Fees", "debit": 200.00, "credit": 0 },
+    "9M1-0000": { "description": "Maintenance & Sinking Fund", "debit": 1669.80, "credit": 0 },
+    "9P3-0000": { "description": "Penalty Charges", "debit": 12.35, "credit": 0 },
+    "9Q1-0000": { "description": "Quit Rent & Assessment", "debit": 915.84, "credit": 0 },
+    "9R2-0000": { "description": "Rental of Motor Vehicle", "debit": 5200.00, "credit": 0 },
+    "9R3-0000": { "description": "Road Tax & Insurance", "debit": 8340.81, "credit": 0 },
+    "9S2-0000": { "description": "Secretarial Fee", "debit": 20985.00, "credit": 0 },
+    "9S3-0000": { "description": "Subscription Fee", "debit": 3500.00, "credit": 0 },
+    "9T2-0000": { "description": "Telephone & Internet Charges", "debit": 621.60, "credit": 0 },
+    "9T3-0000": { "description": "Tax Fee", "debit": 648.00, "credit": 0 },
+    "9U1-0000": { "description": "Upkeep of Motor Vehicle", "debit": 2150.00, "credit": 0 },
+    "9W1-0000": { "description": "Water & Electricity", "debit": 63.80, "credit": 0 }
+  },
+  "ppe_detail": {
+    "property": {
+      "description": "Double Storey Cluster House - No.1, Jalan Eko Botani 2/12",
+      "date_purchased": "22/07/2024",
+      "land": {
+        "cost": 595506.00,
+        "deprn_rate": 0,
+        "accum_deprn": 0,
+        "nbv": 595506.00,
+        "components": [
+          { "item": "Land", "cost": 555000.00 },
+          { "item": "SPA Legal Fee", "cost": 27906.00 },
+          { "item": "Consent Runner Fee", "cost": 1500.00 },
+          { "item": "Consent Approval Levy", "cost": 11100.00 }
+        ]
+      },
+      "building": {
+        "cost": 1389514.00,
+        "deprn_rate": 0.02,
+        "method": "Straight Line",
+        "accum_deprn": 25474.42,
+        "nbv": 1364039.58,
+        "components": [
+          { "item": "Building", "cost": 1295000.00 },
+          { "item": "SPA Legal Fee", "cost": 65114.00 },
+          { "item": "Consent Runner Fee", "cost": 3500.00 },
+          { "item": "Consent Approval Levy", "cost": 25900.00 }
+        ]
+      }
     },
     "motor_vehicle": {
-      "description": "1 Unit Toyota Alphard VG7733 + Car Plate",
-      "date_of_purchase": "16/06/2024",
-      "opening_cost": 0,
-      "additions": 280600.00,
-      "disposals": 0,
-      "closing_cost": 280600.00,
-      "depr_rate": 20,
-      "opening_depr": 0,
-      "depr_charge": 51443.33,
-      "closing_depr": 51443.33,
-      "nbv_current": 229156.67,
-      "nbv_prior": 0
-    },
-    "total": {
-      "opening_cost": 0,
-      "additions": 2265620.00,
-      "disposals": 0,
-      "closing_cost": 2265620.00,
-      "opening_depr": 0,
-      "depr_charge": 76917.75,
-      "closing_depr": 76917.75,
-      "nbv_current": 2188702.25,
-      "nbv_prior": 0
+      "description": "1 Unit Toyota Alphard VG7733",
+      "date_purchased": "16/06/2024",
+      "cost": 280600.00,
+      "deprn_rate": 0.20,
+      "method": "Reducing Balance",
+      "accum_deprn": 51443.33,
+      "nbv": 229156.67,
+      "components": [
+        { "item": "Toyota Alphard VG7733", "cost": 273200.00 },
+        { "item": "Car Plate", "cost": 7400.00 }
+      ]
     }
   },
   "bank": {
-    "rhb_bank": {
-      "bank_name": "RHB Bank",
-      "account_number": "To be confirmed",
-      "balance_per_bank_statement": 401872.20,
-      "outstanding_cheques": 0,
-      "outstanding_deposits": 0,
-      "balance_per_books": 401872.20,
-      "reconciled": true
-    }
+    "bank_name": "RHB Bank",
+    "account_number": "[TO BE CONFIRMED]",
+    "balance_per_bank_statement": 401872.20,
+    "balance_per_books": 401872.20,
+    "unpresented_cheques": 0,
+    "uncredited_deposits": 0,
+    "reconciled": true
   },
+  "deposits_detail": [
+    { "description": "Elegant - Deposit of Professional Advisory Fee", "amount": 6000.00, "category": "deposit" },
+    { "description": "Security Deposit for Renovation - Perbadanan Pengurusan Presint 1 Eko Botanic", "amount": 3000.00, "category": "deposit" },
+    { "description": "Deposit for Connection Water Meter - No.1", "amount": 100.00, "category": "deposit" },
+    { "description": "Security Deposit for Block C 08-01 Nusa Height Apartment", "amount": 2800.00, "category": "deposit" },
+    { "description": "Utility Deposit for Block C 08-01", "amount": 700.00, "category": "deposit" },
+    { "description": "Elegant - Retainer Fee Jun - Oct 2025", "amount": 810.00, "category": "prepayment" },
+    { "description": "Quit Rent - No.1, Jalan Eko Botani 2/12 Jun - Dec 2025", "amount": 576.33, "category": "prepayment" },
+    { "description": "Assessment Tax - No.1, Jalan Eko Botani 2/12 Jun 2025", "amount": 100.83, "category": "prepayment" },
+    { "description": "Eco Maintenance & Sinking Fund Jun 2025", "amount": 333.96, "category": "prepayment" }
+  ],
   "related_parties": {
     "holding_company": {
-      "name": "ABC Holding Co, Ltd",
-      "relationship": "Holding company (100% shareholder)",
-      "country": "Foreign (to be confirmed)",
+      "name": "ABC Holding Co., Ltd",
+      "relationship": "Holding company",
       "balance_due_to": 6974388.16,
-      "nature": "Advances/capital injection to fund operations and property purchase"
+      "nature": "Advances/cash injections from holding company to fund operations and property acquisition"
     },
     "related_company": {
       "name": "ABC Related Co Sdn. Bhd.",
-      "relationship": "Related company (common ownership)",
+      "relationship": "Related company (common director/shareholder)",
       "balance_due_from": 3914933.00,
-      "nature": "Intercompany loan and advances"
+      "nature": "Loan advanced to related company, payments on behalf"
     },
     "director": {
       "name": "Tan Leng Zai",
@@ -237,124 +236,127 @@
       "nature": "Advance to director"
     }
   },
+  "creditor_aging": {
+    "de_creative_art_design": {
+      "code": "405-D001",
+      "balance": -275699.00,
+      "nature": "Debit balance - advance/overpayment to supplier",
+      "aging": { "1_month": -68824, "5_months": -169875, "9_months": -37000 }
+    },
+    "elegant_management": {
+      "code": "405-E002",
+      "balance": 6000.00,
+      "nature": "Credit balance - amount owing to supplier",
+      "aging": { "5_months": 6000 }
+    },
+    "net_balance": -269699.00
+  },
+  "accruals_proposed": {
+    "note": "From YYC working papers - may not yet be posted to accounting system",
+    "salary": 19035.10,
+    "epf": 3170.00,
+    "socso_eis": 349.80,
+    "pcb": 88.00,
+    "others": 0.90,
+    "accounting_fee": 3240.00,
+    "audit_fee": 8200.00,
+    "tax_fee": 4200.00,
+    "total": 38283.80
+  },
   "director_account": {
     "tan_leng_zai": {
       "opening_balance": 0,
-      "advances_to_director": -25000.00,
+      "advance_to_director": 25000.00,
       "closing_balance": -25000.00,
-      "note": "Amount due from director - potential S228 Companies Act 2016 compliance issue"
+      "note": "Negative = amount owing by director to company"
     }
   },
   "related_company_account": {
     "abc_related_co": {
-      "name": "ABC Related Co Sdn. Bhd.",
       "opening_balance": 0,
       "cash_injected": 1000.00,
       "payment": -200.00,
       "payment_on_behalf_tax": 26167.00,
-      "loan": -3950000.00,
-      "closing_balance": -3923033.00,
-      "tb_balance": 3914933.00,
-      "note": "Difference between L3 schedule (-3,923,033) and TB (3,914,933) = 8,100 to be investigated"
-    },
-    "abc_holding_co": {
-      "name": "ABC Holding Co, Ltd",
-      "opening_balance": 0,
-      "cash_injected": 6974388.16,
-      "closing_balance": 6974388.16
+      "loan_to_related_co": 3950000.00,
+      "closing_balance": 3914933.00,
+      "note": "Net amount due FROM related company (Dr balance in books)"
     }
   },
-  "deposits_prepayments": {
-    "deposits": {
-      "elegant_professional_fee": 6000.00,
-      "security_deposit_renovation": 3000.00,
-      "deposit_water_meter": 100.00,
-      "security_deposit_block_c": 2800.00,
-      "utility_deposit_block_c": 700.00,
-      "total_deposits": 12600.00
-    },
-    "prepayments": {
-      "elegant_retainer_fee": 810.00,
-      "quit_rent_jun_dec": 576.33,
-      "assessment_tax_jun": 100.83,
-      "eco_maintenance_jun": 333.96,
-      "total_prepayments": 1821.12
-    },
-    "total": 14421.12
-  },
-  "other_creditors_accruals": {
-    "accruals": {
-      "salary": 19035.10,
-      "epf": 3170.00,
-      "socso_eis": 349.80,
-      "pcb": 88.00,
-      "others": 0.90,
-      "accounting_fee": 3240.00,
-      "audit_fee": 8200.00,
-      "tax_fee": 4200.00,
-      "total_accruals": 38283.80
-    },
-    "other_creditors": {
-      "geave_enterprise": 400.00,
-      "sunway_digital_wave": 20.55,
-      "long_xiongying": 4399.00,
-      "total_other_creditors": 4819.55
-    },
-    "total": 43103.35,
-    "note": "TB shows 405-0000 Other Creditors DR 269,699 - this appears to be a receivable (amount due from other parties) rather than payable. Needs reclassification review."
+  "holding_company_account": {
+    "abc_holding_co": {
+      "opening_balance": 0,
+      "cash_injected_by_holding": 6974388.16,
+      "closing_balance": 6974388.16,
+      "note": "Amount due TO holding company (Cr balance in books)"
+    }
   },
   "payroll": {
-    "total_gross": 265052.95,
-    "total_epf_employer": 23142.00,
-    "total_socso_employer": 3062.95,
-    "total_eis_employer": 350.10,
-    "total_epf_employee": 18855.00,
-    "total_socso_employee": 875.25,
-    "total_eis_employee": 350.10,
-    "total_pcb": 331.00,
-    "total_net": 244641.60,
-    "number_of_employees": 13,
-    "note": "Payroll data from Payroll Recon sheet covers full period. Some employees appear to be part-time or casual workers with no EPF/SOCSO contributions - potential compliance issue."
+    "total_employees": 10,
+    "employees": [
+      { "name": "Lai Lian Yee", "designation": "Package", "basic": 3000 },
+      { "name": "Tan Kai Xiang", "designation": "Host", "basic": 3216 },
+      { "name": "Mohd Azid Bin Sanif", "designation": "Host", "basic": 2475 },
+      { "name": "Eap Chen Yang", "designation": "Package", "basic": 1653.20 },
+      { "name": "Lim Suit Wan", "designation": "Package", "basic": 1698.64 },
+      { "name": "Au Suet Yin", "designation": "Order Assistant", "basic": 1697.09 },
+      { "name": "Etty Susanty", "designation": "Package", "basic": 738 },
+      { "name": "Ng Choon Yeng", "designation": "Package", "basic": 711 },
+      { "name": "Lim Siew Lan", "designation": "Package", "basic": 1289.32 },
+      { "name": "Lim May Chiau", "designation": "[TO BE CONFIRMED]", "basic": 0 }
+    ]
+  },
+  "audit": {
+    "engagement_partner": "[SIGNING PARTNER]",
+    "engagement_manager": "[ENGAGEMENT MANAGER]",
+    "preparer": "[PREPARER]",
+    "reviewer": "[REVIEWER]",
+    "audit_firm": "[FIRM NAME]",
+    "materiality": {
+      "benchmark": "Total Assets",
+      "benchmark_value": 6816627.57,
+      "percentage": 1.0,
+      "planning_materiality": 68166.00,
+      "performance_materiality": 51125.00,
+      "trivial_threshold": 3408.00,
+      "basis_justification": "Total assets used as benchmark as the company is in its maiden year with no revenue and is primarily a property/investment holding entity. Profit-based benchmarks are inappropriate due to recurring losses."
+    },
+    "going_concern": {
+      "flag": true,
+      "indicators": [
+        "Net liability position of RM157,761",
+        "No revenue-generating activities",
+        "Entirely dependent on holding company funding (RM6.97M)",
+        "Maiden financial year with accumulated losses"
+      ],
+      "mitigating_factors": [
+        "Holding company continues to provide financial support",
+        "Property held as investment asset with potential capital appreciation",
+        "Company is newly incorporated - losses expected during initial setup period"
+      ]
+    },
+    "significant_risks": [
+      "Going concern - net liability position, no revenue",
+      "Related party transactions - material balances, transfer pricing risk",
+      "Management override of controls",
+      "Property valuation - maiden year, large acquisition"
+    ]
   },
   "prior_year": {
-    "note": "First financial year - no prior year comparatives available",
+    "note": "Maiden audit - no prior year comparatives available",
     "total_assets": 0,
     "total_liabilities": 0,
     "total_equity": 0,
     "revenue": 0,
-    "profit_loss": 0
-  },
-  "tax": {
-    "current_tax": 0,
-    "deferred_tax": 0,
-    "tax_note": "Company incurred a loss for the period. No tax payable. Review potential deferred tax asset on unused tax losses and unabsorbed capital allowances.",
-    "estimated_capital_allowance": {
-      "building_ia": 0,
-      "building_aa": 27790.28,
-      "motor_vehicle_ia": 56120.00,
-      "motor_vehicle_aa": 56120.00,
-      "total_ca": 140030.28,
-      "note": "Estimated capital allowances - to be verified with tax computation"
-    }
-  },
-  "scf": {
-    "operating_loss_before_wcc": -87123.00,
-    "working_capital_changes": -4224053.12,
-    "cash_used_in_operations": -4311176.12,
-    "net_cash_used_in_operating": -4306895.96,
-    "net_cash_used_in_investing": -2265620.00,
-    "net_cash_from_financing": 6976388.16,
-    "net_increase_in_cash": 403872.20
+    "profit_after_tax": 0
   },
   "metadata": {
-    "generated_date": "2026-03-15",
-    "generated_by": "Claude Audit Assistant",
-    "version": "1.0",
+    "generated_date": "2026-03-16",
     "source_documents": [
       "ABC SDN BHD - Trial Balance 31.05.2025.xlsx",
       "ABC SDN BHD - Ledger 31.05.2025.xlsx",
       "ABC SDN BHD - Creditor Aging Report 31.05.2025.xlsx",
       "FYE2025 - ABC Sdn. Bhd..xlsx"
-    ]
+    ],
+    "tb_total": 7057586.07
   }
 }

@@ -1,255 +1,223 @@
-# C9-S — Bank Transactions: Audit Sampling
+# C9-S — Bank Transaction Sampling
 
 | Field | Detail |
 |-------|--------|
 | **Client** | {{company.name}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Subject** | ISA 530 — Sampling: Bank Transactions |
-| **W/P Ref** | C9-S |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To design and execute an audit sampling plan for bank transactions at {{company.bankers}} during the period ended {{company.financial_year_end}}, in accordance with **ISA 530 (Audit Sampling)**, to obtain sufficient appropriate audit evidence that:
+To design and execute audit sampling procedures over bank receipts and payments for the financial period ending {{company.financial_year_end}}, to obtain sufficient appropriate audit evidence regarding the **occurrence, completeness, accuracy, and classification** of cash transactions per **ISA 530 (Audit Sampling)**.
 
-- Recorded bank transactions **occurred** and relate to the entity (Occurrence)
-- Transactions are recorded at **correct amounts** (Accuracy)
-- All bank transactions **have been recorded** (Completeness)
-- Transactions are recorded in the **correct period** (Cut-off)
-- Transactions are properly **classified** in the financial statements (Classification)
-
-**Cross-reference:** C9 (Cash and Bank Main Working Paper), A4 (Risk Assessment)
+**Cross-reference:** Cash and Bank substantive testing — C9, Risk Assessment — A4
 
 ---
 
 ## 2. Population Definition
 
-### 2.1 Population Description
+| Parameter | Detail |
+|-----------|--------|
+| **Population** | All bank receipts and payments per GL account 310-1000 (Cash at Bank — RHB) |
+| **Bank** | {{bank.bank_name}} |
+| **Account number** | {{bank.account_number}} |
+| **Period covered** | Incorporation to {{company.financial_year_end}} (maiden financial period) |
+| **Closing balance per books** | {{sofp.cash_at_bank|rm}} |
+| **Closing balance per bank statement** | {{bank.balance_per_bank_statement|rm}} |
+| **Reconciliation status** | Reconciled — no outstanding items |
+| **Source** | General ledger (310-1000), bank statements |
+
+### 2.1 Population Analysis
+
+| Category | Estimated Value (RM) | Nature |
+|----------|---------------------|--------|
+| **Receipts (credits to bank)** | Primarily from holding company injections | Funding from ABC Holding Co., Ltd |
+| **Payments (debits from bank)** | Property purchase, motor vehicle, operating expenses, related party payments | Acquisition costs, admin expenses |
+| **Total throughput** | To be quantified from GL 310-1000 | All transactions for maiden period |
+
+> **Note:** The total debit throughput in the bank account is expected to significantly exceed the closing balance, as the account received ~RM 6.97M from the holding company and disbursed the majority for property acquisition, motor vehicle purchase, and related party advances.
+
+---
+
+## 3. Sample Size Calculation — Monetary Unit Sampling (MUS)
+
+### 3.1 Receipts Sample
+
+$$n = \frac{CF \times PV}{TM}$$
+
+| Variable | Description | Value |
+|----------|-------------|-------|
+| **CF** | Confidence Factor (moderate risk — receipts are primarily from one source) | 1.90 |
+| **PV** | Population Value — total bank receipts for the period | To be quantified from GL |
+| **TM** | Tolerable Misstatement (performance materiality) | {{audit.materiality.performance_materiality|rm}} |
+
+> **Practical note:** Given that receipts are predominantly from a single source (ABC Holding Co., Ltd — {{related_parties.holding_company.balance_due_to|rm}}), the receipts population may be amenable to 100% testing or targeted selection of the major receipt(s) rather than statistical sampling.
+
+### 3.2 Payments Sample
+
+| Variable | Description | Value |
+|----------|-------------|-------|
+| **CF** | Confidence Factor (moderate-high risk — multiple payment types) | 2.31 |
+| **PV** | Population Value — total bank payments for the period | To be quantified from GL |
+| **TM** | Tolerable Misstatement (performance materiality) | {{audit.materiality.performance_materiality|rm}} |
+
+**Sample size will be calculated once the GL extract for account 310-1000 is available and the total debit/credit throughput is quantified.**
+
+---
+
+## 4. Selection Strategy — Combined Approach
+
+Given the nature of {{company.name}} as a maiden-year property holding entity with concentrated cash flows, a **combined selection strategy** is applied:
+
+### 4.1 Stratum 1: Items Above Performance Materiality (100% Testing)
+
+All individual bank transactions exceeding {{audit.materiality.performance_materiality|rm}} are selected for **100% testing**. Expected items in this stratum:
+
+| # | Expected Transaction | Estimated Amount (RM) | Direction |
+|---|---------------------|----------------------|-----------|
+| 1 | Property acquisition — No.1, Jalan Eko Botani 2/12 | {{sofp.ppe_property_cost|rm}} | Payment |
+| 2 | Motor vehicle acquisition — Toyota Alphard VG7733 | {{sofp.ppe_mv_cost|rm}} | Payment |
+| 3 | Advance to related company — ABC Related Co | {{related_parties.related_company.balance_due_from|rm}} | Payment |
+| 4 | Fund injection(s) from holding company | {{related_parties.holding_company.balance_due_to|rm}} | Receipt |
+| 5 | Advance to director — Tan Leng Zai | {{related_parties.director.balance_due_from|rm}} | Payment |
+
+> Items in Stratum 1 are expected to cover the majority of total bank throughput by value.
+
+### 4.2 Stratum 2: Items Between Trivial Threshold and Performance Materiality (Systematic Selection)
+
+For transactions between {{audit.materiality.trivial_threshold|rm}} and {{audit.materiality.performance_materiality|rm}}:
 
 | Parameter | Detail |
 |-----------|--------|
-| **Population** | All bank transactions (receipts and payments) recorded in the General Ledger for RHB Bank account during the period 20 December 2023 to {{company.financial_year_end}} |
-| **Source** | General Ledger — Bank (RHB) account, Bank Statements |
-| **Total GL Rows** | Approximately 408 rows (entire GL); bank-specific transactions to be isolated |
-| **Bank Balance at Period End** | RM {{sofp.current_assets.cash_at_bank|rm}} |
-| **Completeness of Population** | Bank GL balance agreed to bank reconciliation and bank statement — reconciled: {{bank.rhb_bank.reconciled}} |
+| **Selection method** | Systematic selection (every nth item) |
+| **Sampling interval** | To be calculated: Population value / Sample size |
+| **Random start** | To be generated |
 
-### 2.2 Transaction Stratification
+Expected items in this range include:
+- Agent fee payments (~RM 20,680)
+- Secretarial fee payments (~RM 20,985)
+- Hostel rental payments (~RM 9,800)
+- Road tax & insurance payments (~RM 8,340)
+- Design fee payments (~RM 7,560)
+- Deposit payments (~RM 12,600 aggregate)
+- General expense payments (~RM 4,657)
 
-| Stratum | Description | Estimated No. of Items | Estimated Value (RM) | Approach |
-|---------|-------------|------------------------|----------------------|----------|
-| 1 | Items individually > PM (RM {{audit.materiality.performance_materiality|rm}}) | [To be determined from GL] | [To be determined] | 100% testing |
-| 2 | Items between trivial threshold and PM (RM {{audit.materiality.trivial_threshold|rm}} — RM {{audit.materiality.performance_materiality|rm}}) | [To be determined] | [To be determined] | MUS sampling |
-| 3 | Items < trivial threshold (RM {{audit.materiality.trivial_threshold|rm}}) | [To be determined] | [To be determined] | Analytical review only |
+### 4.3 Stratum 3: Items Below Trivial Threshold (Limited/No Testing)
 
----
+Transactions below {{audit.materiality.trivial_threshold|rm}} are individually immaterial. A small number may be selected for **coverage purposes** only:
 
-## 3. Sampling Methodology — Monetary Unit Sampling (MUS)
-
-### 3.1 Sampling Parameters (Stratum 2)
-
-| Parameter | Value | Basis |
-|-----------|-------|-------|
-| **Sampling Method** | Monetary Unit Sampling (MUS) per ISA 530 | Statistical sampling — gives each RM an equal probability of selection; larger items more likely to be selected |
-| **Tolerable Misstatement (TM)** | RM {{audit.materiality.performance_materiality|rm}} | Performance materiality per A3 |
-| **Expected Misstatement (EM)** | RM {{audit.materiality.trivial_threshold|rm}} | Conservative estimate — first year audit, limited prior knowledge |
-| **Confidence Level** | 95% | Higher risk — first year audit, no prior year reliance |
-| **Risk of Incorrect Acceptance** | 5% (R-factor = 3.0) | Corresponds to 95% confidence |
-| **Risk Factor (adjusted for EM)** | R-factor at 0 expected errors = 3.0; adjustment for expected errors applied below |
-
-### 3.2 Sample Size Calculation
-
-**Formula (MUS):**
-
-```
-Sample Size = (Population Value × R-factor) / (Tolerable Misstatement − Expected Misstatement)
-```
-
-**Calculation (Stratum 2 — items between RM {{audit.materiality.trivial_threshold|rm}} and RM {{audit.materiality.performance_materiality|rm}}):**
-
-```
-n = (Stratum 2 Population Value × 3.0) / ({{audit.materiality.performance_materiality|rm}} − {{audit.materiality.trivial_threshold|rm}})
-n = (Stratum 2 Population Value × 3.0) / (PM − Trivial)
-```
-
-**Note:** Final sample size to be computed once Stratum 2 population value is determined from the GL analysis. Given the entity's limited transaction volume, the sample is expected to be manageable.
-
-### 3.3 Sampling Interval
-
-```
-Sampling Interval = Tolerable Misstatement / R-factor
-                  = PM / 3.0
-                  = RM {{audit.materiality.performance_materiality|rm}} / 3.0
-```
-
-### 3.4 Selection Method
-
-| Step | Action |
-|------|--------|
-| 1 | Extract all bank transactions from GL into a listing |
-| 2 | Stratify: Separate items > PM (Stratum 1) for 100% testing |
-| 3 | Remove items < trivial threshold (Stratum 3) for analytical review |
-| 4 | For Stratum 2: Apply systematic MUS selection using calculated sampling interval |
-| 5 | Random start point selected using random number generator |
-
----
-
-## 4. Stratum 1 — Individually Significant Items (100% Testing)
-
-All items exceeding performance materiality of RM {{audit.materiality.performance_materiality|rm}} are tested in full.
-
-### 4.1 Expected Individually Significant Items
-
-Based on known large transactions:
-
-| # | Date | Description | Amount (RM) | Debit/Credit | Testing Procedure | Result | Ref |
-|---|------|-------------|-------------|--------------|-------------------|--------|-----|
-| 1 | Various | Property purchase payments (land + building) | {{sofp.non_current_assets.ppe_property_cost|rm}} | Debit PPE | Agree to SPA, bank statement, title docs | [Result] | C1-S |
-| 2 | Various | Motor vehicle purchase | {{sofp.non_current_assets.ppe_motor_vehicle_cost|rm}} | Debit PPE | Agree to invoice, bank statement, registration | [Result] | C1-S |
-| 3 | Various | Amounts from holding company | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | Credit — Interco | Agree to bank statement, holding co records | [Result] | D5 |
-| 4 | Various | Amount to related company | {{sofp.current_assets.amount_due_from_related_company|rm}} | Debit — Interco | Agree to bank statement, related co confirmation | [Result] | C8 |
-
-### 4.2 Testing Procedures for Stratum 1
-
-For each individually significant item:
-
-| # | Procedure | ISA Reference |
-|---|-----------|---------------|
-| 1 | Agree transaction amount to bank statement | ISA 500 — External evidence |
-| 2 | Inspect supporting document (SPA, invoice, agreement, transfer instruction) | ISA 500 — Documentary evidence |
-| 3 | Verify transaction is recorded in the correct period | ISA 500 — Cut-off |
-| 4 | Verify correct GL account classification | ISA 500 — Classification |
-| 5 | For intercompany transfers: agree to counterparty records / confirmation | ISA 505 — External confirmations |
-| 6 | Verify authorisation (board resolution for significant items) | ISA 500 — Internal evidence |
-
----
-
-## 5. Stratum 2 — MUS Sample Testing
-
-### 5.1 Sample Selection
-
-| Parameter | Value |
-|-----------|-------|
-| **Stratum 2 population value** | [To be determined from GL] |
-| **Calculated sample size (n)** | [To be calculated] |
-| **Sampling interval** | [To be calculated] |
-| **Random start** | [To be generated] |
-| **Items selected** | [List below] |
-
-### 5.2 Selected Items and Testing
-
-| Sample # | GL Date | Description | Amount (RM) | Bank Stmt Agreed? | Supporting Doc | Correct Period? | Correct Classification? | Exception? |
-|----------|---------|-------------|-------------|-------------------|----------------|-----------------|-------------------------|------------|
-| 1 | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 2 | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 3 | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 4 | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 5 | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 6 | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 7 | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 8 | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 9 | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 10 | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-
-*Additional rows to be added based on calculated sample size.*
-
-### 5.3 Testing Procedures for Each Sampled Item
-
-| # | Procedure | Evidence Expected |
-|---|-----------|-------------------|
-| 1 | Agree amount to bank statement | Debit/credit per bank matches GL |
-| 2 | Inspect supporting document (invoice, receipt, voucher) | Proper authorization, amount agrees, business purpose evident |
-| 3 | Verify recording date vs bank statement date | Within same period; no cut-off issues |
-| 4 | Verify GL account classification | Expense/asset/liability correctly categorized |
-| 5 | Check for unusual features (round amounts, related party, management entries) | No indicators of fraud or error |
-
----
-
-## 6. Stratum 3 — Analytical Review (Below Trivial Threshold)
-
-Items below the trivial threshold of RM {{audit.materiality.trivial_threshold|rm}} are addressed through analytical procedures only:
-
-| Procedure | Result |
+| Parameter | Detail |
 |-----------|--------|
-| Review for unusual patterns (duplicate amounts, weekend entries, same payee clusters) | [Result] |
-| Compare monthly bank transaction volumes for consistency | [Result] |
-| Scan for round-amount transactions that may indicate estimation or fictitious entries | [Result] |
-| Verify total of Stratum 3 items is immaterial in aggregate | [Result] |
+| **Selection method** | Haphazard / judgmental |
+| **Sample size** | 3-5 items for coverage |
+| **Purpose** | Verify completeness and classification of small items |
+
+Expected items: bank charges (RM 118.80), water & electricity (RM 63.80), penalty charges (RM 12.35), telephone (RM 621.60).
 
 ---
 
-## 7. Evaluation of Results
+## 5. Testing Procedures
 
-### 7.1 Misstatement Summary
+For each selected bank transaction, perform the following:
 
-| Stratum | Items Tested | Misstatements Found | Total Misstatement (RM) | Nature |
-|---------|--------------|---------------------|-------------------------|--------|
-| 1 — Individually significant | [#] | [#] | [Amount] | [Factual/Judgmental] |
-| 2 — MUS sample | [#] | [#] | [Amount] | [Factual/Judgmental] |
-| 3 — Analytical | N/A | [#] | [Amount] | [Projected] |
-| **Total** | | | **[Amount]** | |
-
-### 7.2 Projected Misstatement (Stratum 2 only)
-
-Per ISA 530.14, misstatements found in the MUS sample are projected to the population:
-
-```
-Projected Misstatement = (Misstatement in sample item / Book value of sample item) × Sampling Interval
-```
-
-| Sample Item | Book Value (RM) | Misstatement (RM) | Tainting % | Projected Misstatement (RM) |
-|-------------|-----------------|--------------------|-----------|-----------------------------|
-| | | | | |
-| **Total Projected** | | | | **[Amount]** |
-
-### 7.3 Comparison to Materiality
-
-| Metric | Amount (RM) | Conclusion |
-|--------|-------------|------------|
-| Total known misstatements (Stratum 1) | [Amount] | |
-| Total projected misstatements (Stratum 2) | [Amount] | |
-| **Total estimated misstatement** | **[Amount]** | |
-| Performance materiality | {{audit.materiality.performance_materiality|rm}} | |
-| Planning materiality | {{audit.materiality.planning_materiality|rm}} | |
-| **Assessment** | | [Acceptable / Further procedures required] |
+| # | Procedure | Assertion | ISA Ref |
+|---|-----------|-----------|---------|
+| 1 | **Agree to bank statement** — verify the transaction appears on the bank statement with matching date and amount | Occurrence, Accuracy | ISA 500 |
+| 2 | **Inspect supporting documentation** — invoice, receipt, contract, SPA, board resolution as applicable | Occurrence, Accuracy | ISA 500 |
+| 3 | **Verify authorization** — cheque signatory, online banking approval, board approval for large items | Authorization | ISA 500 |
+| 4 | **Verify account coding** — correct GL account classification | Classification | ISA 500 |
+| 5 | **Verify payee/payer** — confirm identity and relationship (flag related parties) | Occurrence, RPT | ISA 550 |
+| 6 | **Verify period** — transaction recorded in correct accounting period | Cut-off | ISA 500 |
+| 7 | **Assess business rationale** — is the payment/receipt consistent with the company's operations? | Occurrence | ISA 240 |
+| 8 | **For related party payments** — verify terms, board approval, commercial substance | RPT | ISA 550 |
 
 ---
 
-## 8. Matters Arising
+## 6. Sample Selection Results
 
-| # | Matter | Risk Level | Status | Resolution |
-|---|--------|------------|--------|------------|
-| 1 | Obtain bank statements for full period (Dec 2023 — May 2025) from RHB Bank | High | Open | Included in PBC (H1) |
-| 2 | Verify large intercompany transfers to/from holding company against bank records | High | Open | Cross-ref to D5, C8 |
-| 3 | Confirm bank balance per statement = RM {{bank.rhb_bank.balance_per_bank_statement|rm}} | Medium | Open | Bank confirmation (ISA 505) |
-| 4 | Investigate any unreconciled items between GL and bank statement | Medium | Open | Review bank reconciliation |
+### 6.1 Stratum 1 — Items Above Performance Materiality
+
+| # | Date | Description | Payee/Payer | Amount (RM) | Direction | Agreed to Bank Stmt | Supporting Doc | Auth | Result |
+|---|------|-------------|-------------|-------------|-----------|---------------------|---------------|------|--------|
+| 1 | | Property acquisition | | | Payment | [ ] | [ ] | [ ] | |
+| 2 | | Motor vehicle purchase | | | Payment | [ ] | [ ] | [ ] | |
+| 3 | | Advance to related co | | | Payment | [ ] | [ ] | [ ] | |
+| 4 | | Holding co fund injection | | | Receipt | [ ] | [ ] | [ ] | |
+| 5 | | Director advance | | | Payment | [ ] | [ ] | [ ] | |
+
+### 6.2 Stratum 2 — Systematic Selection
+
+| # | Date | Description | Payee/Payer | Amount (RM) | Direction | Agreed to Bank Stmt | Supporting Doc | Auth | Result |
+|---|------|-------------|-------------|-------------|-----------|---------------------|---------------|------|--------|
+| 1 | | | | | | [ ] | [ ] | [ ] | |
+| 2 | | | | | | [ ] | [ ] | [ ] | |
+| 3 | | | | | | [ ] | [ ] | [ ] | |
+| ... | | | | | | | | | |
+
+### 6.3 Stratum 3 — Coverage Items
+
+| # | Date | Description | Payee/Payer | Amount (RM) | Direction | Agreed to Bank Stmt | Supporting Doc | Auth | Result |
+|---|------|-------------|-------------|-------------|-----------|---------------------|---------------|------|--------|
+| 1 | | | | | | [ ] | [ ] | [ ] | |
+| 2 | | | | | | [ ] | [ ] | [ ] | |
+| 3 | | | | | | [ ] | [ ] | [ ] | |
+
+---
+
+## 7. Assertion Testing Summary
+
+| Assertion | Relevance | Procedure | Risk Level |
+|-----------|-----------|-----------|------------|
+| **Occurrence** | Bank transactions relate to real events | Agree to bank statement and supporting docs | Moderate |
+| **Completeness** | All bank transactions recorded in GL | Reconcile bank statement to GL, review reconciliation | Moderate |
+| **Accuracy** | Amounts correctly recorded | Agree amounts per bank statement to GL entries | Moderate |
+| **Cut-off** | Transactions in correct period | Review transactions near period end | High |
+| **Classification** | Correct account allocation | Review GL coding of selected items | Moderate |
+| **Rights & Obligations** | Payments relate to company's obligations | Verify payee and purpose | Moderate |
+
+---
+
+## 8. Evaluation of Results
+
+### 8.1 Summary of Exceptions
+
+| Exception # | Date | Description | Amount (RM) | Nature of Exception | Impact | Projected Misstatement (RM) |
+|-------------|------|-------------|-------------|--------------------|---------|-----------------------------|
+| | | | | | | |
+
+### 8.2 Evaluation Against Materiality
+
+| Measure | Amount |
+|---------|--------|
+| Total projected misstatement | RM _______ |
+| Performance materiality | {{audit.materiality.performance_materiality|rm}} |
+| Planning materiality | {{audit.materiality.planning_materiality|rm}} |
+| Trivial threshold | {{audit.materiality.trivial_threshold|rm}} |
+| **Conclusion** | [ ] Below trivial — no further action / [ ] Above trivial but below PM — accumulate / [ ] Above PM — extend procedures |
 
 ---
 
 ## 9. Conclusion
 
-Based on the sampling procedures performed over bank transactions at {{company.bankers}} for the period ended {{company.financial_year_end}}:
+Based on the bank transaction sampling performed:
 
-**[To be concluded upon completion of testing]**
-
-Preliminary assessment: The bank transaction population has been stratified appropriately. Individually significant items (Stratum 1) are subject to 100% testing. MUS sampling is applied to Stratum 2 in accordance with ISA 530. Subject to satisfactory completion of all procedures and resolution of matters arising, the bank transactions [are/are not] materially misstated.
-
-Closing bank balance per GL: RM {{sofp.current_assets.cash_at_bank|rm}}
-Closing bank balance per bank statement: RM {{bank.rhb_bank.balance_per_bank_statement|rm}}
-Reconciliation status: {{bank.rhb_bank.reconciled}}
+- [ ] No exceptions were noted. Bank receipts and payments are appropriately supported, authorized, and recorded in the correct period and at the correct amounts.
+- [ ] Exceptions were noted as documented above. [Describe impact and further procedures required.]
 
 ---
 
-**Cross-references:**
-- C9 — Cash and Bank Main Working Paper
-- C1-S — PPE Additions Sampling (payment verification)
-- A4 — Risk Assessment
-- A3 — Materiality Calculation
-- D5 — Amount Due to Holding Company
-- C8 — Related Party Transactions (Assets)
-- F6 — Summary of Audit Differences
-- H2 — Query Log
+## 10. Cross-References
+
+| Reference | Working Paper |
+|-----------|--------------|
+| Bank and cash substantive testing | C9 — Cash and Bank Balances |
+| Bank reconciliation | C9 — Cash and Bank Balances (Reconciliation) |
+| Bank confirmation | T3 — Bank Confirmation Letter |
+| Related party transactions | F3 — Related Party Transactions |
+| Risk assessment | A4 — Risk Assessment |
+| Materiality | A5 — Audit Strategy (Materiality) |

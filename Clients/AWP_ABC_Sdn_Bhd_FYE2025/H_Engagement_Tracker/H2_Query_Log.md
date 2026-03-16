@@ -1,45 +1,17 @@
-# H2 — Audit Query Log
+# H2 - Audit Query Log
 
-| | |
-|---|---|
-| **Client** | ABC Sdn. Bhd. |
-| **Financial Year End** | 31 May 2025 |
-| **Engagement Type** | First Year Statutory Audit |
-| **Framework** | MPERS |
-| **Prepared by** | [Preparer] |
+| Field | Detail |
+|-------|--------|
+| **Client** | {{company.name}} |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
 | **Date** | {{current_date}} |
-| **Reviewed by** | [Reviewer] |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
----
+## Objective
 
-## Instructions
-
-This log tracks all audit queries raised during the engagement. Update **Status** and **Client Response** as queries are resolved. All queries must be cleared (Closed or N/A) before the audit opinion is signed.
-
-**Priority:** High | Medium | Low
-**Status:** Open | Pending | Closed
-
----
-
-## Query Log
-
-| No | W/P Ref | Query Description | Raised By | Date Raised | Assigned To | Priority | Status | Client Response | Resolution Date |
-|----|---------|-------------------|-----------|-------------|-------------|----------|--------|-----------------|-----------------|
-| Q-001 | F1 | **Going Concern — Letter of Financial Support**: ABC Sdn. Bhd. is a property investment/holding company. Please provide a letter of financial support from ABC Holding Co, Ltd confirming continued financial backing for at least 12 months from the date of the auditor's report. This is required for our going concern assessment under ISA 570. | [Auditor] | {{current_date}} | Client | High | Open | | |
-| Q-002 | C8/D10 | **Related Party Transactions — Intercompany Terms**: Please provide documentation of the terms and conditions for all intercompany balances with (i) ABC Holding Co, Ltd and (ii) ABC Related Co Sdn. Bhd. We require confirmation of whether balances are interest-bearing, secured, and the expected settlement timeline. Refer ISA 550. | [Auditor] | {{current_date}} | Client | High | Open | | |
-| Q-003 | D9 | **Director's Advance — S228 Compliance**: There is an amount owing by/to director Tan Leng Zai. Please provide documentation demonstrating compliance with Section 228 of the Companies Act 2016 (prohibition on loans to directors). If the balance represents salary advance, expense reimbursement, or other permitted transaction, please provide supporting documentation. | [Auditor] | {{current_date}} | Client | High | Open | | |
-| Q-004 | C1 | **PPE — Property Title Transfer Status**: Please confirm the status of the property title transfer. Provide the SPA, evidence of stamp duty payment, and confirm whether the title has been transferred to ABC Sdn. Bhd. If title is still pending transfer, explain the expected timeline and any encumbrances. | [Auditor] | {{current_date}} | Client | High | Open | | |
-| Q-005 | C1 | **PPE — Vehicle Registration**: Please provide the vehicle registration card (JPJ) for the motor vehicle recorded in the fixed asset register. Confirm the vehicle is registered under ABC Sdn. Bhd.'s name. If registered under a different name, explain the arrangement. | [Auditor] | {{current_date}} | Client | Medium | Open | | |
-| Q-006 | C9 | **Bank — Mandate Signatories**: Please confirm the authorized bank signatories for all RHB Bank accounts. Provide the latest bank mandate / board resolution authorizing signatories. We need to verify this against the bank confirmation reply. | [Auditor] | {{current_date}} | Client | Medium | Open | | |
-| Q-007 | C7 | **Other Receivables — Nature and Recoverability**: The trial balance shows other receivables of RM 269,699. Please provide a breakdown of this balance by nature (deposits, advances, prepayments, etc.) and supporting documentation. For each component, confirm recoverability and expected collection timeline. Any amounts outstanding > 90 days require specific explanation. | [Auditor] | {{current_date}} | Client | High | Open | | |
-| Q-008 | E4 | **Payroll — Employees Without EPF/SOCSO**: We note that certain employees may not have EPF/SOCSO contributions. Please provide: (a) list of employees without EPF/SOCSO registration, (b) basis for non-registration (e.g., foreign workers, age exemption, voluntary opt-out), (c) evidence of any exemption applications filed. Non-compliance may result in penalties under the EPF Act 1991 and SOCSO Act 1969. | [Auditor] | {{current_date}} | Client | High | Open | | |
-| Q-009 | E4 | **Administrative Expenses — Agent Fee**: Please provide the agreement/engagement letter and invoices for agent fees charged during the year. Confirm the nature of services provided, the identity of the agent, and whether the agent is a related party. | [Auditor] | {{current_date}} | Client | Medium | Open | | |
-| Q-010 | E4 | **Administrative Expenses — Design Fee**: Please provide invoices and supporting documentation for design fees incurred. Confirm the nature of the design work — if related to property improvement/renovation, we need to assess whether this should be capitalized as part of PPE/investment property cost rather than expensed. | [Auditor] | {{current_date}} | Client | Medium | Open | | |
-| Q-011 | E4 | **Administrative Expenses — Secretarial Fee**: Please provide the engagement letter and invoices from Themis Corporate Secretary PLT for secretarial services during the year. Confirm the fee covers only the current financial year (cut-off). | [Auditor] | {{current_date}} | Client | Low | Open | | |
-| Q-012 | D7/D8 | **Accruals — Completeness of Period-End Accruals**: Please confirm the completeness of accruals as at 31 May 2025. Specifically: (a) audit fee accrual, (b) tax agent fee accrual (YYC), (c) secretarial fee accrual, (d) utility accruals for investment property, (e) any other known but unbilled expenses. Provide computation basis for each accrual. | [Auditor] | {{current_date}} | Client | Medium | Open | | |
-| Q-013 | C10 | **Tax — Tax Computation and Capital Allowance**: Please provide the tax computation for YA 2025 prepared by YYC Management Services Sdn Bhd, including: (a) computation of chargeable income, (b) capital allowance schedule for PPE, (c) any tax adjustments (add-backs, deductions). If not yet finalized, provide the draft computation. | [Auditor] | {{current_date}} | Client | High | Open | | |
-| Q-014 | A3 | **Opening Balances — First Year Audit**: As this is the first year of audit, we require access to the prior year trial balance (FYE 31 May 2024) and supporting documentation for all material opening balances. If the company was previously audited by another firm, please arrange for access to the predecessor auditor's working papers per ISA 510. | [Auditor] | {{current_date}} | Client | High | Open | | |
-| Q-015 | F2 | **Subsequent Events — Post Year-End Transactions**: Please provide details of any significant events or transactions occurring between 1 June 2025 and the date of our audit report, including: (a) any new borrowings or commitments, (b) disposal of assets, (c) legal claims filed or settled, (d) changes in shareholding or directorship, (e) any going concern issues. | [Auditor] | {{current_date}} | Client | Medium | Open | | |
+To track all audit queries raised during the engagement, monitor client responses, and ensure timely resolution before completion.
 
 ---
 
@@ -48,12 +20,48 @@ This log tracks all audit queries raised during the engagement. Update **Status*
 | Priority | Total | Open | Pending | Closed |
 |----------|-------|------|---------|--------|
 | High | 8 | 8 | 0 | 0 |
-| Medium | 5 | 5 | 0 | 0 |
-| Low | 2 | 2 | 0 | 0 |
-| **Total** | **15** | **15** | **0** | **0** |
+| Medium | 6 | 6 | 0 | 0 |
+| Low | 0 | 0 | 0 | 0 |
+| **Total** | **14** | **14** | **0** | **0** |
 
 ---
 
-**Note:** All queries must be resolved and documented before the audit report is signed. Unresolved high-priority queries may result in audit report modifications.
+## Outstanding Queries
 
-*Prepared in accordance with ISA 230 (Audit Documentation) and ISA 260 (Communication with Those Charged with Governance)*
+| Query # | Date Raised | WP Ref | Query Description | Raised By | Assigned To | Priority | Status | Response | Date Resolved |
+|---------|-------------|--------|-------------------|-----------|-------------|----------|--------|----------|---------------|
+| Q001 | {{current_date}} | C1 | Obtain SPA and title deed for property No.1, Jalan Eko Botani 2/12 to verify ownership, cost allocation, and stamp duty | {{audit.preparer}} | Client | High | Open | | |
+| Q002 | {{current_date}} | C1 | Verify land/building split ratio (30%/70%) — obtain valuation report or SPA breakdown supporting the allocation | {{audit.preparer}} | Client | High | Open | | |
+| Q003 | {{current_date}} | C5, D5 | Obtain confirmation of balance from ABC Holding Co., Ltd — amount due to holding company {{sofp.amount_due_to_holding_company|rm}} | {{audit.preparer}} | Client | High | Open | | |
+| Q004 | {{current_date}} | C5 | Obtain confirmation of balance from ABC Related Co Sdn. Bhd. — amount due from related company {{sofp.amount_due_from_related_company|rm}} | {{audit.preparer}} | Client | High | Open | | |
+| Q005 | {{current_date}} | C5 | Clarify nature and terms of loan to ABC Related Co (approx. RM3,950,000) — interest rate, repayment schedule, formal agreement | {{audit.preparer}} | Client | High | Open | | |
+| Q006 | {{current_date}} | C6 | Clarify nature of DE Creative Art Design debit balance (RM275,699 per creditor aging) — is this an advance, deposit, or overpayment? Obtain supporting documents | {{audit.preparer}} | Client | High | Open | | |
+| Q007 | {{current_date}} | F1 | Obtain written financial support letter from ABC Holding Co., Ltd confirming continued funding for at least 12 months from report date — required for going concern assessment | {{audit.preparer}} | Client | High | Open | | |
+| Q008 | {{current_date}} | F1 | Obtain cash flow projections for 12 months from June 2025 to support going concern assessment | {{audit.preparer}} | Client | High | Open | | |
+| Q009 | {{current_date}} | C5 | Verify Section 228 Companies Act 2016 compliance for director advance of {{sofp.amount_due_from_director|rm}} to Tan Leng Zai — board resolution required | {{audit.preparer}} | Client | Medium | Open | | |
+| Q010 | {{current_date}} | D8 | Confirm whether proposed year-end accruals (salary, EPF, SOCSO, PCB, accounting fee, audit fee, tax fee — total approx. RM38,284 per YYC schedule) should be booked as adjusting entries | {{audit.preparer}} | Client | Medium | Open | | |
+| Q011 | {{current_date}} | D1 | Obtain latest SSM company profile to verify current share capital, shareholders, and directors | {{audit.preparer}} | Client | Medium | Open | | |
+| Q012 | {{current_date}} | C9, F2 | Obtain post-YE bank statements (June 2025 onwards) for subsequent events review and bank balance verification | {{audit.preparer}} | Client | Medium | Open | | |
+| Q013 | {{current_date}} | E4 | Clarify nature of agent fee ({{soci.expenses_detail.agent_fee|rm}}) and secretarial fee ({{soci.expenses_detail.secretarial_fee|rm}}) — obtain invoices and agreements | {{audit.preparer}} | Client | Medium | Open | | |
+| Q014 | {{current_date}} | F3 | Obtain directors' written declaration on completeness of related party disclosures per MPERS Section 33 and ISA 550 | {{audit.preparer}} | Client | Medium | Open | | |
+
+---
+
+## Escalation Protocol
+
+| Day | Action | Responsible |
+|-----|--------|-------------|
+| Day 0 | PBC request and initial queries sent | Audit team |
+| Day 7 | First follow-up (email/call) | Audit team |
+| Day 14 | Second follow-up + escalate to engagement partner | Audit manager |
+| Day 21 | Formal letter to client directors | Engagement partner |
+| Day 28+ | Assess scope limitation impact on audit report | Engagement partner |
+
+---
+
+## Notes
+
+1. High priority queries (Q001-Q008) are blocking — audit completion cannot proceed without resolution
+2. Going concern queries (Q007, Q008) are critical for audit report
+3. Related party confirmation queries (Q003, Q004) require ISA 505 formal confirmation procedures
+4. All queries to be tracked in both this markdown file and H2_Query_Log.xlsx

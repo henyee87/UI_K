@@ -1,6 +1,8 @@
 ---
-name: awp
-description: Generate audit working papers with proper indexing, procedures, and lead schedules for Malaysian statutory audits
+name: audit-working-papers
+description: Generate audit working papers with proper indexing, procedures, and lead schedules for Malaysian statutory audits. Use when the user requests /awp, asks to generate working papers for specific audit areas (PPE, bank, receivables, payables, revenue, etc.), or during full engagement generation.
+user-invocable: true
+argument-hint: "[area]"
 ---
 
 # Audit Working Papers
@@ -85,7 +87,7 @@ You MUST use these exact folder names — do NOT invent alternatives:
 - `D_Liabilities_Equity/` (NOT `D_Revenue` or `D_Equity`)
 - `E_Income_Statement/` (NOT `E_Expenses`)
 - `F_Completion/` (NOT `F_Assets`)
-- `G_Outstanding/` (NOT `G_Liabilities` or `G_Financial_Statements`)
+- `G_Financial_Statements/` (NOT `G_Liabilities` or `G_Outstanding`)
 - `H_Engagement_Tracker/` (NOT `T_Templates`)
 
 ## Lead Schedule Format
@@ -517,7 +519,7 @@ Clients/AWP_[Client]_FYE[Year]/
 │   ├── F7_Management_Representation.md
 │   ├── F8_Completion_Checklist.md
 │   └── F9_Audit_Report.md
-├── G_Outstanding/
+├── G_Financial_Statements/
 │   ├── G1_Directors_Report.md
 │   ├── G2_SOFP.md
 │   ├── G3_SOCI.md

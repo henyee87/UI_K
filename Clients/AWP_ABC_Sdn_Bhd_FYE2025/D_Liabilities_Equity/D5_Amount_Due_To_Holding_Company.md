@@ -1,261 +1,209 @@
-# D5 — Amount Due to Holding Company
+# D5 - Amount Due to Holding Company
 
-| | |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
 | **Year End** | {{company.financial_year_end}} |
-| **Subject** | Amount Due to Holding Company — {{related_parties.holding_company.name}} |
-| **W/P Ref** | D5 |
-| **Prepared By** | [Preparer] |
-| **Date** | 2026-03-15 |
-| **Reviewed By** | [Reviewer] |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
 To obtain sufficient appropriate audit evidence that:
-- The amount due to holding company is a valid obligation of the entity;
-- The balance is complete, accurate, and correctly valued at the reporting date;
-- The terms and conditions of the arrangement are identified and evaluated;
-- Classification as current or non-current is appropriate;
-- Related party disclosures comply with ISA 550, {{company.reporting_framework}} Section 33, and the Companies Act 2016;
-- Going concern implications of the balance are assessed.
+- The amount due to holding company of {{sofp.amount_due_to_holding_company|rm}} is accurately recorded and exists
+- The balance represents bona fide transactions and is properly authorised
+- Related party transaction requirements under ISA 550 and MPERS Section 33 are satisfied
+- The nature of the balance (loan vs equity injection) is correctly classified
+- Adequate disclosure is made in the financial statements
 
----
+## 2. Scope & Standards
 
-## 2. Risk Assessment & Assertion Linkage (ISA 315 / ISA 330)
+| Standard | Requirement |
+|----------|-------------|
+| ISA 550 | Related parties — identification, assessment, disclosure |
+| ISA 500 | Sufficient appropriate audit evidence |
+| ISA 505 | External confirmations |
+| ISA 240 | Fraud risk — related party transactions |
+| MPERS Section 33 | Related party disclosures |
+| Companies Act 2016 s.228 | Related party transactions |
 
-| Assertion | Risk Level | Risk Description | Ref to A4 |
-|---|---|---|---|
-| **Existence/Occurrence** | Medium | Liability may not represent genuine obligation | A4-D5-1 |
-| **Completeness** | High | Additional amounts due may not be recorded; cut-off risk | A4-D5-2 |
-| **Accuracy/Valuation** | Medium | Balance may be misstated; FX translation if applicable | A4-D5-3 |
-| **Rights & Obligations** | High | Terms not formally documented; repayment obligation unclear | A4-D5-4 |
-| **Classification** | High | Current vs non-current depends on repayment terms (undocumented) | A4-D5-5 |
-| **Presentation & Disclosure** | High | Related party balance requires extensive disclosure (ISA 550 / MPERS S.33) | A4-D5-6 |
+## 3. Risk Assessment
 
-**Overall Risk Assessment:** High — This is the single largest balance on the SOFP ({{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}), represents funding from a foreign related party, terms are not formally documented, and the entity is entirely dependent on this funding. ISA 550 heightened procedures apply.
+| Risk | Level | Assertion | Response |
+|------|-------|-----------|----------|
+| Balance does not exist / overstated | Moderate | Existence | Obtain holding company confirmation; review supporting documents |
+| Transactions not at arm's length | Moderate | Accuracy & Valuation | Assess terms and conditions; consider transfer pricing implications |
+| Incorrect classification (liability vs equity) | High | Classification | Evaluate substance of arrangement — demand loan vs permanent capital injection |
+| Incomplete disclosure of RPT terms | Moderate | Presentation & Disclosure | Verify MPERS s.33 disclosures |
+| Unauthorised transactions | Moderate | Rights & Obligations | Review board minutes for authorisation |
+| Going concern dependency | High | — | Cross-reference to F1 going concern assessment |
 
----
+**Inherent Risk:** Elevated — the balance of {{sofp.amount_due_to_holding_company|rm}} is highly material (exceeds total assets) and represents the primary funding mechanism. Going concern is dependent on continued support from the holding company.
 
-## 3. Balance Summary
+**Cross-reference:** Risk assessment per A4_Risk_Assessment.md; going concern per F1_Going_Concern.md
 
-| Detail | Amount / Description |
-|---|---|
-| **Holding company** | {{related_parties.holding_company.name}} |
-| **Relationship** | {{related_parties.holding_company.relationship}} |
-| **Country** | {{related_parties.holding_company.country}} |
-| **Balance at {{company.financial_year_end}}** | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} |
-| **Opening balance** | Nil (first financial period) |
+## 4. Procedures Performed
+
+### 4.1 Balance Confirmation (ISA 505)
+
+| Detail | Information |
+|--------|-------------|
+| Confirmation sent to | {{related_parties.holding_company.name}} |
+| Date sent | [DATE] |
+| Balance confirmed | {{sofp.amount_due_to_holding_company|rm}} |
+| Response received? | [ ] Yes / [ ] No |
+| Balance per holding company records | [AMOUNT] |
+| Difference (if any) | [AMOUNT] |
+| Reconciliation of difference | [DETAIL] |
+
+**If no response received:** Perform alternative procedures — review subsequent receipts/payments, trace to underlying documentation, obtain management representation.
+
+### 4.2 Movement Schedule
+
+| Description | Amount (RM) |
+|-------------|-------------|
+| **Opening balance (at incorporation)** | Nil |
+| Cash injected by holding company during the period | {{holding_company_account.abc_holding_co.cash_injected_by_holding|rm}} |
+| Repayments to holding company | Nil |
+| Interest charged (if any) | Nil |
+| Other adjustments | Nil |
+| **Closing balance at {{company.financial_year_end}}** | {{sofp.amount_due_to_holding_company|rm}} |
+
+### 4.3 Nature and Terms Analysis
+
+| Assessment Criteria | Finding |
+|---------------------|---------|
 | **Nature of balance** | {{related_parties.holding_company.nature}} |
-| **Interest rate** | Nil — appears interest-free |
-| **Repayment terms** | Not formally documented — no fixed repayment schedule |
-| **Security/collateral** | None identified |
-| **Classification** | Non-current liability (no demand for repayment expected within 12 months) |
+| **Formal loan agreement?** | [ ] Yes / [ ] No — if no, consider implications |
+| **Interest bearing?** | No — interest-free |
+| **Repayment terms** | No fixed repayment schedule — repayable on demand |
+| **Security/collateral** | None |
+| **Board resolution authorising borrowing** | [ ] Yes — [Date] / [ ] No — [Query raised] |
+| **Transfer pricing implications** | Interest-free loan may trigger TP adjustments under s.140A ITA 1967 |
+
+### 4.4 Classification Assessment — Liability vs Equity
+
+This is a critical assessment given the magnitude of the balance and going concern implications.
+
+| Factor | Assessment | Conclusion |
+|--------|------------|------------|
+| **Contractual obligation to repay?** | Repayable on demand (no formal agreement = presumed payable on demand) | Liability characteristic |
+| **Fixed repayment schedule?** | No — at discretion of holding company | Mixed characteristic |
+| **Interest obligation?** | No — interest-free | Equity-like characteristic |
+| **Conversion rights?** | No conversion to equity documented | Liability characteristic |
+| **Subordination?** | Not formally subordinated | Liability characteristic |
+| **Financial support letter obtained?** | [Pending] — required for going concern | Key factor |
+| **Substance over form assessment** | While the advance is interest-free with no fixed repayment, the absence of a formal subordination or conversion mechanism means the balance has the substance of a liability | **Classify as current liability** |
+
+**Conclusion on classification:** The balance should be classified as a **current liability** (amount due to holding company) as it is repayable on demand. However, the financial support letter (if obtained) may provide evidence that the holding company will not demand repayment within 12 months.
+
+**Recommendation:** Obtain a financial support letter from {{related_parties.holding_company.name}} confirming:
+1. Continued financial support for at least 12 months from report date
+2. No intention to demand repayment during that period
+3. Willingness to subordinate the balance to other creditors if necessary
+
+### 4.5 Detailed Testing — Sample of Transactions
+
+| Date | Description | Amount (RM) | Document Ref | Verified? |
+|------|-------------|-------------|--------------|-----------|
+| [Date] | Cash injection — property acquisition | [Amount] | Bank statement / TT advice | [ ] |
+| [Date] | Cash injection — motor vehicle purchase | [Amount] | Bank statement / TT advice | [ ] |
+| [Date] | Cash injection — working capital | [Amount] | Bank statement / TT advice | [ ] |
+| [Date] | Cash injection — operating expenses | [Amount] | Bank statement / TT advice | [ ] |
+
+**Vouching approach:** Trace a sample of significant transactions to:
+- Bank statements (both company's and holding company's if available)
+- Board minutes authorising borrowing
+- Fund transfer advices / telegraphic transfer records
+
+### 4.6 ISA 550 — Related Party Procedures
+
+| ISA 550 Requirement | Procedure Performed | Result |
+|---------------------|---------------------|--------|
+| Identify related parties | Holding company identified: {{related_parties.holding_company.name}} | Confirmed |
+| Understand nature of relationship | {{related_parties.holding_company.relationship}} | Documented |
+| Assess arm's length nature | Interest-free — not at arm's length (market rate would apply) | Exception noted — TP risk |
+| Evaluate business rationale | Funding for property acquisition and operations — rational for investment holding structure | Reasonable |
+| Determine if previously unidentified RPT | Reviewed bank statements for any undisclosed flows with holding company | [Result] |
+| Assess fraud risk indicators | No indicators of fraudulent RPT identified | [Result] |
+| Review board minutes for RPT approvals | [Result] | [Result] |
+
+### 4.7 Transfer Pricing Assessment
+
+| Factor | Assessment |
+|--------|------------|
+| Interest-free loan from foreign holding company | Potential TP issue under s.140A ITA 1967 |
+| Arm's length interest rate | Should be benchmarked — e.g., prevailing bank lending rate |
+| TP documentation requirement | Consider whether TP documentation is needed |
+| Impact on tax computation | Deemed interest income may be imputed by LHDN |
+| **Action required** | Raise query — discuss with client's tax agent regarding TP exposure |
+
+## 5. Assertion-Level Testing
+
+| Assertion | Procedure | Result | Conclusion |
+|-----------|-----------|--------|------------|
+| **Existence** | Confirmation sent to holding company; traced cash inflows to bank statements | [Result] | [Satisfactory / Exception] |
+| **Completeness** | Reviewed bank statements for all inflows from holding company; compared to GL | [Result] | [Satisfactory / Exception] |
+| **Accuracy & Valuation** | Agreed balance to GL, sub-ledger, and confirmation | [Result] | [Satisfactory / Exception] |
+| **Rights & Obligations** | Company has obligation to repay; no formal loan agreement noted | [Result] | [Satisfactory / Exception] |
+| **Classification** | Classified as current liability — repayable on demand | [Result] | [Satisfactory / Exception] |
+| **Cut-off** | Verified last transactions before and after year end correctly recorded | [Result] | [Satisfactory / Exception] |
+| **Presentation & Disclosure** | RPT disclosures per MPERS s.33 — name of party, nature of relationship, amount, terms | [Result] | [Satisfactory / Exception] |
+
+## 6. Evidence Evaluation
+
+| Evidence | Source | Reliability | Sufficiency |
+|----------|--------|-------------|-------------|
+| Holding company confirmation | External | High | Sufficient (if received) |
+| Bank statements | External | High | Sufficient |
+| Board minutes | Internal | Moderate | Corroborative |
+| Loan agreement (if exists) | Internal | Moderate | Corroborative |
+| Management representations | Internal | Low | Supplementary only |
+| Financial support letter | External (holding company) | High | Critical for going concern |
+
+## 7. Issues & Findings
+
+| # | Issue | Impact | Status | Resolution |
+|---|-------|--------|--------|------------|
+| 1 | **No formal loan agreement** between company and holding company | High — terms unclear; classification uncertain | Open | Request management to formalise arrangement; obtain legal opinion if needed |
+| 2 | **Interest-free loan — transfer pricing risk** | Moderate — potential TP adjustment by LHDN | Open | Raise with client's tax agent; consider TP documentation |
+| 3 | **Financial support letter not yet obtained** | Critical — required for going concern assessment | Open | Request from {{related_parties.holding_company.name}} — see F1 |
+| 4 | **Balance exceeds total assets** — company entirely dependent on holding company funding | High — going concern indicator | Noted | Cross-reference to F1_Going_Concern.md |
+| 5 | **Board authorisation for borrowing** to be verified | Moderate | Open | Review board minutes |
+
+## 8. Disclosure Requirements (MPERS Section 33)
+
+| Disclosure Item | Required? | Included in FS? |
+|-----------------|-----------|-----------------|
+| Name of related party | Yes | [ ] |
+| Nature of relationship | Yes | [ ] |
+| Description of transaction | Yes | [ ] |
+| Amount of transaction | Yes | [ ] |
+| Outstanding balance at year end | Yes — {{sofp.amount_due_to_holding_company|rm}} | [ ] |
+| Terms and conditions (interest rate, repayment, security) | Yes | [ ] |
+| Provisions for doubtful debts / write-offs | N/A (payable) | N/A |
+| Guarantees given/received | Yes (if any) | [ ] |
+
+## 9. Conclusion
+
+Based on the audit procedures performed, the amount due to holding company of {{sofp.amount_due_to_holding_company|rm}} as at {{company.financial_year_end}} appears to be fairly stated, subject to:
+
+1. **Receipt of holding company confirmation** to verify the balance
+2. **Obtaining a financial support letter** from {{related_parties.holding_company.name}} — critical for going concern (see F1)
+3. **Resolution of transfer pricing exposure** regarding the interest-free nature of the advance
+4. **Review of board minutes** for proper authorisation of borrowing
+
+The balance is classified as a current liability (repayable on demand) and requires full related party disclosure under MPERS Section 33.
+
+The company's dependence on this funding source is a significant going concern indicator — see F1_Going_Concern.md.
 
 ---
 
-## 4. Movement Schedule
-
-| | RM | Reference |
-|---|---|---|
-| **Opening balance** | Nil | First financial period |
-| Funds received from {{related_parties.holding_company.name}} | {{related_company_account.abc_holding_co.cash_injected|rm}} | Bank statements / GL |
-| Repayments made | Nil | No repayments during the period |
-| Interest charged | Nil | Interest-free arrangement |
-| Foreign exchange adjustment | Nil | To verify — original currency of funding |
-| **Closing balance** | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | TB / SOFP |
-
----
-
-## 5. Audit Procedures Performed
-
-### 5.1 Existence & Occurrence (ISA 550)
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Agreed balance of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} to trial balance and general ledger | [ ] | [Result] |
-| 2 | Traced cash receipts from holding company to bank statements — verify actual funds received | [ ] | [Result] |
-| 3 | Reviewed GL detail for nature of each transaction credited to this account | [ ] | [Result] |
-| 4 | Confirmed {{related_parties.holding_company.name}} is the registered holding company per SSM records | [ ] | [Result] |
-| 5 | Obtained board resolution / management representation on the nature and purpose of the advance | [ ] | [Result] |
-
-### 5.2 Completeness
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Reviewed bank statements for any receipts from the holding company not recorded in the GL | [ ] | [Result] |
-| 2 | Reviewed post year-end transactions for any additional amounts received before period-end but recorded late | [ ] | [Result] |
-| 3 | Inquired of management whether all amounts from the holding company have been recorded | [ ] | [Result] |
-| 4 | Compared total cash inflows from holding company per bank statements to total credits in GL | [ ] | [Result] |
-
-### 5.3 Accuracy & Valuation
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Recalculated balance by summing all transactions in the holding company account during the period | [ ] | [Result] |
-| 2 | Determined original currency of funding — if not RM, verify exchange rate applied | [ ] | [Result] |
-| 3 | Assessed whether any interest should be imputed under MPERS (if below-market-rate terms) | [ ] | See Section 7 |
-| 4 | Verified no foreign exchange gains/losses should be recognised | [ ] | [Result] |
-
-### 5.4 Rights & Obligations
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Inspected any loan agreement or formal documentation between the parties | [ ] | [Result — expect none] |
-| 2 | Obtained written confirmation of the terms from {{related_parties.holding_company.name}} | [ ] | [Result] |
-| 3 | Confirmed no security or collateral has been pledged against this balance | [ ] | [Result] |
-| 4 | Reviewed board minutes for any resolutions regarding the intercompany balance | [ ] | [Result] |
-
-### 5.5 Classification (Current vs Non-Current)
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Inquired of management on expected repayment timeline | [ ] | [Result] |
-| 2 | Obtained letter of financial support / confirmation that holding company will not demand repayment within 12 months | [ ] | [Result] |
-| 3 | Assessed whether classification as non-current is appropriate under MPERS S.4 | [ ] | See Section 6 |
-| 4 | Reviewed for any demand clauses that would require current classification | [ ] | [Result] |
-
-### 5.6 Confirmation Procedures (ISA 505)
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Sent balance confirmation to {{related_parties.holding_company.name}} requesting confirmation of: | [ ] | [Result] |
-| | — Balance outstanding at {{company.financial_year_end}} | | |
-| | — Terms and conditions (interest rate, repayment schedule, security) | | |
-| | — Whether holding company intends to demand repayment within 12 months | | |
-| 2 | Follow up on non-reply (second request / alternative procedures) | [ ] | [Result] |
-| 3 | If confirmation not received — perform alternative procedures: | [ ] | |
-| | — Agree to holding company's accounting records (if accessible) | | |
-| | — Trace all cash flows to/from holding company via bank statements | | |
-| | — Obtain management representation | | |
-
-### 5.7 Presentation & Disclosure (ISA 550 / MPERS S.33)
-
-| # | Procedure | Done | Result |
-|---|---|---|---|
-| 1 | Verified separate line item disclosure on SOFP | [ ] | [Result] |
-| 2 | Verified related party disclosure note includes: | [ ] | |
-| | — Name of holding company | | |
-| | — Nature of relationship | | |
-| | — Nature and amount of transaction | | |
-| | — Outstanding balance and terms | | |
-| 3 | Verified ultimate holding company disclosed | [ ] | [Result] |
-| 4 | Confirmed going concern note cross-references this balance | [ ] | Refer F1 |
-
----
-
-## 6. Classification Assessment — Current vs Non-Current
-
-| Criterion | Assessment |
-|---|---|
-| **Formal repayment terms** | No formal loan agreement — no fixed repayment date |
-| **Demand feature** | No formal demand clause identified |
-| **Management intent** | Management expects holding company to continue supporting the entity |
-| **Letter of financial support** | **To be obtained** — critical for non-current classification and going concern |
-| **Holding company's financial capacity** | To be assessed — foreign entity, financial statements not available |
-
-**Classification conclusion:** Classified as **non-current liability** on the basis that:
-1. There is no expectation of repayment within 12 months of the reporting date;
-2. The holding company has been providing ongoing financial support;
-3. A letter of financial support is to be obtained confirming no demand for repayment within 12 months.
-
-**If the letter of financial support is NOT obtained**, reclassification to current liability would be required, which would result in net current liabilities and further heighten the going concern risk.
-
----
-
-## 7. Accounting Considerations — MPERS
-
-### 7.1 Below-Market Interest Rate
-
-Under MPERS Section 11 (Basic Financial Instruments), a loan at below-market rate from a related party may be accounted for at transaction price (i.e., at the actual amount advanced). No requirement to impute interest at fair value for private entities under MPERS (unlike MFRS 9).
-
-**Conclusion:** The interest-free nature of the advance does not require a fair value adjustment under MPERS. The balance is correctly stated at the amount advanced of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}.
-
-### 7.2 Foreign Currency
-
-If the advance was denominated in a foreign currency:
-- The balance must be retranslated at the closing rate per MPERS Section 30;
-- Any exchange differences recognised in profit or loss.
-- **Action required:** Confirm the original currency of the advance. If in RM, no FX adjustment needed.
-
----
-
-## 8. Transfer Pricing Implications (S.140A Income Tax Act 1967)
-
-| Consideration | Assessment |
-|---|---|
-| **Related party status** | Yes — 100% foreign-owned holding company |
-| **Interest-free loan** | Below arm's length terms — a comparable third-party loan would bear interest |
-| **S.140A exposure** | IRB may impute interest income in the holding company or disallow the interest-free benefit |
-| **Transfer pricing documentation** | Entity should maintain contemporaneous transfer pricing documentation |
-| **Action** | Raise with tax agent ({{company.tax_agent}}) for consideration in tax computation |
-
----
-
-## 9. Going Concern Linkage
-
-This balance is **central to the going concern assessment**:
-
-| Factor | Detail |
-|---|---|
-| Entity's equity | {{sofp.equity.total_equity|rm}} (negative) |
-| Amount due to holding company | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} |
-| Ratio: holding co balance to total assets | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} / {{sofp.total_assets|rm}} = ~102% |
-| Entity's dependency | **Total dependency** — entity cannot operate without holding company support |
-| Key requirement | **Letter of financial support** from {{related_parties.holding_company.name}} |
-
-**Cross-reference:** F1 — Going Concern Assessment
-
----
-
-## 10. Evidence Evaluation (ISA 500)
-
-| Evidence | Source | Reliability | Obtained |
-|---|---|---|---|
-| Balance confirmation from {{related_parties.holding_company.name}} | External (holding company) | High | [ ] |
-| Bank statements — cash receipts traced | External (bank) | High | [ ] |
-| General ledger — holding company account | Client records | Moderate | [ ] |
-| Board minutes / resolutions | Client records | Moderate | [ ] |
-| Loan agreement / formal documentation | Client records | High (if exists) | [ ] |
-| Letter of financial support | External (holding company) | High | [ ] |
-| Management representation letter | Client | Low-Moderate | [ ] |
-
----
-
-## 11. Issues & Matters Arising
-
-| # | Issue | Impact | Action Required | Status |
-|---|---|---|---|---|
-| 1 | **No formal loan agreement** — terms not documented | High | Obtain written confirmation of terms from holding company; include in management representation letter | Open |
-| 2 | **Letter of financial support not yet obtained** | High | Critical for going concern and non-current classification. Must be obtained before signing. | Open |
-| 3 | **Balance confirmation not yet received** | High | Send ISA 505 confirmation request to {{related_parties.holding_company.name}} | Open |
-| 4 | **Transfer pricing risk** — interest-free loan from foreign holding company | Medium | Raise with tax agent ({{company.tax_agent}}); consider TP documentation requirements | Open |
-| 5 | **Original currency of advance** — if not RM, FX retranslation needed | Medium | Confirm with management whether funds were received in RM or foreign currency | Open |
-| 6 | **Holding company financial capacity** — not assessed | Medium | Request financial information on {{related_parties.holding_company.name}} to assess ability to provide ongoing support | Open |
-
----
-
-## 12. Conclusion
-
-Based on the audit procedures performed:
-
-- The amount due to holding company of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} represents funds advanced by {{related_parties.holding_company.name}} (sole shareholder) to finance the entity's operations and property acquisition during the first financial period.
-- The balance is interest-free with no formal repayment terms.
-- Classification as non-current liability is appropriate **subject to** obtaining a letter of financial support confirming no demand for repayment within 12 months.
-- The entity is entirely dependent on the continued financial support of the holding company.
-
-**The following must be obtained before the audit opinion is signed:**
-1. Balance confirmation from {{related_parties.holding_company.name}} (ISA 505);
-2. Letter of financial support (going concern / F1);
-3. Management representation confirming terms and conditions.
-
-**Subject to** the resolution of the above open items, the balance of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} is **fairly stated** in accordance with {{company.reporting_framework}}. Related party disclosures must comply with MPERS Section 33.
-
-| | |
-|---|---|
-| **Prepared by** | [Signature] |
-| **Date** | [Date] |
-| **Reviewed by** | [Signature] |
-| **Date** | [Date] |
+| **Prepared by** | **Reviewed by** |
+|-----------------|-----------------|
+| {{audit.preparer}} | {{audit.reviewer}} |
+| Date: {{current_date}} | Date: |

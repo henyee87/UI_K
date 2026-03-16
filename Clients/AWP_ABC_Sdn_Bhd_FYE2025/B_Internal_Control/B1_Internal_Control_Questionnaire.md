@@ -1,166 +1,179 @@
-# B1 — Internal Control Questionnaire (ICQ)
+# B1 - Internal Control Questionnaire
 
 | Field | Detail |
 |-------|--------|
 | **Client** | {{company.name}} |
 | **Year End** | {{company.financial_year_end}} |
-| **Subject** | Internal Control Questionnaire |
-| **W/P Ref** | B1 |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To obtain an understanding of the entity's internal control environment relevant to the audit, in accordance with **ISA 315 (Revised) — Identifying and Assessing the Risks of Material Misstatement** and to evaluate the design and implementation of controls.
+To obtain an understanding of the entity's internal control environment relevant to the audit, in accordance with ISA 315 (Revised), and to assess the design and implementation of key controls across all significant transaction cycles.
 
-**Cross-reference:** Risk assessment per **A4 — Risk Assessment Working Paper**.
-
----
-
-## 2. Entity Overview for Internal Control Assessment
+## 2. Entity Overview — Control Environment
 
 | Factor | Assessment |
 |--------|------------|
-| Entity type | {{company.nature_of_business}} — private limited company |
-| Reporting framework | {{company.reporting_framework}} |
-| Period covered | {{company.period_covered}} |
-| First year audit | Yes — no prior year audit history |
-| Director | {{directors.director_1.name}} (sole director) |
-| Total assets | {{sofp.total_assets\|rm}} |
-| Number of employees | {{payroll.number_of_employees}} |
-| Planning materiality | {{audit.materiality.planning_materiality\|rm}} |
-| Performance materiality | {{audit.materiality.performance_materiality\|rm}} |
+| **Entity size** | Small — {{company.name}} is a single-director, newly incorporated investment/property holding company |
+| **Number of employees** | 10 staff (mainly operational — hosts, packaging, order assistants) |
+| **Management structure** | Sole director ({{directors.0.name}}) — limited segregation of duties |
+| **Accounting function** | Outsourced to {{company.accountant}} |
+| **Corporate secretarial** | Outsourced to {{company.company_secretary}} |
+| **IT environment** | Minimal — no ERP system; accounting maintained by outsourced accountant |
+| **Maiden year** | Yes — first financial period from incorporation to {{company.financial_year_end}} |
+| **Revenue** | Nil — no revenue-generating activities during the period |
+| **Going concern** | Flagged — net liability position, dependent on holding company support |
 
-**Small Entity Considerations (ISA 315.A5):** Given the entity's size, many controls are informal and owner/director-managed. Formal documentation of controls may not exist. The assessment below considers what is appropriate for an entity of this nature and scale.
+### Overall Control Environment Assessment
 
----
+The entity is a **small owner-managed company** with a single director who exercises pervasive control over all transactions. Given the limited number of transactions, small workforce, and outsourced accounting function, formal internal controls are **minimal and informal**. This is consistent with the entity's size and nature.
 
-## 3. Control Environment
-
-| # | Question | Yes / No / N/A | Comments |
-|---|----------|-----------------|----------|
-| 3.1 | Is there a formal organisational structure with defined reporting lines? | No | Small entity — sole director ({{directors.director_1.name}}) oversees all operations. No formal organisational chart. |
-| 3.2 | Are there written policies and procedures for financial reporting? | No | Financial records maintained by external accountant ({{company.accounting_firm}}). No internal accounting policies documented. |
-| 3.3 | Does management demonstrate commitment to integrity and ethical values? | Unable to assess fully | First year audit. No evidence of ethical code. Director is sole management personnel. |
-| 3.4 | Is there appropriate segregation of duties? | No | **Significant deficiency** — sole director has custody, authorisation, and recording access. Compensation: external accountant prepares financial records. Refer **B4**. |
-| 3.5 | Are there qualified personnel responsible for financial reporting? | Partially | External accounting firm ({{company.accounting_firm}}) handles bookkeeping and tax. No internal finance staff observed. |
-| 3.6 | Is the company secretary independent of management? | Yes | {{company.company_secretary}} — external firm. |
-| 3.7 | Is there an audit committee or board oversight? | No | Single director entity — no audit committee. Not required under Companies Act 2016 for private companies. |
-| 3.8 | Is the entity subject to regulatory oversight beyond SSM? | No | No special licensing requirements identified for property investment/holding activities. |
-
-**Control Environment Assessment: WEAK** — Director-dominated with no formal control framework. Expected for an entity of this size. Substantive audit approach adopted per A4.
+**Key risk:** Management override of controls is the primary internal control risk given the owner-managed nature. This is addressed through ISA 240 mandatory procedures (see B2 — Journal Entry Testing).
 
 ---
 
-## 4. Entity's Risk Assessment Process
+## 3. Revenue Cycle
 
-| # | Question | Yes / No / N/A | Comments |
-|---|----------|-----------------|----------|
-| 4.1 | Does management have a formal process for identifying business risks? | No | No formal risk assessment process. Director manages risks informally. |
-| 4.2 | Has management identified risks related to financial reporting? | No | No documented risk assessment. External accountant mitigates some financial reporting risk through preparation of accounts. |
-| 4.3 | Has management assessed the risk of fraud? | No | No formal fraud risk assessment. Single director has override capability. Refer ISA 240 considerations in **B2**. |
-| 4.4 | Are there procedures to respond to identified risks? | N/A | No formal risk identification process in place. |
-| 4.5 | Has management considered going concern risks? | Not formally | Entity has negative equity of {{sofp.equity.total_equity\|rm}} and is dependent on funding from {{related_parties.holding_company.name}}. No formal going concern assessment prepared by management. Refer **F1**. |
+| # | Control Question | Y/N/N.A. | Comments |
+|---|-----------------|-----------|----------|
+| R1 | Is revenue recognised in accordance with MPERS Section 23? | **N/A** | No revenue during the period. {{soci.revenue}} revenue recorded. |
+| R2 | Are sales invoices pre-numbered and sequentially controlled? | **N/A** | No sales transactions |
+| R3 | Is there segregation between order taking, despatch, and billing? | **N/A** | Not applicable |
+| R4 | Are customer master files maintained and periodically reviewed? | **N/A** | No customers |
+| R5 | Are credit terms approved by appropriate authority? | **N/A** | No credit sales |
 
-**Risk Assessment Process: NOT ESTABLISHED** — No formal risk assessment framework. Reliance on director judgement.
-
----
-
-## 5. Information Systems Relevant to Financial Reporting
-
-| # | Question | Yes / No / N/A | Comments |
-|---|----------|-----------------|----------|
-| 5.1 | What accounting software is used? | N/A | External accountant maintains records. Software used by {{company.accounting_firm}} — to be confirmed. |
-| 5.2 | Are there controls over access to accounting records? | Partially | Records maintained externally by {{company.accounting_firm}}. Director has access to bank accounts. |
-| 5.3 | Is there a formal chart of accounts? | Yes | Standard chart of accounts maintained by external accountant. |
-| 5.4 | Are journal entries subject to review and approval? | No | Journal entries posted by external accountant without formal director approval. Entries are posted based on source documents provided by director. |
-| 5.5 | Are bank reconciliations prepared regularly? | Yes | Prepared by {{company.accounting_firm}} as part of bookkeeping service. Bank balance at period end: {{sofp.current_assets.cash_at_bank\|rm}} (RHB Bank). |
-| 5.6 | Is there a backup process for financial data? | Unable to assess | Data held by external accountant. Backup procedures of {{company.accounting_firm}} not assessed. |
-| 5.7 | Are source documents (invoices, receipts, contracts) retained? | Partially | Director provides documents to external accountant. Completeness of documentation to be verified during substantive testing. |
-
-**Information Systems Assessment: BASIC** — External accountant serves as primary accounting information system. Limited internal record-keeping.
+**Conclusion on Revenue Cycle:** Not applicable — the company had no revenue during the financial period. The only income recorded was interest income of {{soci.interest_income|rm}} from bank deposits.
 
 ---
 
-## 6. Control Activities
+## 4. Expenditure / Purchases Cycle
 
-| # | Question | Yes / No / N/A | Comments |
-|---|----------|-----------------|----------|
-| 6.1 | Are payments subject to dual authorisation? | No | Sole director authorises all payments. No dual signatory requirement observed. |
-| 6.2 | Are purchase orders / contracts approved before commitment? | No formal process | Director makes all purchasing decisions. Property purchase ({{sofp.non_current_assets.ppe_property_cost\|rm}}) and motor vehicle ({{sofp.non_current_assets.ppe_motor_vehicle_cost\|rm}}) approved by director. S&P agreement reviewed. |
-| 6.3 | Are payroll records reviewed and approved? | Not formally | {{payroll.number_of_employees}} employees on payroll. Payroll processed — approval process not documented. |
-| 6.4 | Are related party transactions monitored and approved? | No | Significant related party balances exist: Amount due from {{related_parties.related_company.name}} of {{sofp.current_assets.amount_due_from_related_company\|rm}}; Amount due to {{related_parties.holding_company.name}} of {{sofp.non_current_liabilities.amount_due_to_holding_company\|rm}}. No formal approval process. Refer **C8**. |
-| 6.5 | Are fixed asset additions properly authorised? | No formal process | Total PPE additions of {{ppe_schedule.total.additions\|rm}} during the period. Director approval only — no independent verification. |
-| 6.6 | Is there physical security over assets? | Partially | Property at {{company.business_address}}. Motor vehicle registered and insured (insurance cost: {{soci.administrative_expenses.road_tax_and_insurance\|rm}}). |
-| 6.7 | Are intercompany balances reconciled regularly? | Not confirmed | Balance due from related company: {{sofp.current_assets.amount_due_from_related_company\|rm}}. Reconciliation status unknown — potential difference noted. Refer **C8**. |
-| 6.8 | Are bank accounts subject to regular reconciliation? | Yes | Performed by external accountant. Period-end bank balance: {{sofp.current_assets.cash_at_bank\|rm}} per bank statement, reconciled. Refer **C9**. |
+| # | Control Question | Y/N/N.A. | Comments |
+|---|-----------------|-----------|----------|
+| P1 | Are purchase orders raised and authorised before commitments are made? | **N** | No formal PO system. Director approves all expenditure verbally or via WhatsApp. |
+| P2 | Are supplier invoices matched to delivery orders/goods received? | **N** | No formal 3-way matching. Director reviews invoices directly. |
+| P3 | Is there a segregation of duties between ordering, receiving, and payment? | **N** | Single director controls all functions. Limited segregation. |
+| P4 | Are supplier master files maintained with approved supplier lists? | **N** | No formal supplier list. Suppliers engaged on ad hoc basis. |
+| P5 | Are payments authorised by appropriate authority? | **Y** | Director sole signatory for bank payments. |
+| P6 | Is there a cut-off procedure for purchases at year end? | **N** | Reliance on outsourced accountant to handle cut-off. |
+| P7 | Are large/unusual payments subject to additional approval? | **N** | All payments approved by sole director regardless of amount. |
+| P8 | Are advances/deposits to suppliers tracked and reconciled? | **Partial** | DE Creative Art Design balance of {{sofp.other_receivables|rm}} indicates advance/overpayment to supplier — tracking appears informal. |
 
-**Control Activities Assessment: MINIMAL** — Sole director-managed. No independent verification or approval layers.
-
----
-
-## 7. Monitoring of Controls
-
-| # | Question | Yes / No / N/A | Comments |
-|---|----------|-----------------|----------|
-| 7.1 | Does management review financial reports regularly? | Not formally | External accountant may provide periodic reports. No evidence of regular management review of financial data. |
-| 7.2 | Are there periodic reviews of internal controls? | No | No internal audit function. No management review of control effectiveness. |
-| 7.3 | Are exceptions and variances investigated? | Not formally | Director may review significant items informally. No documented exception reporting process. |
-| 7.4 | Are external audit findings acted upon? | N/A | First year audit — no prior findings. |
-
-**Monitoring Assessment: NOT ESTABLISHED** — No formal monitoring activities. Sole reliance on external accountant's work.
+**Weaknesses identified:**
+- No formal purchase order system
+- No segregation of duties in procurement cycle
+- No 3-way matching of PO, DO, and invoice
+- Supplier advance tracking is informal (see C6 for DE Creative Art Design)
 
 ---
 
-## 8. Overall Internal Control Assessment
+## 5. Payroll Cycle
 
-| Component | Rating | Key Concern |
-|-----------|--------|-------------|
-| Control Environment | **Weak** | Director-dominated, no formal structure |
-| Risk Assessment Process | **Not Established** | No formal process |
-| Information Systems | **Basic** | External accountant-dependent |
-| Control Activities | **Minimal** | No segregation of duties, no dual authorisation |
-| Monitoring | **Not Established** | No ongoing or separate evaluations |
+| # | Control Question | Y/N/N.A. | Comments |
+|---|-----------------|-----------|----------|
+| PY1 | Are employee records maintained with proper documentation? | **Partial** | Employee records maintained but completeness not verified. |
+| PY2 | Are salary changes authorised by appropriate authority? | **Y** | Director approves all salary matters. |
+| PY3 | Is there segregation between HR, payroll preparation, and payment? | **N** | Director handles all — no segregation. |
+| PY4 | Are payroll computations independently verified? | **Partial** | Outsourced accountant assists with payroll computation. |
+| PY5 | Are EPF/SOCSO/EIS/PCB contributions computed correctly and paid on time? | **[TO BE CONFIRMED]** | To verify statutory compliance — EPF, SOCSO, EIS, PCB submissions. |
+| PY6 | Are overtime and allowances properly authorised? | **N/A** | Staff appear to be on fixed salary basis. |
+| PY7 | Is there a formal leave tracking system? | **[TO BE CONFIRMED]** | To be confirmed with management. |
+| PY8 | Are new hires and terminations documented and approved? | **Partial** | Director manages directly. Formal documentation to be verified. |
 
-### Overall Assessment: **WEAK — Substantive Approach Required**
-
-Given the weak internal control environment, we will adopt a **fully substantive audit approach** for all material account balances. No reliance will be placed on internal controls (controls testing approach not adopted).
-
-This assessment is consistent with:
-- The risk assessment documented in **A4**
-- The entity's profile as a small, director-managed property investment company
-- ISA 315 requirements for understanding the control environment
+**Weaknesses identified:**
+- No segregation of duties in payroll function
+- Reliance on director for all approvals without independent check
 
 ---
 
-## 9. Impact on Audit Strategy
+## 6. Cash and Banking Cycle
 
-| Area | Approach | Rationale |
-|------|----------|-----------|
-| PPE ({{sofp.non_current_assets.total_ppe_nbv\|rm}}) | Substantive — vouch to S&P, inspect title, recalculate depreciation | No controls over asset additions/disposals |
-| Bank ({{sofp.current_assets.cash_and_bank_balances\|rm}}) | Substantive — bank confirmation, reconciliation review | External reconciliation only |
-| Related party balances | Extended procedures — confirm with counterparties, review terms | No monitoring of intercompany balances |
-| Director advance ({{sofp.current_assets.amount_due_from_director\|rm}}) | Substantive — confirm, review S228 compliance | Director self-dealing risk |
-| Expenses ({{soci.administrative_expenses.total_administrative_expenses\|rm}}) | Substantive — vouch sample to supporting documents | No approval controls |
-| Payroll ({{payroll.total_gross\|rm}} gross) | Substantive — vouch to EPF/SOCSO submissions, verify employee existence | No formal approval process |
+| # | Control Question | Y/N/N.A. | Comments |
+|---|-----------------|-----------|----------|
+| CB1 | Are bank accounts properly authorised with board resolution? | **Y** | {{bank.bank_name}} account opened with proper authorisation. |
+| CB2 | Are bank signatories current and properly authorised? | **[TO BE CONFIRMED]** | To verify authorised signatories. Director is primary signatory. |
+| CB3 | Is there dual authorisation for large payments? | **N** | Single signatory — sole director. |
+| CB4 | Are bank reconciliations prepared monthly? | **Y** | Prepared by outsourced accountant ({{company.accountant}}). |
+| CB5 | Are bank reconciliations independently reviewed? | **N** | Director reviews informally but no formal sign-off. |
+| CB6 | Are cash receipts deposited intact and promptly? | **N/A** | Minimal cash transactions. Cash in hand of {{sofp.cash_in_hand|rm}} maintained. |
+| CB7 | Is petty cash maintained with imprest system? | **N** | Cash in hand of {{sofp.cash_in_hand|rm}} — no formal imprest system. |
+| CB8 | Are internet banking controls in place (passwords, access)? | **[TO BE CONFIRMED]** | To verify online banking controls and access restrictions. |
+| CB9 | Are blank cheques secured? | **N/A** | Appears to be primarily online banking. |
+| CB10 | Are voided/cancelled cheques defaced and retained? | **[TO BE CONFIRMED]** | To be verified. |
+
+**Weaknesses identified:**
+- Single bank signatory — no dual authorisation
+- No formal review/sign-off of bank reconciliations
+- No imprest system for petty cash
 
 ---
 
-## 10. Conclusion
+## 7. Related Party Transactions
 
-Based on our assessment of the internal control environment of {{company.name}}, the entity has a **weak control environment** consistent with a small, director-managed entity. This is not unusual for a private company of this size in Malaysia.
+| # | Control Question | Y/N/N.A. | Comments |
+|---|-----------------|-----------|----------|
+| RP1 | Does the company maintain a register of related party transactions? | **N** | No formal register. Related party transactions identified through TB and GL analysis. |
+| RP2 | Are related party transactions conducted at arm's length? | **[TO BE CONFIRMED]** | Amount due from related company {{sofp.amount_due_from_related_company|rm}} and amount due to holding company {{sofp.amount_due_to_holding_company|rm}} — terms to be confirmed. |
+| RP3 | Are related party balances confirmed periodically? | **N** | No formal confirmation process. |
+| RP4 | Are director advances properly authorised per Section 228 Companies Act 2016? | **[TO BE CONFIRMED]** | Amount due from director {{sofp.amount_due_from_director|rm}} — board resolution and compliance to be verified. |
+| RP5 | Are intercompany transactions properly documented? | **Partial** | GL records exist but formal documentation (agreements, contracts) to be verified. |
 
-**Key implications for the audit:**
-1. **Fully substantive approach** adopted — no reliance on controls
-2. **Significant deficiencies** identified and reported in **B4** (to be communicated to management per ISA 265)
-3. **Fraud risk considerations** elevated due to management override — refer **B2** (ISA 240)
-4. **Risk assessment** updated in **A4** to reflect weak control environment
+**Weaknesses identified:**
+- No formal related party transaction register
+- No periodic confirmation of intercompany balances
+- Director advance compliance with Section 228 to be verified (see C5)
 
-**W/P Cross-References:**
-- A4 — Risk Assessment
-- B2 — Journal Entry Testing (ISA 240)
-- B3 — Walkthrough Notes
-- B4 — Control Deficiencies Report
+---
+
+## 8. Overall Assessment of Internal Controls
+
+### Summary of Control Environment
+
+| Area | Design | Implementation | Reliance? |
+|------|--------|---------------|-----------|
+| Revenue | N/A | N/A | N/A — no revenue |
+| Expenditure | Weak | Informal | **No** — substantive approach |
+| Payroll | Weak | Informal | **No** — substantive approach |
+| Cash & Banking | Moderate | Partially implemented | **No** — substantive approach |
+| Related Parties | Weak | Informal | **No** — substantive approach |
+| Financial Reporting | Moderate | Outsourced to {{company.accountant}} | **No** — substantive approach |
+
+### Audit Approach
+
+Given the assessment above, a **fully substantive audit approach** will be adopted for all areas. No reliance will be placed on internal controls. This is appropriate given:
+
+1. Small, owner-managed entity with limited segregation of duties
+2. Maiden financial year — controls not yet established/matured
+3. Single director with pervasive control over all transactions
+4. Limited number of transactions during the period
+5. Accounting function outsourced to {{company.accountant}}
+
+### Control Deficiencies for Management Letter
+
+The following matters will be communicated to management and those charged with governance (see B4):
+
+1. Lack of segregation of duties across all cycles
+2. No formal purchase order system
+3. Single bank signatory without dual authorisation
+4. No imprest system for petty cash
+5. No formal related party transaction register
+6. Informal record-keeping for supplier advances
+
+---
+
+## 9. Conclusion
+
+Based on our assessment, the internal control environment of {{company.name}} is assessed as **weak overall**, consistent with a small, owner-managed entity in its maiden financial year. A **fully substantive audit approach** will be adopted for all significant account balances and transaction classes.
+
+The key internal control risk is **management override of controls** (ISA 240), which is addressed through mandatory journal entry testing (B2), inquiry of management, and analytical procedures.
+
+All significant control deficiencies identified will be communicated to those charged with governance via the management letter (B4).
+
+| **Prepared by** | {{audit.preparer}} | **Date** | {{current_date}} |
+|---|---|---|---|
+| **Reviewed by** | {{audit.reviewer}} | **Date** | |

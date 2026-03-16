@@ -1,224 +1,267 @@
-# A3 — Understanding of Entity and Its Environment
+# A3 - Entity Understanding (ISA 315)
 
-| | |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
 | **Year End** | {{company.financial_year_end}} |
-| **Subject** | Understanding of Entity & Environment (ISA 315) |
-| **W/P Ref** | A3 |
-| **Prepared By** | [Preparer] |
-| **Date** | 2026-03-15 |
-| **Reviewed By** | [Reviewer] |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
-## 1. Nature of the Entity
+## 1. Objective
 
-### 1.1 General Information
+To document the auditor's understanding of {{company.name}} and its environment in accordance with **ISA 315 (Revised 2019) — Identifying and Assessing the Risks of Material Misstatement**, as a basis for identifying and assessing the risks of material misstatement at the financial statement and assertion levels.
+
+## 2. The Entity and Its Environment (ISA 315.19)
+
+### 2.1 Nature of the Entity
 
 | Attribute | Detail |
-|---|---|
-| **Legal Name** | {{company.name}} |
-| **Registration No.** | {{company.registration_no}} |
-| **Date of Incorporation** | {{company.date_of_incorporation}} |
-| **Legal Form** | Private company limited by shares (Sdn. Bhd.) |
-| **Registered Address** | {{company.registered_address}} |
-| **Business Address** | {{company.business_address}} |
-| **Principal Activities** | {{company.nature_of_business}} |
-| **Reporting Framework** | {{company.reporting_framework}} |
-| **First Year of Operation** | Yes — period from {{company.date_of_incorporation}} to {{company.financial_year_end}} |
+|-----------|--------|
+| **Legal form** | Private limited company (Sdn. Bhd.) |
+| **Registration** | {{company.registration_number}} |
+| **Date of incorporation** | {{company.date_of_incorporation}} |
+| **Principal activities** | {{company.nature_of_business}} |
+| **Financial year end** | {{company.financial_year_end}} |
+| **First financial period** | {{company.period_description}} |
+| **Reporting framework** | {{company.reporting_framework}} |
+| **Functional currency** | {{company.functional_currency}} |
 
-### 1.2 Ownership Structure
-
-```
-ABC Holding Co, Ltd (Foreign)
-        |
-        | 100% ({{shareholders.shareholder_1.shares}} ordinary shares of RM1 each)
-        |
-    {{company.name}}
-```
-
-| Shareholder | Type | Shares | % | Amount (RM) |
-|---|---|---|---|---|
-| {{shareholders.shareholder_1.name}} | {{shareholders.shareholder_1.type}} | {{shareholders.shareholder_1.shares}} | {{shareholders.shareholder_1.percentage}}% | {{shareholders.shareholder_1.amount}} |
-
-**Key observations:**
-- The company is wholly owned by a foreign holding company
-- Single director: {{directors.director_1.name}}
-- Small paid-up capital of {{sofp.equity.share_capital|rm}} relative to total assets of {{sofp.total_assets|rm}}
-- The entity is funded almost entirely by the holding company (amount due: {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}})
-
-### 1.3 Related Companies
-
-| Entity | Relationship | Key Balance |
-|---|---|---|
-| {{related_parties.holding_company.name}} | {{related_parties.holding_company.relationship}} | Amount due to: {{related_parties.holding_company.balance_due_to|rm}} |
-| {{related_parties.related_company.name}} | {{related_parties.related_company.relationship}} | Amount due from: {{related_parties.related_company.balance_due_from|rm}} |
-| {{related_parties.director.name}} | {{related_parties.director.relationship}} | Amount due from: {{related_parties.director.balance_due_from|rm}} |
-
----
-
-## 2. Business Model
-
-### 2.1 Principal Activities
-
-{{company.name}} operates as a **property investment and holding company**. During the period under review, the company:
-
-1. **Acquired property** — A double-storey cluster house at {{company.business_address}} for a total cost of {{sofp.non_current_assets.ppe_property_cost|rm}} (land: {{sofp.non_current_assets.ppe_land_cost|rm}}, building: {{sofp.non_current_assets.ppe_building_cost|rm}})
-2. **Acquired motor vehicle** — Toyota Alphard at a cost of {{sofp.non_current_assets.ppe_motor_vehicle_cost|rm}}
-3. **Advanced funds** to related company {{sofp.current_assets.amount_due_from_related_company_name}} totalling {{sofp.current_assets.amount_due_from_related_company|rm}}
-4. **Generated no trading revenue** — only interest income of {{soci.other_income.interest_income|rm}}
-5. **Received funding** from holding company of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}
-
-### 2.2 Revenue Streams
-
-| Revenue Type | Current Period | Remarks |
-|---|---|---|
-| Rental income | Nil | No rental revenue generated from property |
-| Interest income | {{soci.other_income.interest_income|rm}} | Bank interest |
-| Other revenue | Nil | — |
-| **Total** | {{soci.other_income.total_other_income|rm}} | |
-
-**Audit implication:** The company generates no operating revenue and is entirely dependent on holding company funding. This raises going concern considerations (refer F1).
-
-### 2.3 Cost Structure
-
-Total administrative expenses for the period: {{soci.administrative_expenses.total_administrative_expenses|rm}}
-
-Key expense categories:
-- Depreciation: {{soci.administrative_expenses.depreciation|rm}}
-- Secretarial fee: {{soci.administrative_expenses.secretarial_fee|rm}}
-- Agent fee: {{soci.administrative_expenses.agent_fee|rm}}
-- Road tax and insurance: {{soci.administrative_expenses.road_tax_and_insurance|rm}}
-- Hostel rental: {{soci.administrative_expenses.hostel_rental|rm}}
-
----
-
-## 3. Industry and Economic Environment
-
-### 3.1 Industry — Property Investment (Malaysia)
+### 2.2 Industry and Regulatory Factors
 
 | Factor | Assessment |
-|---|---|
-| **Market conditions** | Malaysian property market has experienced moderated growth; Johor region has mixed demand for residential properties |
-| **Regulatory environment** | Subject to Real Property Gains Tax (RPGT), stamp duty, local council regulations |
-| **Property type** | Residential — double-storey cluster house in Taman Eko Botani, Johor |
-| **Rental market** | To assess whether the property is intended for rental or capital appreciation |
-| **Impairment risk** | Need to assess whether property carrying value of {{sofp.non_current_assets.ppe_property_nbv|rm}} is supported by market value |
+|--------|------------|
+| **Industry** | Property investment / holding company |
+| **Market conditions** | Malaysian property market; Johor (Iskandar Puteri) — subject to property market cycles |
+| **Regulatory environment** | Companies Act 2016, MPERS, Income Tax Act 1967 |
+| **Tax regime** | Malaysian corporate tax; potential RPGT on property disposal |
+| **Compliance requirements** | Annual return (SSM), tax filing (LHDN), EPF/SOCSO/EIS for employees |
+| **Industry-specific risks** | Property impairment risk, interest rate sensitivity, property market fluctuation |
 
-### 3.2 Macroeconomic Factors
+### 2.3 Ownership and Governance Structure
 
-| Factor | Relevance |
-|---|---|
-| Interest rates | Impact on property values and borrowing costs |
-| Currency risk | Holding company is foreign — potential forex exposure on intercompany balances |
-| Property price trends | Johor residential market — assess impact on property valuation |
+#### Directors
+
+| Name | Designation | Nationality |
+|------|------------|-------------|
+| Tan Leng Zai | Director (sole) | Malaysian |
+
+**Observation:** Single director — increased management override risk, limited segregation of duties, no board-level oversight beyond sole director.
+
+#### Shareholders
+
+| Name | Type | Holding |
+|------|------|---------|
+| ABC Holding Co., Ltd | Holding company | [TO BE CONFIRMED] |
+| Long Xiongying | Individual | [TO BE CONFIRMED] |
+
+**Observation:** Foreign holding company structure raises transfer pricing and related party risk considerations.
+
+### 2.4 Business Operations
+
+| Aspect | Detail |
+|--------|--------|
+| **Revenue streams** | None currently — no revenue-generating activities in this financial period |
+| **Income** | Interest income only — {{soci.other_income|rm}} from bank deposits |
+| **Key assets** | Property at {{sofp.ppe_property_nbv|rm}} (double storey cluster house in Iskandar Puteri) |
+| | Motor vehicle at {{sofp.ppe_mv_nbv|rm}} (Toyota Alphard) |
+| **Funding** | Entirely funded by holding company — {{sofp.amount_due_to_holding_company|rm}} |
+| **Employees** | {{payroll.total_employees}} staff |
+| **Accountant** | {{company.accountant}} (outsourced accounting) |
+
+### 2.5 Key Business Relationships
+
+| Relationship | Party | Nature | Amount |
+|-------------|-------|--------|--------|
+| Holding company | {{related_parties.holding_company.name}} | {{related_parties.holding_company.nature}} | Due to: {{sofp.amount_due_to_holding_company|rm}} |
+| Related company | {{related_parties.related_company.name}} | {{related_parties.related_company.nature}} | Due from: {{sofp.amount_due_from_related_company|rm}} |
+| Director | {{related_parties.director.name}} | {{related_parties.director.nature}} | Due from: {{sofp.amount_due_from_director|rm}} |
+
+## 3. Applicable Financial Reporting Framework (ISA 315.A62)
+
+### 3.1 MPERS Framework Assessment
+
+| Criterion | Assessment |
+|-----------|------------|
+| **Applicable standard** | MPERS (Malaysian Private Entities Reporting Standards) |
+| **Basis of assessment** | {{company.name}} is a private entity as defined under Companies Act 2016; not a public interest entity |
+| **Key sections applicable** | Section 17 (PPE), Section 13 (Revenue — N/A), Section 28 (Employee Benefits), Section 33 (Related Party), Section 3 (FS Presentation) |
+| **First-time adoption** | Yes — maiden financial period. All policies selected for the first time. |
+| **Fair presentation** | MPERS requires financial statements to present fairly the financial position, performance, and cash flows |
+
+### 3.2 Key Accounting Policies (to be assessed)
+
+| Policy | Expected Treatment | MPERS Section |
+|--------|-------------------|---------------|
+| PPE — Property (land) | Cost model, no depreciation (freehold) | Section 17 |
+| PPE — Property (building) | Cost model, straight line 2% (50 years) | Section 17 |
+| PPE — Motor vehicle | Cost model, reducing balance 20% | Section 17 |
+| Related party receivables | Amortised cost, impairment assessment | Section 11 |
+| Revenue recognition | N/A — no revenue | Section 23 |
+| Employee benefits | Recognised when obligation arises | Section 28 |
+| Foreign currency (if any) | Functional currency: MYR | Section 30 |
+
+## 4. Entity's Internal Control (ISA 315.21-27)
+
+### 4.1 Control Environment
+
+| Component | Assessment | Risk |
+|-----------|------------|------|
+| **Governance** | Sole director — limited governance structure | **High** |
+| **Management philosophy** | Owner-managed entity; director involvement in all decisions | **Moderate** |
+| **Organisational structure** | Simple — sole director, outsourced accounting | **Moderate** |
+| **HR policies** | {{payroll.total_employees}} employees; basic HR structure expected | **Moderate** |
+| **Assignment of authority** | Concentrated in sole director | **High** |
+| **Competence** | Accounting outsourced to {{company.accountant}} | **Low-Moderate** |
+
+### 4.2 Risk Assessment Process
+
+The entity has no formal risk assessment process, which is typical for a small private entity. This increases the auditor's responsibility to identify risks through other procedures.
+
+### 4.3 Information System and Communication
+
+| Component | Detail |
+|-----------|--------|
+| **Accounting system** | Maintained by {{company.accountant}} |
+| **Software** | [TO BE CONFIRMED — likely cloud accounting software] |
+| **Transaction processing** | Limited volume — primarily property-related expenses, inter-company transactions |
+| **Financial reporting** | Trial balance and general ledger prepared by external accountant |
+| **Complexity** | Low — straightforward transactions, no complex instruments |
+
+### 4.4 Control Activities
+
+| Area | Control | Assessment |
+|------|---------|------------|
+| **Authorisation** | All transactions authorised by sole director | Single point of approval — no segregation |
+| **Bank** | Single bank account at {{company.banker}} | Bank reconciliation performed by accountant |
+| **Payroll** | EPF/SOCSO/EIS registered | Computed by external accountant |
+| **Accounting** | Outsourced to {{company.accountant}} | Professional service organisation |
+| **Segregation of duties** | Not feasible — small entity | Compensating: outsourced accounting |
+
+### 4.5 Monitoring
+
+Limited formal monitoring. Director reviews financial information on an ad hoc basis. No internal audit function.
+
+**Overall Control Assessment:** Controls are basic and typical for a small owner-managed entity. **Substantive approach will be adopted** — no reliance on internal controls for purposes of reducing substantive testing.
+
+## 5. Fraud Risk Factors (ISA 240)
+
+### 5.1 Incentives / Pressures
+
+| Factor | Assessment |
+|--------|------------|
+| Net liability position | Pressure to present financial position favourably |
+| Dependent on holding company funding | Pressure to maintain relationship; going concern |
+| No revenue | Potential pressure to recognise income prematurely when operations commence |
+
+### 5.2 Opportunities
+
+| Factor | Assessment |
+|--------|------------|
+| Sole director | Management override risk — **significant risk** (presumed per ISA 240) |
+| Related party transactions | Transactions may not be at arm's length |
+| Outsourced accounting | Potential for information asymmetry |
+
+### 5.3 Attitudes / Rationalisation
+
+| Factor | Assessment |
+|--------|------------|
+| First financial period | Limited history to assess management integrity |
+| Owner-managed | Director may view company assets as personal |
+
+### 5.4 Fraud Risk Assessment
+
+| Risk | Classification | Response |
+|------|---------------|----------|
+| Management override of controls | **Significant risk** (presumed — ISA 240.31) | Journal entry testing (B2), accounting estimates review, unusual transactions |
+| Revenue fraud | Not applicable — no revenue in current period | Monitor for future periods |
+| Misappropriation of assets | Low-moderate — property is key asset | Physical verification, title search |
+| Related party manipulation | **Elevated** — material balances | Independent confirmation, terms review |
+
+## 6. Laws and Regulations (ISA 250)
+
+| Legislation | Relevance | Compliance Status |
+|-------------|-----------|-------------------|
+| Companies Act 2016 | Statutory audit, financial statements, directors' duties | [ ] To verify |
+| Income Tax Act 1967 | Corporate tax filing, withholding tax | [ ] To verify |
+| EPF Act 1991 | Employee contributions | [ ] To verify |
+| SOCSO Act 1969 | Employee social security | [ ] To verify |
+| Employment Insurance System Act 2017 | EIS contributions | [ ] To verify |
+| Employment Act 1955 | Employment terms (if applicable in Johor) | [ ] To verify |
+| Real Property Gains Tax Act 1976 | Potential RPGT on future property disposal | N/A currently |
+| Stamp Act 1949 | Stamp duty on property acquisition | [ ] To verify |
+| National Land Code | Property ownership, title transfer | [ ] To verify |
+| Anti-Money Laundering Act 2001 | Customer due diligence | [ ] To verify |
+
+## 7. Related Party Assessment (ISA 550)
+
+### 7.1 Identified Related Parties
+
+| Party | Relationship | Transaction Type | Balance |
+|-------|-------------|-----------------|---------|
+| {{related_parties.holding_company.name}} | Holding company | Cash injections / funding | {{sofp.amount_due_to_holding_company|rm}} (due to) |
+| {{related_parties.related_company.name}} | Common director/shareholder | Advances, payments on behalf | {{sofp.amount_due_from_related_company|rm}} (due from) |
+| {{related_parties.director.name}} | Director | Advance to director | {{sofp.amount_due_from_director|rm}} (due from) |
+
+### 7.2 Related Party Risk Assessment
+
+| Risk Factor | Assessment |
+|-------------|------------|
+| **Materiality of balances** | Related party balances total {{sofp.amount_due_to_holding_company|rm}} + {{sofp.amount_due_from_related_company|rm}} + {{sofp.amount_due_from_director|rm}} — collectively material relative to total assets of {{sofp.total_assets|rm}} |
+| **Arm's length terms** | Need to assess — interest-free advances raise questions about fair value and Section 228 compliance |
+| **Business rationale** | Holding company funding of subsidiary is reasonable; large advance to related company ({{sofp.amount_due_from_related_company|rm}}) requires explanation |
+| **Recoverability** | Related company receivable — assess financial position of counterparty |
+| **Disclosure** | Full MPERS Section 33 disclosure required |
+| **Transfer pricing** | Cross-border related party (holding company) — potential transfer pricing implications |
+
+## 8. Going Concern Assessment (Preliminary)
+
+### 8.1 Indicators Identified
+
+| Indicator | Detail | Severity |
+|-----------|--------|----------|
+| Net liability position | {{sofp.net_assets|rm}} | **Significant** |
+| No revenue | Nil revenue in maiden period | **Significant** |
+| Accumulated losses | {{sofp.retained_earnings|rm}} | **Significant** |
+| Dependence on holding company | Funding of {{sofp.amount_due_to_holding_company|rm}} | **Significant** |
+
+### 8.2 Mitigating Factors
+
+- Holding company continues to provide financial support
+- Property held as investment with potential capital appreciation
+- Company is newly incorporated — initial losses expected during setup period
+- Cash at bank of {{sofp.cash_and_bank_balances|rm}} available
+
+### 8.3 Audit Response
+
+- Obtain **financial support letter** from ABC Holding Co., Ltd (refer WP F1)
+- Assess holding company's ability to provide continued support
+- Review cash flow forecasts for next 12 months from reporting date
+- Consider adequacy of going concern disclosure in financial statements
+
+## 9. Summary of Key Audit Focus Areas
+
+| Priority | Area | Risk Level | Reason |
+|----------|------|------------|--------|
+| 1 | Going concern | **High** | Net liability, no revenue, holding company dependent |
+| 2 | Related party transactions | **High** | Material balances, arm's length assessment |
+| 3 | Management override | **High** | Presumed risk (ISA 240), sole director |
+| 4 | PPE — Property | **Moderate** | Large maiden year acquisition, valuation |
+| 5 | Completeness of liabilities | **Moderate** | Proposed accruals not yet posted |
+| 6 | PPE — Motor vehicle | **Low-Moderate** | Verify ownership, depreciation |
+| 7 | Cash and bank | **Low** | Straightforward, bank confirmation |
 
 ---
 
-## 4. Regulatory Environment
+**Cross-references:**
+- A1 — Engagement Letter
+- A2 — Planning Memorandum
+- A4 — Risk Assessment (assertion-level detail)
+- B1 — Internal Control Questionnaire
+- F1 — Going Concern
+- F3 — Related Party Transactions
 
-### 4.1 Applicable Laws and Regulations
-
-| Regulation | Relevance | Compliance Status |
-|---|---|---|
-| **Companies Act 2016** | Statutory audit, filing, director duties, S228 (loans to directors) | S228 concern — director advance of {{sofp.current_assets.amount_due_from_director|rm}} |
-| **{{company.reporting_framework}}** | Financial reporting framework | Adopted from inception |
-| **Income Tax Act 1967** | Corporate tax obligations | Loss-making — no tax payable |
-| **EPF Act 1991** | Employee provident fund contributions | {{payroll.number_of_employees}} employees — compliance to verify |
-| **SOCSO Act 1969** | Social security contributions | Compliance to verify |
-| **EIS Act 2017** | Employment insurance | Compliance to verify |
-| **SSM Filing** | Annual return, financial statements filing | To confirm filing status |
-| **Stamp Act 1949** | Stamp duty on property acquisition and agreements | To verify adequate stamping |
-| **Real Property Gains Tax Act 1976** | Applicable on property disposal | No disposal during the period |
-
-### 4.2 S228 Companies Act 2016 — Loans to Directors
-
-**Issue identified:** The company has an amount due from director ({{related_parties.director.name}}) of {{sofp.current_assets.amount_due_from_director|rm}}.
-
-Under S228 of the Companies Act 2016, a company shall not make a loan to a director or enter into a guarantee or provide security in connection with a loan made to a director unless:
-- It is approved by a resolution of members; or
-- It falls within permitted exceptions.
-
-**Required:** Obtain board resolution and/or members' resolution approving the advance. If no resolution exists, this is a **compliance breach** to be reported. Refer C7.
-
----
-
-## 5. Accounting Policies
-
-### 5.1 Significant Accounting Policies (MPERS)
-
-| Area | Policy | Assessment |
-|---|---|---|
-| **Basis of preparation** | Historical cost, MPERS | Appropriate for private entity |
-| **Revenue recognition** | MPERS Section 23 — recognised when earned | Only interest income; no revenue recognition complexity |
-| **PPE** | Cost model, depreciation per rates below | Appropriate |
-| **Depreciation — Building** | {{ppe_schedule.building.depr_rate}}% straight-line | Consistent with MPERS; useful life ~50 years |
-| **Depreciation — Motor Vehicle** | {{ppe_schedule.motor_vehicle.depr_rate}}% straight-line | Consistent with MPERS; useful life 5 years |
-| **Land** | Not depreciated (freehold assumed) | Appropriate if freehold; verify land title |
-| **Related party balances** | Classified as current/non-current based on expected settlement | Amount due to holding co classified as non-current — assess appropriateness |
-| **Financial instruments** | MPERS Section 11/12 — basic instruments at amortised cost | Intercompany balances — assess whether interest-free loans require fair value adjustment |
-| **Foreign currency** | MPERS Section 30 | Holding company is foreign — assess any forex transactions |
-
-### 5.2 Critical Accounting Judgements and Estimates
-
-| Area | Judgement/Estimate | Risk Level | W/P Ref |
-|---|---|---|---|
-| Going concern | Assessment of ability to continue as going concern despite negative equity | High | F1 |
-| PPE useful life | Estimated useful life and depreciation rates | Medium | C1 |
-| Impairment of PPE | Assessment of impairment indicators | Medium | C1 |
-| Recoverability of related party receivable | Assessment of ability to recover {{sofp.current_assets.amount_due_from_related_company|rm}} from {{sofp.current_assets.amount_due_from_related_company_name}} | High | C8 |
-| Classification of holding company balance | Current vs non-current classification of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | Medium | D10 |
-
----
-
-## 6. Governance and Internal Control
-
-### 6.1 Those Charged with Governance
-
-| Role | Person | Remarks |
-|---|---|---|
-| Director | {{directors.director_1.name}} | Sole director |
-| Company Secretary | {{company.company_secretary}} | External firm |
-| Accounting | {{company.accounting_firm}} | External firm |
-| Tax Agent | {{company.tax_agent}} | External firm |
-
-### 6.2 Internal Control Environment
-
-| Component | Assessment |
-|---|---|
-| Control environment | **Limited** — single director, no formal board, small entity |
-| Risk assessment process | **Minimal** — no formal risk management |
-| Information system | Outsourced to {{company.accounting_firm}} |
-| Control activities | **Limited** — no segregation of duties, no formal approval processes beyond director |
-| Monitoring | **Minimal** — no internal audit function |
-
-**Audit approach implication:** Due to limited internal controls, a **fully substantive audit approach** will be adopted. No reliance will be placed on internal controls. Refer A5.
-
----
-
-## 7. Summary of Significant Matters
-
-| # | Matter | Impact | Action Required | W/P Ref |
-|---|---|---|---|---|
-| 1 | Negative equity — going concern risk | High | Obtain letter of financial support; assess going concern | F1 |
-| 2 | Foreign holding company as sole shareholder | Medium | Understand group structure; identify ultimate beneficial owner | A3, C8 |
-| 3 | Large intercompany balances relative to equity | High | Obtain confirmations; assess recoverability; review terms | C8, D10 |
-| 4 | Director advance — S228 concern | Medium | Obtain resolutions; assess compliance | C7 |
-| 5 | No operating revenue | High | Assess business purpose and plans; going concern impact | F1 |
-| 6 | First year audit — no prior audit comfort | Medium | Extended procedures on opening balances (all nil) | All sections |
-| 7 | Payroll compliance — some employees without statutory contributions | Medium | Verify EPF/SOCSO/EIS compliance | E4 |
-| 8 | Difference in related company account reconciliation | Medium | Investigate difference of RM 8,100 between schedules | C8 |
-
----
-
-## 8. Conclusion
-
-The understanding of {{company.name}} and its environment has been obtained in accordance with ISA 315. The entity is a newly incorporated property investment and holding company with limited operations, no revenue, and significant reliance on its foreign holding company for funding.
-
-The key risks identified are going concern (negative equity), significant related party transactions and balances, PPE valuation, and director advance compliance. These risks have been assessed and are addressed in the risk assessment (A4) and audit strategy (A5).
-
-| | |
-|---|---|
-| **Prepared by** | [Signature / Date] |
-| **Reviewed by** | [Signature / Date] |
+**Status:** [ ] Draft | [ ] Reviewed | [ ] Approved

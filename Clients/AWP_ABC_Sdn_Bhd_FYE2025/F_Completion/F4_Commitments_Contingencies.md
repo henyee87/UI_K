@@ -1,169 +1,148 @@
-# F4 — Commitments and Contingencies
+# F4 - Commitments and Contingencies
 
-| Field | Details |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Subject** | Commitments and Contingent Liabilities — ISA 501 / MPERS Section 21 |
-| **W/P Ref** | F4 |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
-| **Date** | [Date] |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To identify and evaluate all commitments and contingent liabilities that may require disclosure in or adjustment to the financial statements of {{company.name}} for the period ended {{company.financial_year_end}}, in accordance with MPERS Section 21 (Provisions and Contingencies) and relevant ISAs.
+To obtain sufficient appropriate audit evidence that:
+- All material commitments and contingent liabilities as at {{company.financial_year_end}} have been identified and appropriately accounted for or disclosed
+- MPERS Section 21 (Provisions and Contingencies) requirements are met
+- No off-balance sheet arrangements exist that should be disclosed
 
----
+## 2. Scope & Standards
 
-## 2. Audit Procedures Performed
+| Standard | Requirement |
+|----------|-------------|
+| ISA 501 | Audit evidence — litigation and claims |
+| ISA 540 | Accounting estimates |
+| ISA 550 | Related parties — guarantees |
+| MPERS Section 21 | Provisions and contingencies |
 
-| # | Procedure | Done | Findings |
-|---|-----------|------|----------|
-| 1 | Inquired of management regarding any commitments, contingencies, or pending/threatened litigation | [ ] | [To be documented] |
-| 2 | Reviewed board minutes for commitments or guarantees approved | [ ] | [To be documented] |
-| 3 | Reviewed correspondence with solicitors / legal advisors | [ ] | [To be documented] |
-| 4 | Sent legal confirmation letter to the Company's solicitors (ISA 501) | [ ] | [Status — Cross-ref: H2 Query Log] |
-| 5 | Reviewed agreements, contracts, and loan documents for commitments | [ ] | [To be documented] |
-| 6 | Reviewed bank confirmation letters for charges, guarantees, or contingent liabilities | [ ] | [Cross-ref: C9 — Cash & Bank] |
-| 7 | Reviewed insurance policies for claims or pending matters | [ ] | [To be documented] |
-| 8 | Reviewed tax correspondence for any ongoing disputes or assessments | [ ] | [Cross-ref: C10/D12 — Tax] |
-| 9 | Obtained management representation on completeness of contingencies and commitments | [ ] | [Cross-ref: F7 — MRL] |
-| 10 | Reviewed SSM records for any charges registered against the Company | [ ] | [To be documented] |
+## 3. Risk Assessment
 
----
+| Risk | Level | Assertion | Response |
+|------|-------|-----------|----------|
+| Unrecorded contingent liabilities | Moderate | Completeness | Management enquiry; legal confirmation; review of correspondence |
+| Capital commitments not disclosed | Low | Completeness | Review contracts and board minutes |
+| Guarantees not disclosed | Moderate | Completeness | Enquire re: guarantees given/received from related parties |
 
-## 3. Contingent Liabilities Assessment
+**Cross-reference:** Risk assessment per A4_Risk_Assessment.md
 
-### 3.1 Litigation and Claims
-
-| # | Description | Claimant | Amount | Status | Probability | Treatment |
-|---|-------------|----------|--------|--------|-------------|-----------|
-| 1 | No litigation or claims identified | N/A | N/A | N/A | N/A | N/A |
-
-**Per management inquiry:** Management has confirmed that there are no pending or threatened litigation, claims, or assessments against the Company as at {{company.financial_year_end}} and up to the date of this assessment.
-
-### 3.2 Guarantees
-
-| # | Description | Beneficiary | Amount | Expiry | Treatment |
-|---|-------------|-------------|--------|--------|-----------|
-| 1 | No guarantees identified | N/A | N/A | N/A | N/A |
-
-**Note:** Confirm whether {{company.name}} has provided any guarantees to or received any guarantees from {{related_parties.holding_company.name}} or {{related_parties.related_company.name}}.
-
-### 3.3 Tax Contingencies
-
-| # | Description | Amount | Status | Treatment |
-|---|-------------|--------|--------|-----------|
-| 1 | Potential transfer pricing adjustment on interest-free loan from {{related_parties.holding_company.name}} | Unquantifiable — LHDN may impute arm's length interest on the advance of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | No assessment raised to date | Monitor — disclose if probable and estimable |
-| 2 | Potential S228 Companies Act 2016 non-compliance regarding director advance of {{sofp.current_assets.amount_due_from_director|rm}} | Penalty per S228(4) — fine up to RM20,000 | No action by authorities to date | Assess nature of advance — Cross-ref: F3 |
-
-### 3.4 Other Contingent Liabilities
-
-| # | Description | Assessment |
-|---|-------------|------------|
-| 1 | Payroll compliance — some employees without EPF/SOCSO contributions | Potential exposure to EPF/SOCSO penalties if non-compliance is confirmed. {{payroll.note}} | Cross-ref: E4 |
-
----
-
-## 4. Commitments Assessment
+## 4. Procedures Performed
 
 ### 4.1 Capital Commitments
 
-| # | Description | Amount | Status | Disclosure |
-|---|-------------|--------|--------|-----------|
-| 1 | No capital commitments identified | N/A | N/A | N/A |
+| Procedure | Result |
+|-----------|--------|
+| Reviewed board minutes for approved capital expenditure | [Result] |
+| Enquired of management regarding planned capital expenditure | [Result] |
+| Reviewed contracts and purchase orders at/near year end | [Result] |
+| Checked for property-related commitments (SPA, renovation) | [Result] |
 
-**Assessment:** The Company's property (Double Storey Cluster House at No.1, Jalan Eko Botani 2/12) was acquired during the period at a cost of {{sofp.non_current_assets.ppe_property_cost|rm}}. As at {{company.financial_year_end}}, confirm whether:
-- [ ] All payments for the property have been completed
-- [ ] Any outstanding progress payments or retention sums exist
-- [ ] Any renovation or development commitments have been entered into
+**Capital Commitments Identified:**
 
-### 4.2 Operating Lease Commitments
+| # | Description | Contracted? | Amount (RM) | Expected Completion |
+|---|-------------|-------------|-------------|---------------------|
+| — | No capital commitments identified to date | — | — | — |
 
-| # | Description | Monthly Amount | Total Commitment | Expiry | Disclosure |
-|---|-------------|---------------|-----------------|--------|-----------|
-| 1 | Motor vehicle rental | Per SOCI: rental of motor vehicle expense incurred | [To be confirmed — obtain lease agreement] | [To be confirmed] | Disclose if material |
-| 2 | Hostel rental | Per SOCI: hostel rental expense incurred | [To be confirmed — obtain rental agreement] | [To be confirmed] | Disclose if material |
+**Note:** The property at No.1, Jalan Eko Botani 2/12 was acquired during the period (cost: {{sofp.ppe_property_cost|rm}}). Verify whether any outstanding SPA payments, renovation commitments, or defect liability period obligations exist at year end.
 
-**Note:** The SOCI includes rental of motor vehicle ({{soci.administrative_expenses.rental_of_motor_vehicle|rm}}) and hostel rental ({{soci.administrative_expenses.hostel_rental|rm}}). Obtain the underlying agreements to determine future commitments for disclosure under MPERS Section 20 (Leases).
+### 4.2 Contingent Liabilities
 
-### 4.3 Contractual Commitments
+| Procedure | Result |
+|-----------|--------|
+| Enquired of management regarding litigation, claims, assessments | [Result] |
+| Reviewed post-YE correspondence for any legal matters | [Result] |
+| Reviewed board minutes for discussion of legal matters | [Result] |
+| Enquired of lawyer (legal confirmation letter) | [Pending — see T6 template] |
+| Reviewed bank facilities for guarantee obligations | [Result] |
+| Checked LHDN correspondence for any tax disputes | [Result] |
 
-| # | Description | Counterparty | Amount | Period | Disclosure |
-|---|-------------|-------------|--------|--------|-----------|
-| 1 | Professional fee retainer — Elegant | Service provider | Deposit of {{deposits_prepayments.deposits.elegant_professional_fee|rm}} held | [To be confirmed] | [Assess materiality] |
-| 2 | Maintenance and sinking fund obligations | Property management | Ongoing — {{soci.administrative_expenses.maintenance_and_sinking_fund|rm}} per period | Ongoing | [Assess materiality] |
+**Contingent Liabilities Identified:**
+
+| # | Description | Probability | Estimated Amount (RM) | Treatment |
+|---|-------------|-------------|----------------------|-----------|
+| — | No contingent liabilities identified to date | — | — | — |
+
+### 4.3 Guarantees
+
+| Type | Detail | Amount (RM) |
+|------|--------|-------------|
+| Guarantees given by the company | None identified | Nil |
+| Guarantees given to the company | None identified — verify if holding company provides any guarantees | [To verify] |
+| Cross-guarantees within group | None identified | [To verify] |
+
+### 4.4 Operating Lease Commitments
+
+| Lease | Monthly Rental (RM) | Remaining Term | Total Commitment (RM) |
+|-------|--------------------|-----------------|-----------------------|
+| Hostel rental (if under lease agreement) | [TO BE VERIFIED] | [Term] | [Amount] |
+| Motor vehicle rental (if under lease) | [TO BE VERIFIED] | [Term] | [Amount] |
+
+**Note:** The company incurs hostel rental ({{soci.expenses_detail.hostel_rental|rm}}) and motor vehicle rental ({{soci.expenses_detail.rental_motor_vehicle|rm}}). If these are under lease agreements, future minimum lease payments must be disclosed per MPERS Section 20.
+
+### 4.5 Other Potential Commitments/Contingencies
+
+| Area | Assessment | Result |
+|------|-----------|--------|
+| Tax assessments / penalties | No LHDN assessment identified | [Verify] |
+| Environmental liabilities | Property holding — low risk | N/A |
+| Product warranties | N/A — not a trading company | N/A |
+| Performance bonds | N/A | N/A |
+| Regulatory compliance | SSM annual filings — no known non-compliance | [Verify] |
+| Transfer pricing exposure | Interest-free RPT loans — potential TP adjustment | See F3 |
+
+## 5. Assertion-Level Testing
+
+| Assertion | Procedure | Result | Conclusion |
+|-----------|-----------|--------|------------|
+| **Completeness** | Management enquiry; review of contracts, minutes, correspondence; legal confirmation | [Result] | [Satisfactory / Exception] |
+| **Accuracy & Valuation** | Assessed estimated amounts of any identified items per MPERS s.21 | N/A — none identified | N/A |
+| **Presentation & Disclosure** | Verified disclosure of commitments and contingencies per MPERS s.21 | [Result] | [Satisfactory / Exception] |
+
+## 6. Evidence Evaluation
+
+| Evidence | Source | Reliability | Sufficiency |
+|----------|--------|-------------|-------------|
+| Management representations | Internal | Low | Supplementary |
+| Board minutes | Internal | Moderate | Corroborative |
+| Legal confirmation (if obtained) | External | High | Sufficient |
+| Contracts and agreements | Internal/External | Moderate-High | Sufficient |
+| Correspondence review | Internal | Moderate | Corroborative |
+
+## 7. Issues & Findings
+
+| # | Issue | Impact | Status | Resolution |
+|---|-------|--------|--------|------------|
+| 1 | Legal confirmation letter to be sent to company's lawyer (if any) | Moderate | Open | Prepare T6 template; send to lawyer |
+| 2 | Verify whether any outstanding SPA obligations on property | Low | Open | Review SPA agreement |
+| 3 | Determine if hostel and motor vehicle rentals are under formal lease — future commitments to disclose | Low | Open | Request lease agreements |
+| 4 | TP exposure on interest-free RPT loans — potential deemed interest adjustment | Moderate | Noted | See F3 — disclose if probable |
+
+## 8. Conclusion
+
+Based on the audit procedures performed to date, **no material commitments or contingent liabilities** have been identified for {{company.name}} as at {{company.financial_year_end}}.
+
+**Outstanding procedures:**
+- [ ] Legal confirmation letter response
+- [ ] Verification of property SPA completion status
+- [ ] Lease agreement review (hostel, motor vehicle rental)
+- [ ] Final management representation on completeness of contingencies
+
+This assessment is subject to completion of the above outstanding procedures and final management representations (see F7).
 
 ---
 
-## 5. MPERS Section 21 — Recognition and Disclosure Criteria
-
-### Recognition Test (Provisions)
-
-| Criteria | Assessment |
-|----------|------------|
-| Present obligation (legal or constructive) as a result of a past event | No provisions requiring recognition identified |
-| Probable outflow of resources | N/A |
-| Reliable estimate of the amount | N/A |
-
-### Disclosure Test (Contingent Liabilities)
-
-| Criteria | Assessment |
-|----------|------------|
-| Possible obligation (not yet confirmed) | Transfer pricing risk — possible but not probable |
-| Present obligation but outflow not probable or amount not reliably measurable | S228 potential penalty — depends on nature of advance |
-
-### Disclosure Test (Commitments)
-
-| Criteria | Assessment |
-|----------|------------|
-| Operating lease commitments | To be confirmed — obtain lease/rental agreements |
-| Capital commitments | To be confirmed — verify property payment completion |
-
----
-
-## 6. Summary of Disclosures Required
-
-| # | Item | Disclosure Required? | Amount / Description |
-|---|------|---------------------|---------------------|
-| 1 | Litigation and claims | No — none identified | Nil |
-| 2 | Guarantees | No — none identified | Nil |
-| 3 | Tax contingencies (TP) | Possible — assess materiality | [To be quantified] |
-| 4 | Capital commitments | To be confirmed | [Pending property payment verification] |
-| 5 | Operating lease commitments | To be confirmed | [Pending lease agreement review] |
-| 6 | Going concern | Yes — see F1 | Material uncertainty — separate disclosure |
-
----
-
-## 7. Conclusion
-
-Based on our audit procedures:
-
-1. **No material contingent liabilities** have been identified that require recognition as provisions or disclosure as contingent liabilities, subject to completion of outstanding procedures.
-
-2. **Commitments** — the existence and extent of operating lease commitments and any remaining capital commitments related to the property acquisition need to be confirmed through review of underlying agreements.
-
-3. **Tax contingencies** — a potential transfer pricing risk exists on the interest-free advance from {{related_parties.holding_company.name}}, but no assessment has been raised by LHDN. This should be monitored.
-
-4. **S228 compliance** regarding the director advance of {{sofp.current_assets.amount_due_from_director|rm}} needs to be resolved (Cross-ref: F3).
-
-### Outstanding Items
-
-- [ ] Obtain legal confirmation letter response from solicitors
-- [ ] Confirm property purchase payments are complete (no outstanding commitments)
-- [ ] Obtain motor vehicle rental agreement and hostel rental agreement
-- [ ] Confirm no guarantees with related parties
-- [ ] Obtain management representation on completeness (F7)
-- [ ] Review bank confirmation for charges or guarantees
-
----
-
-| Prepared By | Date | Reviewed By | Date |
-|---|---|---|---|
-| [Preparer] | [Date] | [Reviewer] | [Date] |
-
-**Cross-references:** F1 — Going Concern | F2 — Subsequent Events | F3 — RPT | F7 — MRL | C1 — PPE | C9 — Cash & Bank | C10/D12 — Tax | H2 — Query Log
+| **Prepared by** | **Reviewed by** |
+|-----------------|-----------------|
+| {{audit.preparer}} | {{audit.reviewer}} |
+| Date: {{current_date}} | Date: |

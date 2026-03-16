@@ -1,6 +1,8 @@
 ---
-name: templates
-description: Generate standard audit letters and document templates pre-filled with engagement data for Malaysian statutory audits
+name: audit-templates
+description: Generate standard audit letters and document templates (.docx) pre-filled with engagement data for Malaysian statutory audits. Use when the user requests /templates, needs engagement letters, confirmation letters, management representation letters, or any T1-T16 signing documents.
+user-invocable: true
+argument-hint: "[type|all]"
 ---
 
 # Audit Letter & Document Templates (.docx)

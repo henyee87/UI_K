@@ -1,178 +1,202 @@
-# A2 — Planning Memorandum
+# A2 - Planning Memorandum
 
-| | |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
 | **Year End** | {{company.financial_year_end}} |
-| **Subject** | Audit Planning Memorandum (ISA 300) |
-| **W/P Ref** | A2 |
-| **Prepared By** | [Preparer] |
-| **Date** | 2026-03-15 |
-| **Reviewed By** | [Reviewer] |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
-## 1. Executive Summary
+## 1. Objective
 
-{{company.name}} is a property investment and holding company incorporated on {{company.date_of_incorporation}} in Malaysia. This is the **first statutory audit** of the company, covering the period from incorporation to {{company.financial_year_end}} (approximately 17 months).
+To document the overall audit strategy and plan for the audit of {{company.name}} for the financial period ended {{company.financial_year_end}} in accordance with **ISA 300 — Planning an Audit of Financial Statements**.
 
-The company is wholly owned by {{shareholders.shareholder_1.name}}, a foreign holding company. It has no trading revenue and is dependent on funding from its holding company. The entity has **negative equity** of {{sofp.equity.total_equity|rm}}, which raises a material going concern uncertainty.
+This is a **maiden audit** — the first financial period since incorporation. There are no prior year comparatives and no predecessor auditor.
 
----
+## 2. Engagement Overview
 
-## 2. Understanding the Entity
+| Item | Detail |
+|------|--------|
+| **Client** | {{company.name}} ({{company.registration_number}}) |
+| **Financial year end** | {{company.financial_year_end}} |
+| **Period covered** | {{company.period_description}} |
+| **Reporting framework** | {{company.reporting_framework}} |
+| **Nature of business** | {{company.nature_of_business}} |
+| **Engagement type** | Maiden statutory audit |
+| **Auditor** | {{audit.audit_firm}} |
+| **Engagement partner** | {{audit.engagement_partner}} |
 
-### 2.1 Business Overview
+## 3. Client Background
 
-| Attribute | Detail |
-|---|---|
-| **Company Name** | {{company.name}} |
-| **Registration No.** | {{company.registration_no}} |
-| **Date of Incorporation** | {{company.date_of_incorporation}} |
-| **Principal Activities** | {{company.nature_of_business}} |
-| **Reporting Framework** | {{company.reporting_framework}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Period Covered** | {{company.period_covered}} |
-| **Director** | {{directors.director_1.name}} |
-| **Shareholders** | {{shareholders.shareholder_1.name}} ({{shareholders.shareholder_1.percentage}}%) |
-| **Bankers** | {{company.bankers}} |
-| **Secretary** | {{company.company_secretary}} |
-| **Tax Agent** | {{company.tax_agent}} |
+### 3.1 Company Profile
 
-### 2.2 Key Financial Highlights
+{{company.name}} is a private limited company incorporated in Malaysia under the Companies Act 2016. The company is principally engaged in {{company.nature_of_business}}.
+
+Key facts:
+- **Registered address:** {{company.business_address}}
+- **Company secretary:** {{company.company_secretary}}
+- **External accountant:** {{company.accountant}}
+- **Banker:** {{company.banker}}
+- **Director:** Tan Leng Zai (sole director)
+- **Employees:** {{payroll.total_employees}} staff
+
+### 3.2 Ownership Structure
+
+| Shareholder | Type | Holding |
+|-------------|------|---------|
+| ABC Holding Co., Ltd | Holding company | [TO BE CONFIRMED] |
+| Long Xiongying | Individual | [TO BE CONFIRMED] |
+
+### 3.3 Financial Highlights (First Financial Period)
 
 | Item | Amount |
-|---|---|
-| Total Assets | {{sofp.total_assets|rm}} |
-| Total Liabilities | {{sofp.total_liabilities|rm}} |
-| Total Equity | {{sofp.equity.total_equity|rm}} |
-| Revenue | {{soci.revenue|rm}} |
-| Loss for the Period | {{soci.loss_for_the_period|rm}} |
-| PPE (Net Book Value) | {{sofp.non_current_assets.total_ppe_nbv|rm}} |
-| Amount Due from Related Co | {{sofp.current_assets.amount_due_from_related_company|rm}} |
-| Amount Due to Holding Co | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} |
-| Cash and Bank Balances | {{sofp.current_assets.cash_and_bank_balances|rm}} |
+|------|--------|
+| **Total assets** | {{sofp.total_assets|rm}} |
+| **Total liabilities** | {{sofp.total_liabilities|rm}} |
+| **Total equity** | {{sofp.total_equity|rm}} |
+| **Net (liability) position** | {{sofp.net_assets|rm}} |
+| **Revenue** | {{soci.revenue|rm}} |
+| **Loss before tax** | {{soci.loss_before_tax|rm}} |
+| **Loss after tax** | {{soci.loss_after_tax|rm}} |
 
-### 2.3 Nature of Operations
+### 3.4 Key Financial Characteristics
 
-The company's operations during the period consist of:
-- Acquisition of a double-storey cluster house property at {{sofp.non_current_assets.ppe_property_cost|rm}} (land: {{sofp.non_current_assets.ppe_land_cost|rm}}, building: {{sofp.non_current_assets.ppe_building_cost|rm}})
-- Acquisition of a motor vehicle (Toyota Alphard) at {{sofp.non_current_assets.ppe_motor_vehicle_cost|rm}}
-- Advancing funds to related company {{sofp.current_assets.amount_due_from_related_company_name}} of {{sofp.current_assets.amount_due_from_related_company|rm}}
-- Receiving funding from holding company {{sofp.non_current_liabilities.amount_due_to_holding_company_name}} of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}
-- No trading revenue generated; only interest income of {{soci.other_income.interest_income|rm}}
+- **No revenue** — the company has not commenced revenue-generating activities
+- **Net liability position** — total liabilities exceed total assets; equity is negative at {{sofp.total_equity|rm}}
+- **Funded by holding company** — amount due to ABC Holding Co., Ltd of {{sofp.amount_due_to_holding_company|rm}} represents the primary source of funding
+- **Property investment** — significant PPE balance of {{sofp.ppe_total_nbv|rm}} comprising property and motor vehicle
+- **Heavy related party transactions** — amounts due from related company {{sofp.amount_due_from_related_company|rm}} and director {{sofp.amount_due_from_director|rm}}
 
----
+## 4. Materiality
 
-## 3. Identification of Significant Risks
+| Component | Value | Basis |
+|-----------|-------|-------|
+| **Benchmark** | {{audit.materiality.benchmark}} | {{audit.materiality.basis_justification}} |
+| **Benchmark value** | {{audit.materiality.benchmark_value|rm}} | |
+| **Percentage applied** | {{audit.materiality.percentage}}% | |
+| **Planning materiality (PM)** | {{audit.materiality.planning_materiality|rm}} | |
+| **Performance materiality** | {{audit.materiality.performance_materiality|rm}} | 75% of PM |
+| **Trivial threshold (AMPT)** | {{audit.materiality.trivial_threshold|rm}} | 5% of PM |
 
-### 3.1 Significant Risks (ISA 315)
+Refer to WP **A3_Materiality** for full calculation and justification.
 
-| # | Risk | Risk Level | Assertion(s) | W/P Ref |
-|---|---|---|---|---|
-| 1 | **Going Concern** — Negative equity of {{sofp.equity.total_equity|rm}}; no revenue; dependent on holding company | High | N/A — entity-level | F1 |
-| 2 | **Related Party Transactions** — Intercompany balances dominate SOFP; amount due from related co {{sofp.current_assets.amount_due_from_related_company|rm}} and due to holding co {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | High | Existence, Valuation, Disclosure | C8, D10 |
-| 3 | **PPE Valuation** — Property investment {{sofp.non_current_assets.total_ppe_nbv|rm}} is the largest non-current asset | Medium | Valuation, Existence, Rights | C1 |
-| 4 | **Director Advance S228** — {{sofp.current_assets.amount_due_from_director|rm}} due from director | Medium | Existence, Compliance | C7 |
-| 5 | **Revenue/Fraud Risk (ISA 240)** — Revenue is nil; presumption of fraud risk in revenue recognition is rebutted given property holding nature | Low (rebutted) | N/A | A4 |
-| 6 | **Management Override of Controls (ISA 240)** — Always a significant risk | High | All assertions | B2 |
+## 5. Significant Risks Identified
 
-### 3.2 Fraud Risks (ISA 240)
+| # | Risk | ISA Reference | Impact | WP Ref |
+|---|------|---------------|--------|--------|
+| 1 | **Going concern** — net liability position, no revenue, dependent on holding company | ISA 570 | High | F1 |
+| 2 | **Related party transactions** — material balances with holding co ({{sofp.amount_due_to_holding_company|rm}}), related co ({{sofp.amount_due_from_related_company|rm}}), director ({{sofp.amount_due_from_director|rm}}) | ISA 550 | High | C5, D5, F3 |
+| 3 | **Management override of controls** (presumed risk) | ISA 240 | High | B2 |
+| 4 | **Property valuation** — maiden year, large acquisition at {{sofp.ppe_property_cost|rm}} | ISA 540 | Moderate | C1 |
+| 5 | **Completeness of liabilities** — potential unrecorded accruals, proposed adjustments of {{accruals_proposed.total|rm}} | ISA 315 | Moderate | D8 |
 
-| Risk | Assessment | Response |
-|---|---|---|
-| Revenue recognition fraud | Rebutted — no trading revenue; entity is a property holding company with only interest income of {{soci.other_income.interest_income|rm}} | Document rebuttal in A4 |
-| Management override of controls | Presumed significant risk | Journal entry testing (B2), review of accounting estimates, evaluation of unusual transactions |
+## 6. Audit Strategy and Approach
 
----
+### 6.1 Overall Strategy
 
-## 4. Audit Approach
+Given the maiden audit nature and size of the entity:
+- **Substantive approach** — primarily substantive testing with limited reliance on internal controls
+- **Focus areas** — going concern assessment, related party verification, property valuation
+- **Journal entry testing** — mandatory ISA 240 procedures for management override
+- **Confirmations** — bank, related party, and creditor confirmations required
 
-### 4.1 Overall Approach
+### 6.2 Approach by Audit Area
 
-**Substantive approach** — The company is a small private entity with limited formal internal controls. A fully substantive audit approach is adopted. No reliance will be placed on internal controls.
+| Section | Area | Balance | Approach | Key Procedures |
+|---------|------|---------|----------|----------------|
+| **C1** | PPE — Property | {{sofp.ppe_property_nbv|rm}} | Substantive | Verify SPA, title, physical existence, depreciation recalc |
+| **C1** | PPE — Motor Vehicle | {{sofp.ppe_mv_nbv|rm}} | Substantive | Verify registration, insurance, depreciation recalc |
+| **C4** | Deposits & Prepayments | {{sofp.deposits_and_prepayments|rm}} | Substantive | Vouch to agreements/invoices, assess recoverability |
+| **C5** | Related Party Receivables | {{sofp.amount_due_from_related_company|rm}} | Substantive | Confirmation, review agreements, assess recoverability |
+| **C5** | Director's Account | {{sofp.amount_due_from_director|rm}} | Substantive | Confirmation, S228 compliance, disclosure |
+| **C6** | Other Receivables | {{sofp.other_receivables|rm}} | Substantive | Verify nature (debit creditor balance), recoverability |
+| **C9** | Cash and Bank | {{sofp.cash_and_bank_balances|rm}} | Substantive | Bank confirmation, reconciliation, cutoff |
+| **D1** | Share Capital | {{sofp.share_capital|rm}} | Substantive | SSM confirmation, verify share register |
+| **D5** | Amount Due to Holding Co | {{sofp.amount_due_to_holding_company|rm}} | Substantive | Confirmation, review agreements, going concern linkage |
+| **D8** | Other Payables & Accruals | {{accruals_proposed.total|rm}} | Substantive | Review proposed accruals, completeness search |
+| **E3** | Other Income | {{soci.other_income|rm}} | Substantive | Verify interest income to bank statements |
+| **E4** | Admin Expenses | {{soci.administrative_expenses|rm}} | Substantive | Analytical review, vouch material items |
+| **F1** | Going Concern | N/A | Assessment | Financial support letter, cash flow forecast, indicators |
 
-### 4.2 Materiality
+### 6.3 Areas Not Applicable / Skipped
 
-| Level | Basis | Amount |
-|---|---|---|
-| Planning Materiality (PM) | {{audit.materiality.planning_materiality_percentage}}% of {{audit.materiality.benchmark}} | {{audit.materiality.planning_materiality|rm}} |
-| Performance Materiality | {{audit.materiality.performance_materiality_percentage}}% of PM | {{audit.materiality.performance_materiality|rm}} |
-| Trivial Threshold | {{audit.materiality.trivial_threshold_percentage}}% of PM | {{audit.materiality.trivial_threshold|rm}} |
+| Area | Reason |
+|------|--------|
+| Revenue / COGS | Nil balance — no revenue-generating activities |
+| Inventory | Not applicable — property/investment holding |
+| Trade Receivables | Nil — no revenue |
+| Trade Payables | Nil — only related party payables |
+| Borrowings / HP / Lease | Nil balances |
+| Selling & Distribution Expenses | Nil |
+| Tax Expense / Deferred Tax | Nil — losses carried forward |
 
-**Benchmark rationale:** Total assets selected as the benchmark because the entity has no revenue and is in a net liability position. Total assets ({{sofp.total_assets|rm}}) best represents the scale of the entity's activities, being driven primarily by property investment and intercompany balances.
-
-### 4.3 Key Audit Matters
-
-| # | Matter | Planned Procedures | W/P Ref |
-|---|---|---|---|
-| 1 | Going concern assessment | Obtain letter of financial support from holding company; review cash flow projections; assess ability to continue operations for 12 months from reporting date | F1 |
-| 2 | PPE — property & motor vehicle | Verify title deeds; agree to SPA; recalculate depreciation; assess impairment indicators | C1 |
-| 3 | Related party balances & transactions | Obtain confirmations; review intercompany reconciliations; assess recoverability; review terms and conditions | C8, D10 |
-| 4 | Director advance — S228 compliance | Verify board resolution; assess compliance with S228 Companies Act 2016; confirm terms | C7 |
-| 5 | Bank and cash | Obtain bank confirmation from RHB Bank; perform bank reconciliation review | C9 |
-| 6 | Administrative expenses | Vouch significant items to supporting documents; analytical review of expense categories | E4 |
-
----
-
-## 5. Planned Procedures by Section
-
-| Section | Key Procedures | W/P Ref |
-|---|---|---|
-| **A — Planning** | Engagement acceptance, risk assessment, materiality, strategy | A1–A7 |
-| **B — Internal Control** | ICQ (limited), journal entry testing, walkthrough | B1–B4 |
-| **C — Assets** | PPE verification (C1), other receivables (C7), RPT assets (C8), bank (C9) | C1–C10 |
-| **D — Liabilities & Equity** | Share capital (D1), retained earnings (D3), amount due to holding co (D5/D10), other payables (D8) | D1–D12 |
-| **E — Income Statement** | Interest income (E3), administrative expenses (E4) | E1–E8 |
-| **F — Completion** | Going concern (F1), subsequent events (F2), RPT disclosure (F3), analytical review (F5) | F1–F9 |
-
----
-
-## 6. Engagement Team & Timetable
-
-### 6.1 Engagement Team
+## 7. Engagement Team
 
 | Role | Name | Responsibilities |
-|---|---|---|
-| Engagement Partner | [Name] | Overall quality, opinion, review |
-| Engagement Manager | [Name] | Planning, supervision, review |
-| Audit Senior | [Name] | Fieldwork execution, working papers |
-| Audit Associate | [Name] | Supporting procedures, vouching |
+|------|------|-----------------|
+| Engagement Partner | {{audit.engagement_partner}} | Overall supervision, key judgements, sign-off |
+| Engagement Manager | {{audit.engagement_manager}} | Review, quality control, client liaison |
+| Audit Senior / Preparer | {{audit.preparer}} | Fieldwork, working papers, draft reports |
 
-### 6.2 Key Dates
+## 8. Key Dates and Timeline
 
-| Milestone | Planned Date | Actual Date |
-|---|---|---|
-| Engagement acceptance | [Date] | |
-| Planning completed | [Date] | |
-| Fieldwork start | [Date] | |
-| Fieldwork completion | [Date] | |
-| Draft report issued | [Date] | |
-| Final report signed | [Date] | |
-| Statutory deadline (SSM) | Within 6 months of FYE | |
+| Milestone | Target Date |
+|-----------|-------------|
+| Planning and risk assessment | [TO BE DETERMINED] |
+| Issue PBC list to client | [TO BE DETERMINED] |
+| Fieldwork commencement | [TO BE DETERMINED] |
+| Fieldwork completion | [TO BE DETERMINED] |
+| Draft financial statements | [TO BE DETERMINED] |
+| Manager review | [TO BE DETERMINED] |
+| Partner review | [TO BE DETERMINED] |
+| Issue audit report | [TO BE DETERMINED] |
+| File assembly deadline (ISA 230) | 60 days after audit report date |
 
----
-
-## 7. Communication Plan
+## 9. Communication Plan
 
 | Communication | Recipient | Timing |
-|---|---|---|
-| Engagement letter | {{directors.director_1.name}} | Before commencement |
-| PBC request list | Client / {{company.accounting_firm}} | At planning |
-| Audit queries | Client / {{company.accounting_firm}} | During fieldwork |
-| Management representation letter | {{directors.director_1.name}} | At completion |
-| Draft financial statements | {{directors.director_1.name}} | Before signing |
-| Audit report | Members of {{company.name}} | At signing |
+|--------------|-----------|--------|
+| Engagement letter (A1) | Board of Directors | Before fieldwork |
+| PBC list (H1) | Management / Accountant | Before fieldwork |
+| Audit queries (H2) | Management / {{company.accountant}} | During fieldwork |
+| Control deficiencies | Those Charged with Governance | At completion |
+| Management letter | Board of Directors | At completion |
+| Management representation letter (F7) | Director — Tan Leng Zai | Before audit report |
+| Audit report (F9) | Members | At completion |
+
+## 10. Use of Experts and Service Organisations
+
+| Area | Expert / Service Org | Purpose |
+|------|---------------------|---------|
+| Accounting | {{company.accountant}} | Preparation of financial records and trial balance |
+| Company secretary | {{company.company_secretary}} | Statutory compliance, corporate records |
+| Property valuation | Not engaged | Consider necessity if impairment indicators present |
+
+**Note:** As accounting is outsourced to {{company.accountant}}, consider the impact on internal controls (ISA 402 — Audit Considerations Relating to an Entity Using a Service Organisation).
+
+## 11. Maiden Audit — Special Considerations
+
+| Area | Consideration | Approach |
+|------|--------------|----------|
+| **Opening balances** | No opening balances (first period from incorporation) | Verify date of incorporation with SSM |
+| **Accounting policies** | First-time adoption of MPERS | Review appropriateness of all policies selected |
+| **Estimates** | Depreciation rates, useful lives — first time established | Assess reasonableness against industry norms |
+| **Predecessor auditor** | None | No communication required |
+| **Going concern** | Heightened risk — no track record | Enhanced procedures — financial support letter required |
+| **Related parties** | Material from inception — unusual for new company | Thorough investigation of nature and business rationale |
 
 ---
 
-## 8. Conclusion
+**Cross-references:**
+- A1 — Engagement Letter
+- A3 — Materiality Calculation
+- A4 — Risk Assessment
+- A5 — Audit Strategy
+- A6 — Time Budget
+- F1 — Going Concern
 
-The planning memorandum documents the overall audit strategy and plan for the statutory audit of {{company.name}} for the financial period ended {{company.financial_year_end}}. Key areas of audit focus are going concern, related party transactions, PPE valuation, and director advance compliance.
-
-A fully substantive approach will be adopted given the entity's size and nature. The audit will be conducted in accordance with ISA as adopted in Malaysia.
-
-| | |
-|---|---|
-| **Prepared by** | [Signature / Date] |
-| **Reviewed by** | [Signature / Date] |
+**Status:** [ ] Draft | [ ] Reviewed | [ ] Approved

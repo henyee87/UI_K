@@ -1,216 +1,232 @@
-# C9 — Cash and Bank Balances
+# C9 - Cash and Bank Balances
 
 | Field | Detail |
 |-------|--------|
 | **Client** | {{company.name}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Subject** | Cash and Bank Balances |
-| **W/P Ref** | C9 |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To obtain sufficient appropriate audit evidence that cash and bank balances as at {{company.financial_year_end}} are:
+To obtain sufficient appropriate audit evidence that cash and bank balances as presented in the statement of financial position:
+- **Exist** at the reporting date
+- Are **complete** — all bank accounts and cash balances are recorded
+- Are **accurately** stated at the correct amounts
+- The entity has **rights** to the balances (unrestricted access)
+- Are **properly classified** and disclosed
 
-- **Exist** — recorded cash and bank balances physically exist and are held by the entity
-- **Complete** — all bank accounts and cash funds are identified and recorded
-- **Accurately valued** — balances are correctly stated and agree to bank statements/confirmations
-- **Rights** — the entity has unrestricted access to all recorded cash and bank balances
-- **Presentation** — cash and bank balances are properly classified and disclosed
+**Cross-reference:** Risk assessment A4, Materiality assessment (PM: {{audit.materiality.planning_materiality|rm}})
 
-**ISA References:** ISA 500 (Audit Evidence), ISA 505 (External Confirmations), ISA 315 (Risk Assessment)
+## 2. Standards Reference
 
----
-
-## 2. Risk Assessment & Linkage to A4
-
-| Risk ID | Risk Description | Assertion | Inherent Risk | Control Risk | Audit Risk | Response |
-|---------|-----------------|-----------|---------------|--------------|------------|----------|
-| A4-C9-01 | Cash at bank may be subject to undisclosed restrictions, liens, or pledges | Rights | Low | Medium | Medium | Obtain bank confirmation — verify no restrictions |
-| A4-C9-02 | Bank reconciliation may contain fictitious reconciling items | Existence, Accuracy | Medium | Medium | Medium | Inspect bank reconciliation; verify all reconciling items clear post-year-end |
-| A4-C9-03 | Cash in hand may not physically exist or be overstated | Existence | Low | Medium | Low | Perform cash count or verify cash count certificate |
-| A4-C9-04 | Undisclosed bank accounts may exist | Completeness | Medium | Medium | Medium | Obtain bank confirmation listing all accounts; review SSM records |
-
----
+| Standard | Requirement |
+|----------|------------|
+| **ISA 505** | External confirmations — bank confirmation is a primary audit procedure |
+| **ISA 500** | Sufficient appropriate audit evidence |
+| **ISA 330** | Auditor's responses to assessed risks |
+| **MPERS Section 7** | Statement of Cash Flows |
+| **MPERS Section 11** | Basic Financial Instruments |
 
 ## 3. Materiality Assessment
 
-| Threshold | Amount |
-|-----------|--------|
-| Planning Materiality (PM) | RM {{audit.materiality.planning_materiality}} |
-| Performance Materiality | RM {{audit.materiality.performance_materiality}} |
-| Trivial Threshold | RM {{audit.materiality.trivial_threshold}} |
+| Measure | Amount | Comment |
+|---------|--------|---------|
+| Cash at bank | {{sofp.cash_at_bank|rm}} | **Material** — exceeds PM |
+| Cash in hand | {{sofp.cash_in_hand|rm}} | Below trivial threshold |
+| Total cash and bank | {{sofp.cash_and_bank_balances|rm}} | Material — 5.93% of total assets |
+| Planning materiality | {{audit.materiality.planning_materiality|rm}} | |
+| Performance materiality | {{audit.materiality.performance_materiality|rm}} | |
+| Trivial threshold | {{audit.materiality.trivial_threshold|rm}} | |
 
-**Total cash and bank balances of RM {{sofp.current_assets.cash_and_bank_balances}}** exceeds PM. This is a **material balance** requiring full substantive testing. Cash at bank (RM {{sofp.current_assets.cash_at_bank}}) is the material component. Cash in hand (RM {{sofp.current_assets.cash_in_hand}}) is below trivial threshold.
+## 4. Lead Schedule
 
----
-
-## 4. Summary of Cash and Bank Balances
-
-| Account | Balance (RM) |
-|---------|-------------|
-| Cash at bank — {{bank.rhb_bank.bank_name}} | {{sofp.current_assets.cash_at_bank}} |
-| Cash in hand | {{sofp.current_assets.cash_in_hand}} |
-| **Total cash and bank balances** | **{{sofp.current_assets.cash_and_bank_balances}}** |
-
-**TB Cross-reference:** Total cash and bank per TB = RM {{sofp.current_assets.cash_and_bank_balances}} — **Agreed**.
+| Account | GL Code | Balance (RM) | Evidence |
+|---------|---------|-------------|----------|
+| Cash at Bank — {{bank.bank_name}} | 310-1000 | {{sofp.cash_at_bank|rm}} | Bank confirmation + bank statement |
+| Cash in Hand | 320-0000 | {{sofp.cash_in_hand|rm}} | Cash count |
+| **Total Cash and Bank Balances** | | **{{sofp.cash_and_bank_balances|rm}}** | |
 
 ---
 
-## 5. Bank Reconciliation — {{bank.rhb_bank.bank_name}}
+## 5. Cash at Bank — {{bank.bank_name}}
 
-### 5.1 Bank Reconciliation Statement as at {{company.financial_year_end}}
+### 5.1 Bank Account Details
 
-| Description | Amount (RM) |
-|-------------|-------------|
-| Balance per bank statement | {{bank.rhb_bank.balance_per_bank_statement}} |
-| Add: Outstanding deposits in transit | {{bank.rhb_bank.outstanding_deposits}} |
-| Less: Outstanding cheques | {{bank.rhb_bank.outstanding_cheques}} |
-| **Adjusted balance per bank** | **{{bank.rhb_bank.balance_per_bank_statement}}** |
-| | |
-| Balance per cash book / GL | {{bank.rhb_bank.balance_per_books}} |
+| Detail | Value |
+|--------|-------|
+| **Bank** | {{bank.bank_name}} |
+| **Account number** | {{bank.account_number}} |
+| **Account type** | [Current / Savings — TO BE CONFIRMED] |
+| **Authorised signatories** | {{directors.0.name}} (sole signatory) [VERIFY] |
+| **Balance per bank statement** | {{bank.balance_per_bank_statement|rm}} |
+| **Balance per books** | {{bank.balance_per_books|rm}} |
+
+### 5.2 Bank Confirmation (ISA 505)
+
+| Requirement | Status |
+|-------------|--------|
+| **Confirmation letter prepared** | [PENDING — use T3 Bank Confirmation template] |
+| **Sent directly to bank** | [PENDING] |
+| **Response received** | [PENDING] |
+| **Information requested:** | |
+| — Account balances at {{company.financial_year_end}} | [PENDING] |
+| — All accounts in the name of {{company.name}} | [PENDING] |
+| — Loans, overdrafts, guarantees | [PENDING] |
+| — Fixed deposits, security held | [PENDING] |
+| — Authorised signatories | [PENDING] |
+| — Charges, liens, encumbrances | [PENDING] |
+
+**ISA 505 considerations:**
+- Bank confirmation is a **direct external confirmation** with the highest reliability
+- If the bank does not respond, consider alternative procedures (bank statement inspection, online banking printout)
+- The confirmation must be sent by the auditor directly to the bank (not via the client)
+- Request all accounts held by the company — to test **completeness** of bank accounts disclosed
+
+### 5.3 Bank Reconciliation
+
+| Item | Amount (RM) |
+|------|------------|
+| Balance per bank statement as at {{company.financial_year_end}} | {{bank.balance_per_bank_statement|rm}} |
+| **Add:** Deposits in transit / Uncredited deposits | {{bank.uncredited_deposits|rm}} |
+| **Less:** Unpresented cheques | {{bank.unpresented_cheques|rm}} |
+| **Adjusted bank balance** | {{bank.balance_per_bank_statement|rm}} |
+| Balance per books | {{bank.balance_per_books|rm}} |
 | **Difference** | **Nil** |
 
-**Reconciliation status:** {{bank.rhb_bank.reconciled}} — **Fully reconciled, no outstanding items.**
+**Reconciliation status:** The bank balance is fully reconciled with **no outstanding items** (no unpresented cheques, no deposits in transit). This is a clean reconciliation.
 
-### 5.2 Bank Reconciliation Testing
+### 5.4 Testing of Bank Reconciliation
 
-| Procedure | Result |
-|-----------|--------|
-| Obtain bank reconciliation from management | [Obtained — reconciliation shows nil outstanding items] |
-| Agree balance per bank statement to original bank statement (last page of statement for May 2025) | [To be performed — inspect original bank statement] |
-| Agree balance per books to GL/TB | Agreed — RM {{bank.rhb_bank.balance_per_books}} per TB |
-| Test outstanding cheques (if any) — trace to post-year-end clearance | N/A — no outstanding cheques |
-| Test deposits in transit (if any) — trace to post-year-end bank statement | N/A — no outstanding deposits |
-| Review for stale/unusual reconciling items | N/A — fully reconciled |
-| Review for window dressing (large deposits near year-end, reversed post-year-end) | [To be performed — scan last 5 days of May 2025 and first 5 days of June 2025 bank transactions] |
+| # | Procedure | Status | Result |
+|---|-----------|--------|--------|
+| 1 | **Agree opening balance** — Verify balance per bank statement to actual bank statement | [PENDING] | [Obtain May 2025 bank statement from {{bank.bank_name}}] |
+| 2 | **Agree closing balance** — Verify balance per books to general ledger (310-1000) | [DONE] | [GL shows {{sofp.cash_at_bank|rm}} — agrees to TB] |
+| 3 | **Test reconciling items** — N/A as there are no reconciling items | N/A | No unpresented cheques or uncredited deposits at year end |
+| 4 | **Subsequent clearance** — N/A as there are no outstanding items to clear | N/A | Clean reconciliation |
+| 5 | **Review for unusual items** — Scan bank statement for unusual/large transactions near year end | [PENDING] | [Review May 2025 bank statement for unusual items] |
+| 6 | **Cast check** — Verify arithmetic of bank reconciliation | [DONE] | Reconciliation casts correctly (no reconciling items) |
+
+### 5.5 Review of Bank Statements
+
+| # | Procedure | Status | Result |
+|---|-----------|--------|--------|
+| 1 | **Year-end statement** — Inspect bank statement as at {{company.financial_year_end}} | [PENDING] | [Request May 2025 statement] |
+| 2 | **Large/unusual items** — Identify and investigate any large or unusual transactions | [PENDING] | [Focus on: material transfers to/from related parties, round amount transfers, transactions near year end] |
+| 3 | **Interest income** — Verify interest income of {{soci.interest_income|rm}} to bank statements/certificates | [PENDING] | [Trace interest credits to bank statements] |
+| 4 | **Related party transfers** — Identify all transfers to/from related party accounts | [PENDING] | [Cross-reference to C5 (related party receivables) and D5 (amount due to holding company)] |
+| 5 | **Post-year-end review** — Inspect bank statements for June and July 2025 for subsequent events | [PENDING] | [ISA 560 — subsequent events review] |
+
+### 5.6 Completeness of Bank Accounts
+
+| Procedure | Status | Result |
+|-----------|--------|--------|
+| Inquire management whether all bank accounts are disclosed | [PENDING] | [To be confirmed] |
+| Bank confirmation — request all accounts | [PENDING] | [T3 template requests all accounts in company name] |
+| Review bank charges for evidence of additional accounts | [DONE] | [Bank charges of {{soci.expenses_detail.bank_charges|rm}} — consistent with single bank account. No evidence of multiple accounts.] |
+| SSM records — check for any charges/encumbrances | [PENDING] | [Company search] |
+
+**Assessment:** Based on the TB and GL review, only one bank account ({{bank.bank_name}} — GL 310-1000) is identified. Bank charges of {{soci.expenses_detail.bank_charges|rm}} are consistent with a single account. The bank confirmation will further verify completeness.
 
 ---
 
-## 6. Bank Confirmation (ISA 505)
+## 6. Cash in Hand
 
-### 6.1 Standard Bank Confirmation Request
+### 6.1 Balance Details
 
-| Detail | Information |
+| Detail | Value |
+|--------|-------|
+| **GL Code** | 320-0000 |
+| **Balance** | {{sofp.cash_in_hand|rm}} |
+| **Custodian** | [TO BE CONFIRMED — likely director] |
+| **Location** | [TO BE CONFIRMED] |
+| **Imprest system** | No formal imprest system (see B4-CD4) |
+
+### 6.2 Cash Count Procedures
+
+| # | Procedure | Status | Result |
+|---|-----------|--------|--------|
+| 1 | **Cash count** — Perform or observe a cash count at/near year end | [PENDING] | [If not counted at year end, perform alternative procedures — rollback/rollforward] |
+| 2 | **Denomination breakdown** — Document denominations of cash counted | [PENDING] | [Record count sheet] |
+| 3 | **Custodian acknowledgement** — Obtain signed acknowledgement from cash custodian | [PENDING] | [Custodian to sign count sheet] |
+| 4 | **IOUs/vouchers** — Inspect for any IOUs or unvouched disbursements within cash in hand | [PENDING] | [All items within cash box should be cash or properly authorised vouchers] |
+| 5 | **Subsequent period** — If count performed after year end, reconcile back to year-end balance | [PENDING] | [Roll back to {{company.financial_year_end}}] |
+
+### 6.3 Assessment of Cash in Hand
+
+| Factor | Assessment |
 |--------|------------|
-| Bank name | {{bank.rhb_bank.bank_name}} |
-| Account number | {{bank.rhb_bank.account_number}} |
-| Balance confirmed as at | {{company.financial_year_end}} |
-| Expected confirmation amount | RM {{bank.rhb_bank.balance_per_bank_statement}} |
-
-### 6.2 Confirmation Procedures
-
-| Procedure | Status |
-|-----------|--------|
-| Prepare standard bank confirmation letter (AICB format / ISA 505) | [To be prepared] |
-| Address confirmation directly to bank (not via client) | [To be sent — maintain auditor control per ISA 505.7] |
-| Request confirmation of: | |
-| — Account balance(s) as at {{company.financial_year_end}} | [Included] |
-| — All accounts held (current, savings, fixed deposit, loan, OD) | [Included — to verify completeness] |
-| — Outstanding facilities, guarantees, securities | [Included — to verify no undisclosed liabilities] |
-| — Authorised signatories / bank mandate | [Included] |
-| — Any liens, charges, encumbrances | [Included — to verify rights] |
-| Follow up if no response within 2 weeks | [Monitor] |
-
-### 6.3 Alternative Procedures (if confirmation not received)
-
-| Procedure | Status |
-|-----------|--------|
-| Inspect original bank statements for May 2025 | [To be performed as corroborating evidence] |
-| Review post-year-end bank statements (June/July 2025) | [To be performed] |
-| Verify online banking access and transaction history | [To be assessed] |
+| Materiality | {{sofp.cash_in_hand|rm}} is below the trivial threshold ({{audit.materiality.trivial_threshold|rm}}) |
+| Risk | Low — immaterial amount |
+| Audit response | Cash count is good practice but the balance is trivial. If physical count is impractical, alternative procedures (management representation, review of cash receipts/disbursements) may suffice given the immaterial amount. |
 
 ---
 
-## 7. Cash in Hand
+## 7. Restricted Cash Assessment
 
-| Procedure | Result |
-|-----------|--------|
-| Balance per TB | RM {{sofp.current_assets.cash_in_hand}} |
-| Cash count performed at/near year end | [To be performed — or obtain management cash count certificate] |
-| Verify cash is held in company safe/premises | [To be verified] |
-| Cash in hand is below trivial threshold (RM {{audit.materiality.trivial_threshold}}) | Yes — limited procedures sufficient |
-| Enquire of management on nature and purpose of petty cash | [To be performed] |
+| Question | Response |
+|----------|----------|
+| Are any bank balances restricted or pledged? | [TO BE CONFIRMED via bank confirmation] |
+| Are there any fixed deposits? | [TO BE CONFIRMED — bank confirmation will disclose] |
+| Are there any bank guarantees? | [TO BE CONFIRMED] |
+| Are there any liens or charges on bank accounts? | [TO BE CONFIRMED — SSM search] |
+| Is there any compensating balance arrangement? | [TO BE CONFIRMED] |
 
----
-
-## 8. Bank Mandate and Signatories
-
-| Detail | Information |
-|--------|------------|
-| Bank | {{bank.rhb_bank.bank_name}} |
-| Account type | [To be confirmed — current account / savings account] |
-| Authorised signatories | [To be confirmed via bank confirmation / mandate review] |
-| Single or joint signatory | [To be confirmed] |
-| Signatory changes during the period | [To be confirmed] |
-
-**Procedure:** Review bank mandate to ensure authorised signatories are current directors/officers of {{company.name}}. Verify mandate is consistent with board resolution on banking authority.
+**Assessment:** Based on available information, no restrictions on the bank balance have been identified. The bank confirmation will confirm whether any restrictions, charges, or guarantees exist.
 
 ---
 
-## 9. Completeness of Bank Accounts
+## 8. Assertion-Level Testing Summary
 
-| Procedure | Result |
-|-----------|--------|
-| Enquire of management whether any other bank accounts exist | [To be performed] |
-| Bank confirmation to request listing of ALL accounts held | [Included in confirmation request] |
-| Review SSM annual return for disclosed bank information | [To be performed] |
-| Review GL for transactions with other banks | [To be performed — scan for payments/receipts from non-RHB sources] |
-| Only one bank account identified: {{bank.rhb_bank.bank_name}} | [To be confirmed via above procedures] |
+| Assertion | Risk | Procedures | Result |
+|-----------|------|-----------|--------|
+| **Existence** | Moderate | Bank confirmation (ISA 505), bank statement inspection, cash count | [PENDING — confirmation to be sent] |
+| **Rights & Obligations** | Low | Bank confirmation confirms account in company name; verify no restrictions | [PENDING] |
+| **Completeness** | Moderate | Bank confirmation for all accounts; inquire management; review for evidence of undisclosed accounts | [Single account identified — to be confirmed by bank] |
+| **Accuracy** | Low | Agree to bank statement and GL; reconciliation reviewed | [Bank recon clean — no reconciling items. GL agrees to TB.] |
+| **Classification** | Low | Verify current asset classification; identify any restricted cash | [Classified as current — appropriate. No restrictions identified.] |
+| **Cut-off** | Low | Review transactions around year end for proper period allocation | [PENDING — year-end bank statement review] |
 
----
+## 9. Evidence Evaluation
 
-## 10. Assertion-Level Testing Summary
+| Evidence Type | Source | Reliability | Obtained? |
+|---------------|--------|-------------|-----------|
+| Bank confirmation | External ({{bank.bank_name}}) | **High** | [PENDING — to be sent] |
+| Bank statement (May 2025) | External ({{bank.bank_name}}) | **High** | [PENDING — PBC requested] |
+| Bank reconciliation | Internal ({{company.accountant}}) | **Moderate** | [OBTAINED — reviewed. Clean reconciliation.] |
+| Cash count certificate | Internal | **Moderate** | [PENDING] |
+| GL and TB | Internal ({{company.accountant}}) | **Moderate** | [OBTAINED] |
+| Post-YE bank statements | External ({{bank.bank_name}}) | **High** | [PENDING] |
 
-| Assertion | Procedure | Result |
-|-----------|-----------|--------|
-| **Existence** | Bank confirmation (ISA 505); inspect bank statement | [Pending bank confirmation] |
-| **Completeness** | Bank confirmation for all accounts; enquiry of management | [Pending] |
-| **Accuracy** | Bank reconciliation — fully reconciled | **Satisfactory** — nil outstanding items |
-| **Rights** | Bank confirmation for restrictions/liens; review mandate | [Pending bank confirmation] |
-| **Classification** | Cash and bank classified as current assets | **Satisfactory** |
-| **Presentation** | Separate disclosure of cash at bank and cash in hand | [To verify in FS] |
+## 10. Outstanding Matters
 
----
+| # | Item | Priority | Status |
+|---|------|----------|--------|
+| 1 | Bank confirmation — {{bank.bank_name}} (ISA 505) | **Critical** | To be sent (T3 template) |
+| 2 | Bank statement as at {{company.financial_year_end}} | **High** | PBC requested |
+| 3 | Post-year-end bank statements (Jun-Jul 2025) | **High** | PBC requested |
+| 4 | Cash count or management representation on cash in hand | **Low** | To be arranged (immaterial amount) |
+| 5 | Confirmation of authorised bank signatories | **Moderate** | PBC requested |
+| 6 | Verify account type and any facilities/guarantees | **Moderate** | Via bank confirmation |
 
-## 11. Evidence Evaluation
+## 11. Conclusion
 
-| Evidence | Source | Reliability | Sufficiency |
-|----------|--------|------------|-------------|
-| Bank confirmation (ISA 505) | External (bank) | High | Primary evidence — essential |
-| Bank statement (May 2025) | External (bank) | High | Corroborating evidence |
-| Bank reconciliation | Internal (management) | Medium | Requires verification against bank statement |
-| Cash count certificate | Internal | Low-Medium | Acceptable for immaterial balance |
-| GL/TB detail | Internal | Medium | Must agree to bank statement |
-| Post-year-end bank statements | External (bank) | High | Supports completeness and cut-off |
+Based on the audit procedures performed:
 
----
+1. **Cash at bank of {{sofp.cash_at_bank|rm}}** ({{bank.bank_name}}) is **material** and represents 5.9% of total assets. The bank reconciliation is clean with **no reconciling items**, which provides comfort over the accuracy of the recorded balance. The critical outstanding procedure is the **bank confirmation per ISA 505**, which will confirm the balance, account completeness, and any restrictions or encumbrances.
 
-## 12. Issues and Queries
+2. **Cash in hand of {{sofp.cash_in_hand|rm}}** is **below the trivial threshold** and poses minimal audit risk. A cash count will be performed where practical, or alternative procedures will be applied given the immaterial nature.
 
-| # | Issue | W/P Ref | Priority | Status |
-|---|-------|---------|----------|--------|
-| 1 | Send bank confirmation to {{bank.rhb_bank.bank_name}} — confirm balance, all accounts, facilities, mandate, restrictions | C9 | High | **Open** |
-| 2 | Obtain and inspect original bank statement for May 2025 — agree closing balance to reconciliation | C9 | High | **Open** |
-| 3 | Confirm bank account number (currently noted as "{{bank.rhb_bank.account_number}}") | C9 | Medium | **Open** |
-| 4 | Perform cash count or obtain cash count certificate for RM {{sofp.current_assets.cash_in_hand}} | C9 | Low | **Open** |
-| 5 | Review bank mandate — verify authorised signatories are current | C9 | Medium | **Open** |
-| 6 | Review last 5 days of May and first 5 days of June bank transactions for window dressing | C9 | Medium | **Open** |
+3. **Total cash and bank balances of {{sofp.cash_and_bank_balances|rm}}** appear to be properly classified as current assets. No restrictions or pledges have been identified based on available information.
 
----
+4. **Interest income of {{soci.interest_income|rm}}** is consistent with the bank balance maintained during the period and will be verified to bank statements/interest certificates.
 
-## 13. Conclusion
+**Subject to receipt of a satisfactory bank confirmation and completion of the bank statement review, the cash and bank balance of {{sofp.cash_and_bank_balances|rm}} appears to be fairly stated in all material respects.**
 
-Cash and bank balances of RM {{sofp.current_assets.cash_and_bank_balances}} have been recorded as at {{company.financial_year_end}}, comprising cash at bank ({{bank.rhb_bank.bank_name}}) of RM {{sofp.current_assets.cash_at_bank}} and cash in hand of RM {{sofp.current_assets.cash_in_hand}}.
-
-The bank reconciliation is **fully reconciled** with no outstanding items, which is a positive indicator of the accuracy of the recorded balance. However, the bank confirmation (ISA 505) is essential to conclude on existence, completeness of accounts, and absence of restrictions — this remains the **primary outstanding procedure**.
-
-**Subject to receipt of the bank confirmation and completion of open items in Section 12**, the cash and bank balance appears fairly stated in all material respects.
-
----
-
-*Cross-references: A4 (Risk Assessment), TB (Bank and cash accounts), D (Liabilities — verify no undisclosed bank borrowings via bank confirmation)*
+| **Prepared by** | {{audit.preparer}} | **Date** | {{current_date}} |
+|---|---|---|---|
+| **Reviewed by** | {{audit.reviewer}} | **Date** | |

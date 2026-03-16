@@ -1,6 +1,7 @@
 ---
-name: fraud-risk
-description: ISA 240 fraud risk procedures and ISA 330 risk-response design for Malaysian statutory audits
+name: fraud-risk-assessment
+description: ISA 240 fraud risk procedures and ISA 330 risk-response design for Malaysian statutory audits. Use when the user requests /fraud-risk, asks about fraud risk assessment, journal entry testing, management override controls, or revenue fraud risk presumption.
+user-invocable: true
 ---
 
 # Fraud Risk & Response Design

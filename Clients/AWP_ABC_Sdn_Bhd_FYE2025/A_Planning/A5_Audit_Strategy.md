@@ -1,257 +1,178 @@
-# A5 — Audit Strategy & Detailed Audit Plan
+# A5 - Audit Strategy
 
-| | |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
 | **Year End** | {{company.financial_year_end}} |
-| **Subject** | Overall Audit Strategy & Detailed Audit Plan (ISA 300) |
-| **W/P Ref** | A5 |
-| **Prepared By** | [Preparer] |
-| **Date** | 2026-03-15 |
-| **Reviewed By** | [Reviewer] |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
-## 1. Overall Audit Strategy
+## 1. Objective
 
-### 1.1 Scope
+To document the overall audit strategy for the audit of {{company.name}} for the financial period ended {{company.financial_year_end}} in accordance with **ISA 300 — Planning an Audit of Financial Statements** and **ISA 330 — The Auditor's Responses to Assessed Risks**.
 
-| Parameter | Detail |
-|---|---|
-| **Entity** | {{company.name}} |
-| **Period** | {{company.period_covered}} |
-| **Type** | Statutory audit — Section 266, Companies Act 2016 |
-| **Framework** | {{company.reporting_framework}} |
-| **Standards** | ISA as adopted in Malaysia |
-| **First year audit** | Yes — no predecessor auditor |
+## 2. Overall Audit Strategy
 
-### 1.2 Audit Approach — Fully Substantive
+### 2.1 Approach
 
-A **fully substantive approach** is adopted for this engagement. No reliance is placed on internal controls.
+| Element | Decision | Rationale |
+|---------|----------|-----------|
+| **Testing approach** | Predominantly **substantive** | Small entity, limited controls, no reliance on controls planned |
+| **Controls testing** | **Not performed** (except journal entry testing per ISA 240) | Controls environment is basic; sole director, outsourced accounting |
+| **Substantive analytical procedures** | Limited use — maiden year | No prior period for comparison; useful only for reasonableness checks |
+| **Tests of details** | Primary approach | Vouch to source documents, confirmations, recalculations |
+| **Sampling** | ISA 530 where applicable | GL-based sampling for journal entry testing and expense vouching |
 
-**Rationale:**
-- Single director — no segregation of duties
-- Accounting outsourced to {{company.accounting_firm}}
-- No formal internal control framework
-- Small entity with limited transaction volume
-- Cost-effective given entity size
+### 2.2 Key Strategic Decisions
 
-### 1.3 Materiality
+| Decision | Details |
+|----------|---------|
+| **Financial support letter** | MUST be obtained from ABC Holding Co., Ltd before issuing audit opinion — critical for going concern conclusion |
+| **External confirmations** | Required: bank, related company, holding company, director |
+| **Expert** | No valuation expert engaged — property at cost model; reassess if impairment indicators arise |
+| **Cut-off** | Year-end procedures around {{company.financial_year_end}} — review transactions before and after |
+| **Subsequent events** | Review period from {{company.financial_year_end}} to audit report date |
 
-| Level | Amount | Basis |
-|---|---|---|
-| Planning Materiality | {{audit.materiality.planning_materiality|rm}} | {{audit.materiality.planning_materiality_percentage}}% of total assets ({{sofp.total_assets|rm}}) |
-| Performance Materiality | {{audit.materiality.performance_materiality|rm}} | {{audit.materiality.performance_materiality_percentage}}% of PM |
-| Trivial Threshold | {{audit.materiality.trivial_threshold|rm}} | {{audit.materiality.trivial_threshold_percentage}}% of PM |
+## 3. Audit Strategy by Section
 
-### 1.4 Key Areas of Focus
+### 3.1 Section A — Planning
 
-Ranked by risk level (refer A4 for full risk assessment):
+| WP | Area | Strategy |
+|----|------|----------|
+| A1 | Engagement Letter | Obtain signed engagement letter before substantive fieldwork |
+| A2 | Planning Memorandum | Document overall plan (this section) |
+| A3 | Entity Understanding | Comprehensive ISA 315 understanding — completed |
+| A3-MAT | Materiality | PM {{audit.materiality.planning_materiality|rm}}, Performance {{audit.materiality.performance_materiality|rm}} |
+| A4 | Risk Assessment | Assertion-level risk assessment — completed |
+| A5 | Audit Strategy | This working paper |
+| A6 | Time Budget | Allocate hours by section |
+| A7 | Permanent File | Compile statutory documents, constitutional info |
 
-| Priority | Area | Risk Level | Key Concern |
-|---|---|---|---|
-| 1 | Going concern | HIGH | Negative equity {{sofp.equity.total_equity\|rm}}; no revenue |
-| 2 | Related party transactions & balances | HIGH | Intercompany balances dominate SOFP |
-| 3 | PPE — rights and valuation | HIGH | Property {{sofp.non_current_assets.ppe_property_nbv\|rm}} + vehicle {{sofp.non_current_assets.ppe_motor_vehicle_nbv\|rm}} |
-| 4 | Director advance — S228 | HIGH | Compliance risk on {{sofp.current_assets.amount_due_from_director\|rm}} |
-| 5 | Management override of controls | HIGH | Presumed per ISA 240 |
-| 6 | Administrative expenses | MEDIUM-HIGH | Verify nature and authorisation |
-| 7 | Cash and bank | MEDIUM | Standard verification |
+### 3.2 Section B — Internal Control
 
----
+| WP | Area | Strategy |
+|----|------|----------|
+| B1 | Internal Control Questionnaire | Document understanding of controls; no reliance planned |
+| B2 | Journal Entry Testing | **Mandatory ISA 240** — test all journal entries for management override; select entries meeting risk criteria (round amounts, entries near year-end, entries by unusual personnel, entries to unusual accounts) |
+| B3 | Walkthrough | Document key transaction flows: property acquisition, intercompany transfers, payroll |
+| B4 | Control Deficiencies | Document identified deficiencies for management letter |
 
-## 2. Detailed Audit Plan — Procedures by Section
+### 3.3 Section C — Assets
 
-### 2.1 Section A — Planning
+| WP | Area | Balance | Strategy | Key Procedures |
+|----|------|---------|----------|----------------|
+| C1 | PPE — Property | {{sofp.ppe_property_nbv|rm}} | Full substantive | SPA verification, title search, site inspection/confirmation, depreciation recalc (building 2% SL, land nil), assess impairment indicators |
+| C1 | PPE — Motor Vehicle | {{sofp.ppe_mv_nbv|rm}} | Full substantive | JPJ registration, invoice vouching, depreciation recalc (20% RB), insurance verification |
+| C4 | Deposits & Prepayments | {{sofp.deposits_and_prepayments|rm}} | Vouch to source | Verify deposit agreements, prepayment calculations, recoverability |
+| C5 | Related Party Receivables | {{sofp.amount_due_from_related_company|rm}} | Enhanced substantive — **significant risk** | Direct confirmation, review GL transactions, assess recoverability, review agreement terms |
+| C5 | Director's Account | {{sofp.amount_due_from_director|rm}} | Enhanced substantive | S228 compliance, director confirmation, disclosure |
+| C6 | Other Receivables | {{sofp.other_receivables|rm}} | Substantive | Investigate debit creditor balance, confirm with supplier, assess recovery |
+| C9 | Cash and Bank | {{sofp.cash_and_bank_balances|rm}} | Standard substantive | Bank confirmation ({{company.banker}}), reconciliation review, cutoff testing, cash count if material |
+| C10 | Tax Recoverable | Nil | Skip | No tax recoverable balance |
 
-| W/P Ref | Procedure | Status |
-|---|---|---|
-| A1 | Engagement acceptance and terms | [ ] |
-| A2 | Planning memorandum | [ ] |
-| A3 | Understanding of entity and environment | [ ] |
-| A4 | Assertion-level risk assessment | [ ] |
-| A5 | Audit strategy and plan (this document) | [ ] |
-| A6 | Time budget | [ ] |
-| A7 | Permanent file | [ ] |
+**Not applicable:** C2 (Investment Property), C3 (Intangibles), C7 (Inventory), C8 (Trade Receivables) — nil balances.
 
----
+### 3.4 Section D — Liabilities & Equity
 
-### 2.2 Section B — Internal Control
+| WP | Area | Balance | Strategy | Key Procedures |
+|----|------|---------|----------|----------------|
+| D1 | Share Capital | {{sofp.share_capital|rm}} | SSM verification | SSM search, verify share register, Forms 24/49 |
+| D3 | Retained Earnings | {{sofp.retained_earnings|rm}} | Computational | Verify = current year loss after tax; maiden year |
+| D5 | Amount Due to Holding Co | {{sofp.amount_due_to_holding_company|rm}} | Enhanced substantive — **significant risk** | Direct confirmation with {{related_parties.holding_company.name}}, completeness review (bank statements), review terms, going concern linkage |
+| D8 | Other Payables & Accruals | {{accruals_proposed.total|rm}} | Substantive — completeness focus | Review proposed accruals, search for unrecorded liabilities (post year-end payments), verify accrual calculations |
 
-| W/P Ref | Procedure | Objective | Status |
-|---|---|---|---|
-| B1 | Internal control questionnaire | Document understanding of controls (limited) | [ ] |
-| B2 | Journal entry testing (ISA 240) | Test for management override — select and test journal entries throughout the period | [ ] |
-| B3 | Walkthrough | Walkthrough key transaction cycles (property acquisition, intercompany transfers, payments) | [ ] |
-| B4 | Control deficiencies | Document and communicate deficiencies to management | [ ] |
+**Not applicable:** D2 (Reserves), D4 (NCI), D6 (Borrowings), D7 (HP/Lease), D9 (Directors' emoluments — part of E4), D10 (Trade Payables), D11 (Tax Payable), D12 (Deferred Tax) — nil balances or not applicable.
 
----
+### 3.5 Section E — Income Statement
 
-### 2.3 Section C — Assets
+| WP | Area | Balance | Strategy | Key Procedures |
+|----|------|---------|----------|----------------|
+| E3 | Other Income | {{soci.other_income|rm}} | Substantive | Trace interest income to bank statements/certificates; recalculate expected interest |
+| E4 | Administrative Expenses | {{soci.administrative_expenses|rm}} | Analytical + vouching | Analyse composition; vouch items > performance materiality ({{audit.materiality.performance_materiality|rm}}); verify business purpose |
+| E8 | Tax Expense | Nil | Limited | Confirm nil tax provision is appropriate given losses; review tax computation |
 
-#### C1 — Property, Plant and Equipment ({{sofp.non_current_assets.total_ppe_nbv|rm}})
+**Not applicable:** E1 (Revenue), E2 (COGS), E5 (Selling & Distribution), E6 (Other Expenses), E7 (Finance Costs) — nil balances.
 
-| # | Procedure | Assertion | Risk Ref |
-|---|---|---|---|
-| 1 | Obtain PPE schedule; agree to TB and GL | Accuracy | A4-2.2 |
-| 2 | Verify property cost to Sale and Purchase Agreement (SPA) | Existence, Accuracy | A4-2.2 |
-| 3 | Inspect land title / strata title — confirm registered in {{company.name}} | Rights & Obligations | A4-2.2 |
-| 4 | Perform SSM charge search — check for encumbrances | Rights & Obligations | A4-2.2 |
-| 5 | Verify motor vehicle cost to purchase invoice and JPJ registration | Existence, Rights | A4-2.2 |
-| 6 | Recalculate depreciation: building at {{ppe_schedule.building.depr_rate}}%, vehicle at {{ppe_schedule.motor_vehicle.depr_rate}}% | Accuracy | A4-2.2 |
-| 7 | Confirm land is not depreciated (freehold) | Accuracy | A4-2.2 |
-| 8 | Assess impairment indicators — compare NBV to estimated market value | Valuation | A4-2.2 |
-| 9 | Review MPERS Section 17 disclosure requirements | Presentation | A4-2.2 |
+### 3.6 Section F — Completion
 
-#### C7 — Other Receivables, Deposits & Prepayments
+| WP | Area | Strategy | Key Procedures |
+|----|------|----------|----------------|
+| F1 | Going Concern | **Enhanced — significant risk** | Financial support letter from holding company, 12-month cash flow assessment, going concern indicators review, disclosure adequacy |
+| F2 | Subsequent Events | Standard ISA 560 | Review events from {{company.financial_year_end}} to audit report date; inquire of management |
+| F3 | Related Party Transactions | Enhanced ISA 550 | Comprehensive RPT listing, arm's length assessment, disclosure completeness per MPERS Section 33 |
+| F4 | Commitments & Contingencies | Standard | Inquire of management, review legal confirmations |
+| F5 | Analytical Review | Limited — maiden year | Overall reasonableness review; financial ratios; trend analysis not possible |
+| F6 | Summary of Differences | Standard | Accumulate misstatements; evaluate against PM {{audit.materiality.planning_materiality|rm}} |
+| F7 | Management Representation Letter | Standard ISA 580 | Obtain before audit opinion; include specific representations on going concern, RPTs, completeness |
+| F8 | Completion Checklist | Standard | Clear all items before issuing opinion |
+| F9 | Audit Report | Partner to draft | Placeholder — to be drafted by {{audit.engagement_partner}} |
 
-| # | Procedure | Assertion | Risk Ref |
-|---|---|---|---|
-| 1 | Obtain schedule of other receivables ({{sofp.current_assets.other_receivables|rm}}); agree to TB | Accuracy | A4-2.6 |
-| 2 | Verify nature of other receivables — reclassification review (noted as potential reclassification from creditors code) | Classification | A4-2.6 |
-| 3 | Vouch deposits ({{deposits_prepayments.deposits.total_deposits|rm}}) to agreements/receipts | Existence | A4-2.6 |
-| 4 | Verify prepayments ({{deposits_prepayments.prepayments.total_prepayments|rm}}) — recalculate amortisation | Accuracy | A4-2.6 |
-| 5 | Verify director advance ({{sofp.current_assets.amount_due_from_director|rm}}) to bank statement | Existence | A4-2.4 |
-| 6 | **S228 compliance check** — obtain board/members' resolution for director advance | Compliance | A4-2.4 |
-| 7 | Assess recoverability of all receivable balances | Valuation | A4-2.6 |
+### 3.7 Section G — Financial Statements
 
-#### C8 — Related Party Transactions (Asset Side)
+| WP | Area | Strategy |
+|----|------|----------|
+| G1-G7 | Directors' Report, SOFP, SOCI, SOCE, SCF, Notes, Supplementary Info | Generated as .docx via `/fs-docx` skill; MPERS compliant |
 
-| # | Procedure | Assertion | Risk Ref |
-|---|---|---|---|
-| 1 | Obtain schedule of amount due from {{sofp.current_assets.amount_due_from_related_company_name}} ({{sofp.current_assets.amount_due_from_related_company|rm}}) | Accuracy | A4-2.3 |
-| 2 | Send intercompany confirmation to {{sofp.current_assets.amount_due_from_related_company_name}} | Existence | A4-2.3 |
-| 3 | Investigate reconciliation difference (RM 8,100 between L3 schedule and TB) | Accuracy | A4-2.3 |
-| 4 | Review bank statements for intercompany transfers — verify occurrence | Occurrence | A4-2.3 |
-| 5 | Obtain loan agreement / board resolution — review terms and conditions | Rights | A4-2.3 |
-| 6 | Assess recoverability — review financial position of related company | Valuation | A4-2.3 |
-| 7 | Evaluate whether interest should be imputed on interest-free loans (MPERS Section 11/12) | Valuation | A4-2.3 |
-| 8 | Ensure complete RPT disclosure per MPERS Section 33 | Disclosure | A4-2.3 |
+### 3.8 Section H — Engagement Tracker
 
-#### C9 — Cash and Bank Balances ({{sofp.current_assets.cash_and_bank_balances|rm}})
+| WP | Area | Strategy |
+|----|------|----------|
+| H1 | PBC Checklist | Issue to client/accountant before fieldwork; track receipt status |
+| H2 | Query Log | Maintain throughout engagement; resolve before completion |
+| H3 | Dashboard | Monitor overall progress |
 
-| # | Procedure | Assertion | Risk Ref |
-|---|---|---|---|
-| 1 | Obtain bank confirmation from {{company.bankers}} | Existence, Completeness | A4-2.5 |
-| 2 | Obtain and review bank reconciliation at year end | Accuracy | A4-2.5 |
-| 3 | Test reconciling items — verify outstanding cheques and deposits | Accuracy | A4-2.5 |
-| 4 | Verify cash in hand ({{sofp.current_assets.cash_in_hand|rm}}) — cash count or representation | Existence | A4-2.5 |
-| 5 | Review for any additional bank accounts not disclosed | Completeness | A4-2.5 |
-| 6 | Review bank confirmation for charges, liens, pledges | Rights | A4-2.5 |
+## 4. External Confirmations Required (ISA 505)
 
----
+| # | Type | Recipient | Information Requested | WP Ref |
+|---|------|-----------|----------------------|--------|
+| 1 | Bank confirmation | {{company.banker}} | Balance, accounts, facilities, charges | C9 |
+| 2 | Related company confirmation | {{related_parties.related_company.name}} | Balance of {{sofp.amount_due_from_related_company|rm}}, terms | C5 |
+| 3 | Holding company confirmation | {{related_parties.holding_company.name}} | Balance of {{sofp.amount_due_to_holding_company|rm}}, terms, financial support | D5, F1 |
+| 4 | Director confirmation | {{related_parties.director.name}} | Balance of {{sofp.amount_due_from_director|rm}}, terms | C5 |
+| 5 | Legal confirmation | [Company's solicitor] | Pending litigation, claims, contingencies | F4 |
+| 6 | SSM search | SSM | Company information, directors, shareholders, charges | A7, D1 |
 
-### 2.4 Section D — Liabilities & Equity
+## 5. Accounting Estimates (ISA 540)
 
-#### D1 — Share Capital ({{sofp.equity.share_capital|rm}})
+| Estimate | Method | Key Assumptions | WP Ref |
+|----------|--------|-----------------|--------|
+| Depreciation — building | Straight line, 2%, 50-year useful life | Useful life reasonable for double-storey cluster house | C1 |
+| Depreciation — motor vehicle | Reducing balance, 20% | Rate consistent with typical vehicle usage | C1 |
+| Impairment of receivables | Individual assessment | Counterparty ability to repay; financial position | C5, C6 |
+| Accruals | Management estimate | Completeness of liabilities at year end | D8 |
 
-| # | Procedure | Assertion |
-|---|---|---|
-| 1 | Agree share capital to SSM records, Constitution, and Form 9 | Existence, Accuracy |
-| 2 | Verify {{shareholders.shareholder_1.shares}} shares issued to {{shareholders.shareholder_1.name}} | Completeness |
-| 3 | Review MPERS disclosure requirements | Presentation |
+## 6. Independence and Ethical Considerations
 
-#### D3 — Retained Earnings ({{sofp.equity.retained_earnings|rm}})
+| Requirement | Status |
+|-------------|--------|
+| Firm independence confirmed | [ ] To be confirmed |
+| Engagement team independence | [ ] To be confirmed |
+| No conflicts of interest | [ ] To be confirmed |
+| Fee arrangements appropriate | [ ] To be confirmed |
+| MIA By-Laws compliance | [ ] To be confirmed |
 
-| # | Procedure | Assertion |
-|---|---|---|
-| 1 | First period — opening RE is nil; agree closing RE to loss for the period | Accuracy |
-| 2 | Verify no dividends declared (company has accumulated losses) | Completeness |
+## 7. Direction, Supervision and Review (ISA 220)
 
-#### D8 — Other Payables and Accruals
-
-| # | Procedure | Assertion |
-|---|---|---|
-| 1 | Obtain schedule of other payables and accruals | Accuracy |
-| 2 | Vouch significant accruals to supporting documents | Existence |
-| 3 | Assess completeness — review post year-end payments, unrecorded liabilities | Completeness |
-| 4 | Verify payroll accruals (salary, EPF, SOCSO, EIS, PCB) | Accuracy |
-
-#### D10 — Amount Due to Holding Company ({{sofp.non_current_liabilities.amount_due_to_holding_company|rm}})
-
-| # | Procedure | Assertion | Risk Ref |
-|---|---|---|---|
-| 1 | Send intercompany confirmation to {{sofp.non_current_liabilities.amount_due_to_holding_company_name}} | Existence | A4-2.7 |
-| 2 | Review bank statements for receipts from holding company | Occurrence | A4-2.7 |
-| 3 | Obtain loan agreement / terms — verify repayment terms | Classification | A4-2.7 |
-| 4 | **Obtain letter of financial support** — critical for going concern | Classification, Going Concern | A4-2.7 |
-| 5 | Assess whether fair value adjustment is required (interest-free loan, MPERS S11/12) | Valuation | A4-2.7 |
-| 6 | Verify non-current classification — evidence of no demand within 12 months | Classification | A4-2.7 |
-| 7 | Ensure complete RPT disclosure | Disclosure | A4-2.7 |
+| Activity | Responsible | Timing |
+|----------|-------------|--------|
+| Direction of audit approach | {{audit.engagement_partner}} | Planning phase |
+| Supervision of fieldwork | {{audit.engagement_manager}} | Throughout fieldwork |
+| Review of working papers | {{audit.engagement_manager}} | On completion of each section |
+| Partner review of key judgements | {{audit.engagement_partner}} | Before issuing opinion |
+| EQCR (if applicable) | [TO BE DETERMINED] | Not required for non-PIE |
+| File assembly | {{audit.preparer}} | Within 60 days of report date |
 
 ---
 
-### 2.5 Section E — Income Statement
+**Cross-references:**
+- A2 — Planning Memorandum
+- A3 — Entity Understanding
+- A3-MAT — Materiality Assessment
+- A4 — Risk Assessment
+- A6 — Time Budget
 
-#### E3 — Other Income ({{soci.other_income.total_other_income|rm}})
-
-| # | Procedure | Assertion |
-|---|---|---|
-| 1 | Agree interest income ({{soci.other_income.interest_income|rm}}) to bank statements / interest certificates | Occurrence, Accuracy |
-| 2 | Review for completeness — any other income not recorded | Completeness |
-
-#### E4 — Administrative Expenses ({{soci.administrative_expenses.total_administrative_expenses|rm}})
-
-| # | Procedure | Assertion |
-|---|---|---|
-| 1 | Obtain expense analysis; agree to TB | Accuracy |
-| 2 | Analytical review — review each expense line for reasonableness over the 17-month period | Occurrence |
-| 3 | Vouch items exceeding performance materiality ({{audit.materiality.performance_materiality|rm}}) to supporting invoices | Occurrence, Accuracy |
-| 4 | Recalculate depreciation ({{soci.administrative_expenses.depreciation|rm}}) — cross-reference to C1 | Accuracy |
-| 5 | Review nature of expenses — identify any capital items incorrectly expensed | Classification |
-| 6 | Verify payroll costs and statutory contributions compliance | Compliance |
-| 7 | Review expenses for personal expenditure of director | Occurrence |
-
----
-
-### 2.6 Section F — Completion
-
-| W/P Ref | Procedure | Key Focus |
-|---|---|---|
-| F1 | Going concern assessment | Obtain financial support letter from {{shareholders.shareholder_1.name}}; assess cash flow projections; evaluate 12-month assessment from year end; consider adequacy of disclosure |
-| F2 | Subsequent events review | Review events after {{company.financial_year_end}} to audit report date; inquire of management |
-| F3 | Related party disclosure | Ensure complete MPERS Section 33 disclosure of all RPT — holding company, related company, director |
-| F4 | Commitments and contingencies | Inquire of management; review minutes and agreements |
-| F5 | Overall analytical review | Final analytical review of financial statements — assess overall consistency and reasonableness |
-| F6 | Summary of audit differences | Accumulate misstatements; evaluate effect on financial statements relative to materiality |
-| F7 | Management representation letter | Obtain signed MRL covering all key representations |
-| F8 | Completion checklist | Ensure all procedures completed; all queries resolved |
-| F9 | Audit report | Draft audit opinion — consider going concern modification |
-
----
-
-## 3. Audit Procedures Summary — By Assertion
-
-| Assertion | Key Accounts | Procedures |
-|---|---|---|
-| **Existence** | PPE, bank, related party balances, director advance | Title inspection, bank confirmation, intercompany confirmation, physical verification |
-| **Completeness** | Liabilities, expenses, RPT disclosure | Post year-end review, search for unrecorded liabilities, disclosure checklist |
-| **Accuracy** | All balances | Agree to supporting documents, recalculate, reconcile |
-| **Valuation** | PPE, related party receivables | Impairment assessment, recoverability review, market value comparison |
-| **Rights & Obligations** | PPE, bank | Title verification, SSM charge search, bank confirmation for liens |
-| **Cut-off** | Expenses, income | Review transactions around year end |
-| **Classification** | Holding company balance, expenses | Verify current/non-current classification; capital vs revenue |
-| **Presentation & Disclosure** | All areas | MPERS checklist, RPT disclosure, going concern disclosure |
-
----
-
-## 4. Use of Experts
-
-| Expert | Purpose | Required? |
-|---|---|---|
-| Property valuer | PPE impairment assessment | To assess — only if impairment indicators exist |
-| Tax specialist | Tax computation review, deferred tax assessment | May be required — review capital allowance computation |
-| Legal counsel | S228 compliance, property title review | May be required if compliance issues arise |
-
----
-
-## 5. Conclusion
-
-The overall audit strategy and detailed audit plan have been established in accordance with ISA 300. The audit will adopt a fully substantive approach, with focus on the significant risks identified in A4: going concern, related party transactions, PPE valuation, director advance compliance, and management override of controls.
-
-This plan will be updated as the audit progresses if new information comes to light.
-
-| | |
-|---|---|
-| **Prepared by** | [Signature / Date] |
-| **Reviewed by** | [Signature / Date] |
+**Status:** [ ] Draft | [ ] Reviewed | [ ] Approved

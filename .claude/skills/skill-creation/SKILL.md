@@ -1,7 +1,7 @@
 ---
 name: skill-creation
-description: Guide for creating new Claude Code skills for this audit project
-disable-model-invocation: true
+description: Guide for creating new Claude Code skills for this audit project. Use when the user requests /skill-creation or asks how to create, structure, or add a new custom skill to the project.
+user-invocable: true
 ---
 
 # Creating New Skills

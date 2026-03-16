@@ -1,332 +1,195 @@
-# B2-S — Journal Entry Testing: Audit Sampling
+# B2-S — Journal Entry Sampling (ISA 240)
 
 | Field | Detail |
 |-------|--------|
 | **Client** | {{company.name}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Subject** | ISA 240 / ISA 530 — Journal Entry Testing Sample |
-| **W/P Ref** | B2-S |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To design and execute journal entry testing procedures in accordance with **ISA 240 (The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements)** and **ISA 530 (Audit Sampling)**, to obtain sufficient appropriate audit evidence that:
+To test the appropriateness of journal entries and other adjustments made in the preparation of the financial statements as required by **ISA 240 (The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements)**, paragraphs 32-33.
 
-- Journal entries are **appropriately authorised** and supported (Management Override risk — ISA 240.32)
-- No **fraudulent journal entries** have been recorded to manipulate financial results (ISA 240.32(a))
-- **Unusual or non-routine entries** are identified and investigated (ISA 240.A44)
-- Journal entries are **accurate and valid** (Accuracy, Occurrence)
+Management override of controls is a **presumed significant risk** on every audit engagement. Journal entry testing is mandatory regardless of entity size or complexity.
 
-**ISA 240.32(a):** The auditor shall design and perform audit procedures to test the appropriateness of journal entries recorded in the general ledger and other adjustments made in the preparation of the financial statements.
-
-**Cross-reference:** B2 (Journal Entry Testing Main Working Paper), A4 (Risk Assessment), A5 (Audit Strategy)
+**Cross-reference:** Risk Assessment — A4 (Management Override Risk)
 
 ---
 
-## 2. Fraud Risk Considerations
-
-### 2.1 Presumed Fraud Risks (ISA 240)
-
-| Risk | Relevance to {{company.name}} | Impact on Journal Entry Testing |
-|------|-------------------------------|-------------------------------|
-| **Management override of controls** | Always presumed — ISA 240.31 | Test all manual journal entries and adjusting entries |
-| **Revenue recognition fraud** | Not applicable — entity has no revenue (RM {{soci.revenue|rm}}) | Reduced risk; focus on expense manipulation and asset misstatement |
-| **Misstatement of asset values** | Property and motor vehicle are primary assets — total PPE RM {{sofp.non_current_assets.total_ppe_cost|rm}} | Test entries to PPE accounts, verify no fictitious capitalisation |
-| **Intercompany manipulation** | Large related party balances — holding co RM {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}, related co RM {{sofp.current_assets.amount_due_from_related_company|rm}} | Test entries affecting intercompany accounts for validity |
-| **Director's advance** | Amount due from director RM {{sofp.current_assets.amount_due_from_director|rm}} | Verify entries are authorised and comply with S228 Companies Act 2016 |
-
-### 2.2 Entity-Specific Risk Factors
-
-| Factor | Assessment |
-|--------|------------|
-| First year audit — no prior audit history | Higher risk — no baseline for comparison |
-| Small entity with limited segregation of duties | Higher risk of management override |
-| {{payroll.number_of_employees}} employees — accounting handled externally by {{company.accounting_firm}} | Moderate — reliance on external accountant |
-| Negative equity position (RM {{sofp.equity.total_equity|rm}}) | Potential pressure to misstate to improve financial position |
-| Foreign holding company as sole shareholder | Risk of undisclosed related party transactions |
-
----
-
-## 3. Population Definition
-
-### 3.1 Population Description
+## 2. Population Definition
 
 | Parameter | Detail |
 |-----------|--------|
-| **Population** | All journal entries recorded in the General Ledger during the period 20 December 2023 to {{company.financial_year_end}} |
-| **Source** | General Ledger export — all accounts |
-| **Total GL Entries** | Approximately 408 rows |
-| **Period Covered** | {{company.period_covered}} |
-| **Completeness of Population** | GL extract agreed to Trial Balance — total debits = total credits |
-
-### 3.2 Journal Entry Classification
-
-| Category | Description | Estimated Count | Risk Level | Testing Approach |
-|----------|-------------|-----------------|------------|------------------|
-| **Standard / Routine** | Regular operating entries (payroll, expenses, bank transactions) | ~350 | Low | MUS sampling |
-| **Non-routine** | PPE acquisitions, intercompany transfers, capital injection | ~30 | Medium-High | 100% testing of items meeting selection criteria |
-| **Adjusting / Year-end** | Period-end adjustments (accruals, depreciation, prepayments, reclassifications) | ~28 | High | 100% testing |
-| **Total** | | **~408** | | |
+| **Population** | All general ledger journal entries for the financial period ending {{company.financial_year_end}} |
+| **Source** | General ledger export — ABC SDN BHD - Ledger 31.05.2025.xlsx |
+| **Population value (total debits)** | {{metadata.tb_total|rm}} |
+| **Period covered** | Incorporation to {{company.financial_year_end}} (maiden financial period) |
+| **Number of GL accounts** | 28 accounts per trial balance |
+| **Maiden audit note** | As this is the first financial period, ALL entries are effectively "new" — increased scrutiny required |
 
 ---
 
-## 4. Selection Criteria (ISA 240.A44)
+## 3. Sample Size Calculation — Monetary Unit Sampling (MUS)
 
-### 4.1 Risk-Based Selection Criteria
+Per ISA 530, sample size is calculated using the MUS formula:
 
-Journal entries meeting **any** of the following criteria are selected for testing:
+$$n = \frac{CF \times PV}{TM}$$
 
-| # | Criterion | ISA 240 Reference | Rationale |
-|---|-----------|-------------------|-----------|
-| 1 | **Entries to unusual account combinations** | ISA 240.A44(a) | Debit expense / credit asset; debit asset / credit revenue (if any) |
-| 2 | **Round-amount entries** (exact thousands or larger round figures) | ISA 240.A44(b) | May indicate estimation rather than actual transaction |
-| 3 | **Entries made at or near period end** (May 2025) | ISA 240.A44(c) | Higher risk of manipulation to achieve desired period-end balances |
-| 4 | **Entries made by management / directors** | ISA 240.A44(d) | Management override — bypassing normal processing |
-| 5 | **Entries affecting related party accounts** | ISA 240.A44 / ISA 550 | Intercompany balances: holding co, related co, director accounts |
-| 6 | **Entries with no or inadequate description** | ISA 240.A44 | Lack of business rationale may indicate fictitious entries |
-| 7 | **Entries outside normal business hours or dates** | ISA 240.A44 | Weekend or after-hours entries — unusual for small entity |
-| 8 | **Entries to seldom-used accounts** | ISA 240.A44(a) | Accounts with few transactions may be used for manipulation |
-| 9 | **Entries affecting the director advance account** | S228 Companies Act 2016 | Compliance and fraud risk |
-| 10 | **Correcting or reversing entries** | ISA 240.A44 | May indicate errors or attempts to conceal misstatements |
+Where:
 
-### 4.2 Quantitative Thresholds
+| Variable | Description | Value |
+|----------|-------------|-------|
+| **CF** | Confidence Factor (risk of material misstatement = HIGH for management override) | 2.31 |
+| **PV** | Population Value (total debits from TB) | {{metadata.tb_total|rm}} |
+| **TM** | Tolerable Misstatement (performance materiality) | {{audit.materiality.performance_materiality|rm}} |
 
-| Threshold | Amount | Application |
-|-----------|--------|-------------|
-| **All entries** > Planning Materiality | > RM {{audit.materiality.planning_materiality|rm}} | Mandatory 100% testing |
-| **All entries** > Performance Materiality | > RM {{audit.materiality.performance_materiality|rm}} | Mandatory 100% testing |
-| **Round amounts** > RM 5,000 | > RM 5,000 in exact round figures | Selected for investigation |
-| **Period-end entries** (last month) | May 2025 | All adjusting entries tested |
+**Calculation:**
 
----
+$$n = \frac{2.31 \times {{metadata.tb_total}}}{{{audit.materiality.performance_materiality}}}$$
 
-## 5. Sampling Methodology
+$$n = \frac{2.31 \times 7,057,586.07}{51,125.00}$$
 
-### 5.1 Dual Approach
+$$n = \frac{16,303,023.82}{51,125.00}$$
 
-Given the ISA 240 requirements and the small population size:
+$$n = 319 \text{ (rounded up)}$$
 
-| Component | Method | Population | Rationale |
-|-----------|--------|------------|-----------|
-| **Component A: Risk-based selection** | Judgmental — all entries meeting criteria in Section 4 | Non-routine + adjusting entries (~58 entries) | ISA 240.32(a) — mandatory risk-based selection for fraud procedures |
-| **Component B: MUS sampling of routine entries** | Statistical — MUS per ISA 530 | Routine entries (~350 entries) | Provides coverage of routine entries not captured by risk criteria |
+| Result | Value |
+|--------|-------|
+| **Calculated sample size** | 319 journal entries |
+| **Sampling interval** | {{metadata.tb_total}} / 319 = RM 22,124 |
 
-### 5.2 Component A — Risk-Based Selection (ISA 240)
-
-All entries meeting the criteria in Section 4.1 are selected. This is **not sampling** but targeted testing per ISA 240.32.
-
-### 5.3 Component B — MUS Sampling of Routine Entries
-
-| Parameter | Value | Basis |
-|-----------|-------|-------|
-| **Sampling Method** | Monetary Unit Sampling (MUS) | ISA 530 — statistical approach |
-| **Tolerable Misstatement (TM)** | RM {{audit.materiality.performance_materiality|rm}} | Performance materiality |
-| **Expected Misstatement (EM)** | RM {{audit.materiality.trivial_threshold|rm}} | Conservative — first year audit |
-| **Confidence Level** | 95% | Higher risk engagement |
-| **R-factor** | 3.0 | 5% risk of incorrect acceptance |
-
-**Sample Size Formula:**
-
-```
-n = (Routine Entries Population Value × 3.0) / ({{audit.materiality.performance_materiality|rm}} − {{audit.materiality.trivial_threshold|rm}})
-```
-
-**Note:** Final calculation to be performed once routine entries population value is isolated from the GL.
+> **Practical consideration:** Given this is a maiden audit of a property/investment holding company with limited transaction volume, the actual number of journal entries in the GL may be significantly fewer than 319. If the total population of journal entries is less than the calculated sample size, **100% testing** of all journal entries shall be performed.
 
 ---
 
-## 6. Component A — Risk-Based Selection Results
+## 4. Selection Criteria — Risk-Based Flagging
 
-### 6.1 Entries to Unusual Account Combinations
+In addition to systematic MUS selection, the following **high-risk journal entry characteristics** are specifically targeted per ISA 240.A44:
 
-| # | GL Date | Debit Account | Credit Account | Amount (RM) | Description | Unusual? | Result |
-|---|---------|---------------|----------------|-------------|-------------|----------|--------|
-| | | | | | | | |
+### 4.1 Mandatory Flag Criteria
 
-### 6.2 Round-Amount Entries (> RM 5,000)
+| # | Flag Criteria | ISA 240 Rationale | Selection Method |
+|---|--------------|-------------------|------------------|
+| 1 | **Round amounts exceeding RM 10,000** | Fabricated entries tend to be in round amounts | Filter: Amount = round number AND > RM 10,000 |
+| 2 | **Entries posted by management / directors** | Management override risk — director Tan Leng Zai has operational involvement | Filter: Posted by = Director / Management |
+| 3 | **Manual journal vouchers (JV)** | Manual entries bypass system controls | Filter: Source document type = JV / Manual |
+| 4 | **Entries near period end (May 2025)** | Window dressing, earnings management | Filter: Date between 01/05/2025 and 31/05/2025 |
+| 5 | **Entries with no description / narration** | Lack of audit trail, potential concealment | Filter: Description field = blank or generic |
+| 6 | **Entries to unusual account combinations** | Unexpected debit/credit pairings may indicate manipulation | Filter: Revenue/expense to BS accounts, or vice versa |
+| 7 | **Entries posted on weekends / public holidays** | Unusual timing may indicate unauthorized access | Filter: Day of week = Saturday/Sunday |
+| 8 | **Entries affecting related party accounts** | Significant risk area — accounts 450-xxxx | Filter: Account codes 450-0000, 450-0002, 450-0003 |
 
-| # | GL Date | Account | Amount (RM) | Description | Support Verified? | Result |
-|---|---------|---------|-------------|-------------|-------------------|--------|
-| | | | | | | |
+### 4.2 Entity-Specific High-Risk Areas
 
-### 6.3 Period-End Entries (May 2025)
+Given the nature of {{company.name}} as a property/investment holding company in its maiden year:
 
-| # | GL Date | Account | Amount (RM) | Description | Nature (Routine/Non-routine) | Support | Result |
-|---|---------|---------|-------------|-------------|------------------------------|---------|--------|
-| | | | | | | | |
-
-### 6.4 Entries Affecting Related Party Accounts
-
-| # | GL Date | Related Party | Account | Amount (RM) | Description | Authorised? | Support | Result |
-|---|---------|---------------|---------|-------------|-------------|-------------|---------|--------|
-| 1 | Various | {{related_parties.holding_company.name}} | Due to holding co | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | Capital injection / advances | [Result] | [Result] | [Result] |
-| 2 | Various | {{related_parties.related_company.name}} | Due from related co | {{sofp.current_assets.amount_due_from_related_company|rm}} | Intercompany loan | [Result] | [Result] | [Result] |
-| 3 | Various | {{related_parties.director.name}} | Due from director | {{sofp.current_assets.amount_due_from_director|rm}} | Director advance | [Result] | [Result] | [Result] |
-
-### 6.5 Entries with No / Inadequate Description
-
-| # | GL Date | Account | Amount (RM) | Description (as recorded) | Explanation Obtained? | Result |
-|---|---------|---------|-------------|---------------------------|----------------------|--------|
-| | | | | | | |
-
-### 6.6 Entries to Director Advance Account
-
-| # | GL Date | Amount (RM) | Description | Authorised by Board? | S228 Compliant? | Result |
-|---|---------|-------------|-------------|----------------------|-----------------|--------|
-| 1 | [Date] | {{sofp.current_assets.amount_due_from_director|rm}} | Advance to {{related_parties.director.name}} | [Result] | [Result] | [Result] |
-
-### 6.7 Adjusting / Year-End Entries
-
-| # | GL Date | Account | Debit (RM) | Credit (RM) | Description | Nature | Support | Result |
-|---|---------|---------|------------|-------------|-------------|--------|---------|--------|
-| 1 | Period-end | Depreciation | {{soci.administrative_expenses.depreciation|rm}} | | Depreciation charge for period | Routine estimate | Recalculated in C1 | [Result] |
-| 2 | Period-end | Accruals | | {{other_creditors_accruals.accruals.total_accruals|rm}} | Accrued liabilities | Routine year-end | Vouched to invoices/computations | [Result] |
-| 3 | Period-end | Prepayments | {{deposits_prepayments.prepayments.total_prepayments|rm}} | | Prepaid expenses | Routine year-end | Vouched to supporting docs | [Result] |
+| Focus Area | Accounts | Risk |
+|------------|----------|------|
+| **Property acquisition entries** | 200-1000, 200-4000 | Large value, capitalisation vs expense judgment |
+| **Related party fund flows** | 450-0000, 450-0002, 450-0003 | RM 6.97M from holding co, RM 3.91M to related co — transfer pricing, substance |
+| **Cash movements** | 310-1000, 320-0000 | All cash flows through single RHB account |
+| **Year-end adjustments** | All accounts | Depreciation, accruals, reclassifications |
 
 ---
 
-## 7. Component B — MUS Sample (Routine Entries)
+## 5. Sample Selection Results
 
-### 7.1 Sample Selection
+### 5.1 MUS Systematic Selection
 
-| Parameter | Value |
-|-----------|-------|
-| **Routine entries population value** | [To be calculated from GL] |
-| **Calculated sample size (n)** | [To be calculated] |
-| **Sampling interval** | [To be calculated] |
-| **Random start** | [To be generated] |
+| Sample # | Date | Account Code | Description | Debit (RM) | Credit (RM) | Flag Criteria Met | Tested | Result |
+|----------|------|-------------|-------------|-----------|------------|-------------------|--------|--------|
+| 1 | | | | | | | [ ] | |
+| 2 | | | | | | | [ ] | |
+| 3 | | | | | | | [ ] | |
+| ... | | | | | | | | |
 
-### 7.2 Selected Items and Testing
+> **Instruction to preparer:** Populate the above table from the GL export. Apply the sampling interval of RM 22,124 using systematic selection with a random start. If total entries < 319, test 100% of entries.
 
-| Sample # | GL Date | Account | Description | Amount (RM) | Support Doc | Authorised? | Correctly Classified? | Business Purpose? | Exception? |
-|----------|---------|---------|-------------|-------------|-------------|-------------|----------------------|-------------------|------------|
-| 1 | | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 2 | | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 3 | | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 4 | | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 5 | | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 6 | | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 7 | | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 8 | | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 9 | | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 10 | | | | | [ ] | [ ] | [ ] | [ ] | [ ] |
+### 5.2 Judgmental / Flagged Items (Non-Statistical)
 
-*Additional rows to be added based on calculated sample size.*
+In addition to the MUS sample, ALL entries meeting the flag criteria in Section 4.1 must be tested regardless of whether they fall within the MUS sample:
 
-### 7.3 Testing Procedures per Sampled Item
+| Flag # | Date | Account Code | Description | Amount (RM) | Flag Criteria | Tested | Result |
+|--------|------|-------------|-------------|-------------|---------------|--------|--------|
+| F1 | | | | | | [ ] | |
+| F2 | | | | | | [ ] | |
+| ... | | | | | | | |
 
-| # | Procedure | Evidence | ISA Reference |
-|---|-----------|----------|---------------|
-| 1 | Inspect supporting document (invoice, receipt, agreement, bank statement) | Valid source document matching entry | ISA 500 |
-| 2 | Verify entry is authorised (approval signature, system log) | Evidence of appropriate authorisation | ISA 240.32(a) |
-| 3 | Verify debit and credit accounts are appropriate | Correct account classification | ISA 500 |
-| 4 | Confirm description matches economic substance of transaction | Business rationale is clear and valid | ISA 240.A44 |
-| 5 | Verify recording date is consistent with transaction date | No cut-off manipulation | ISA 500 |
-| 6 | Check for indicators of fraud (fictitious parties, unusual terms, lack of substance) | No fraud indicators present | ISA 240 |
+---
+
+## 6. Testing Procedures
+
+For each selected journal entry, perform the following:
+
+| # | Procedure | ISA Reference |
+|---|-----------|---------------|
+| 1 | Verify the journal entry is supported by **adequate documentation** (invoice, contract, bank statement, board resolution) | ISA 500 |
+| 2 | Verify the **accounting treatment** is appropriate under MPERS | ISA 500 |
+| 3 | Verify **proper authorization** — who approved the entry? | ISA 240.32 |
+| 4 | Verify the **business rationale** is reasonable and consistent with entity activities | ISA 240.32(a) |
+| 5 | Assess whether the entry was made to **appropriate accounts** (debit and credit logic) | ISA 240.A44 |
+| 6 | For entries affecting **related party accounts**, verify terms, board approval, and commercial substance | ISA 550 |
+| 7 | For entries affecting **estimates** (depreciation, accruals), verify calculation methodology | ISA 540 |
+| 8 | Confirm the entry was posted in the **correct period** | ISA 240.32(b) |
+
+---
+
+## 7. Assertion Testing Summary
+
+| Assertion | Relevance | Procedure | Risk Level |
+|-----------|-----------|-----------|------------|
+| **Occurrence** | Journal entries relate to real transactions | Trace to supporting documents | High |
+| **Completeness** | All transactions recorded | Reconcile GL to TB totals | Moderate |
+| **Accuracy** | Amounts correctly recorded | Recalculate, agree to source docs | High |
+| **Cut-off** | Entries in correct period | Review dates vs. transaction dates | High |
+| **Classification** | Correct account allocation | Review account coding logic | Moderate |
+| **Authorization** | Proper approval obtained | Inspect approval evidence | High |
 
 ---
 
 ## 8. Evaluation of Results
 
-### 8.1 Component A — Risk-Based Selection
+### 8.1 Summary of Exceptions
 
-| Criterion | Entries Tested | Exceptions Found | Details |
-|-----------|---------------|------------------|---------|
-| Unusual account combinations | [#] | [#] | [Details] |
-| Round-amount entries | [#] | [#] | [Details] |
-| Period-end entries | [#] | [#] | [Details] |
-| Related party entries | [#] | [#] | [Details] |
-| No/inadequate description | [#] | [#] | [Details] |
-| Director advance entries | [#] | [#] | [Details] |
-| Adjusting entries | [#] | [#] | [Details] |
-| **Total Component A** | **[#]** | **[#]** | |
+| Exception # | Entry Date | Account | Amount (RM) | Nature of Exception | Impact | Projected Misstatement (RM) |
+|-------------|-----------|---------|-------------|--------------------|---------|-----------------------------|
+| | | | | | | |
 
-### 8.2 Component B — MUS Results
+### 8.2 Evaluation Against Materiality
 
-| Metric | Value |
-|--------|-------|
-| Sample size | [#] |
-| Items with exceptions | [#] |
-| Total known misstatement | [RM Amount] |
-| Total projected misstatement | [RM Amount] |
-| Comparison to PM (RM {{audit.materiality.performance_materiality|rm}}) | [Below / Above] |
-
-### 8.3 Projected Misstatement (Component B)
-
-| Sample Item | Book Value (RM) | Misstatement (RM) | Tainting % | Projected Misstatement (RM) |
-|-------------|-----------------|--------------------|-----------|-----------------------------|
-| | | | | |
-| **Total Projected** | | | | **[Amount]** |
-
-### 8.4 Overall Assessment
-
-| Metric | Amount (RM) | Conclusion |
-|--------|-------------|------------|
-| Component A — known misstatements | [Amount] | |
-| Component B — known misstatements | [Amount] | |
-| Component B — projected misstatements | [Amount] | |
-| **Total estimated misstatement** | **[Amount]** | |
-| Performance materiality | {{audit.materiality.performance_materiality|rm}} | |
-| Planning materiality | {{audit.materiality.planning_materiality|rm}} | |
-| Trivial threshold | {{audit.materiality.trivial_threshold|rm}} | |
-| **Assessment** | | [No indicators of fraud or management override / Further investigation required] |
+| Measure | Amount |
+|---------|--------|
+| Total projected misstatement | RM _______ |
+| Performance materiality | {{audit.materiality.performance_materiality|rm}} |
+| Planning materiality | {{audit.materiality.planning_materiality|rm}} |
+| Trivial threshold | {{audit.materiality.trivial_threshold|rm}} |
+| **Conclusion** | [ ] Below trivial — no further action / [ ] Above trivial but below PM — accumulate / [ ] Above PM — extend procedures |
 
 ---
 
-## 9. Fraud Indicators Checklist (ISA 240)
+## 9. Conclusion
 
-| # | Indicator | Found? | Details |
-|---|-----------|--------|---------|
-| 1 | Journal entries with no business rationale | [ ] Yes / [ ] No | |
-| 2 | Entries to accounts not normally used | [ ] Yes / [ ] No | |
-| 3 | Entries made by individuals who do not normally make entries | [ ] Yes / [ ] No | |
-| 4 | Entries recorded at or near the end of the period with little or no explanation | [ ] Yes / [ ] No | |
-| 5 | Entries made to related party accounts with no supporting documentation | [ ] Yes / [ ] No | |
-| 6 | Entries containing round amounts or consistent ending numbers | [ ] Yes / [ ] No | |
-| 7 | Entries made before or during preparation of financial statements that do not have account numbers | [ ] Yes / [ ] No | |
-| 8 | Duplicate entries (same amount, same date, same accounts) | [ ] Yes / [ ] No | |
+Based on the journal entry testing performed:
+
+- [ ] No exceptions were noted. Journal entries are appropriately supported, authorized, and recorded in the correct period. No evidence of management override of controls was identified.
+- [ ] Exceptions were noted as documented above. [Describe impact and further procedures required.]
+
+**Fraud risk assessment conclusion:**
+The presumed risk of management override of controls under ISA 240 has been addressed through this journal entry testing. [To be completed based on results.]
 
 ---
 
-## 10. Matters Arising
+## 10. Cross-References
 
-| # | Matter | Risk Level | Status | Resolution |
-|---|--------|------------|--------|------------|
-| 1 | Director advance of RM {{sofp.current_assets.amount_due_from_director|rm}} — verify board authorisation and S228 Companies Act 2016 compliance | High | Open | Request board resolution |
-| 2 | Intercompany entries — verify RM {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} holding company balance is supported by loan/advance documentation | High | Open | Request intercompany agreement |
-| 3 | Intercompany difference — TB shows RM {{related_company_account.abc_related_co.tb_balance|rm}} vs ledger schedule RM {{related_company_account.abc_related_co.closing_balance|rm}} — difference to be investigated | Medium | Open | Reconcile and investigate |
-| 4 | Verify all adjusting entries at period-end have been authorised by management | Medium | Open | Obtain management sign-off |
-| 5 | Confirm external accountant ({{company.accounting_firm}}) prepared entries — obtain listing of all entries posted | Medium | Open | Request from accountant |
-
----
-
-## 11. Conclusion
-
-Based on the journal entry testing procedures performed in accordance with ISA 240.32(a) for the period ended {{company.financial_year_end}}:
-
-**[To be concluded upon completion of testing]**
-
-Preliminary assessment:
-- **Component A (Risk-based selection):** [#] entries meeting risk criteria were identified and tested. [No exceptions / Exceptions noted — details above].
-- **Component B (MUS sampling of routine entries):** [#] entries were selected and tested. [No misstatements / Misstatements identified and projected — details above].
-- **Fraud indicators:** [None identified / Indicators identified requiring further investigation — details above].
-
-Subject to satisfactory completion of all procedures and resolution of matters arising, [no evidence of management override of controls or fraudulent journal entries has been identified / the following matters require further investigation: ...].
-
----
-
-**Cross-references:**
-- B2 — Journal Entry Testing Main Working Paper
-- A4 — Risk Assessment (fraud risks identified)
-- A5 — Audit Strategy (planned response to fraud risk)
-- C1-S — PPE Additions Sampling
-- C9-S — Bank Transactions Sampling
-- E4-S — Expenses Sampling
-- D5 — Amount Due to Holding Company
-- C8 — Related Party Transactions
-- F6 — Summary of Audit Differences
-- H2 — Query Log
+| Reference | Working Paper |
+|-----------|--------------|
+| Risk assessment — management override | A4 — Risk Assessment |
+| Journal entry testing procedures | B2 — Journal Entry Testing |
+| Fraud risk assessment | A4 — Risk Assessment (Fraud Risks) |
+| Materiality | A5 — Audit Strategy (Materiality) |
+| Related party transactions | F3 — Related Party Transactions |

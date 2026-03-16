@@ -1,6 +1,7 @@
 ---
-name: viewer
-description: Generate interactive HTML viewer, server, and START_VIEWER.bat for audit working papers
+name: working-papers-viewer
+description: Generate interactive HTML viewer, server, and START_VIEWER.bat for audit working papers. Use when the user requests /viewer, asks to set up the audit viewer, or when completing an engagement and the HTML viewer needs to be generated or updated.
+user-invocable: true
 ---
 
 # Working Papers Viewer
@@ -26,7 +27,16 @@ description: Generate interactive HTML viewer, server, and START_VIEWER.bat for 
 
 ## File Templates
 
-All templates are in `VIEWER_TEMPLATE.md` in this skill folder. The template contains:
+Each template is a **separate file** in this skill folder. Read the template file, replace placeholders, and write the result directly to the engagement folder. **Do NOT add any content before or after the template content.**
+
+| Template File | Output File | Description |
+|---------------|-------------|-------------|
+| `server.py.template` | `server.py` | Python HTTP server |
+| `START_VIEWER.bat.template` | `START_VIEWER.bat` | Batch launcher |
+| `audit_viewer.html.template` | `audit_viewer.html` | Interactive HTML viewer |
+| `master_data.json.template` | `master_data.json` | Variable store (only if not already generated) |
+
+### Template details:
 
 1. **`server.py`** - Python server with endpoints:
    - `GET /api/master` - Read master_data.json
@@ -95,7 +105,7 @@ The viewer loads these libraries from CDN (no npm install needed):
 | D | D_Liabilities_Equity | Liabilities & equity testing |
 | E | E_Income_Statement | Revenue & expenses testing |
 | F | F_Completion | Going concern, subsequent events, related parties |
-| G | G_Outstanding | PBC items, queries, outstanding matters |
+| G | G_Financial_Statements | Financial statements (.docx) and TB-to-FS mapping |
 
 ## Variable System
 
@@ -135,11 +145,11 @@ The `server.py` template includes a `_transform_master_data()` method that:
 
 When generating viewer files for a client:
 
-1. Copy templates from VIEWER_TEMPLATE.md
-2. Replace all `[CLIENT_NAME]` placeholders with actual client name
-3. Replace `[COMPANY_NUMBER]` with registration number
-4. Replace `[FYE_DATE]` with financial year end date
-5. Replace `[REPORTING_FRAMEWORK]` with MPERS or MFRS
-6. Sidebar auto-discovers files from `/api/files` — no manual sections array update needed
-7. Populate `master_data.json` using the **nested domain format** (see AWP_REFERENCE.md)
-8. Verify all 4 files are generated in the client's engagement folder
+1. **Read** each `.template` file from this skill folder using the Read tool
+2. **Replace** all placeholders: `[CLIENT_NAME]`, `[COMPANY_NUMBER]`, `[FYE_DATE]`, `[FYE_YEAR]`, `[REPORTING_FRAMEWORK]`, `[AUDITOR_FIRM]`
+3. **Write** the result to the engagement folder using the Write tool — output the template content ONLY, with no markdown fences, no preamble, no trailing content
+4. Sidebar auto-discovers files from `/api/files` — no manual sections array update needed
+5. `master_data.json` should already exist from Step 2 — only use the template if creating a fresh one
+6. **Verify** all 4 files are generated in the client's engagement folder
+
+**CRITICAL:** The output files must contain ONLY the template content with placeholders replaced. Do NOT wrap in code fences, do NOT append other template content, do NOT add markdown headers.

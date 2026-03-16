@@ -39,7 +39,7 @@ AWP_[Client]_FYE[Year]/
 ├── D_Liabilities_Equity/    (D1–D12: Share Capital, Reserves, RE, NCI, Borrowings, HP/Lease, Trade Pay, Other Pay, Directors, RPT, Tax Pay, DT)
 ├── E_Income_Statement/      (E1–E8: Revenue, COGS, Other Income, Admin, S&D, Other Exp, Finance, Tax)
 ├── F_Completion/            (F1–F9: Going Concern, Subsequent Events, RPT, Commitments, Analytical, Differences, MRL, Checklist, Report)
-├── G_Outstanding/           (G1–G7: Directors Report, SOFP, SOCI, SOCE, SCF, Notes, Supplementary)
+├── G_Financial_Statements/  (FS .docx + TB-to-FS mapping Excel)
 ├── H_Engagement_Tracker/    (H1–H3: PBC Checklist, Query Log, Dashboard)
 ├── master_data.json         ← MUST be generated FIRST
 ├── 00_Index.md
@@ -48,12 +48,13 @@ AWP_[Client]_FYE[Year]/
 └── START_VIEWER.bat
 ```
 
-**WRONG folder names** (never use): `B_Execution`, `C_Completion`, `D_Revenue`, `E_Expenses`, `F_Assets`, `G_Liabilities`, `T_Templates`
+**WRONG folder names** (never use): `B_Execution`, `C_Completion`, `D_Revenue`, `E_Expenses`, `F_Assets`, `G_Liabilities`, `G_Outstanding`, `T_Templates`
 
 ## Sections to SKIP (manual completion required)
 
 - **F9 (Audit Report)** — Do NOT generate the auditor's report. This contains formal professional opinion language and signing blocks that must be drafted manually by the engagement partner. Instead, create a placeholder `F9_Audit_Report.md` noting: "To be drafted manually by engagement partner."
 - **G1 (Directors' Report)** — If content policy blocks formal statutory language, use the same placeholder approach.
+- **G_Financial_Statements** — Financial statements are generated as `.docx` via `/fs-docx`, not as markdown files. Do NOT generate G1-G7 markdown files.
 
 ## master_data.json — Single Source of Truth
 
@@ -104,6 +105,8 @@ Before Step 10, verify:
 - [ ] `master_data.json` exists and has all sections (company, sofp, soci, audit, directors, prior_year)
 - [ ] All `.md` files use `{{variable}}` placeholders (grep for hardcoded RM amounts — if found, fix them)
 - [ ] Folders A–H all exist with content
+- [ ] `G_Financial_Statements/[Company] - FS FYE [Year].docx` exists (MPERS audited financial statements)
+- [ ] `G_Financial_Statements/[Company] - TB to FS Mapping FYE [Year].xlsx` exists (TB-to-FS cross-reference)
 - [ ] `H1_PBC_Checklist.md` + `.xlsx` and `H2_Query_Log.md` + `.xlsx` exist in `H_Engagement_Tracker/`
 - [ ] `audit_viewer.html`, `server.py`, `START_VIEWER.bat` exist in engagement root
 - [ ] `00_Index.md` lists all working papers generated
@@ -162,6 +165,18 @@ ALL sections A–H using `{{variable}}` placeholders.
 - **Every WP** must have: assertion-level testing table, risk linkage to A4, evidence evaluation, conclusion
 - Cross-reference TB line items to working paper sections
 
+### Step 5.5: Generate Financial Statements .docx (`/fs-docx`)
+After working papers, generate the MPERS-compliant .docx financial statements:
+1. Build fs_data from master_data.json (bridge script handles mapping)
+2. Run: `python ".claude/skills/fs-docx/generate_fs_docx.py" "<engagement_folder>"`
+3. Generate `G_Financial_Statements/[Company] - FS FYE [Year].docx` with (AUDITED) label
+4. Generate `G_Financial_Statements/[Company] - TB to FS Mapping FYE [Year].xlsx`
+5. Use [PLACEHOLDER] markers for any missing info (reg no, addresses, report date)
+6. The .docx FS is the ONLY financial statement output — no markdown FS files
+
+The .docx contains: Cover, Contents, Corporate Info, Directors' Report, Statement by Directors,
+Statutory Declaration, SOFP, SOCI, SOCE, SOCF, Notes. All with (AUDITED) label.
+
 ### Step 6: Generate Sampling (`/sampling`)
 ISA 530 MUS if GL available, name as `[Ref]-S`. Link sample sizes to materiality from master_data.json.
 
@@ -211,6 +226,8 @@ MUST be the LAST content step so the viewer discovers all files.
    📦 Deliverables:
    - [X] working papers across sections A–H
    - master_data.json (single source of truth)
+   - [Company] - FS FYE [Year].docx (MPERS audited financial statements draft)
+   - [Company] - TB to FS Mapping FYE [Year].xlsx (TB-to-FS cross-reference)
    - H1_PBC_Checklist.md + .xlsx (PBC tracking — viewer + spreadsheet)
    - H2_Query_Log.md + .xlsx (audit queries — viewer + spreadsheet)
    - T1–T16 .docx templates
@@ -218,8 +235,15 @@ MUST be the LAST content step so the viewer discovers all files.
 
    📥 Download: /downloads/AWP_[Client]_FYE[Year].zip
 
-   ⚠️ IMPORTANT: The download path MUST start with /downloads/ (not Clients/).
-   The UI-K frontend auto-linkifies /downloads/*.zip paths as clickable download links.
+   🌐 View Online: /AWP_[Client]_FYE[Year]/
+   (Interactive working papers viewer with review notes)
+
+   ⚠️ IMPORTANT:
+   - The download path MUST start with /downloads/ (not Clients/).
+   - The viewer URL MUST start with /AWP_ (the engagement folder name).
+   - The UI-K frontend auto-linkifies /downloads/*.zip paths as clickable download links.
+   - The viewer URL opens the audit working papers with live {{variable}} resolution,
+     review notes, sign-off tracking, and AI assistant.
    ```
 
 ## Available Skills
@@ -227,7 +251,7 @@ MUST be the LAST content step so the viewer discovers all files.
 | Command | Description |
 |---------|-------------|
 | `/awp [area]` | Generate audit working papers (PPE, bank, receivables, etc.) |
-| `/fs [component]` | Draft financial statements (SOFP, SOCI, notes, full package) |
+| `/fs-docx` | Generate MPERS .docx audited financial statements + TB-to-FS mapping Excel |
 | `/viewer` | Generate HTML viewer for working papers |
 | `/pbc [action]` | Manage PBC checklist (generate, status, missing) |
 | `/query [action]` | Manage audit queries (add, list, update) |

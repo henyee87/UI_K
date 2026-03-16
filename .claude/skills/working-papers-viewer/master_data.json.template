@@ -1,0 +1,241 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "lastModified": "",
+    "description": "Master data variables for [CLIENT_NAME] FYE [FYE_YEAR]"
+  },
+  "variables": {
+    "company_name": {
+      "value": "",
+      "label": "Company Name",
+      "category": "company",
+      "format": "text"
+    },
+    "company_reg_no": {
+      "value": "",
+      "label": "Company Registration No.",
+      "category": "company",
+      "format": "text"
+    },
+    "fye_date": {
+      "value": "",
+      "label": "Financial Year End",
+      "category": "company",
+      "format": "text"
+    },
+    "fye_year": {
+      "value": "",
+      "label": "FYE Year",
+      "category": "company",
+      "format": "text"
+    },
+    "reporting_framework": {
+      "value": "MPERS",
+      "label": "Reporting Framework",
+      "category": "company",
+      "format": "text"
+    },
+    "registered_address": {
+      "value": "",
+      "label": "Registered Address",
+      "category": "company",
+      "format": "text"
+    },
+    "business_address": {
+      "value": "",
+      "label": "Business Address",
+      "category": "company",
+      "format": "text"
+    },
+    "nature_of_business": {
+      "value": "",
+      "label": "Nature of Business",
+      "category": "company",
+      "format": "text"
+    },
+    "date_of_incorporation": {
+      "value": "",
+      "label": "Date of Incorporation",
+      "category": "company",
+      "format": "text"
+    },
+    "paid_up_capital": {
+      "value": 0,
+      "label": "Paid-up Capital",
+      "category": "company",
+      "format": "currency"
+    },
+    "total_revenue": {
+      "value": 0,
+      "label": "Total Revenue",
+      "category": "financial",
+      "format": "currency"
+    },
+    "total_assets": {
+      "value": 0,
+      "label": "Total Assets",
+      "category": "financial",
+      "format": "currency"
+    },
+    "total_liabilities": {
+      "value": 0,
+      "label": "Total Liabilities",
+      "category": "financial",
+      "format": "currency"
+    },
+    "total_equity": {
+      "value": 0,
+      "label": "Total Equity",
+      "category": "financial",
+      "format": "currency",
+      "formula": "total_assets - total_liabilities"
+    },
+    "net_profit_before_tax": {
+      "value": 0,
+      "label": "Net Profit Before Tax",
+      "category": "financial",
+      "format": "currency"
+    },
+    "net_profit_after_tax": {
+      "value": 0,
+      "label": "Net Profit After Tax",
+      "category": "financial",
+      "format": "currency"
+    },
+    "cost_of_sales": {
+      "value": 0,
+      "label": "Cost of Sales",
+      "category": "financial",
+      "format": "currency"
+    },
+    "gross_profit": {
+      "value": 0,
+      "label": "Gross Profit",
+      "category": "financial",
+      "format": "currency",
+      "formula": "total_revenue - cost_of_sales"
+    },
+    "total_operating_expenses": {
+      "value": 0,
+      "label": "Total Operating Expenses",
+      "category": "financial",
+      "format": "currency"
+    },
+    "cash_and_bank": {
+      "value": 0,
+      "label": "Cash & Bank Balances",
+      "category": "financial",
+      "format": "currency"
+    },
+    "trade_receivables": {
+      "value": 0,
+      "label": "Trade Receivables",
+      "category": "financial",
+      "format": "currency"
+    },
+    "inventory": {
+      "value": 0,
+      "label": "Inventory",
+      "category": "financial",
+      "format": "currency"
+    },
+    "ppe_net": {
+      "value": 0,
+      "label": "PPE (Net Book Value)",
+      "category": "financial",
+      "format": "currency"
+    },
+    "trade_payables": {
+      "value": 0,
+      "label": "Trade Payables",
+      "category": "financial",
+      "format": "currency"
+    },
+    "borrowings": {
+      "value": 0,
+      "label": "Borrowings",
+      "category": "financial",
+      "format": "currency"
+    },
+    "share_capital": {
+      "value": 0,
+      "label": "Share Capital",
+      "category": "financial",
+      "format": "currency"
+    },
+    "retained_earnings": {
+      "value": 0,
+      "label": "Retained Earnings",
+      "category": "financial",
+      "format": "currency"
+    },
+    "auditor_firm": {
+      "value": "",
+      "label": "Audit Firm",
+      "category": "audit",
+      "format": "text"
+    },
+    "engagement_partner": {
+      "value": "",
+      "label": "Engagement Partner",
+      "category": "audit",
+      "format": "text"
+    },
+    "materiality_level": {
+      "value": 0,
+      "label": "Overall Materiality",
+      "category": "audit",
+      "format": "currency"
+    },
+    "performance_materiality": {
+      "value": 0,
+      "label": "Performance Materiality",
+      "category": "audit",
+      "format": "currency"
+    },
+    "trivial_threshold": {
+      "value": 0,
+      "label": "Trivial Threshold (AMPT)",
+      "category": "audit",
+      "format": "currency"
+    },
+    "audit_opinion": {
+      "value": "Unmodified",
+      "label": "Audit Opinion",
+      "category": "audit",
+      "format": "text"
+    },
+    "prior_year_revenue": {
+      "value": 0,
+      "label": "Prior Year Revenue",
+      "category": "financial",
+      "format": "currency"
+    },
+    "prior_year_total_assets": {
+      "value": 0,
+      "label": "Prior Year Total Assets",
+      "category": "financial",
+      "format": "currency"
+    },
+    "prior_year_net_profit": {
+      "value": 0,
+      "label": "Prior Year Net Profit",
+      "category": "financial",
+      "format": "currency"
+    }
+  },
+  "categories": {
+    "company": {
+      "label": "Company Identity",
+      "order": 1
+    },
+    "financial": {
+      "label": "Key Financial Figures",
+      "order": 2
+    },
+    "audit": {
+      "label": "Audit Information",
+      "order": 3
+    }
+  }
+}

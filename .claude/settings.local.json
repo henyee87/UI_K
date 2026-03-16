@@ -18,7 +18,18 @@
       "Bash(npx kill-port:*)",
       "Bash(curl:*)",
       "Bash(tasklist:*)",
-      "Bash(powershell -Command \"Stop-Process -Id 44364 -Force\")"
+      "Bash(powershell -Command \"Stop-Process -Id 44364 -Force\")",
+      "Bash(cloudflared:*)",
+      "Bash(nslookup:*)",
+      "Bash(find:*)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(gh api:*)",
+      "Bash(for f:*)",
+      "Bash(do echo:*)",
+      "Read(//c/Users/khjan/Downloads/Pilot - UI K - Audit Associate/**)",
+      "Bash(done)",
+      "Bash(netstat:*)",
+      "Bash(where cloudflared:*)"
     ]
   }
 }

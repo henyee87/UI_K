@@ -1,215 +1,180 @@
-# F5 — Final Analytical Review
+# F5 - Overall Analytical Review
 
-| Field | Details |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Subject** | Final Analytical Review — ISA 520 |
-| **W/P Ref** | F5 |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
-| **Date** | [Date] |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To perform analytical procedures as an overall review of the financial statements at the completion stage of the audit, to assess whether the financial statements are consistent with the auditor's understanding of the entity (ISA 520.6). This review assists in forming an overall conclusion as to whether the financial statements as a whole are consistent with the auditor's understanding of {{company.name}}.
+To perform an overall analytical review of the financial statements as a final completion procedure (ISA 520), to:
+- Assess whether the financial statements are consistent with the auditor's understanding of the entity
+- Identify any previously unrecognised risks of material misstatement
+- Form an overall conclusion on the financial statements as a whole
 
----
+## 2. Scope & Standards
 
-## 2. Context
+| Standard | Requirement |
+|----------|-------------|
+| ISA 520 | Analytical procedures — final overall review |
+| ISA 315 | Risk assessment — expectation formation |
+| ISA 330 | Responses to assessed risks |
 
-- **First financial period:** {{company.period_covered}}
-- **No prior year comparatives** — this is the Company's first financial year. Analytical comparison to prior year is not applicable.
-- **Nature of business:** {{company.nature_of_business}}
-- **Framework:** {{company.reporting_framework}}
+**Maiden audit limitation:** No prior year comparatives are available. The analytical review focuses on internal consistency, ratio analysis, and reasonableness rather than year-on-year trends.
 
----
+## 3. Financial Position Summary
 
-## 3. Statement of Financial Position — Composition Analysis
+### 3.1 Statement of Financial Position — Key Figures
 
-### 3.1 Asset Composition
-
-| Component | Amount (RM) | % of Total Assets |
-|-----------|-------------|-------------------|
+| Item | Amount (RM) | % of Total Assets |
+|------|-------------|-------------------|
 | **Non-Current Assets** | | |
-| Property — Land | {{sofp.non_current_assets.ppe_land_nbv|rm}} | [Calculate] |
-| Property — Building | {{sofp.non_current_assets.ppe_building_nbv|rm}} | [Calculate] |
-| Motor Vehicle | {{sofp.non_current_assets.ppe_motor_vehicle_nbv|rm}} | [Calculate] |
-| **Total Non-Current Assets** | **{{sofp.non_current_assets.total_non_current_assets|rm}}** | **[Calculate]** |
+| PPE — Property (land + building) | {{sofp.ppe_property_nbv|rm}} | ~28.7% |
+| PPE — Motor vehicle | {{sofp.ppe_mv_nbv|rm}} | ~3.4% |
+| **Total non-current assets** | {{sofp.total_non_current_assets|rm}} | **~32.1%** |
 | **Current Assets** | | |
-| Other receivables | {{sofp.current_assets.other_receivables|rm}} | [Calculate] |
-| Deposits and prepayments | {{sofp.current_assets.deposits_and_prepayments|rm}} | [Calculate] |
-| Amount due from related company | {{sofp.current_assets.amount_due_from_related_company|rm}} | [Calculate] |
-| Amount due from director | {{sofp.current_assets.amount_due_from_director|rm}} | [Calculate] |
-| Cash and bank balances | {{sofp.current_assets.cash_and_bank_balances|rm}} | [Calculate] |
-| **Total Current Assets** | **{{sofp.current_assets.total_current_assets|rm}}** | **[Calculate]** |
-| **TOTAL ASSETS** | **{{sofp.total_assets|rm}}** | **100%** |
-
-**Observations:**
-- The largest asset component is the **amount due from related company** ({{sofp.current_assets.amount_due_from_related_company|rm}}), representing a significant proportion of total assets. This is an intercompany loan to {{related_parties.related_company.name}} — Cross-ref: F3.
-- **PPE** (primarily the property at No.1 Jalan Eko Botani) represents the second largest component at {{sofp.non_current_assets.total_non_current_assets|rm}}.
-- **Cash and bank** of {{sofp.current_assets.cash_and_bank_balances|rm}} is reasonable given the property holding nature of the business.
-
-### 3.2 Liability and Equity Composition
-
-| Component | Amount (RM) | % of Total Assets |
-|-----------|-------------|-------------------|
+| Amount due from related company | {{sofp.amount_due_from_related_company|rm}} | ~57.4% |
+| Cash and bank balances | {{sofp.cash_and_bank_balances|rm}} | ~5.9% |
+| Other receivables | {{sofp.other_receivables|rm}} | ~4.0% |
+| Amount due from director | {{sofp.amount_due_from_director|rm}} | ~0.4% |
+| Deposits and prepayments | {{sofp.deposits_and_prepayments|rm}} | ~0.2% |
+| **Total current assets** | {{sofp.total_current_assets|rm}} | **~67.9%** |
+| **Total assets** | **{{sofp.total_assets|rm}}** | **100%** |
+| | | |
 | **Equity** | | |
-| Share capital | {{sofp.equity.share_capital|rm}} | [Calculate] |
-| Retained earnings (accumulated losses) | {{sofp.equity.retained_earnings|rm}} | [Calculate] |
-| **Total Equity** | **{{sofp.equity.total_equity|rm}}** | **[Calculate]** |
-| **Non-Current Liabilities** | | |
-| Amount due to holding company | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | [Calculate] |
-| **Total Non-Current Liabilities** | **{{sofp.non_current_liabilities.total_non_current_liabilities|rm}}** | **[Calculate]** |
+| Share capital | {{sofp.share_capital|rm}} | |
+| Retained earnings (accumulated losses) | {{sofp.retained_earnings|rm}} | |
+| **Total equity** | **{{sofp.total_equity|rm}}** | **Deficit** |
 | **Current Liabilities** | | |
-| Total current liabilities | {{sofp.current_liabilities.total_current_liabilities|rm}} | [Calculate] |
-| **TOTAL EQUITY & LIABILITIES** | **{{sofp.total_equity_and_liabilities|rm}}** | **100%** |
+| Amount due to holding company | {{sofp.amount_due_to_holding_company|rm}} | |
+| **Total liabilities** | **{{sofp.total_liabilities|rm}}** | |
+| **Total equity and liabilities** | **{{sofp.total_equity_and_liabilities|rm}}** | |
 
-**Observations:**
-- **Negative equity** of {{sofp.equity.total_equity|rm}} — the Company's liabilities exceed its assets. This is a **going concern indicator** — Cross-ref: F1.
-- The amount due to {{related_parties.holding_company.name}} of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} represents virtually all of the Company's financing. The Company has minimal equity and no external borrowings.
-- **No current liabilities** recorded in the TB — however, accruals of {{other_creditors_accruals.total|rm}} have been identified in the working papers. Verify whether these have been adjusted. Cross-ref: D8.
+### 3.2 Statement of Comprehensive Income — Key Figures
 
-### 3.3 SOFP Reasonableness Check
-
-| Check | Assessment |
-|-------|------------|
-| Total assets = Total equity + liabilities | {{sofp.total_assets|rm}} = {{sofp.total_equity_and_liabilities|rm}} — **Balanced** |
-| Net assets = Total equity | {{sofp.net_assets|rm}} = {{sofp.equity.total_equity|rm}} — **Consistent** |
-| Accumulated losses = Loss for period (first year) | {{sofp.equity.retained_earnings|rm}} = {{soci.loss_for_the_period|rm}} — **Consistent** (first year, no prior balance) |
-
----
-
-## 4. Statement of Comprehensive Income — Analysis
-
-### 4.1 Income Analysis
-
-| Component | Amount (RM) |
-|-----------|-------------|
+| Item | Amount (RM) |
+|------|-------------|
 | Revenue | {{soci.revenue|rm}} |
-| Interest income | {{soci.other_income.interest_income|rm}} |
-| **Total Income** | **{{soci.other_income.total_other_income|rm}}** |
+| Other income (interest income) | {{soci.other_income|rm}} |
+| Administrative expenses | {{soci.administrative_expenses|rm}} |
+| **Loss before tax** | **{{soci.loss_before_tax|rm}}** |
+| Tax expense | {{soci.tax_expense|rm}} |
+| **Loss after tax / Total comprehensive loss** | **{{soci.loss_after_tax|rm}}** |
 
-**Observations:**
-- **No operating revenue.** The Company has not generated any rental or other operating income from its property investment activities during the period.
-- The only income is **interest income** of {{soci.other_income.interest_income|rm}}, likely from bank deposits. This is reasonable given the cash balance of {{sofp.current_assets.cash_and_bank_balances|rm}} held at RHB Bank.
-- **Interest income reasonableness test:** Estimated return on average cash balance — [calculate approximate interest rate and compare with prevailing bank deposit rates].
+## 4. Key Financial Ratios
 
-### 4.2 Expense Analysis
-
-| Expense Category | Amount (RM) | % of Total Expenses | Reasonableness |
-|------------------|-------------|--------------------|----|
-| Agent fee | {{soci.administrative_expenses.agent_fee|rm}} | [Calculate] | Property agent fee — reasonable for property investment |
-| Bank charges | {{soci.administrative_expenses.bank_charges|rm}} | [Calculate] | Immaterial |
-| Depreciation | {{soci.administrative_expenses.depreciation|rm}} | [Calculate] | Largest single expense — verify calc per C1 |
-| Design fee | {{soci.administrative_expenses.design_fee|rm}} | [Calculate] | One-off — property related design work |
-| General expenses | {{soci.administrative_expenses.general_expenses|rm}} | [Calculate] | Reasonable |
-| Hostel rental | {{soci.administrative_expenses.hostel_rental|rm}} | [Calculate] | Staff accommodation — [verify with lease agreement] |
-| Legal and professional fees | {{soci.administrative_expenses.legal_and_professional_fees|rm}} | [Calculate] | Low — expected higher for new company setup |
-| Maintenance and sinking fund | {{soci.administrative_expenses.maintenance_and_sinking_fund|rm}} | [Calculate] | Property maintenance — reasonable |
-| Penalty charges | {{soci.administrative_expenses.penalty_charges|rm}} | [Calculate] | Immaterial — investigate nature |
-| Quit rent and assessment | {{soci.administrative_expenses.quit_rent_and_assessment|rm}} | [Calculate] | Property-related statutory charges — reasonable |
-| Rental of motor vehicle | {{soci.administrative_expenses.rental_of_motor_vehicle|rm}} | [Calculate] | [Verify — Company also owns a motor vehicle; why rental?] |
-| Road tax and insurance | {{soci.administrative_expenses.road_tax_and_insurance|rm}} | [Calculate] | Motor vehicle related — reasonable for Toyota Alphard |
-| Secretarial fee | {{soci.administrative_expenses.secretarial_fee|rm}} | [Calculate] | {{company.company_secretary}} — reasonable for first year (multiple filings) |
-| Subscription fee | {{soci.administrative_expenses.subscription_fee|rm}} | [Calculate] | [Verify nature — SSM annual return? Professional subscription?] |
-| Telephone and internet | {{soci.administrative_expenses.telephone_and_internet|rm}} | [Calculate] | Reasonable |
-| Tax fee | {{soci.administrative_expenses.tax_fee|rm}} | [Calculate] | Tax agent fee — {{company.tax_agent}} |
-| Upkeep of motor vehicle | {{soci.administrative_expenses.upkeep_of_motor_vehicle|rm}} | [Calculate] | Vehicle maintenance — reasonable |
-| Water and electricity | {{soci.administrative_expenses.water_and_electricity|rm}} | [Calculate] | Very low — property may not be in active use |
-| **Total Administrative Expenses** | **{{soci.administrative_expenses.total_administrative_expenses|rm}}** | **100%** | |
-
-**Observations:**
-- **Depreciation** ({{soci.administrative_expenses.depreciation|rm}}) is the largest expense, reflecting the property and motor vehicle acquired during the period. Verify calculation per C1 — PPE.
-- **No staff costs** in the SOCI despite {{payroll.number_of_employees}} employees on payroll (gross payroll: {{payroll.total_gross|rm}}). **INVESTIGATE** — where are payroll costs classified? Possibly capitalized, charged to related company, or misclassified. Cross-ref: E4.
-- **Motor vehicle expenses** — the Company owns a Toyota Alphard ({{ppe_schedule.motor_vehicle.description}}) but also incurs rental of motor vehicle expense. Verify whether both vehicles are used for business purposes.
-- **Low utility costs** (water and electricity: {{soci.administrative_expenses.water_and_electricity|rm}}) suggest the property may not be occupied or generating rental income, consistent with the nil revenue position.
-
----
-
-## 5. Key Financial Ratios
-
-### 5.1 Liquidity Ratios
+### 4.1 Liquidity Ratios
 
 | Ratio | Formula | Value | Assessment |
 |-------|---------|-------|------------|
-| **Current Ratio** | Current Assets / Current Liabilities | {{sofp.current_assets.total_current_assets|rm}} / {{sofp.current_liabilities.total_current_liabilities|rm}} | **Undefined** (no current liabilities per TB). If accruals of {{other_creditors_accruals.total|rm}} are included, ratio is extremely high. However, this is misleading as majority of current assets is intercompany receivable. |
-| **Quick Ratio** | (Current Assets - Inventory) / Current Liabilities | Same as current ratio (no inventory) | Same as above |
-| **Cash Ratio** | Cash / Current Liabilities | {{sofp.current_assets.cash_and_bank_balances|rm}} / {{sofp.current_liabilities.total_current_liabilities|rm}} | As above |
+| **Current ratio** | Current assets / Current liabilities | {{sofp.total_current_assets|rm}} / {{sofp.total_current_liabilities|rm}} = **~0.66x** | **Below 1.0** — current liabilities exceed current assets. However, the sole current liability is the amount due to holding company which is unlikely to be demanded. |
+| **Quick ratio** | (Current assets - inventory) / Current liabilities | Same as current ratio (no inventory) = **~0.66x** | Same as above — no inventory |
+| **Cash ratio** | Cash / Current liabilities | {{sofp.cash_and_bank_balances|rm}} / {{sofp.total_current_liabilities|rm}} = **~0.06x** | Very low — but misleading as the holding company balance is not a typical trade creditor |
 
-### 5.2 Solvency Ratios
-
-| Ratio | Formula | Value | Assessment |
-|-------|---------|-------|------------|
-| **Debt to Equity** | Total Liabilities / Total Equity | {{sofp.total_liabilities|rm}} / {{sofp.equity.total_equity|rm}} | **Negative** — equity is negative. The Company is technically insolvent. |
-| **Debt to Assets** | Total Liabilities / Total Assets | {{sofp.total_liabilities|rm}} / {{sofp.total_assets|rm}} | **Greater than 1** — liabilities exceed assets. |
-| **Equity Ratio** | Total Equity / Total Assets | {{sofp.equity.total_equity|rm}} / {{sofp.total_assets|rm}} | **Negative** — confirms deficit position |
-
-### 5.3 Profitability Ratios
+### 4.2 Solvency Ratios
 
 | Ratio | Formula | Value | Assessment |
 |-------|---------|-------|------------|
-| **Return on Assets** | Net Loss / Total Assets | {{soci.loss_for_the_period|rm}} / {{sofp.total_assets|rm}} | **Negative** — loss-making entity |
-| **Net Profit Margin** | Net Loss / Total Income | {{soci.loss_for_the_period|rm}} / {{soci.other_income.total_other_income|rm}} | **Not meaningful** — expenses vastly exceed income |
-| **Operating Expense Ratio** | Admin Expenses / Total Income | {{soci.administrative_expenses.total_administrative_expenses|rm}} / {{soci.other_income.total_other_income|rm}} | **Significantly above 100%** — total expenses dwarf income |
+| **Debt-to-equity** | Total liabilities / Total equity | {{sofp.total_liabilities|rm}} / {{sofp.total_equity|rm}} = **Negative** | **Not meaningful** — equity is negative. Company is technically insolvent on a balance sheet basis. |
+| **Debt-to-assets** | Total liabilities / Total assets | {{sofp.total_liabilities|rm}} / {{sofp.total_assets|rm}} = **~1.02x** | **Liabilities exceed assets** — net liability position |
+| **Interest coverage** | Profit before interest and tax / Interest expense | N/A — no interest expense (interest-free funding) | N/A |
 
-### 5.4 Asset Utilization
+### 4.3 Activity/Efficiency Ratios
 
 | Ratio | Formula | Value | Assessment |
 |-------|---------|-------|------------|
-| **Asset Turnover** | Revenue / Total Assets | {{soci.revenue|rm}} / {{sofp.total_assets|rm}} | **Zero** — no revenue generated |
-| **PPE Utilization** | Revenue / PPE NBV | {{soci.revenue|rm}} / {{sofp.non_current_assets.total_ppe_nbv|rm}} | **Zero** — property not yet income-producing |
+| **Asset turnover** | Revenue / Total assets | {{soci.revenue|rm}} / {{sofp.total_assets|rm}} = **0.00** | No revenue — investment holding company |
+| **Return on assets** | Profit after tax / Total assets | {{soci.loss_after_tax|rm}} / {{sofp.total_assets|rm}} = **~-2.3%** | Negative — loss-making |
+| **Return on equity** | Profit after tax / Total equity | N/A — negative equity | Not meaningful |
 
----
+### 4.4 Expense Analysis Ratios
 
-## 6. Consistency and Reasonableness Checks
+| Ratio | Value | Assessment |
+|-------|-------|------------|
+| Admin expenses / Total assets | {{soci.administrative_expenses|rm}} / {{sofp.total_assets|rm}} = **~2.4%** | Reasonable for investment holding entity |
+| Depreciation / PPE gross cost | {{soci.expenses_detail.depreciation|rm}} / {{sofp.ppe_total_cost|rm}} = **~3.4%** | Blended rate — consistent with 2% building + 20% RB on vehicle |
+| Interest income / Cash balance | {{soci.interest_income|rm}} / {{sofp.cash_and_bank_balances|rm}} = **~1.1%** | Reasonable for bank deposit rates |
 
-| # | Check | Result | Comment |
-|---|-------|--------|---------|
-| 1 | SOFP balances — does it balance? | Yes | {{sofp.total_assets|rm}} = {{sofp.total_equity_and_liabilities|rm}} |
-| 2 | Retained earnings = loss for period (first year) | Yes | {{sofp.equity.retained_earnings|rm}} = {{soci.loss_for_the_period|rm}} |
-| 3 | Depreciation per SOCI consistent with PPE WP | [Verify] | SOCI: {{soci.administrative_expenses.depreciation|rm}} vs PPE schedule total: {{ppe_schedule.total.depr_charge|rm}} — **should match** |
-| 4 | Cash per SOFP agrees to bank reconciliation | [Verify] | SOFP: {{sofp.current_assets.cash_and_bank_balances|rm}} vs Bank recon: {{bank.rhb_bank.balance_per_books|rm}} + cash in hand {{sofp.current_assets.cash_in_hand|rm}} |
-| 5 | Interest income reasonable given cash balances | [Verify] | {{soci.other_income.interest_income|rm}} on average balance — [calculate implied rate] |
-| 6 | No revenue but company is property investment/holding | Reasonable | Property appears to be recently acquired and not yet rented out |
-| 7 | Payroll costs vs SOCI | **INVESTIGATE** | Payroll total of {{payroll.total_gross|rm}} not visible in SOCI. Where classified? |
-| 8 | Accruals identified but no current liabilities per TB | **INVESTIGATE** | Accruals of {{other_creditors_accruals.total|rm}} identified — ensure properly recorded |
+## 5. Analytical Observations
 
----
+### 5.1 Asset Composition Analysis
 
-## 7. Matters Requiring Further Investigation
+| Observation | Assessment | Follow-up |
+|-------------|-----------|-----------|
+| **57.4% of assets are amounts due from related company** | Concentration risk — single counterparty. Recoverability dependent on related company's financial position. | Assess recoverability — see C5 |
+| **32.1% in PPE (property + motor vehicle)** | Appropriate for investment holding company | Verify valuation — see C1 |
+| **5.9% in cash** | Adequate for near-term operations | Reasonable |
+| **4.0% in other receivables** | Debit balance in creditor — unusual | Verify nature — see C6 |
 
-| # | Matter | Materiality | Action Required | W/P Ref |
-|---|--------|-------------|----------------|---------|
-| 1 | **Payroll costs not visible in SOCI** — {{payroll.total_gross|rm}} gross payroll for {{payroll.number_of_employees}} employees but no salary line in admin expenses | Above PM ({{audit.materiality.planning_materiality|rm}}) | Investigate classification — possibly charged to related company or capitalized | E4 |
-| 2 | **Motor vehicle rental while owning vehicle** — Company owns Toyota Alphard but also incurs rental expense | Below PM | Verify business purpose for both vehicles | E4 |
-| 3 | **Low utility costs** — {{soci.administrative_expenses.water_and_electricity|rm}} suggests property not in use | N/A | Consistent with nil revenue — no action needed | |
-| 4 | **Accruals not in current liabilities** — {{other_creditors_accruals.total|rm}} identified but TB shows nil current liabilities | Above trivial ({{audit.materiality.trivial_threshold|rm}}) | Confirm whether accruals are properly recorded as year-end adjustments | D8 |
-| 5 | **Intercompany receivable difference** — L3 schedule vs TB difference on {{related_parties.related_company.name}} balance | To be quantified | Resolve reconciliation difference | F3/C8 |
+### 5.2 Funding Structure Analysis
 
----
+| Observation | Assessment | Follow-up |
+|-------------|-----------|-----------|
+| **100% funded by holding company** | No external bank borrowings; entirely dependent on single source of funding | Going concern risk — see F1 |
+| **Interest-free funding** | Below market terms — TP implications | See D5 and F3 |
+| **No formal loan agreements** | Terms unclear; classified as on-demand | See D5 |
+
+### 5.3 Income Statement Analysis
+
+| Observation | Assessment | Follow-up |
+|-------------|-----------|-----------|
+| **Zero revenue** | Consistent with investment holding entity in maiden year | Expected |
+| **Only income is bank interest** | {{soci.interest_income|rm}} — consistent with cash balance | Reasonable |
+| **Depreciation is 46.9% of total expenses** | Non-cash item; largest single expense | Recalculate — see C1 |
+| **No salary expense in TB** | Despite having 10 employees — payroll may be paid by related party or accrued | Critical — see D8 |
+| **No professional fee accruals** | Accounting, audit, tax fees not recorded | See D8 — proposed accruals |
+
+### 5.4 Unusual Items / Anomalies
+
+| # | Item | Amount (RM) | Observation | Action |
+|---|------|-------------|-------------|--------|
+| 1 | Other receivables — debit balance in creditor | {{sofp.other_receivables|rm}} | DE Creative Art Design — overpayment or advance. Unusual for a single creditor. | Verify — see C6 |
+| 2 | No accruals recorded despite having employees | See D8 | Significant completeness risk | See D8 |
+| 3 | Agent fee | {{soci.expenses_detail.agent_fee|rm}} | Nature and recipient unclear | Vouch — see E4 |
+| 4 | Penalty charges | {{soci.expenses_detail.penalty_charges|rm}} | What penalty? Late payment? | Investigate — see E4 |
+| 5 | Motor vehicle rental despite owning vehicle | {{soci.expenses_detail.rental_motor_vehicle|rm}} | Business rationale unclear | Enquire — see E4 |
+
+## 6. Consistency Assessment
+
+| Test | Result | Consistent? |
+|------|--------|-------------|
+| Total assets = Total equity + Total liabilities | {{sofp.total_assets|rm}} = {{sofp.total_equity_and_liabilities|rm}} | [ ] Yes / [ ] No |
+| Loss for period = Opening RE - Closing RE | {{soci.loss_after_tax|rm}} = 0 - {{sofp.retained_earnings|rm}} | [ ] Yes / [ ] No |
+| TB debits = TB credits | [Verify] | [ ] Yes / [ ] No |
+| Depreciation per SOCI = Accum. deprn. per SOFP (maiden year) | {{soci.expenses_detail.depreciation|rm}} vs {{sofp.ppe_total_accum_deprn|rm}} | [ ] Yes / [ ] No |
+| Interest income reasonable given cash balance | {{soci.interest_income|rm}} on {{sofp.cash_and_bank_balances|rm}} avg balance | [ ] Yes / [ ] No |
+
+## 7. Overall Assessment
+
+| Question | Answer |
+|----------|--------|
+| Are the financial statements consistent with the auditor's understanding of the entity? | **Yes** — investment holding company in maiden year, funded by holding company, no revenue, incurring setup/holding costs |
+| Any previously unrecognised risks of material misstatement identified? | **Completeness of accruals** (identified in D8); **recoverability of amount due from related company** (C5) |
+| Any matters requiring further investigation? | Agent fee nature; design fee capitalisation; motor vehicle rental rationale |
+| Overall, are the financial statements internally consistent? | **Yes** — subject to posting of proposed accruals |
 
 ## 8. Conclusion
 
-Based on the final analytical review procedures performed:
+Based on the overall analytical review performed, the financial statements of {{company.name}} for the period ended {{company.financial_year_end}} are **internally consistent** and **consistent with the auditor's understanding of the entity**.
 
-1. The financial statements of {{company.name}} for the period ended {{company.financial_year_end}} are **generally consistent** with the auditor's understanding of the entity as a newly incorporated property investment and holding company.
+**Key observations:**
+1. The company is in a **net liability position** of {{sofp.net_assets|rm}} — going concern material uncertainty (see F1)
+2. **57.4% of assets** are concentrated in the amount due from related company — recoverability risk
+3. **100% funded** by the holding company — dependency risk
+4. **Proposed accruals** of {{accruals_proposed.total|rm}} should be booked — see D8 and F6
+5. No unexpected relationships or trends identified that would indicate previously unrecognised material misstatement risks
 
-2. The **absence of revenue** is consistent with the entity being in its startup phase with the property recently acquired and not yet generating rental income.
-
-3. The **negative equity** position, **dependence on holding company funding**, and **net loss** are all consistent with the going concern assessment documented in F1.
-
-4. **Matters requiring investigation** have been identified (Section 7) and must be resolved before the audit is finalized, particularly the payroll cost classification and accruals recording.
-
-5. As this is the **first financial period**, no prior year comparison is available. Future audits will benefit from this baseline for trend analysis.
+The analytical review supports the conclusions reached in the individual working papers, subject to resolution of the outstanding items identified therein.
 
 ---
 
-| Prepared By | Date | Reviewed By | Date |
-|---|---|---|---|
-| [Preparer] | [Date] | [Reviewer] | [Date] |
-
-**Cross-references:** A4 — Risk Assessment | C1 — PPE | C9 — Cash & Bank | D8 — Other Payables | E4 — Admin Expenses | F1 — Going Concern | F3 — RPT | F6 — Differences
+| **Prepared by** | **Reviewed by** |
+|-----------------|-----------------|
+| {{audit.preparer}} | {{audit.reviewer}} |
+| Date: {{current_date}} | Date: |

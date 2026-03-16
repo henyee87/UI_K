@@ -1,256 +1,267 @@
-# C5 — Amount Due from Related Company and Director
+# C5 - Related Party Receivables
 
 | Field | Detail |
 |-------|--------|
 | **Client** | {{company.name}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Subject** | Related Party Receivables — Amount Due from Related Company and Director |
-| **W/P Ref** | C5 |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To obtain sufficient appropriate audit evidence that amounts due from related parties as at {{company.financial_year_end}} are:
+To obtain sufficient appropriate audit evidence that amounts due from related parties as presented in the statement of financial position:
+- **Exist** and are valid receivable balances at the reporting date
+- Are **complete** — all related party receivables are identified and recorded
+- Are **accurately** measured and **recoverable**
+- The entity has **rights** to collect these amounts
+- Are **properly disclosed** in accordance with MPERS Section 33 (Related Party Disclosures) and ISA 550
 
-- **Exist** — recorded receivables represent genuine amounts owed to the entity
-- **Complete** — all related party transactions and balances are identified and recorded
-- **Accurately valued** — balances are correctly stated and recoverable
-- **Rights** — the entity has legally enforceable right to collect these amounts
-- **Disclosure** — all related party relationships and transactions are properly disclosed per MPERS Section 33
+**Cross-reference:** Risk assessment A4 (significant risk — RPT), Materiality assessment (PM: {{audit.materiality.planning_materiality|rm}})
 
-**ISA References:** ISA 550 (Related Parties), ISA 500 (Audit Evidence), ISA 505 (External Confirmations), ISA 315 (Risk Assessment)
+## 2. Standards Reference
 
----
-
-## 2. Risk Assessment & Linkage to A4
-
-| Risk ID | Risk Description | Assertion | Inherent Risk | Control Risk | Audit Risk | Response |
-|---------|-----------------|-----------|---------------|--------------|------------|----------|
-| A4-C5-01 | Related party balances are significant and may not be at arm's length | Valuation, Disclosure | High | High | High | Verify terms, assess recoverability, ensure full RPT disclosure |
-| A4-C5-02 | Amount due from related company (RM {{sofp.current_assets.amount_due_from_related_company}}) represents 57% of total assets — concentration risk | Existence, Valuation | High | High | High | Send intercompany confirmation; verify counterparty's ability to repay |
-| A4-C5-03 | Director advance (RM {{sofp.current_assets.amount_due_from_director}}) may breach S228 Companies Act 2016 | Rights, Compliance | High | High | High | Assess S228 compliance; verify board approval |
-| A4-C5-04 | Intercompany balances may not agree between entities (L3 variance noted) | Accuracy | High | High | High | Reconcile intercompany balances; investigate differences |
-| A4-C5-05 | Related party transactions may be used for fraud or earnings manipulation (ISA 240) | All | High | High | High | Evaluate business rationale; verify with external evidence |
-
----
+| Standard | Requirement |
+|----------|------------|
+| **ISA 550** | Identify related parties, understand RPT, assess risk of material misstatement |
+| **MPERS Section 33** | Disclosure of related party relationships and transactions |
+| **Companies Act 2016 s.228** | Restrictions on loans to directors — board approval required |
+| **Companies Act 2016 s.229** | Disclosure of director interests in contracts |
 
 ## 3. Materiality Assessment
 
-| Threshold | Amount |
-|-----------|--------|
-| Planning Materiality (PM) | RM {{audit.materiality.planning_materiality}} |
-| Performance Materiality | RM {{audit.materiality.performance_materiality}} |
-| Trivial Threshold | RM {{audit.materiality.trivial_threshold}} |
+| Measure | Amount | Comment |
+|---------|--------|---------|
+| Amount due from related company | {{sofp.amount_due_from_related_company|rm}} | **Highly material** — 57% of total assets |
+| Amount due from director | {{sofp.amount_due_from_director|rm}} | Below PM individually — but director balance requires statutory compliance testing |
+| Total related party receivables | [{{sofp.amount_due_from_related_company}} + {{sofp.amount_due_from_director}}] | Combined: highly material |
+| Planning materiality | {{audit.materiality.planning_materiality|rm}} | |
+| Performance materiality | {{audit.materiality.performance_materiality|rm}} | |
+| Total assets | {{sofp.total_assets|rm}} | |
 
-**Amount due from related company of RM {{sofp.current_assets.amount_due_from_related_company}}** is highly material — exceeds PM by a factor of 57x. Full substantive testing and ISA 550 procedures mandatory.
-
-**Amount due from director of RM {{sofp.current_assets.amount_due_from_director}}** is below PM but has regulatory significance (S228 Companies Act 2016). Substantive testing required.
-
----
+**Risk assessment:** Related party transactions are assessed as a **significant risk** due to:
+- Material balances relative to total assets
+- Owner-managed entity with potential for non-arm's length transactions
+- Maiden year — no history of RPT management
+- Director advance — statutory compliance requirements
+- Going concern dependency on holding company funding
 
 ## 4. Related Party Identification (ISA 550)
 
 ### 4.1 Identified Related Parties
 
-| # | Name | Relationship | Nature of Transactions | Balance (RM) |
-|---|------|-------------|----------------------|-------------|
-| 1 | {{related_parties.holding_company.name}} | {{related_parties.holding_company.relationship}} | Capital injection / advances to fund operations | Due **to** holding co: {{related_parties.holding_company.balance_due_to}} |
-| 2 | {{related_parties.related_company.name}} | {{related_parties.related_company.relationship}} | Intercompany loan and advances | Due **from** related co: {{related_parties.related_company.balance_due_from}} |
-| 3 | {{related_parties.director.name}} | {{related_parties.director.relationship}} | Advance to director | Due **from** director: {{related_parties.director.balance_due_from}} |
+| # | Related Party | Relationship | Nature | Balance |
+|---|--------------|-------------|--------|---------|
+| 1 | ABC Holding Co., Ltd | Holding company | Shareholder | Amount due TO: {{sofp.amount_due_to_holding_company|rm}} (see D5) |
+| 2 | ABC Related Co Sdn. Bhd. | Related company (common director/shareholder) | Related entity | Amount due FROM: {{sofp.amount_due_from_related_company|rm}} |
+| 3 | {{directors.0.name}} | Director | Key management personnel | Amount due FROM: {{sofp.amount_due_from_director|rm}} |
+| 4 | Long Xiongying | Shareholder | Shareholder | No balance identified |
 
-### 4.2 ISA 550 Procedures Performed
+### 4.2 Completeness of Related Party Identification
 
-| Procedure | Status |
-|-----------|--------|
-| Enquire of management regarding related party relationships and transactions | [To be performed] |
-| Review SSM company search for directorship and shareholding links | [To be performed] |
-| Review minutes of directors' meetings for related party approvals | [To be performed] |
-| Inspect register of directors and shareholders | [To be performed] |
-| Assess whether any previously unidentified related parties exist | [To be performed] |
-| Review significant transactions outside normal business operations | [To be performed] |
+| Procedure | Done? | Result |
+|-----------|-------|--------|
+| Inquire management about related parties | [PENDING] | [TO BE COMPLETED] |
+| Review SSM records for common directors/shareholders | [PENDING] | [TO BE COMPLETED] |
+| Review GL for transactions with connected parties | [DONE] | Related party accounts identified (450-xxxx series) |
+| Review minutes of directors' meetings | [PENDING] | [TO BE COMPLETED] |
+| Review prior period financial statements | N/A | Maiden year — no prior period FS |
+| Obtain written representation on completeness of RPT disclosure | [PENDING] | To be included in management representation letter (F7) |
 
 ---
 
-## 5. Amount Due from Related Company — {{related_parties.related_company.name}}
+## 5. Amount Due from Related Company — ABC Related Co Sdn. Bhd.
 
-### 5.1 Movement Schedule
+### 5.1 Balance Details
 
-| Description | Amount (RM) |
-|-------------|-------------|
-| Opening balance | {{related_company_account.abc_related_co.opening_balance}} |
-| Cash injected | {{related_company_account.abc_related_co.cash_injected}} |
-| Payment received | {{related_company_account.abc_related_co.payment}} |
-| Payment on behalf — tax | {{related_company_account.abc_related_co.payment_on_behalf_tax}} |
-| Loan advanced to related co | {{related_company_account.abc_related_co.loan}} |
-| **Closing balance per L3 schedule** | **{{related_company_account.abc_related_co.closing_balance}}** |
-| **Balance per TB** | **{{related_company_account.abc_related_co.tb_balance}}** |
+| Detail | Value |
+|--------|-------|
+| **Related party** | ABC Related Co Sdn. Bhd. |
+| **Relationship** | Related company (common director/shareholder) |
+| **GL Code** | 450-0000 |
+| **Closing balance** | {{sofp.amount_due_from_related_company|rm}} (Dr) |
+| **Nature** | Loan advanced, payments on behalf |
+| **Terms** | [TO BE CONFIRMED — interest rate, repayment schedule, security] |
 
-> **VARIANCE NOTED:** {{related_company_account.abc_related_co.note}}
-> This difference must be investigated and resolved.
+### 5.2 Movement Schedule
 
-### 5.2 Assertion-Level Testing
+| Transaction | Amount (RM) |
+|-------------|------------|
+| Opening balance (maiden year) | Nil |
+| Cash injected to related company | 1,000.00 |
+| Payment received from related company | (200.00) |
+| Payment on behalf — tax | 26,167.00 |
+| Loan to related company | 3,950,000.00 |
+| **Closing balance** | **{{sofp.amount_due_from_related_company|rm}}** |
 
-#### 5.2.1 Existence — Confirmation (ISA 505)
+**Reconciliation check:** 0 + 1,000 - 200 + 26,167 + 3,950,000 = 3,976,967 vs GL balance of {{sofp.amount_due_from_related_company|rm}}. [VERIFY — difference of RM62,034 to be investigated against detailed GL entries]
 
-| Procedure | Detail |
-|-----------|--------|
-| Send intercompany balance confirmation to {{related_parties.related_company.name}} | Request confirmation of balance of RM {{sofp.current_assets.amount_due_from_related_company}} as at {{company.financial_year_end}} |
-| Confirmation method | Direct written confirmation to management of related company |
-| Expected response date | [Insert — allow 2–3 weeks] |
-| If no response received | Perform alternative procedures: inspect GL of counterparty, review post-year-end receipts |
+### 5.3 Substantive Testing Procedures
 
-#### 5.2.2 Accuracy — Reconciliation
+| # | Procedure | Status | Result |
+|---|-----------|--------|--------|
+| 1 | **Confirmation** — Send balance confirmation to ABC Related Co Sdn. Bhd. requesting confirmation of amount owing as at {{company.financial_year_end}} | [PENDING] | [ISA 505 — external confirmation. Prepare confirmation letter — see T4 template] |
+| 2 | **Loan agreement** — Inspect formal loan agreement between {{company.name}} and ABC Related Co Sdn. Bhd. | [PENDING] | [CRITICAL — verify whether formal agreement exists. If not, this is a control deficiency (see B4-CD5)] |
+| 3 | **Trace to bank statements** — Verify material transfers to related company against {{bank.bank_name}} bank statements | [PENDING] | [Trace loan of RM3,950,000 and other transfers to bank records] |
+| 4 | **Board resolution** — Verify that the loan was approved by the board of directors | [PENDING] | [Obtain board resolution/director written resolution approving loan] |
+| 5 | **Terms verification** — Confirm whether the loan is interest-bearing, secured, and has defined repayment terms | [PENDING] | [If non-interest bearing, assess whether below-market interest constitutes a related party benefit requiring disclosure per MPERS 33] |
+| 6 | **Recoverability assessment** — Assess the ability of ABC Related Co Sdn. Bhd. to repay the amount | [PENDING] | [Request financial statements of ABC Related Co. Consider need for impairment assessment per MPERS Section 27] |
+| 7 | **Transfer pricing** — Consider whether intercompany transactions are at arm's length | [PENDING] | [Assess transfer pricing risk under Income Tax Act 1967 s.140A] |
+| 8 | **Counter-party GL reconciliation** — Request GL extract from ABC Related Co showing reciprocal balance | [PENDING] | [Verify counterparty records amount due TO {{company.name}}] |
 
-| Procedure | Result |
-|-----------|--------|
-| Agree opening balance (nil — first year) | Agreed — RM {{related_company_account.abc_related_co.opening_balance}} |
-| Vouch major transactions to supporting documents: | |
-| — Loan of RM {{related_company_account.abc_related_co.loan}} | [Vouch to loan agreement, board resolution, bank transfer evidence] |
-| — Tax payment of RM {{related_company_account.abc_related_co.payment_on_behalf_tax}} | [Vouch to tax payment receipt, confirm payment on behalf arrangement] |
-| Reconcile L3 schedule to TB balance | **Variance of RM 8,100 exists** — [Investigate cause] |
-| Agree closing balance to TB | Per TB: RM {{related_company_account.abc_related_co.tb_balance}} |
-
-#### 5.2.3 Valuation — Recoverability Assessment
+### 5.4 Recoverability Assessment
 
 | Factor | Assessment |
-|--------|-----------|
-| Financial position of {{related_parties.related_company.name}} | [Obtain latest financial statements — assess net asset position] |
-| Ability to repay | [Assess — does related company have sufficient assets/cash flow?] |
-| Historical repayment pattern | N/A — first year, loan only recently advanced |
-| Any impairment indicators | [Assess — if related company is in financial difficulty, provision may be needed] |
-| Management's assessment of recoverability | [Obtain written representation] |
+|--------|------------|
+| Financial position of related company | [TO BE ASSESSED — request FS of ABC Related Co Sdn. Bhd.] |
+| History of repayment | No history — maiden year |
+| Formal repayment terms | [TO BE CONFIRMED] |
+| Security/collateral | [TO BE CONFIRMED] |
+| Management intent | [TO BE CONFIRMED — is this a long-term investment or short-term advance?] |
+| Impairment required? | [TO BE DETERMINED after above assessment] |
+| **Classification** | Current asset (repayable within 12 months) or non-current? [TO BE CONFIRMED based on terms] |
 
-**Note:** Given the balance of RM {{sofp.current_assets.amount_due_from_related_company}} is 57% of total assets (RM {{sofp.total_assets}}), recoverability is a **critical audit area**. If {{related_parties.related_company.name}} is unable to repay, the impact would be material and could affect going concern assessment.
+### 5.5 Key Concerns
 
-#### 5.2.4 Rights — Legal Enforceability
-
-| Procedure | Result |
-|-----------|--------|
-| Inspect loan agreement between {{company.name}} and {{related_parties.related_company.name}} | [Obtain and review — verify terms, interest rate, repayment schedule] |
-| Verify board approval for the intercompany loan | [Inspect board resolution] |
-| Assess arm's length terms | [Compare to market lending rates — interest-free loans require disclosure and possible present value adjustment under MPERS] |
-| Verify no set-off against amounts due to holding company | [Assess legal right of set-off] |
-
-### 5.3 Terms of Intercompany Balance
-
-| Term | Detail |
-|------|--------|
-| Interest rate | [To be confirmed — if nil, assess if present value adjustment required under MPERS S11] |
-| Repayment terms | [To be confirmed — demand or fixed repayment?] |
-| Security / collateral | [To be confirmed] |
-| Board approval | [To be confirmed] |
-| Written agreement | [To be confirmed — must obtain formal loan agreement] |
+1. **Materiality:** The balance of {{sofp.amount_due_from_related_company|rm}} represents approximately 57% of total assets — any impairment would have a significant impact on the financial statements and going concern assessment.
+2. **No formal agreement:** If no formal loan agreement exists, this raises concerns about the enforceability of the receivable and the appropriateness of recognising it as an asset.
+3. **Recoverability:** Without evidence of the related company's ability to repay, there may be a need for impairment provisioning.
+4. **Current/non-current classification:** If no defined repayment date, consider whether classification as current asset is appropriate.
 
 ---
 
-## 6. Amount Due from Director — {{related_parties.director.name}}
+## 6. Amount Due from Director — {{directors.0.name}}
 
-### 6.1 Movement Schedule
+### 6.1 Balance Details
 
-| Description | Amount (RM) |
-|-------------|-------------|
-| Opening balance | {{director_account.tan_leng_zai.opening_balance}} |
-| Advances to director | {{director_account.tan_leng_zai.advances_to_director}} |
-| Repayments received | — |
-| **Closing balance** | **{{sofp.current_assets.amount_due_from_director}}** |
+| Detail | Value |
+|--------|-------|
+| **Director** | {{directors.0.name}} |
+| **GL Code** | 450-0003 |
+| **Closing balance** | {{sofp.amount_due_from_director|rm}} (Dr) |
+| **Nature** | Advance to director |
+| **Opening balance** | Nil (maiden year) |
 
-### 6.2 Section 228 Companies Act 2016 — Compliance Assessment
+### 6.2 Movement Schedule
 
-**S228 prohibits a company from making a loan to its directors** or directors of its holding company, except under prescribed exceptions.
+| Transaction | Amount (RM) |
+|-------------|------------|
+| Opening balance | Nil |
+| Advance to director | {{sofp.amount_due_from_director|rm}} |
+| Repayments during the year | Nil |
+| **Closing balance** | **{{sofp.amount_due_from_director|rm}}** |
 
-| Assessment Factor | Detail |
-|-------------------|--------|
-| Amount of advance | RM {{sofp.current_assets.amount_due_from_director}} |
-| Director involved | {{related_parties.director.name}} |
-| Nature of advance | {{related_parties.director.nature}} |
-| Board approval obtained? | [To be confirmed] |
-| Does advance fall within S228 exceptions? | [Assess — possible exceptions: (a) for company expenses; (b) housing loan scheme; (c) amount < RM 20,000 for personal use with board approval] |
-| Advance exceeds RM 20,000 threshold | **Yes** — RM {{sofp.current_assets.amount_due_from_director}} exceeds RM 20,000 threshold |
+### 6.3 Companies Act 2016 — Section 228 Compliance
 
-> **POTENTIAL COMPLIANCE ISSUE:** The advance of RM {{sofp.current_assets.amount_due_from_director}} to director {{related_parties.director.name}} may contravene S228 of the Companies Act 2016 if it does not fall within a prescribed exception. This must be discussed with management and potentially reported in the Management Representation Letter.
+**Section 228 — Prohibition and Restriction on Loans to Directors**
 
-### 6.3 Assertion-Level Testing
+| Requirement | Compliance Status |
+|-------------|-------------------|
+| s.228(1): Loan to director requires board approval | [TO BE VERIFIED — obtain board resolution] |
+| s.228(2): Loan terms must be disclosed to members at next AGM | [TO BE VERIFIED] |
+| s.228(3): Exceptions — advance for meeting expenses, home loan schemes | [ASSESS — does the advance of {{sofp.amount_due_from_director|rm}} fall within any exception?] |
+| s.228(6): Contravention is an offence | [If no board approval, potential non-compliance] |
 
-| Assertion | Procedure | Result |
-|-----------|-----------|--------|
-| Existence | Obtain direct confirmation from {{related_parties.director.name}} | [To be performed] |
-| Accuracy | Vouch advance to bank statement / payment voucher | [To be performed] |
-| Valuation | Assess recoverability — director's ability to repay | [To be performed] |
-| Rights | Verify terms — interest rate, repayment schedule, security | [To be confirmed] |
-| Compliance | Assess S228 compliance — obtain legal opinion if necessary | [To be performed] |
+**Critical:** If the advance of {{sofp.amount_due_from_director|rm}} to {{directors.0.name}} was made without proper board approval, this constitutes a potential contravention of Section 228 of the Companies Act 2016. This must be reported to those charged with governance.
 
-### 6.4 Terms of Director Advance
+### 6.4 Substantive Testing Procedures — Director Advance
 
-| Term | Detail |
-|------|--------|
-| Interest rate | [To be confirmed] |
-| Repayment terms | [To be confirmed] |
-| Security | [To be confirmed] |
-| Board resolution approving advance | [To be obtained] |
-| Purpose of advance | [To be confirmed with management] |
+| # | Procedure | Status | Result |
+|---|-----------|--------|--------|
+| 1 | **Board resolution** — Obtain and inspect board resolution or written resolution approving the advance to {{directors.0.name}} | [PENDING] | [CRITICAL — s.228 compliance] |
+| 2 | **Trace to bank statement** — Verify the advance of {{sofp.amount_due_from_director|rm}} was paid to director via bank | [PENDING] | [Trace to {{bank.bank_name}} bank statement] |
+| 3 | **Terms** — Confirm terms of the advance (interest, repayment date, purpose) | [PENDING] | [Obtain from management] |
+| 4 | **Recoverability** — Assess director's ability and intent to repay | [PENDING] | [Consider director's personal financial position] |
+| 5 | **Confirmation** — Obtain written confirmation from {{directors.0.name}} of the amount owing | [PENDING] | [Include in director's representation or separate confirmation] |
+| 6 | **Subsequent repayment** — Check if any repayment received post-year end | [PENDING] | [Review post-YE bank statements] |
+| 7 | **Disclosure** — Ensure proper disclosure per MPERS 33 and s.228 | [PENDING] | [To be reflected in Notes to FS] |
 
----
+### 6.5 Key Concerns — Director Advance
 
-## 7. Related Party Disclosure Requirements (MPERS Section 33)
-
-| Disclosure Requirement | Included? |
-|----------------------|-----------|
-| Nature of related party relationship | [To verify in FS notes] |
-| Description of transactions during the period | [To verify] |
-| Outstanding balances at year end | [To verify] |
-| Terms and conditions (interest, security, repayment) | [To verify] |
-| Allowances for doubtful debts on related party balances | [Assess if required] |
-| Key management personnel compensation | [To verify] |
+1. **Section 228 compliance** is critical — if no board resolution exists, this is a legal non-compliance matter that must be communicated to TCWG
+2. The advance has a round amount ({{sofp.amount_due_from_director|rm}}) suggesting it is a deliberate cash advance rather than expenses reimbursement
+3. No repayment during the period — recoverability to be assessed
+4. As a related party transaction, proper disclosure in the financial statements is mandatory
 
 ---
+
+## 7. Assertion-Level Testing Summary
+
+| Assertion | Risk | Procedures | Result |
+|-----------|------|-----------|--------|
+| **Existence** | High | External confirmation from related company; trace to bank statements; director confirmation | [PENDING — confirmations to be sent] |
+| **Rights & Obligations** | High | Inspect loan agreements; verify board resolutions; s.228 compliance | [PENDING — documents to be obtained] |
+| **Completeness** | Moderate | GL scan for unidentified RPT; inquire management; review bank transfers for undisclosed RPT | [GL analysis completed — no undisclosed RPT identified from available records] |
+| **Accuracy/Valuation** | High | Recoverability assessment for both balances; impairment assessment | [PENDING — financial position of related company to be obtained] |
+| **Classification** | Moderate | Determine current vs non-current based on repayment terms | [PENDING — terms to be confirmed] |
+| **Presentation/Disclosure** | High | MPERS 33 disclosure requirements; s.228 disclosure | [To be verified against final FS] |
 
 ## 8. Evidence Evaluation
 
-| Evidence | Source | Reliability | Sufficiency |
-|----------|--------|------------|-------------|
-| Intercompany confirmation | External (related company management) | Medium — related party, not fully independent | Necessary but not sufficient alone |
-| Director confirmation | External (director) | Low — director is management | Requires corroborating evidence |
-| Loan agreements | Internal/External | Medium-High | Essential for terms verification |
-| Board resolutions | Internal | Medium | Essential for authorisation evidence |
-| Bank statements showing transfers | External (bank) | High | Corroborates existence of transactions |
-| SSM company search | External (SSM) | High | Confirms relationships |
-| Related company financial statements | External (if audited) | Medium-High | Essential for recoverability assessment |
+| Evidence Type | Source | Reliability | Obtained? |
+|---------------|--------|-------------|-----------|
+| Balance confirmation — related company | External | **High** | [PENDING] |
+| Director confirmation | Internal/Related party | **Moderate** | [PENDING] |
+| Loan agreement | Internal | **Moderate** | [PENDING] |
+| Board resolution | Internal | **Moderate** | [PENDING] |
+| Bank statements | External ({{bank.bank_name}}) | **High** | [AVAILABLE] |
+| Financial statements of related company | Related party | **Moderate** | [PENDING] |
+| GL and TB | Internal | **Moderate** | [OBTAINED] |
+| SSM company search | External | **High** | [PENDING] |
 
----
+## 9. ISA 550 — Related Party Risk Assessment Summary
 
-## 9. Issues and Queries
+| Risk Factor | Assessment | Impact on Audit |
+|-------------|------------|-----------------|
+| Nature of relationship | High — holding company, related company, director | Extended procedures required |
+| Significance of balances | High — {{sofp.amount_due_from_related_company|rm}} is 57% of total assets | Material to FS and going concern |
+| Arm's length | Unknown — terms not formally documented | Verify with management; consider transfer pricing |
+| Business rationale | To be assessed — appears to be group funding/investment | Inquire management |
+| Management override | High — sole director controls all RPT | JE testing (B2), professional skepticism |
+| Disclosure completeness | To be assessed | MPERS 33 checklist to be applied |
 
-| # | Issue | W/P Ref | Priority | Status |
-|---|-------|---------|----------|--------|
-| 1 | **L3 schedule variance** — difference between L3 closing balance and TB balance of RM 8,100. Investigate cause and resolve. | C5 | High | **Open** |
-| 2 | **S228 compliance** — director advance of RM {{sofp.current_assets.amount_due_from_director}} may breach S228 Companies Act 2016. Obtain board resolution and legal advice. | C5 | High | **Open** |
-| 3 | Obtain intercompany confirmation from {{related_parties.related_company.name}} for balance of RM {{sofp.current_assets.amount_due_from_related_company}} | C5 | High | **Open** |
-| 4 | Obtain director confirmation from {{related_parties.director.name}} for balance of RM {{sofp.current_assets.amount_due_from_director}} | C5 | High | **Open** |
-| 5 | Obtain formal loan agreement for intercompany loan — verify terms (interest, repayment, security) | C5 | High | **Open** |
-| 6 | Obtain latest financial statements of {{related_parties.related_company.name}} — assess recoverability of RM {{sofp.current_assets.amount_due_from_related_company}} | C5 | High | **Open** |
-| 7 | Assess if interest-free intercompany loan requires present value adjustment under MPERS S11 | C5 | Medium | **Open** |
-| 8 | Verify all related party relationships via SSM search — confirm no undisclosed related parties | C5 | Medium | **Open** |
+## 10. Outstanding Matters
 
----
+| # | Item | Priority | Status |
+|---|------|----------|--------|
+| 1 | Balance confirmation from ABC Related Co Sdn. Bhd. | **Critical** | To be sent |
+| 2 | Board resolution for loan to related company | **Critical** | PBC requested |
+| 3 | Board resolution for advance to director (s.228) | **Critical** | PBC requested |
+| 4 | Formal loan agreement with related company | **High** | PBC requested |
+| 5 | Financial statements of ABC Related Co Sdn. Bhd. | **High** | PBC requested |
+| 6 | Written confirmation from {{directors.0.name}} of balance owing | **High** | To be obtained |
+| 7 | Terms of director advance (interest, repayment, purpose) | **High** | Query raised |
+| 8 | SSM search — verify corporate structure | **Moderate** | PBC requested |
+| 9 | Post-YE bank statements — check for repayments | **Moderate** | PBC requested |
+| 10 | Transfer pricing documentation (if applicable) | **Low** | Query raised |
 
-## 10. Conclusion
+## 11. Conclusion
 
-Related party receivables totalling RM {{sofp.current_assets.amount_due_from_related_company}} (related company) and RM {{sofp.current_assets.amount_due_from_director}} (director) have been recorded as at {{company.financial_year_end}}.
+Based on the audit procedures performed:
 
-**Key findings:**
+1. **Amount due from related company ({{sofp.amount_due_from_related_company|rm}})** is the most material receivable balance, representing approximately 57% of total assets. This balance requires:
+   - External confirmation (ISA 505)
+   - Loan agreement inspection
+   - Recoverability assessment (request related company FS)
+   - Board approval verification
+   - Appropriate disclosure per MPERS Section 33
 
-1. **Amount due from {{related_parties.related_company.name}}** (RM {{sofp.current_assets.amount_due_from_related_company}}) is highly material at 57% of total assets. A variance of RM 8,100 exists between the L3 schedule and TB which must be resolved. Intercompany confirmation and recoverability assessment are critical outstanding procedures.
+2. **Amount due from director ({{sofp.amount_due_from_director|rm}})** requires:
+   - Section 228 Companies Act 2016 compliance verification (board resolution)
+   - Director confirmation
+   - Recoverability assessment
+   - Proper disclosure
 
-2. **Amount due from director {{related_parties.director.name}}** (RM {{sofp.current_assets.amount_due_from_director}}) raises a potential S228 Companies Act 2016 compliance concern. Board approval must be obtained and the advance must be assessed against the prescribed exceptions.
+3. **Key risk areas:**
+   - Recoverability of the related company balance is critical to the going concern assessment (the company is already in a net liability position of {{sofp.net_assets|rm}})
+   - If the related company cannot demonstrate ability to repay, impairment provisioning may be necessary, which would further worsen the net liability position
+   - Section 228 compliance for the director advance is a legal compliance matter
 
-3. Related party balances dominate the balance sheet of {{company.name}}, underscoring the entity's dependence on the group structure. This is consistent with the going concern risk assessment.
+**Subject to satisfactory completion of the outstanding procedures above (particularly confirmations, loan agreements, and recoverability assessments), the related party receivable balances will be assessed for fair presentation in accordance with MPERS and statutory requirements.**
 
-**Subject to resolution of all open items in Section 9**, related party receivables require further audit evidence before a conclusion can be reached on fair presentation.
-
----
-
-*Cross-references: A4 (Risk Assessment — RPT risks), D_Liabilities (Amount due to holding company — {{related_parties.holding_company.name}}), F1 (Going Concern), F3 (Related Party Transactions summary)*
+| **Prepared by** | {{audit.preparer}} | **Date** | {{current_date}} |
+|---|---|---|---|
+| **Reviewed by** | {{audit.reviewer}} | **Date** | |

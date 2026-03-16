@@ -1,222 +1,315 @@
-# B3 — Walkthrough Notes
+# B3 - Walkthrough of Key Transaction Cycles
 
 | Field | Detail |
 |-------|--------|
 | **Client** | {{company.name}} |
 | **Year End** | {{company.financial_year_end}} |
-| **Subject** | Walkthrough of Key Transaction Cycles |
-| **W/P Ref** | B3 |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To obtain an understanding of the entity's transaction processing and key business processes through walkthroughs of significant transaction cycles, in accordance with **ISA 315 (Revised) — Identifying and Assessing the Risks of Material Misstatement**.
+To perform walkthroughs of significant transaction cycles to confirm our understanding of the transaction flows and identify the points at which misstatements could occur, in accordance with ISA 315 (Revised) paragraphs 18-24.
 
-Walkthroughs involve tracing a transaction from its origin through the entity's information system to the point where it is reflected in the financial records, including the generation of significant financial report items.
+## 2. Scope
 
-**Cross-reference:** Internal control assessment per **B1**; Risk assessment per **A4**.
+Given the nature of {{company.name}} as a small owner-managed investment/property holding entity with no revenue, the following transaction cycles are relevant:
 
----
-
-## 2. Scope of Walkthroughs
-
-Given the entity's nature as a {{company.nature_of_business}} company with limited transaction volumes, walkthroughs were performed on the following key transaction cycles:
-
-| # | Transaction Cycle | Significance | Related WP |
-|---|-------------------|-------------|------------|
-| 1 | Property Purchase Cycle | Largest asset — total PPE cost of {{sofp.non_current_assets.total_ppe_cost\|rm}} | C1 |
-| 2 | Intercompany Fund Transfers | Most significant transaction flow — {{sofp.non_current_liabilities.amount_due_to_holding_company\|rm}} received from holding company | C8, D10 |
-| 3 | Operating Expense Payment Cycle | Recurring transaction cycle — total admin expenses of {{soci.administrative_expenses.total_administrative_expenses\|rm}} | E4 |
-
-**Note:** Revenue cycle walkthrough is not performed as the entity has no trading revenue. The only income is interest income of {{soci.other_income.interest_income\|rm}} earned on the RHB Bank account, which is system-generated and requires no manual processing.
+| Cycle | Relevance | Walkthrough Required |
+|-------|-----------|---------------------|
+| Revenue | N/A — no revenue during the period | No |
+| Purchases/Expenditure | Moderate — admin expenses of {{soci.administrative_expenses|rm}} | Yes |
+| Payroll | Moderate — 10 employees | Yes |
+| Cash and Banking | High — all transactions flow through bank | Yes |
+| Related Party Transactions | High — material RPT balances | Covered under Cash and Banking |
+| Property Acquisition | High — material one-off transactions | Yes (one-off) |
 
 ---
 
-## 3. Walkthrough 1 — Property Purchase Cycle
+## 3. Walkthrough 1 — Purchases / Expenditure Cycle
 
-### 3.1 Overview
+### 3.1 Transaction Selected
 
-| Attribute | Detail |
-|-----------|--------|
-| Transaction | Purchase of Double Storey Cluster House at {{company.business_address}} |
-| Total cost | {{sofp.non_current_assets.ppe_property_cost\|rm}} (Land: {{sofp.non_current_assets.ppe_land_cost\|rm}}; Building: {{sofp.non_current_assets.ppe_building_cost\|rm}}) |
-| Date of purchase | {{ppe_schedule.land.date_of_purchase}} |
-| Funding source | Advances from {{related_parties.holding_company.name}} |
-| Key documents | Sale & Purchase Agreement, title deed, valuation report (if any), payment vouchers, bank statements |
+| Detail | Value |
+|--------|-------|
+| **Transaction** | [SELECT EXPENSE TRANSACTION — e.g., Secretarial Fee to {{company.company_secretary}}] |
+| **Amount** | [AMOUNT] |
+| **GL Code** | [CODE — e.g., 9S2-0000] |
+| **Date** | [DATE] |
 
-### 3.2 Process Walkthrough
+### 3.2 Process Flow
 
-| Step | Process | Person Responsible | Document / Evidence | Control Point | Observation |
-|------|---------|-------------------|--------------------|--------------:|-------------|
-| 1 | **Identification of property** | {{directors.director_1.name}} (Director) | Property listing / marketing materials | None — sole director decision | No formal investment appraisal or board resolution. Director identifies and selects property unilaterally. |
-| 2 | **Negotiation and agreement** | {{directors.director_1.name}} | Correspondence with vendor / agent | None | Agent fee of {{soci.administrative_expenses.agent_fee\|rm}} paid — indicates use of property agent. |
-| 3 | **Execution of S&P Agreement** | {{directors.director_1.name}} + Company secretary | Sale & Purchase Agreement (S&P) | **Legal review** — S&P prepared by lawyers | S&P should detail purchase price breakdown (land vs building), terms, and conditions. Legal fees incurred: {{soci.administrative_expenses.legal_and_professional_fees\|rm}}. |
-| 4 | **Payment of deposit** | {{directors.director_1.name}} | Bank transfer / cheque, payment voucher | None — single signatory on bank account | Funds sourced from {{related_parties.holding_company.name}} advances. |
-| 5 | **Progressive payments** | {{directors.director_1.name}} | Bank statements, S&P payment schedule | None | All payments directed by director. External accountant records based on bank statements. |
-| 6 | **Completion and handover** | Developer / Vendor → Director | Completion notice, keys handover, title transfer | Developer's process | Verify transfer of title / beneficial ownership. |
-| 7 | **Recording in books** | External accountant ({{company.accounting_firm}}) | Journal entry, S&P, payment vouchers | None — no review of accounting entries | Accountant records based on documents received. Allocation between land and building per S&P or accountant's assessment. |
-| 8 | **Depreciation calculation** | External accountant | Depreciation schedule | None | Building depreciated at 2% SL (charge: {{ppe_schedule.building.depr_charge\|rm}}). Land not depreciated. Rate applied from purchase date. |
+```
+Director identifies need → Contact supplier → Supplier provides quotation/invoice
+     ↓
+Director approves (verbal/WhatsApp) → No formal PO raised
+     ↓
+Supplier delivers service/goods → No formal GRN process
+     ↓
+Invoice received → Director reviews → Approves payment
+     ↓
+Director initiates bank transfer (online banking) → Single signatory
+     ↓
+Invoice and bank transfer details sent to outsourced accountant ({{company.accountant}})
+     ↓
+Accountant posts to accounting system → JE recorded in GL
+```
 
-### 3.3 Key Observations — Property Purchase
+### 3.3 Controls Identified at Each Stage
 
-| # | Observation | Risk Implication | Reference |
-|---|-------------|-----------------|-----------|
-| 1 | No board resolution or formal approval for property purchase of {{sofp.non_current_assets.ppe_property_cost\|rm}} | Director override — transaction not independently authorised | B4, A4 |
-| 2 | No independent valuation obtained to support purchase price | Fair value / impairment risk | C1 |
-| 3 | Allocation between land and building based on accountant's judgement | Depreciation calculation depends on allocation accuracy | C1 |
-| 4 | Entire purchase funded by holding company advances | Going concern dependency, related party terms | D10, F1 |
-| 5 | Agent fee of {{soci.administrative_expenses.agent_fee\|rm}} — capitalised or expensed? | Potential measurement issue under MPERS Section 17 | C1, E4 |
+| Stage | Control Point | Control in Place? | Assessment |
+|-------|--------------|-------------------|------------|
+| **Initiation** | Formal purchase request | No | Director decides unilaterally |
+| **Authorisation** | Approved PO/quote comparison | No | No formal PO system |
+| **Receipt** | 3-way match (PO-DO-Invoice) | No | Director verifies informally |
+| **Payment** | Dual signatory / payment authorisation | No | Single signatory on bank account |
+| **Recording** | Timely recording in correct period | Partial | Accountant posts based on documents received |
+| **Reconciliation** | Monthly AP reconciliation | No | No formal AP subledger for this entity |
 
----
+### 3.4 Points Where Misstatements Could Occur
 
-## 4. Walkthrough 2 — Intercompany Fund Transfers
+| Point | Assertion at Risk | Nature of Potential Misstatement |
+|-------|-------------------|--------------------------------|
+| No PO system | Occurrence, Accuracy | Unauthorised or fictitious purchases could be recorded |
+| No 3-way match | Occurrence, Accuracy | Payments may not match services/goods received |
+| Single signatory | Occurrence | Unauthorised payments could be made |
+| Delayed recording | Cut-off, Completeness | Transactions may be recorded in wrong period |
+| Informal tracking of supplier advances | Classification, Valuation | Advances/overpayments may not be properly identified (see DE Creative Art Design — {{sofp.other_receivables|rm}}) |
 
-### 4.1 Overview
+### 3.5 Conclusion on Purchases Cycle
 
-| Attribute | Detail |
-|-----------|--------|
-| Transaction types | (a) Receipts from {{related_parties.holding_company.name}}; (b) Advances to {{related_parties.related_company.name}}; (c) Advance to director |
-| Total due to holding company | {{sofp.non_current_liabilities.amount_due_to_holding_company\|rm}} |
-| Total due from related company | {{sofp.current_assets.amount_due_from_related_company\|rm}} |
-| Total due from director | {{sofp.current_assets.amount_due_from_director\|rm}} |
-| Key documents | Bank statements, transfer instructions, loan agreements (if any), board resolutions (if any) |
-
-### 4.2 Process Walkthrough — Receipts from Holding Company
-
-| Step | Process | Person Responsible | Document / Evidence | Control Point | Observation |
-|------|---------|-------------------|--------------------|--------------:|-------------|
-| 1 | **Funding request** | {{directors.director_1.name}} | Informal — verbal or email request to holding company | None | No formal process for requesting funds. Director communicates directly with holding company. |
-| 2 | **Transfer of funds** | {{related_parties.holding_company.name}} | Bank transfer (foreign remittance) | Banking controls only | Funds received into RHB Bank account. |
-| 3 | **Bank receipt** | RHB Bank | Bank statement, credit advice | Bank confirmation | Verify amounts and dates against bank statements. |
-| 4 | **Recording in books** | External accountant | Journal entry: Dr Bank, Cr Amount due to holding company | None | Accountant records based on bank statement entries. |
-| 5 | **Reconciliation** | Not performed | N/A | **None — deficiency** | No regular reconciliation of intercompany balance with {{related_parties.holding_company.name}}. |
-
-### 4.3 Process Walkthrough — Advances to Related Company
-
-| Step | Process | Person Responsible | Document / Evidence | Control Point | Observation |
-|------|---------|-------------------|--------------------|--------------:|-------------|
-| 1 | **Decision to advance** | {{directors.director_1.name}} | No formal documentation | None | Director directs transfer without documented approval. |
-| 2 | **Transfer of funds** | {{directors.director_1.name}} | Online banking transfer | Single signatory | Large transfers (totalling {{sofp.current_assets.amount_due_from_related_company\|rm}}) with no dual authorisation. |
-| 3 | **Recording in books** | External accountant | Journal entry: Dr Amount due from related co, Cr Bank | None | Recorded based on bank statements. |
-| 4 | **Reconciliation** | Not performed | N/A | **None — deficiency** | No reconciliation with {{related_parties.related_company.name}}. Difference noted per {{related_company_account.abc_related_co.note}}. |
-
-### 4.4 Process Walkthrough — Advance to Director
-
-| Step | Process | Person Responsible | Document / Evidence | Control Point | Observation |
-|------|---------|-------------------|--------------------|--------------:|-------------|
-| 1 | **Decision to advance** | {{directors.director_1.name}} (self) | No documentation | **None — self-dealing** | Director advances funds to himself. No board approval (sole director). |
-| 2 | **Transfer of funds** | {{directors.director_1.name}} | Bank transfer | Single signatory | {{sofp.current_assets.amount_due_from_director\|rm}} transferred. |
-| 3 | **Recording in books** | External accountant | Journal entry: Dr Amount due from director, Cr Bank | None | Recorded based on bank statements. |
-
-### 4.5 Key Observations — Intercompany Fund Transfers
-
-| # | Observation | Risk Implication | Reference |
-|---|-------------|-----------------|-----------|
-| 1 | No formal loan agreements for intercompany balances | Uncertainty on terms (interest, repayment), classification risk | C8, D10 |
-| 2 | No intercompany reconciliation performed | Balance differences may exist — confirmed by {{related_company_account.abc_related_co.note}} | C8, H2 |
-| 3 | Director advance of {{sofp.current_assets.amount_due_from_director\|rm}} without approval | S228 Companies Act 2016 potential breach — loans to directors | C7, B4 |
-| 4 | No dual authorisation for large fund transfers | Risk of unauthorised transfers | B4 |
-| 5 | Entire entity funded by {{related_parties.holding_company.name}} ({{sofp.non_current_liabilities.amount_due_to_holding_company\|rm}}) | Going concern dependency | F1 |
+Controls over the purchases cycle are **weak and informal**. A fully substantive approach will be adopted. Testing will focus on:
+- Vouching significant expenses to supporting documentation
+- Verifying payments to bank statements
+- Cut-off testing at period end
+- Analytical review of expense categories
 
 ---
 
-## 5. Walkthrough 3 — Operating Expense Payment Cycle
+## 4. Walkthrough 2 — Payroll Cycle
 
-### 5.1 Overview
+### 4.1 Transaction Selected
 
-| Attribute | Detail |
-|-----------|--------|
-| Total administrative expenses | {{soci.administrative_expenses.total_administrative_expenses\|rm}} |
-| Key expense categories | Depreciation ({{soci.administrative_expenses.depreciation\|rm}}), secretarial fee ({{soci.administrative_expenses.secretarial_fee\|rm}}), agent fee ({{soci.administrative_expenses.agent_fee\|rm}}), road tax & insurance ({{soci.administrative_expenses.road_tax_and_insurance\|rm}}) |
-| Payment method | Bank transfer / online banking |
-| Payroll | {{payroll.number_of_employees}} employees; gross payroll of {{payroll.total_gross\|rm}} |
-| Key documents | Invoices, receipts, bank statements, payroll records, EPF/SOCSO submissions |
+| Detail | Value |
+|--------|-------|
+| **Transaction** | [SELECT PAYROLL ENTRY — e.g., May 2025 payroll for 10 employees] |
+| **Amount** | [GROSS SALARY AMOUNT] |
+| **GL Code** | [CODE — e.g., salary expense] |
+| **Date** | [DATE] |
 
-### 5.2 Process Walkthrough — General Expenses
+### 4.2 Process Flow
 
-| Step | Process | Person Responsible | Document / Evidence | Control Point | Observation |
-|------|---------|-------------------|--------------------|--------------:|-------------|
-| 1 | **Incurrence of expense** | {{directors.director_1.name}} / Supplier | Invoice / receipt from supplier | None | Director approves all expenditure informally. |
-| 2 | **Approval of payment** | {{directors.director_1.name}} | Verbal approval | **None — no formal approval** | No purchase order system. No formal approval limits or delegated authority. |
-| 3 | **Payment** | {{directors.director_1.name}} | Online banking transfer / cheque | Single signatory | All payments authorised by sole director via RHB Bank online banking. |
-| 4 | **Document submission to accountant** | {{directors.director_1.name}} | Invoices, receipts, bank statements | None | Director provides source documents to {{company.accounting_firm}} periodically. Completeness risk — documents may be incomplete. |
-| 5 | **Recording in books** | External accountant | Journal entry based on source documents | None | Accountant categorises expenses based on invoice descriptions. |
-| 6 | **Month-end / year-end review** | Not performed | N/A | **None** | No management review of expense reports or variance analysis. |
+```
+Director manages hiring and salary decisions
+     ↓
+Monthly payroll data compiled (attendance, salary rates)
+     ↓
+Outsourced accountant ({{company.accountant}}) computes payroll
+     ↓
+Director reviews and approves payroll summary
+     ↓
+Director initiates salary transfers via online banking → Single signatory
+     ↓
+Statutory deductions computed:
+  - EPF (employer + employee)
+  - SOCSO/EIS
+  - PCB (income tax)
+     ↓
+Accountant posts payroll JE to GL
+     ↓
+Statutory contributions remitted to respective bodies
+```
 
-### 5.3 Process Walkthrough — Payroll
+### 4.3 Controls Identified at Each Stage
 
-| Step | Process | Person Responsible | Document / Evidence | Control Point | Observation |
-|------|---------|-------------------|--------------------|--------------:|-------------|
-| 1 | **Payroll data preparation** | {{directors.director_1.name}} / HR function | Attendance records, salary details | None observed | {{payroll.number_of_employees}} employees — payroll preparation process unclear for a holding company. |
-| 2 | **Payroll calculation** | [To be confirmed — internal or outsourced] | Payroll register | [To be confirmed] | Gross payroll: {{payroll.total_gross\|rm}}. EPF employer: {{payroll.total_epf_employer\|rm}}. |
-| 3 | **Approval of payroll** | {{directors.director_1.name}} | No formal sign-off | None | Director-approved informally. |
-| 4 | **Payment of salaries** | RHB Bank | Bank transfers, payslips | Banking controls | Net payroll: {{payroll.total_net\|rm}}. |
-| 5 | **Statutory submissions** | [To be confirmed] | EPF Form A, SOCSO Form 8A, EIS, PCB (Form CP39) | Statutory deadlines | EPF: {{payroll.total_epf_employer\|rm}} employer + {{payroll.total_epf_employee\|rm}} employee. Note: {{payroll.note}} |
-| 6 | **Recording in books** | External accountant | Journal entries based on payroll data | None | Payroll expense recorded based on payroll register and bank statements. |
+| Stage | Control Point | Control in Place? | Assessment |
+|-------|--------------|-------------------|------------|
+| **Hiring** | Formal offer letter/employment contract | [TO BE CONFIRMED] | Director manages directly |
+| **Salary changes** | Written authorisation for changes | No | Director decides verbally |
+| **Computation** | Independent payroll computation | Partial | Outsourced accountant computes |
+| **Approval** | Formal sign-off on payroll | No | Director reviews informally |
+| **Payment** | Dual authorisation for payroll transfers | No | Single signatory |
+| **Statutory** | Timely remittance of EPF/SOCSO/EIS/PCB | [TO BE CONFIRMED] | Verify compliance |
+| **Reconciliation** | Payroll-to-GL reconciliation | No | No formal reconciliation |
 
-### 5.4 Key Observations — Operating Expenses
+### 4.4 Points Where Misstatements Could Occur
 
-| # | Observation | Risk Implication | Reference |
-|---|-------------|-----------------|-----------|
-| 1 | No formal expense approval process | Unauthorised expenditure risk | B4 |
-| 2 | Single signatory for all payments | No compensating control for payment authorisation | B4 |
-| 3 | {{payroll.number_of_employees}} employees for a property holding company | Unusual — holding companies typically have minimal staff. May relate to another business activity. Verify employee existence and business rationale. | E4, H2 |
-| 4 | Completeness of source documents not verifiable | Expense understatement / cutoff risk | E4 |
-| 5 | Payroll compliance issue noted | {{payroll.note}} | E4, H2 |
-| 6 | No management review of financial information | Error detection risk | B4 |
+| Point | Assertion at Risk | Nature of Potential Misstatement |
+|-------|-------------------|--------------------------------|
+| No formal employment records | Occurrence | Ghost employees could exist |
+| No written salary authorisation | Accuracy | Salaries may differ from agreed terms |
+| Single signatory for payroll | Occurrence | Unauthorised payments to employees |
+| No payroll-GL reconciliation | Completeness, Accuracy | Payroll charges may not reconcile to GL |
+| Statutory compliance | Compliance | Late/incorrect statutory contributions |
 
----
+### 4.5 Conclusion on Payroll Cycle
 
-## 6. Summary of Walkthrough Findings
-
-### 6.1 Common Control Weaknesses Across All Cycles
-
-| Weakness | Cycles Affected | ISA Implication |
-|----------|----------------|-----------------|
-| No segregation of duties | All three | ISA 315 — compensating controls from external accountant only |
-| No formal approval process | All three | ISA 315 — increased RMM at assertion level |
-| No independent review or reconciliation | All three | ISA 240 — management override risk elevated |
-| Sole director makes and approves all transactions | All three | ISA 315 — director-dominated control environment |
-| External accountant dependency | All three | ISA 315 — reliance on service organisation |
-
-### 6.2 Impact on Audit Approach
-
-| Cycle | Impact | Audit Response |
-|-------|--------|----------------|
-| Property Purchase | No controls to rely on | Extended substantive: vouch to S&P, verify title, independent valuation consideration, confirm funding source |
-| Intercompany Transfers | No controls, no reconciliation | Extended substantive: direct confirmation with counterparties, reconciliation, review terms, assess recoverability |
-| Operating Expenses | No controls over authorisation or completeness | Substantive testing of expense sample, payroll verification against EPF/SOCSO, analytical review |
+Controls over the payroll cycle are **weak**. Key risks relate to lack of segregation and informal approval processes. Testing will include:
+- Verify employee existence (IC copies, employment contracts)
+- Recalculate salary for selected months
+- Verify statutory deduction computations
+- Confirm bank transfers to employee accounts
+- Note: Payroll amounts are not separately disclosed in TB — likely included within amounts funded by holding company
 
 ---
 
-## 7. Conclusion
+## 5. Walkthrough 3 — Cash and Banking Cycle
 
-Walkthroughs of the three key transaction cycles confirm that {{company.name}} operates with **minimal formal controls**, consistent with the ICQ assessment in **B1**. The entity is heavily reliant on:
+### 5.1 Transaction Selected
 
-1. The sole director ({{directors.director_1.name}}) for all transaction authorisation
-2. The external accountant ({{company.accounting_firm}}) for financial recording and reporting
-3. The holding company ({{related_parties.holding_company.name}}) for all funding
+| Detail | Value |
+|--------|-------|
+| **Transaction** | [SELECT BANK TRANSACTION — e.g., property acquisition payment] |
+| **Amount** | [AMOUNT] |
+| **Bank** | {{bank.bank_name}} |
+| **Date** | [DATE] |
 
-**Audit implications:**
-- **Fully substantive approach** confirmed — no reliance on internal controls
-- **Extended related party procedures** required given the volume and significance of intercompany transactions
-- **Management override risk** elevated — addressed through journal entry testing in **B2**
-- **Control deficiencies** to be communicated to management — documented in **B4** (ISA 265)
+### 5.2 Process Flow — Receipts
 
-**W/P Cross-References:**
-- A4 — Risk Assessment
-- B1 — Internal Control Questionnaire
-- B2 — Journal Entry Testing
-- B4 — Control Deficiencies Report
-- C1 — PPE
-- C7 — Other Receivables
-- C8 — Related Party Transactions
-- C9 — Cash and Bank
-- D10 — Related Party Payables
-- E4 — Administrative Expenses
-- F1 — Going Concern
-- H2 — Query Log
+```
+Holding company (ABC Holding Co., Ltd) transfers funds → {{bank.bank_name}} account
+     ↓
+Bank credits company account → Bank statement received
+     ↓
+Director/accountant identifies receipt
+     ↓
+Outsourced accountant records in GL:
+  Dr: Cash at Bank (310-1000)
+  Cr: Amount Due to Holding Company (450-0002)
+     ↓
+Monthly bank reconciliation prepared by outsourced accountant
+```
+
+### 5.3 Process Flow — Payments
+
+```
+Director identifies payment need (expense, acquisition, RPT)
+     ↓
+Director initiates transfer via online banking → Single signatory
+     ↓
+Bank debits company account
+     ↓
+Director sends payment details + supporting docs to accountant
+     ↓
+Outsourced accountant records in GL:
+  Dr: [Relevant expense/asset/RPT account]
+  Cr: Cash at Bank (310-1000)
+     ↓
+Monthly bank reconciliation prepared by outsourced accountant
+```
+
+### 5.4 Controls Identified at Each Stage
+
+| Stage | Control Point | Control in Place? | Assessment |
+|-------|--------------|-------------------|------------|
+| **Receipt identification** | Matching of receipts to expected income | Partial | Director monitors bank account |
+| **Payment authorisation** | Dual signatory / approval limit | No | Single signatory |
+| **Recording** | Timely recording by accountant | Partial | Depends on director providing info |
+| **Reconciliation** | Monthly bank reconciliation | Yes | Prepared by {{company.accountant}} |
+| **Review** | Independent review of bank recon | No | Director reviews informally |
+| **Safeguarding** | Online banking password controls | [TO BE CONFIRMED] | Director manages access |
+
+### 5.5 Bank Reconciliation Status at Year End
+
+| Detail | Amount |
+|--------|--------|
+| Balance per bank statement | {{bank.balance_per_bank_statement|rm}} |
+| Unpresented cheques | {{bank.unpresented_cheques|rm}} |
+| Uncredited deposits | {{bank.uncredited_deposits|rm}} |
+| Balance per books | {{bank.balance_per_books|rm}} |
+| **Reconciliation status** | Reconciled — no outstanding items |
+
+### 5.6 Points Where Misstatements Could Occur
+
+| Point | Assertion at Risk | Nature of Potential Misstatement |
+|-------|-------------------|--------------------------------|
+| Single signatory | Occurrence | Unauthorised payments |
+| Delayed recording | Cut-off, Completeness | Transactions may not be recorded in correct period |
+| No formal review of bank recon | Existence, Completeness | Errors in reconciliation may go undetected |
+| Cash in hand — no imprest | Existence, Completeness | Cash in hand ({{sofp.cash_in_hand|rm}}) may not be accurate |
+
+### 5.7 Conclusion on Cash and Banking Cycle
+
+Controls over the banking cycle are **moderate** — the key strength is the monthly bank reconciliation prepared by the outsourced accountant. However, the lack of dual signatory and independent review weakens the control environment. A fully substantive approach will be adopted with emphasis on:
+- Bank confirmation (ISA 505)
+- Review of bank reconciliation at year end
+- Cash count verification
+- Tracing significant transactions to bank statements
+
+---
+
+## 6. Walkthrough 4 — Property Acquisition (One-off)
+
+### 6.1 Transaction Overview
+
+| Detail | Value |
+|--------|-------|
+| **Transaction** | Purchase of double storey cluster house — No.1, Jalan Eko Botani 2/12 |
+| **Total cost** | {{sofp.ppe_property_cost|rm}} |
+| **Date of acquisition** | 22/07/2024 |
+| **Land component** | {{sofp.ppe_property_land_cost|rm}} (30%) |
+| **Building component** | {{sofp.ppe_property_building_cost|rm}} (70%) |
+
+### 6.2 Process Flow
+
+```
+Director identifies property for acquisition
+     ↓
+Sale & Purchase Agreement (SPA) executed with vendor
+     ↓
+Legal fees and stamp duty assessed
+     ↓
+Holding company provides funding (amount due to holding company)
+     ↓
+Progressive payments made per SPA terms
+     ↓
+Legal completion — title transfer (if completed) / assignment
+     ↓
+Outsourced accountant records:
+  Dr: Property (200-1000) — Total {{sofp.ppe_property_cost|rm}}
+  Cr: Amount Due to Holding Company (450-0002)
+     ↓
+Land/building split applied (30/70 per valuation/assessment)
+     ↓
+Building depreciation computed: {{sofp.ppe_property_building_cost|rm}} x 2% x 11/12
+```
+
+### 6.3 Key Documents Required
+
+| Document | Purpose | Obtained? |
+|----------|---------|-----------|
+| Sale & Purchase Agreement (SPA) | Verify terms, parties, price | [TO BE CONFIRMED] |
+| Title / Grant | Verify ownership | [TO BE CONFIRMED] |
+| Completion statement | Verify final cost breakdown | [TO BE CONFIRMED] |
+| Stamp duty receipt | Verify duty paid | [TO BE CONFIRMED] |
+| Legal fee invoices | Verify capitalised costs | [TO BE CONFIRMED] |
+| Property valuation (if any) | Support land/building split | [TO BE CONFIRMED] |
+| Consent for transfer (if leasehold) | Verify state authority consent | [TO BE CONFIRMED] |
+| Bank payment records | Trace payments | [TO BE CONFIRMED] |
+
+### 6.4 Conclusion on Property Acquisition
+
+This is a **material one-off transaction** ({{sofp.ppe_property_cost|rm}} representing a significant portion of total assets {{sofp.total_assets|rm}}). Detailed substantive testing is documented in C1 — PPE working paper. Key areas: title verification, cost capitalisation, land/building split, and depreciation calculation.
+
+---
+
+## 7. Overall Walkthrough Conclusion
+
+| Cycle | Controls Assessment | Audit Approach |
+|-------|-------------------|----------------|
+| Purchases/Expenditure | Weak | Fully substantive |
+| Payroll | Weak | Fully substantive |
+| Cash and Banking | Moderate (monthly recon exists) | Fully substantive |
+| Property Acquisition | N/A (one-off) | Detailed substantive (C1) |
+
+The walkthroughs confirm that the internal control environment is consistent with the assessment in B1 (Internal Control Questionnaire). Given the weak controls across all cycles, a **fully substantive audit approach** will be adopted for all significant account balances and transaction classes.
+
+No reliance will be placed on internal controls for reducing the nature, timing, or extent of substantive procedures.
+
+| **Prepared by** | {{audit.preparer}} | **Date** | {{current_date}} |
+|---|---|---|---|
+| **Reviewed by** | {{audit.reviewer}} | **Date** | |

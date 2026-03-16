@@ -1,226 +1,217 @@
-# B2 — Journal Entry Testing
+# B2 - Journal Entry Testing
 
 | Field | Detail |
 |-------|--------|
 | **Client** | {{company.name}} |
 | **Year End** | {{company.financial_year_end}} |
-| **Subject** | Journal Entry Testing — ISA 240 Management Override of Controls |
-| **W/P Ref** | B2 |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To test the appropriateness of journal entries and other adjustments recorded in the general ledger in accordance with **ISA 240 — The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements**.
+To test the appropriateness of journal entries and other adjustments recorded in the general ledger, in accordance with **ISA 240 — The Auditor's Responsibilities Relating to Fraud in an Audit of Financial Statements**, paragraphs 32-34.
 
-ISA 240.32-33 requires the auditor to design and perform audit procedures to test the appropriateness of journal entries recorded in the general ledger and other adjustments made in the preparation of financial statements, as **management override of controls is always a presumed risk** that cannot be rebutted.
+Journal entry testing is **mandatory on every audit engagement** to address the presumed risk of management override of controls.
 
-**Cross-reference:** Risk assessment per **A4 — Risk Assessment Working Paper**.
+## 2. Scope and Standards
 
----
+| Requirement | Reference |
+|-------------|-----------|
+| Test appropriateness of journal entries | ISA 240.32(a) |
+| Make inquiries of individuals involved in financial reporting about inappropriate/unusual activity | ISA 240.33 |
+| Test journal entries made at end of reporting period | ISA 240.32(a)(ii) |
+| Consider need to test throughout the period | ISA 240.32(a)(iii) |
+| Address risk of management override of controls | ISA 240.31 |
 
-## 2. Understanding the Journal Entry Process
+## 3. Understanding the Journal Entry Process
 
-| Aspect | Description |
-|--------|-------------|
-| **Who posts journal entries?** | External accountant ({{company.accounting_firm}}) based on source documents provided by director ({{directors.director_1.name}}) |
-| **Approval process** | No formal approval — entries posted by accountant without independent review |
-| **Accounting software** | Used by {{company.accounting_firm}} — to be confirmed |
-| **Period covered** | {{company.period_covered}} |
-| **Volume of entries** | To be quantified from GL — expected to be low given entity size |
-| **Segregation of duties** | Weak — director provides source documents, external accountant posts entries, no independent review layer |
-| **First year audit** | Yes — entire period from incorporation requires testing |
+| Factor | Detail |
+|--------|--------|
+| **Accounting system** | Records maintained by {{company.accountant}} (outsourced) |
+| **Who can post JEs** | Outsourced accountant posts entries; director approves |
+| **JE approval process** | No formal approval process — accountant posts based on source documents provided by director |
+| **Automated vs manual entries** | Mix — standard entries from source docs; manual adjustments by accountant |
+| **Period of GL available** | Full period from incorporation to {{company.financial_year_end}} |
+| **Non-standard JEs** | Year-end adjustments posted by accountant (depreciation, accruals) |
+| **IT controls over JE posting** | Minimal — basic accounting software used by outsourced accountant |
 
----
+## 4. Risk Assessment for Journal Entry Testing
 
-## 3. Risk Assessment — Management Override (ISA 240)
+| Risk Factor | Assessment | Rationale |
+|-------------|------------|-----------|
+| **Management override** | **High** | Owner-managed entity; sole director controls all transactions |
+| **Complexity of entries** | **Low** | Simple transactions — property holding, no revenue |
+| **Volume of entries** | **Low** | Maiden year, limited number of transactions |
+| **Period-end adjustments** | **Moderate** | Depreciation, accruals, reclassifications at year end |
+| **Related party entries** | **High** | Material RPT balances — {{sofp.amount_due_from_related_company|rm}} due from related company, {{sofp.amount_due_to_holding_company|rm}} due to holding company |
+| **Fraud risk indicators** | **Moderate** | Net loss position, going concern issues, significant RPT |
 
-### 3.1 Presumed Fraud Risks
+## 5. Selection Criteria for Testing
 
-| Risk Factor | Assessment | Relevance to {{company.name}} |
-|-------------|------------|-------------------------------|
-| Management override of controls | **Always presumed** — cannot be rebutted (ISA 240.31) | Sole director ({{directors.director_1.name}}) controls all transactions. No oversight mechanism. |
-| Revenue fraud risk | **Rebutted** | Entity has no trading revenue. Only income is interest income of {{soci.other_income.interest_income\|rm}}. Revenue fraud risk rebutted per ISA 240.47 — see justification below. |
-| Inappropriate journal entries | **Higher risk** | No formal review process. Director can direct external accountant to post any entry. |
-| Management bias in estimates | **Moderate risk** | Key estimates: depreciation rates, going concern assessment. Limited room for bias given straightforward asset base. |
+### 5.1 Flag Criteria — Entries Selected for Testing
 
-### 3.2 Revenue Fraud Risk Rebuttal (ISA 240.47)
+Journal entries meeting ANY of the following criteria are flagged for detailed testing:
 
-The presumption that revenue recognition is a fraud risk is **rebutted** for the following reasons:
-- {{company.name}} has **no trading revenue** — it is a property investment/holding company
-- The only income recorded is interest income of {{soci.other_income.interest_income\|rm}} from the RHB Bank account
-- Interest income is verifiable against bank statements — minimal opportunity for manipulation
-- The entity is not revenue-driven and has no incentive to overstate minimal interest income
+| # | Flag Criterion | ISA Reference | Rationale |
+|---|---------------|---------------|-----------|
+| F1 | **Round amounts** (multiples of RM1,000) | ISA 240.A46 | Round amounts may indicate estimates or fabricated entries |
+| F2 | **Posted by management/director** | ISA 240.A46 | Management override risk — entries originated by director |
+| F3 | **Manual/non-routine entries** | ISA 240.A46 | Non-routine entries may not receive same level of scrutiny |
+| F4 | **Entries near period end** (May 2025) | ISA 240.32(a)(ii) | Period-end entries pose higher risk of manipulation |
+| F5 | **Entries to unusual account combinations** | ISA 240.A46 | Debit/credit combinations not consistent with normal business |
+| F6 | **Related party entries** | ISA 240.A46 / ISA 550 | Entries involving RPT accounts (450-xxxx series) |
+| F7 | **Entries with no/inadequate description** | ISA 240.A46 | Lack of business rationale may indicate inappropriate entry |
+| F8 | **Entries affecting profit/loss** | ISA 240.A46 | Entries that could be used to manipulate reported results |
 
----
+### 5.2 Population
 
-## 4. Journal Entry Selection Criteria
+| Detail | Value |
+|--------|-------|
+| **Source** | General Ledger — {{company.financial_year_end}} |
+| **Period covered** | Incorporation to {{company.financial_year_end}} |
+| **Total entries in GL** | [TO BE COUNTED FROM GL] |
+| **Entries flagged for testing** | [TO BE DETERMINED AFTER FLAG ANALYSIS] |
 
-### 4.1 Selection Methodology
+## 6. Journal Entry Analysis
 
-We obtained the complete general ledger for the period ({{company.period_covered}}) and applied the following selection criteria to identify journal entries with higher risk characteristics:
+### 6.1 Summary of GL Entries by Category
 
-| # | Criterion | ISA Reference | Rationale |
-|---|-----------|---------------|-----------|
-| 1 | **Unusual or unexpected entries** | ISA 240.A44(a) | Entries to unusual account combinations or with unusual descriptions |
-| 2 | **Entries to rarely-used accounts** | ISA 240.A44(b) | Entries to suspense, clearing, or infrequently-used ledger accounts |
-| 3 | **Entries near period end** | ISA 240.A44(c) | Entries made at or near 31 May 2025 — increased risk of window dressing |
-| 4 | **Entries with round amounts** | ISA 240.A44(d) | Large round-number entries may indicate estimation or fabrication |
-| 5 | **Entries affecting related party accounts** | ISA 240.A44(e) | Entries to/from {{related_parties.holding_company.name}}, {{related_parties.related_company.name}}, or {{related_parties.director.name}} |
-| 6 | **Entries posted by management/director** | ISA 240.A44(f) | Entries directly requested or instructed by {{directors.director_1.name}} |
-| 7 | **Entries with no supporting documentation** | ISA 240.A44 | Entries lacking source documents or adequate descriptions |
-| 8 | **Top-side / consolidation adjustments** | ISA 240.A44 | Year-end adjustments posted outside normal processing |
+| Category | Count | Total Dr (RM) | Nature |
+|----------|-------|---------------|--------|
+| Property acquisition | [COUNT] | {{sofp.ppe_property_cost|rm}} | Purchase of No.1 Jalan Eko Botani 2/12 — SPA, legal fees, levies |
+| Motor vehicle acquisition | [COUNT] | {{sofp.ppe_mv_cost|rm}} | Toyota Alphard VG7733 — purchase price and car plate |
+| Depreciation entries | [COUNT] | {{soci.expenses_detail.depreciation|rm}} | Building 2% SL, MV 20% RB |
+| Operating expenses | [COUNT] | Various | Admin expenses per income statement |
+| Related party entries | [COUNT] | Various | Transfers between ABC entities and director |
+| Interest income | [COUNT] | {{soci.interest_income|rm}} | Bank interest from {{bank.bank_name}} |
+| Share capital | [COUNT] | {{sofp.share_capital|rm}} | Initial capital contribution |
 
-### 4.2 Population Summary
+### 6.2 Flagged Entries for Detailed Testing
 
-| Description | Amount |
-|-------------|--------|
-| Total journal entries in GL for the period | [To be quantified from GL] |
-| Total debit entries | [To be quantified] |
-| Total credit entries | [To be quantified] |
-| Entries above performance materiality ({{audit.materiality.performance_materiality\|rm}}) | [To be quantified] |
-| Entries meeting selection criteria | See Section 5 below |
+#### Flag F1 — Round Amount Entries
 
----
+| Date | GL Code | Description | Dr (RM) | Cr (RM) | Flag | Testing Result |
+|------|---------|-------------|---------|---------|------|----------------|
+| [DATE] | 450-0000 | Loan to related company | Various round amounts | | F1, F6 | [VERIFY to GL and supporting documentation — loan agreement, board resolution] |
+| [DATE] | 450-0003 | Advance to director | 25,000.00 | | F1, F2, F6 | [VERIFY — board resolution per s.228, purpose of advance] |
+| [DATE] | 200-1000 | Property acquisition | Various | | F1, F3 | [VERIFY to SPA, completion statement, title] |
+| [DATE] | 200-4000 | Motor vehicle acquisition | Various | | F1, F3 | [VERIFY to invoice, registration card] |
 
-## 5. Journal Entries Selected for Testing
+#### Flag F4 — Period-End Entries (May 2025)
 
-### 5.1 Entries Selected — Criterion 4: Round Amounts
+| Date | GL Code | Description | Dr (RM) | Cr (RM) | Flag | Testing Result |
+|------|---------|-------------|---------|---------|------|----------------|
+| May 2025 | 9D1-0000 | Depreciation — Fixed Assets | {{soci.expenses_detail.depreciation|rm}} | | F4, F8 | [RECALCULATE — Building: {{sofp.ppe_property_building_cost|rm}} x 2% x 11/12 = {{sofp.ppe_property_building_deprn|rm}}; MV: {{sofp.ppe_mv_cost|rm}} x 20% x 11.5/12 = {{sofp.ppe_mv_accum_deprn|rm}}] |
+| May 2025 | 340-0000 | Prepayment entries | Various | | F4 | [VERIFY prepayment calculations — retainer fee, quit rent, assessment, maintenance] |
 
-| JE # | Date | Account Dr | Account Cr | Amount (RM) | Description | Risk Criterion |
-|-------|------|-----------|-----------|-------------|-------------|----------------|
-| JE-R1 | [From GL] | Amount due from related co | Bank / Holding co | {{sofp.current_assets.amount_due_from_related_company\|rm}} | Intercompany loan to {{related_parties.related_company.name}} | Round amount, related party, material |
-| JE-R2 | [From GL] | Amount due from director | Bank | {{sofp.current_assets.amount_due_from_director\|rm}} | Advance to {{related_parties.director.name}} | Round amount, director, S228 risk |
-| JE-R3 | [From GL] | Motor vehicle | Bank / Holding co | {{sofp.non_current_assets.ppe_motor_vehicle_cost\|rm}} | Purchase of Toyota Alphard | Large amount, asset addition |
+#### Flag F6 — Related Party Entries
 
-### 5.2 Entries Selected — Criterion 5: Related Party Entries
+| Date | GL Code | Description | Dr (RM) | Cr (RM) | Flag | Testing Result |
+|------|---------|-------------|---------|---------|------|----------------|
+| Various | 450-0000 | Amount due from related co | | | F6 | [TRACE to bank statements, verify RM {{sofp.amount_due_from_related_company|rm}} closing balance. Examine nature of each entry — loan, payment on behalf, etc.] |
+| Various | 450-0002 | Amount due to holding co | | | F6 | [TRACE to bank statements, verify RM {{sofp.amount_due_to_holding_company|rm}} closing balance. Examine cash injection pattern.] |
+| [DATE] | 450-0003 | Advance to director | {{sofp.amount_due_from_director|rm}} | | F1, F2, F6 | [VERIFY s.228 compliance, board resolution, repayment terms] |
 
-| JE # | Date | Account Dr | Account Cr | Amount (RM) | Description | Risk Criterion |
-|-------|------|-----------|-----------|-------------|-------------|----------------|
-| JE-RP1 | [From GL] | Bank / Property / Various | Amount due to holding co | {{sofp.non_current_liabilities.amount_due_to_holding_company\|rm}} | Total advances from {{related_parties.holding_company.name}} | Related party, material, entire funding |
-| JE-RP2 | [From GL] | Amount due from related co | Various | {{sofp.current_assets.amount_due_from_related_company\|rm}} | Amounts advanced to {{related_parties.related_company.name}} | Related party, material |
+#### Flag F7/F8 — Entries with Unusual Characteristics
 
-### 5.3 Entries Selected — Criterion 3: Period-End Entries
+| Date | GL Code | Description | Dr (RM) | Cr (RM) | Flag | Testing Result |
+|------|---------|-------------|---------|---------|------|----------------|
+| [DATE] | 405-0000 | Other Creditors (Dr balance) | {{sofp.other_receivables|rm}} | | F5, F7 | [UNUSUAL — creditor account with debit balance. Investigate DE Creative Art Design transactions. Verify whether this is an advance/overpayment and consider reclassification.] |
+| [DATE] | 9P3-0000 | Penalty charges | {{soci.expenses_detail.penalty_charges|rm}} | | F7, F8 | [INVESTIGATE — nature of penalty. Was this avoidable? Indicates potential compliance issue.] |
 
-| JE # | Date | Account Dr | Account Cr | Amount (RM) | Description | Risk Criterion |
-|-------|------|-----------|-----------|-------------|-------------|----------------|
-| JE-PE1 | May 2025 | Depreciation expense | Accum depreciation — Building | {{ppe_schedule.building.depr_charge\|rm}} | Annual depreciation charge — building | Year-end adjustment |
-| JE-PE2 | May 2025 | Depreciation expense | Accum depreciation — MV | {{ppe_schedule.motor_vehicle.depr_charge\|rm}} | Annual depreciation charge — motor vehicle | Year-end adjustment |
-| JE-PE3 | May 2025 | Various expense accruals | Accruals | {{other_creditors_accruals.accruals.total_accruals\|rm}} | Year-end accruals (salary, EPF, professional fees) | Period-end, estimate |
+## 7. Detailed Testing Procedures
 
-### 5.4 Entries Selected — Criterion 1: Unusual Entries
+### 7.1 For Each Flagged Entry
 
-| JE # | Date | Account Dr | Account Cr | Amount (RM) | Description | Risk Criterion |
-|-------|------|-----------|-----------|-------------|-------------|----------------|
-| JE-U1 | [From GL] | Other receivables | Various | {{sofp.current_assets.other_receivables\|rm}} | Other receivables balance — composition to be investigated | Unusual — large balance in other receivables for holding company |
-| JE-U2 | [From GL] | Penalty charges | Bank | {{soci.administrative_expenses.penalty_charges\|rm}} | Penalty charges incurred | Unusual — indicates potential non-compliance |
+For every flagged journal entry, perform the following:
 
----
+| Step | Procedure | Done? |
+|------|-----------|-------|
+| 1 | Obtain and inspect the supporting documentation (invoice, agreement, bank statement, board resolution) | [ ] |
+| 2 | Verify the entry is authorised by appropriate authority | [ ] |
+| 3 | Assess whether the business rationale is reasonable | [ ] |
+| 4 | Confirm the accounting treatment is in accordance with MPERS | [ ] |
+| 5 | Verify the entry is posted to the correct GL account and period | [ ] |
+| 6 | For round amounts — obtain explanation and supporting evidence | [ ] |
+| 7 | For related party entries — verify terms and compliance with s.228/s.229 | [ ] |
 
-## 6. Testing Procedures Performed
+### 7.2 Specific Procedures
 
-For each selected journal entry, the following procedures were performed:
+#### A. Depreciation Recalculation (Period-End Entry)
 
-| # | Procedure | ISA Reference |
-|---|-----------|---------------|
-| 1 | Agreed entry to source documentation (invoice, contract, bank statement, board resolution) | ISA 240.33(a) |
-| 2 | Verified the business rationale and commercial substance of the transaction | ISA 240.33(a) |
-| 3 | Confirmed the entry was consistent with the nature of the account | ISA 240.A44 |
-| 4 | Assessed whether the entry appeared to be made to achieve a specific financial reporting objective (e.g., meeting a target, smoothing earnings) | ISA 240.33 |
-| 5 | For related party entries, verified the terms and confirmed with counterparty where possible | ISA 550 |
-| 6 | For estimates (depreciation, accruals), recalculated independently | ISA 540 |
+| Asset | Cost | Rate | Method | Period | Expected Deprn | Per Books | Difference |
+|-------|------|------|--------|--------|---------------|-----------|------------|
+| Building | {{sofp.ppe_property_building_cost|rm}} | 2% | Straight Line | 11/12 months (Jul 2024 – May 2025) | [RECALCULATE] | {{sofp.ppe_property_building_deprn|rm}} | [COMPUTE] |
+| Motor Vehicle | {{sofp.ppe_mv_cost|rm}} | 20% | Reducing Balance | 11.5/12 months (Jun 2024 – May 2025) | [RECALCULATE] | {{sofp.ppe_mv_accum_deprn|rm}} | [COMPUTE] |
+| **Total** | | | | | | {{sofp.ppe_total_accum_deprn|rm}} | |
 
----
+#### B. Related Party Balance Reconciliation
 
-## 7. Results of Testing
+| Account | GL Code | Opening | Movements | Closing per GL | Closing per TB | Difference |
+|---------|---------|---------|-----------|---------------|----------------|------------|
+| Due from related co | 450-0000 | Nil (maiden) | Per L3 schedule | {{sofp.amount_due_from_related_company|rm}} | {{sofp.amount_due_from_related_company|rm}} | [COMPUTE] |
+| Due to holding co | 450-0002 | Nil (maiden) | Per L3 schedule | {{sofp.amount_due_to_holding_company|rm}} | {{sofp.amount_due_to_holding_company|rm}} | [COMPUTE] |
+| Due from director | 450-0003 | Nil (maiden) | Per L3 schedule | {{sofp.amount_due_from_director|rm}} | {{sofp.amount_due_from_director|rm}} | [COMPUTE] |
 
-### 7.1 Summary of Results
+## 8. Inquiries of Management (ISA 240.33)
 
-| JE Ref | Supporting Doc Obtained? | Business Rationale Reasonable? | Correctly Recorded? | Exception? |
-|--------|--------------------------|-------------------------------|---------------------|------------|
-| JE-R1 | [To complete] | [To complete] — verify loan agreement | [To complete] | Note: {{related_company_account.abc_related_co.note}} |
-| JE-R2 | [To complete] | [To complete] — verify purpose of advance | [To complete] | S228 Companies Act 2016 review required |
-| JE-R3 | [To complete] | [To complete] — verify purchase invoice/agreement | [To complete] | |
-| JE-RP1 | [To complete] | [To complete] — verify funding arrangement | [To complete] | Confirm terms (interest-free, repayment) |
-| JE-RP2 | [To complete] | [To complete] — verify intercompany agreement | [To complete] | Difference noted per {{related_company_account.abc_related_co.note}} |
-| JE-PE1 | N/A — recalculation | Recalculated — 2% on {{ppe_schedule.building.closing_cost\|rm}} | [To complete] | |
-| JE-PE2 | N/A — recalculation | Recalculated — 20% on {{ppe_schedule.motor_vehicle.closing_cost\|rm}} | [To complete] | |
-| JE-PE3 | [To complete] | Accrued expenses — verify basis | [To complete] | |
-| JE-U1 | [To complete] | [To complete] — investigate composition | [To complete] | Per {{other_creditors_accruals.note}} |
-| JE-U2 | [To complete] | [To complete] — nature of penalty | [To complete] | |
+| # | Inquiry | Response |
+|---|---------|----------|
+| 1 | Are you aware of any instances of actual, suspected, or alleged fraud? | [RECORD RESPONSE] |
+| 2 | Have you identified any unusual journal entries or adjustments? | [RECORD RESPONSE] |
+| 3 | Who has the ability to post journal entries to the accounting system? | Outsourced accountant ({{company.accountant}}) and [TO BE CONFIRMED] |
+| 4 | What controls exist over journal entry posting? | [RECORD RESPONSE] |
+| 5 | Have any entries been posted without adequate supporting documentation? | [RECORD RESPONSE] |
+| 6 | Are there any side agreements or undisclosed related party arrangements? | [RECORD RESPONSE] |
 
-### 7.2 Exceptions Noted
+## 9. Assertion-Level Testing Summary
 
-| # | Exception | Amount | Implication | Follow-Up |
-|---|-----------|--------|-------------|-----------|
-| 1 | Intercompany balance difference | Per {{related_company_account.abc_related_co.note}} | Potential misstatement in amount due from related company | Reconcile with counterparty records. Query raised — refer **H2**. |
-| 2 | Director advance — S228 compliance | {{sofp.current_assets.amount_due_from_director\|rm}} | Potential non-compliance with S228 Companies Act 2016 (prohibition on loans to directors) | Obtain legal confirmation on compliance. Raised in **B4** and **H2**. |
-| 3 | Other receivables reclassification | {{sofp.current_assets.other_receivables\|rm}} | Balance coded under creditors (405-0000) but is a debit balance — potential reclassification required | Review supporting documentation and confirm correct classification. Refer **C7**. |
+| Assertion | Risk Level | Procedures Performed | Result |
+|-----------|-----------|---------------------|--------|
+| **Occurrence** | High | Verified flagged entries to supporting documentation | [RESULT] |
+| **Completeness** | Moderate | Reviewed GL for unrecorded entries, traced bank transactions to GL | [RESULT] |
+| **Accuracy** | Moderate | Recalculated depreciation, verified amounts to source documents | [RESULT] |
+| **Cut-off** | Moderate | Tested period-end entries for proper period allocation | [RESULT] |
+| **Classification** | Moderate | Reviewed account postings for correct classification (e.g., creditor Dr balance) | [RESULT] |
 
----
+## 10. Evidence Evaluation
 
-## 8. Testing of Significant Estimates (ISA 240.32(b))
+| Evidence Type | Source | Reliability | Sufficiency |
+|---------------|--------|-------------|-------------|
+| General Ledger printout | {{company.accountant}} | Moderate — outsourced provider | Complete period covered |
+| Bank statements | {{bank.bank_name}} | High — external third party | Full period |
+| SPA and title documents | External | High — legal documents | For property and MV |
+| Board resolutions | Internal | Moderate | For RPT and director advance |
+| Invoices/receipts | External | High | For expenses |
 
-| Estimate | Account | Amount | Bias Assessment |
-|----------|---------|--------|-----------------|
-| Depreciation — Building | PPE | {{ppe_schedule.building.depr_charge\|rm}} (2% SL) | Rate appears reasonable for MPERS. No evidence of management bias. |
-| Depreciation — Motor Vehicle | PPE | {{ppe_schedule.motor_vehicle.depr_charge\|rm}} (20% SL) | Rate appears reasonable. No evidence of management bias. |
-| Year-end accruals | Other payables | {{other_creditors_accruals.accruals.total_accruals\|rm}} | Components include salary, statutory contributions, and professional fees. Below PM — verify reasonableness. |
+## 11. Findings and Issues
 
-**Conclusion on estimates:** No indicators of management bias detected in accounting estimates. Depreciation rates are consistent with common practice under MPERS for these asset classes. Accruals are composed of identifiable items.
+| # | Finding | Impact | Recommendation | Status |
+|---|---------|--------|---------------|--------|
+| 1 | Creditor account (405-0000) has a material debit balance of {{sofp.other_receivables|rm}} | Classification — should be reclassified as receivable | Reclassify to Other Receivables. See C6. | [PENDING] |
+| 2 | Director advance of {{sofp.amount_due_from_director|rm}} — s.228 compliance to be verified | Compliance risk | Obtain board resolution and verify compliance with s.228 Companies Act 2016 | [PENDING] |
+| 3 | Penalty charges of {{soci.expenses_detail.penalty_charges|rm}} recorded | Potential non-compliance indicator | Inquire nature of penalty and assess if indicative of control weakness | [PENDING] |
+| 4 | No formal JE approval process | Control weakness | Recommend implementation of JE approval workflow | B4 |
 
----
+## 12. Conclusion
 
-## 9. Testing of Significant Unusual Transactions (ISA 240.32(c))
+Based on the journal entry testing procedures performed in accordance with ISA 240, the following conclusions are reached:
 
-| Transaction | Amount | Assessment |
-|-------------|--------|------------|
-| Property purchase | {{sofp.non_current_assets.ppe_property_cost\|rm}} | Verified to S&P agreement. Price to be assessed for reasonableness (market value). Funded by holding company — refer **C1**, **C8**. |
-| Motor vehicle purchase | {{sofp.non_current_assets.ppe_motor_vehicle_cost\|rm}} | Toyota Alphard — luxury vehicle. Business purpose to be confirmed. Funded by holding company. Refer **C1**. |
-| Intercompany loan | {{sofp.current_assets.amount_due_from_related_company\|rm}} | Large advance to related company. Commercial substance and recoverability to be assessed. Refer **C8**. |
-| Holding company funding | {{sofp.non_current_liabilities.amount_due_to_holding_company\|rm}} | Entire operations funded by holding company. Terms (interest, repayment) to be confirmed. Refer **D10**, **F1**. |
+1. **Management override risk:** The entity is owner-managed with a single director controlling all transactions. No formal journal entry approval process exists. The risk of management override is assessed as **high**, mitigated by the limited volume and simple nature of transactions, and the involvement of an outsourced accountant.
 
----
+2. **Flagged entries:** Key entries flagged relate to related party transactions (material balances), period-end depreciation adjustments, and the unusual creditor debit balance. Detailed testing of these entries is [IN PROGRESS/COMPLETED].
 
-## 10. Conclusion
+3. **Fraud indicators:** No definitive fraud indicators identified from the journal entry analysis. However, the following areas require continued professional skepticism:
+   - Material related party balances with limited documentation
+   - Director advance — compliance with statutory requirements
+   - DE Creative Art Design advance — nature and recoverability
 
-### 10.1 Journal Entry Testing
+4. **Overall assessment:** Subject to completion of the detailed testing procedures above and satisfactory resolution of the outstanding items, the journal entries recorded in the general ledger appear [REASONABLE/TO BE CONCLUDED].
 
-Based on our testing of journal entries selected using the criteria in Section 4:
-
-- Journal entries are generally supported by source documentation provided by the external accountant
-- **Three exceptions** were noted (Section 7.2) requiring further investigation
-- No evidence of **fraudulent journal entries** was identified
-- The risk of management override remains elevated due to the sole director structure — mitigated through substantive procedures
-
-### 10.2 Estimates
-
-No indicators of management bias were detected in accounting estimates. Depreciation rates and accrual calculations appear reasonable.
-
-### 10.3 Unusual Transactions
-
-Several significant unusual transactions were identified (property purchase, intercompany transfers, director advance). These are addressed through extended substantive procedures in the relevant working papers.
-
-### 10.4 Overall Assessment
-
-| ISA 240 Requirement | Status | Reference |
-|---------------------|--------|-----------|
-| Journal entry testing | Performed — exceptions noted | B2 Section 7 |
-| Review of accounting estimates for bias | Performed — no bias identified | B2 Section 8 |
-| Evaluation of business rationale for significant unusual transactions | Performed — follow-up items identified | B2 Section 9 |
-| Revenue fraud risk assessment | Rebutted — documented | B2 Section 3.2 |
-
-**W/P Cross-References:**
-- A4 — Risk Assessment (risk linkage)
-- B1 — ICQ (control environment assessment)
-- B4 — Control Deficiencies
-- C1 — PPE (property and motor vehicle purchases)
-- C7 — Other Receivables (reclassification issue)
-- C8 — Related Party Transactions
-- C9 — Cash and Bank
-- D10 — Related Party Payables
-- F1 — Going Concern
-- H2 — Query Log (exceptions raised)
+| **Prepared by** | {{audit.preparer}} | **Date** | {{current_date}} |
+|---|---|---|---|
+| **Reviewed by** | {{audit.reviewer}} | **Date** | |

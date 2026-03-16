@@ -1,6 +1,8 @@
 ---
-name: sampling
-description: Generate ISA 530 compliant audit sampling working papers with MUS calculation, selection methods, and evaluation framework
+name: audit-sampling
+description: Generate ISA 530 compliant audit sampling working papers with MUS calculation, selection methods, and evaluation framework. Use when the user requests /sampling, asks about sample sizes, MUS methodology, or needs sampling working papers for substantive testing of account balances.
+user-invocable: true
+argument-hint: "[area]"
 ---
 
 # Audit Sampling (ISA 530)

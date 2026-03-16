@@ -1,247 +1,196 @@
-# F7 — Management Representation Letter (ISA 580)
+# F7 - Management Representation Letter
 
-| Field | Details |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Subject** | Draft Management Representation Letter — ISA 580 |
-| **W/P Ref** | F7 |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
-| **Date** | [Date] |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
+
+> **DRAFT TEMPLATE — requires partner review and signing**
+>
+> This is a draft template prepared for review. It does not constitute a professional opinion.
 
 ## 1. Objective
 
-To obtain written representations from management confirming certain matters relevant to the audit of {{company.name}} for the period ended {{company.financial_year_end}}, in accordance with ISA 580 (Written Representations).
+To obtain written representations from management as required by ISA 580 (Written Representations), confirming matters that are fundamental to the audit of the financial statements.
 
-**Note:** This letter must be signed by the director(s) and dated as of the date of the auditor's report. It must NOT be dated earlier than the auditor's report.
+## 2. Standards
+
+| Standard | Requirement |
+|----------|-------------|
+| ISA 580 | Written representations |
+| ISA 570 | Going concern representations |
+| ISA 550 | Related party representations |
+| ISA 560 | Subsequent events representations |
+| ISA 450 | Uncorrected misstatements representations |
+
+## 3. Status
+
+| Item | Status |
+|------|--------|
+| Draft prepared | [ ] Yes / [ ] No |
+| Sent to management for review | [ ] Yes — Date: [______] / [ ] No |
+| Signed by management | [ ] Yes — Date: [______] / [ ] No |
+| Filed on audit file | [ ] Yes / [ ] No |
+
+**Timing requirement:** The MRL must be dated as of (and not before) the date of the auditor's report, and must cover all periods referred to in the auditor's report.
 
 ---
 
-## 2. Draft Management Representation Letter
+## DRAFT MANAGEMENT REPRESENTATION LETTER
 
----
+[ON CLIENT LETTERHEAD]
 
-[Date of auditor's report]
+[Date — same as auditor's report date]
 
-[Auditor's Name]
-[Auditor's Address]
+[FIRM NAME]
+[FIRM ADDRESS]
 
 Dear Sirs,
 
-### MANAGEMENT REPRESENTATION LETTER
+**Re: Audit of Financial Statements of {{company.name}} for the Financial Period from Incorporation to {{company.financial_year_end}}**
 
-### {{company.name}} (Company No. {{company.registration_no}})
-### FINANCIAL STATEMENTS FOR THE PERIOD FROM {{company.date_of_incorporation}} TO {{company.financial_year_end}}
+This representation letter is provided in connection with your audit of the financial statements of {{company.name}} ("the Company") for the financial period from incorporation to {{company.financial_year_end}}, for the purpose of expressing an opinion as to whether the financial statements give a true and fair view of the financial position of the Company as at {{company.financial_year_end}} and of its financial performance and cash flows for the financial period then ended in accordance with the Malaysian Private Entities Reporting Standard ("MPERS") and the Companies Act 2016 in Malaysia.
 
-This representation letter is provided in connection with your audit of the financial statements of {{company.name}} ("the Company") for the period from {{company.date_of_incorporation}} to {{company.financial_year_end}}, for the purpose of expressing an opinion as to whether the financial statements give a true and fair view in accordance with the Malaysian Private Entities Reporting Standard ("MPERS") and the provisions of the Companies Act 2016.
+We confirm, to the best of our knowledge and belief, having made such inquiries as we considered necessary for the purpose of appropriately informing ourselves, the following representations:
 
-We confirm, to the best of our knowledge and belief, having made such inquiries as we considered necessary for the purpose of appropriately informing ourselves, the following representations made to you during your audit:
+### General Representations (ISA 580.10-11)
 
----
+1. We have fulfilled our responsibilities, as set out in the terms of the audit engagement, for the preparation of the financial statements in accordance with MPERS, including their fair presentation.
 
-### A. Financial Statements
+2. We have provided you with:
+   - (a) Access to all information of which we are aware that is relevant to the preparation of the financial statements, such as records, documentation and other matters;
+   - (b) Additional information that you have requested from us for the purpose of the audit; and
+   - (c) Unrestricted access to persons within the entity from whom you determined it necessary to obtain audit evidence.
 
-1. We have fulfilled our responsibilities, as set out in the terms of the audit engagement dated [date], for the preparation of the financial statements in accordance with MPERS and the Companies Act 2016; in particular, the financial statements give a true and fair view in accordance therewith.
+3. All transactions have been recorded in the accounting records and are reflected in the financial statements.
 
-2. Significant assumptions used by us in making accounting estimates, including those measured at fair value, are reasonable.
+4. We acknowledge our responsibility for the design, implementation and maintenance of internal control relevant to the preparation and fair presentation of financial statements that are free from material misstatement, whether due to fraud or error.
 
-3. Related party relationships and transactions have been appropriately accounted for and disclosed in accordance with MPERS Section 33.
+### Financial Statements
 
-4. All events subsequent to the date of the financial statements and for which MPERS requires adjustment or disclosure have been adjusted or disclosed.
+5. The financial statements have been prepared in accordance with MPERS and give a true and fair view of the financial position of the Company as at {{company.financial_year_end}} and of its financial performance and cash flows for the financial period then ended.
 
-5. The effects of uncorrected misstatements are immaterial, both individually and in the aggregate, to the financial statements as a whole. A list of the uncorrected misstatements is attached to this letter. [Cross-ref: F6]
+6. Significant assumptions used in making accounting estimates, including those measured at fair value, are reasonable.
 
-6. The financial statements have been prepared on the going concern basis, which we consider to be appropriate for the reasons set out in paragraph G below.
+### Completeness of Information
 
----
+7. We have disclosed to you the results of our assessment of the risk that the financial statements may be materially misstated as a result of fraud.
 
-### B. Completeness of Information
+8. We have disclosed to you all information in relation to:
+   - (a) Fraud or suspected fraud that we are aware of and that affects the Company and involves management, employees who have significant roles in internal control, or others where the fraud could have a material effect on the financial statements; and
+   - (b) Allegations of fraud, or suspected fraud, affecting the Company's financial statements communicated by employees, former employees, analysts, regulators or others.
 
-7. We have provided you with:
-   - Access to all information of which we are aware that is relevant to the preparation of the financial statements, such as records, documentation and other matters
-   - Additional information that you have requested from us for the purpose of the audit
-   - Unrestricted access to persons within the entity from whom you determined it necessary to obtain audit evidence
+9. We have disclosed to you all known instances of non-compliance or suspected non-compliance with laws and regulations whose effects should be considered when preparing financial statements.
 
-8. All transactions have been recorded in the accounting records and are reflected in the financial statements.
+10. We have disclosed to you all known actual or possible litigation and claims whose effects should be considered when preparing the financial statements.
 
-9. We have disclosed to you the results of our assessment of the risk that the financial statements may be materially misstated as a result of fraud.
+### Related Parties (ISA 550)
 
-10. We have disclosed to you all information in relation to fraud or suspected fraud that we are aware of and that affects the entity and involves:
-    - Management
-    - Employees who have significant roles in internal control
-    - Others where the fraud could have a material effect on the financial statements
+11. We have disclosed to you the identity of the Company's related parties and all the related party relationships and transactions of which we are aware. The related parties are:
+   - (a) {{related_parties.holding_company.name}} — holding company
+   - (b) {{related_parties.related_company.name}} — related company (common director/shareholder)
+   - (c) {{related_parties.director.name}} — director
 
-11. We have disclosed to you all information in relation to allegations of fraud, or suspected fraud, affecting the entity's financial statements communicated by employees, former employees, analysts, regulators, or others.
+12. All related party transactions have been appropriately accounted for and disclosed in accordance with MPERS Section 33.
 
-12. We have disclosed to you all known instances of non-compliance or suspected non-compliance with laws and regulations whose effects should be considered when preparing the financial statements.
+13. The related party balances as at {{company.financial_year_end}} are as follows:
+   - Amount due to holding company: {{sofp.amount_due_to_holding_company|rm}}
+   - Amount due from related company: {{sofp.amount_due_from_related_company|rm}}
+   - Amount due from director: {{sofp.amount_due_from_director|rm}}
 
-13. We have disclosed to you the identity of the entity's related parties and all the related party relationships and transactions of which we are aware.
+### Going Concern (ISA 570)
 
----
+14. We confirm that the financial statements have been prepared on the going concern basis of accounting, which we consider to be appropriate.
 
-### C. Related Party Transactions
+15. We acknowledge the existence of the following conditions that may cast significant doubt on the Company's ability to continue as a going concern:
+   - Net liability position of {{sofp.net_assets|rm}}
+   - No revenue-generating activities during the period
+   - Dependence on financial support from the holding company, {{related_parties.holding_company.name}}
 
-14. We confirm that the following are the complete list of related parties and related party transactions and balances for the period:
+16. We confirm that {{related_parties.holding_company.name}} has provided a financial support letter confirming continued financial support for at least 12 months from the date of approval of the financial statements. [Conditional — pending receipt of financial support letter]
 
-| Related Party | Relationship | Nature of Transaction | Balance Outstanding |
-|---|---|---|---|
-| {{related_parties.holding_company.name}} | {{related_parties.holding_company.relationship}} | {{related_parties.holding_company.nature}} | {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} (payable) |
-| {{related_parties.related_company.name}} | {{related_parties.related_company.relationship}} | {{related_parties.related_company.nature}} | {{sofp.current_assets.amount_due_from_related_company|rm}} (receivable) |
-| {{related_parties.director.name}} | {{related_parties.director.relationship}} | {{related_parties.director.nature}} | {{sofp.current_assets.amount_due_from_director|rm}} (receivable) |
+17. We have disclosed in the financial statements all matters of which we are aware that are relevant to the Company's ability to continue as a going concern, including significant conditions and events, and our plans.
 
-15. The above related party transactions have been conducted on terms as disclosed in the financial statements. We have disclosed all significant terms and conditions of the related party transactions.
+### Subsequent Events (ISA 560)
 
-16. There are no related party transactions that have not been properly recorded or disclosed in the financial statements.
+18. All events subsequent to the date of the financial statements and for which MPERS Section 32 requires adjustment or disclosure have been adjusted or disclosed.
 
----
+19. There have been no events or transactions since {{company.financial_year_end}} that would require adjustment of or disclosure in the financial statements, other than those already disclosed. [Amend if subsequent events identified]
 
-### D. Director's Advance
+### Uncorrected Misstatements (ISA 450)
 
-17. We confirm that the amount of {{sofp.current_assets.amount_due_from_director|rm}} due from {{related_parties.director.name}} represents [state nature — personal advance / advance for company expenses / other]. [Amend as appropriate]
+20. We have considered the uncorrected misstatements brought to our attention and summarised in the attached schedule, and believe the effects of these uncorrected misstatements are immaterial, both individually and in the aggregate, to the financial statements as a whole.
 
-18. We confirm that this advance [complies / does not comply] with Section 228 of the Companies Act 2016. [Amend as appropriate — if compliant, state the applicable exemption]
+[Attach schedule of uncorrected misstatements from F6, if any]
 
-19. We confirm that the full amount is recoverable and no impairment allowance is necessary.
+### Tax
 
----
+21. We have complied with all tax obligations and have made adequate provision for all tax liabilities. All tax returns have been filed on time.
 
-### E. Holding Company Financial Support
+22. There are no tax disputes, assessments, or penalties outstanding with the Inland Revenue Board of Malaysia (LHDN).
 
-20. We confirm that {{related_parties.holding_company.name}}, the holding company and 100% shareholder of the Company, has provided and will continue to provide financial support to the Company to enable it to meet its obligations as and when they fall due for at least twelve (12) months from the date of approval of the financial statements.
+### Property, Plant and Equipment
 
-21. We confirm that we have obtained / will obtain a formal letter of financial support from {{related_parties.holding_company.name}} confirming its intention and ability to provide such continued financial support.
+23. The Company has satisfactory title to all assets, and there are no liens or encumbrances on the Company's assets other than those disclosed in the financial statements.
 
-22. We are not aware of any circumstances that would prevent {{related_parties.holding_company.name}} from continuing to provide financial support to the Company.
+24. Property, plant and equipment are stated at cost less accumulated depreciation. The depreciation methods and useful lives are appropriate.
 
----
+### Compliance
 
-### F. Property, Plant and Equipment
+25. The Company has complied with all aspects of contractual agreements that could have a material effect on the financial statements in the event of non-compliance.
 
-23. We confirm that all property, plant and equipment are beneficially owned by the Company and are free from any lien, encumbrance, or charge, except as disclosed in the financial statements.
-
-24. We confirm that the property at No.1, Jalan Eko Botani 2/12, Taman Eko Botani, Johor is held for the purpose of property investment and that there has been no impairment in its value as at {{company.financial_year_end}}.
-
-25. We confirm that the depreciation rates and methods adopted are appropriate and consistently applied.
-
----
-
-### G. Going Concern
-
-26. We confirm that the financial statements have been prepared on a going concern basis which we consider to be appropriate notwithstanding that:
-    - The Company has negative equity of {{sofp.equity.total_equity|rm}}
-    - The Company has incurred a net loss of {{soci.loss_for_the_period|rm}} for the period
-    - The Company has no operating revenue (revenue: {{soci.revenue|rm}})
-    - The Company is dependent on continued financial support from {{related_parties.holding_company.name}}
-
-27. We consider the going concern basis to be appropriate because:
-    - {{related_parties.holding_company.name}} has confirmed its intention and ability to continue providing financial support
-    - The Company holds property assets with a carrying value of {{sofp.non_current_assets.ppe_property_nbv|rm}}
-    - We have plans to generate rental income from the property
-    - There is no intention to liquidate the Company or cease trading
-
-28. We have disclosed in the financial statements the material uncertainty that may cast significant doubt about the Company's ability to continue as a going concern.
-
----
-
-### H. Subsequent Events
-
-29. We confirm that all events occurring subsequent to the date of the financial statements and for which MPERS requires adjustment or disclosure have been adjusted or disclosed in the financial statements.
-
-30. We are not aware of any events or circumstances since {{company.financial_year_end}} that would require adjustment of or disclosure in the financial statements, other than those already disclosed.
-
----
-
-### I. Litigation and Contingencies
-
-31. We have disclosed to you all known actual or possible litigation and claims whose effects should be considered when preparing the financial statements.
-
-32. There are no pending or threatened litigation, claims, or assessments against the Company as at {{company.financial_year_end}} or up to the date of this letter, other than those already disclosed to you.
-
----
-
-### J. Compliance with Laws and Regulations
-
-33. We confirm that the Company has complied with all applicable laws and regulations, including but not limited to:
-    - Companies Act 2016
-    - Income Tax Act 1967
-    - Employees Provident Fund Act 1991
-    - Employees' Social Security Act 1969
-    - Employment Insurance System Act 2017
-    - Employment Act 1955
-
-    except as disclosed to you during the audit.
-
-34. We confirm that the Company has filed all required statutory returns with the Suruhanjaya Syarikat Malaysia (SSM).
-
----
-
-### K. Other Matters
-
-35. We confirm that the Company has satisfactory title to all assets and there are no liens or encumbrances on the Company's assets.
-
-36. We confirm that the Company has complied with all aspects of contractual agreements that could have a material effect on the financial statements in the event of non-compliance.
-
-37. We confirm that we are not aware of any material misstatement in the financial statements.
-
----
+26. The Company has complied with all applicable provisions of the Companies Act 2016.
 
 Yours faithfully,
 
-For and on behalf of
-**{{company.name}}**
+For and on behalf of {{company.name}}
 
----
-
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-**{{directors.director_1.name}}**
+______________________________
+{{directors[0].name}}
 Director
 
-Date: [Date of auditor's report]
+Date: ___________________
 
 ---
 
-## 3. Checklist — MRL Completeness
+## 4. MRL Checklist
 
-| # | Required Representation (ISA 580) | Included | Para # |
-|---|----------------------------------|----------|--------|
-| 1 | Responsibility for FS preparation (ISA 580.10) | Yes | 1 |
-| 2 | Provided all relevant information and access (ISA 580.11) | Yes | 7 |
-| 3 | All transactions recorded (ISA 580.11) | Yes | 8 |
-| 4 | Fraud disclosure (ISA 580.A16) | Yes | 9-11 |
-| 5 | Non-compliance with laws disclosure (ISA 580.A17) | Yes | 12, 33 |
-| 6 | Related party completeness (ISA 550) | Yes | 13-16 |
-| 7 | Going concern appropriateness (ISA 570) | Yes | 26-28 |
-| 8 | Subsequent events (ISA 560) | Yes | 29-30 |
-| 9 | Uncorrected misstatements (ISA 450) | Yes | 5 |
-| 10 | Litigation and contingencies (ISA 501) | Yes | 31-32 |
+| Representation Area | Included? | ISA Reference |
+|---------------------|-----------|---------------|
+| Responsibility for financial statements | [ ] | ISA 580.10 |
+| Access to information provided | [ ] | ISA 580.11 |
+| Completeness of transactions recorded | [ ] | ISA 580.11 |
+| Fraud disclosure | [ ] | ISA 240 |
+| Non-compliance with laws | [ ] | ISA 250 |
+| Litigation and claims | [ ] | ISA 501 |
+| Related party disclosures | [ ] | ISA 550 |
+| Going concern | [ ] | ISA 570 |
+| Subsequent events | [ ] | ISA 560 |
+| Uncorrected misstatements | [ ] | ISA 450 |
+| Accounting estimates | [ ] | ISA 540 |
+| Title to assets | [ ] | General |
+| Tax compliance | [ ] | General |
 
-### Entity-Specific Representations
+## 5. Conclusion
 
-| # | Specific Matter | Included | Para # |
-|---|----------------|----------|--------|
-| 1 | Director advance — nature and S228 compliance | Yes | 17-19 |
-| 2 | Holding company financial support | Yes | 20-22 |
-| 3 | Property ownership and valuation | Yes | 23-25 |
-| 4 | Going concern — specific indicators acknowledged | Yes | 26-28 |
+The management representation letter template has been prepared covering all required representations per ISA 580 and related standards. The letter must be:
 
----
+1. Dated the same as the auditor's report
+2. Signed by the director ({{directors[0].name}})
+3. Obtained **before** the auditor's report is issued
+4. Filed on the audit working paper file
 
-## 4. Notes for Audit Team
-
-- The MRL must be dated **the same date as the auditor's report**
-- Must be signed by {{directors.director_1.name}} as the sole director
-- Attach the schedule of unadjusted differences from F6
-- Obtain the MRL **BEFORE** signing the auditor's report
-- If management refuses to provide any representation, this is a **scope limitation** (ISA 580.19-20) — consider the impact on the audit opinion (F9)
+**Outstanding:** Financial support letter from {{related_parties.holding_company.name}} must be obtained before the going concern representation (paragraph 16) can be finalised.
 
 ---
 
-| Prepared By | Date | Reviewed By | Date |
-|---|---|---|---|
-| [Preparer] | [Date] | [Reviewer] | [Date] |
-
-**Cross-references:** F1 — Going Concern | F2 — Subsequent Events | F3 — RPT | F4 — Commitments & Contingencies | F6 — Summary of Differences | F9 — Audit Report | A1 — Engagement Letter
+| **Prepared by** | **Reviewed by** |
+|-----------------|-----------------|
+| {{audit.preparer}} | {{audit.reviewer}} |
+| Date: {{current_date}} | Date: |

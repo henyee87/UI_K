@@ -1,208 +1,230 @@
-# F1 — Going Concern Assessment (ISA 570)
+# F1 - Going Concern Assessment
 
-| Field | Details |
-|---|---|
+| Field | Detail |
+|-------|--------|
 | **Client** | {{company.name}} |
-| **Financial Year End** | {{company.financial_year_end}} |
-| **Subject** | Going Concern Assessment — ISA 570 (Revised) |
-| **W/P Ref** | F1 |
-| **Prepared By** | [Preparer] |
-| **Date** | [Date] |
-| **Reviewed By** | [Reviewer] |
-| **Date** | [Date] |
+| **Year End** | {{company.financial_year_end}} |
+| **Prepared by** | {{audit.preparer}} |
+| **Date** | {{current_date}} |
+| **Reviewed by** | {{audit.reviewer}} |
+| **Review Date** | |
 
 ---
 
 ## 1. Objective
 
-To evaluate whether the use of the going concern basis of accounting is appropriate in the preparation of the financial statements of {{company.name}} for the period ended {{company.financial_year_end}}, and to determine whether a material uncertainty exists related to events or conditions that may cast significant doubt on the entity's ability to continue as a going concern (ISA 570.6).
+To assess whether the use of the going concern basis of accounting is appropriate and whether a material uncertainty exists related to events or conditions that may cast significant doubt on the entity's ability to continue as a going concern, in accordance with ISA 570 (Revised).
+
+## 2. Scope & Standards
+
+| Standard | Requirement |
+|----------|-------------|
+| ISA 570 (Revised) | Going concern |
+| ISA 315 | Identifying and assessing risks |
+| ISA 560 | Subsequent events |
+| MPERS Section 2.12 | Going concern basis of accounting |
+| MPERS Section 3 | Financial statement presentation — going concern assessment |
+
+## 3. Assessment Period
+
+| Item | Date |
+|------|------|
+| Financial year end | {{company.financial_year_end}} |
+| Assessment period (minimum 12 months from YE) | 31 May 2025 to 31 May 2026 |
+| Expected date of audit report | [TO BE CONFIRMED] |
+| Assessment extended to report date? | Yes — events up to audit report date are considered |
+
+## 4. Going Concern Indicators
+
+### 4.1 Financial Indicators
+
+| # | Indicator | Status | Severity | Evidence |
+|---|-----------|--------|----------|----------|
+| 1 | **Net liability position** | {{sofp.net_assets|rm}} (deficiency) | **Critical** | Total equity is negative — liabilities exceed assets by {{sofp.net_assets|rm}} |
+| 2 | **No revenue** | {{soci.revenue|rm}} | **Critical** | Company has zero revenue-generating activities |
+| 3 | **Accumulated losses** | {{sofp.retained_earnings|rm}} | **High** | Losses exceed share capital of {{sofp.share_capital|rm}} |
+| 4 | **Dependence on holding company funding** | {{sofp.amount_due_to_holding_company|rm}} | **Critical** | Entire operations funded by holding company |
+| 5 | **Current ratio < 1** | {{sofp.total_current_assets|rm}} / {{sofp.total_current_liabilities|rm}} = ~0.66x | **High** | Current liabilities exceed current assets |
+| 6 | **Loss for the period** | {{soci.loss_before_tax|rm}} | **Moderate** | Maiden year — expected during setup |
+| 7 | **Cash generated from operations** | Negative (if demand loan recalled) | **Critical** | Operating cash flows are negative |
+
+### 4.2 Operating Indicators
+
+| # | Indicator | Status | Severity |
+|---|-----------|--------|----------|
+| 1 | No active business operations generating income | Present | High |
+| 2 | Maiden financial year — company still in setup/investment phase | Present | Moderate |
+| 3 | Small workforce (10 employees) | Present | Low |
+| 4 | Single property investment — limited diversification | Present | Moderate |
+
+### 4.3 Other Indicators
+
+| # | Indicator | Status | Severity |
+|---|-----------|--------|----------|
+| 1 | Foreign holding company (may be affected by changes in foreign regulations) | Noted | Low |
+| 2 | No formal loan agreement with holding company | Present | Moderate |
+| 3 | Amount due to holding company is repayable on demand | Present | High |
+
+## 5. Impact Matrix
+
+| Scenario | Likelihood | Impact | Combined Risk |
+|----------|-----------|--------|---------------|
+| **Holding company withdraws support** | Low (but possible) | **Catastrophic** — company cannot meet obligations | **HIGH** |
+| **Holding company demands repayment** | Low-Medium | **Catastrophic** — assets insufficient to repay {{sofp.amount_due_to_holding_company|rm}} | **HIGH** |
+| **No revenue generated in next 12 months** | High | **Severe** — continued losses, further eroding equity | **HIGH** |
+| **Continued financial support from holding company** | High (assumed) | **Positive** — company can continue operations | **MITIGATING** |
+| **Property market downturn** | Medium | **Moderate** — asset impairment risk | **MODERATE** |
+| **Regulatory action (SSM) for net liability** | Low | **Moderate** — potential winding-up risk if losses continue | **LOW-MODERATE** |
+
+## 6. Mitigating Factors
+
+| # | Mitigating Factor | Evidence | Strength |
+|---|-------------------|----------|----------|
+| 1 | **Holding company continues to provide financial support** | {{sofp.amount_due_to_holding_company|rm}} injected to date | Strong — but requires formal confirmation |
+| 2 | **Property held as investment asset** | Property NBV: {{sofp.ppe_property_nbv|rm}} | Moderate — potential capital appreciation |
+| 3 | **Company is newly incorporated** | {{company.period_description}} | Moderate — losses expected during initial setup |
+| 4 | **Sufficient cash at bank** | {{sofp.cash_and_bank_balances|rm}} | Moderate — for near-term obligations |
+| 5 | **No external borrowings** | Nil bank borrowings | Positive — no debt service obligations |
+| 6 | **Holding company has demonstrated ongoing support** | Cash injections throughout the period | Strong — pattern of continued support |
+
+## 7. Management's Assessment
+
+| Item | Management's Response |
+|------|----------------------|
+| Has management performed a going concern assessment? | [ ] Yes / [ ] No — [If no, request assessment] |
+| Period covered by management's assessment | [At least 12 months from YE] |
+| Management's conclusion | [Going concern basis appropriate — holding company support] |
+| Key assumptions | [Continued holding company funding; property investment strategy] |
+| Plans for future revenue | [TO BE DISCUSSED WITH MANAGEMENT] |
+
+## 8. Financial Support Letter
+
+### 8.1 Requirement
+
+A **financial support letter** from {{related_parties.holding_company.name}} is **CRITICAL** and must be obtained before the audit report is issued. The letter should confirm:
+
+1. Continued financial support for at least **12 months from the date of approval of financial statements**
+2. No intention to demand repayment of the amount due of {{sofp.amount_due_to_holding_company|rm}} during that period
+3. Willingness to provide additional funding if required for the company to meet its obligations as they fall due
+4. Subordination of the amount due to other creditors (desirable but not always obtainable)
+
+### 8.2 Status of Financial Support Letter
+
+| Item | Status |
+|------|--------|
+| Drafted? | [ ] Yes — see T10 template / [ ] No |
+| Sent to holding company? | [ ] Yes — date: [______] / [ ] No |
+| Signed and returned? | [ ] Yes — date: [______] / [ ] No |
+| Terms satisfactory? | [ ] Yes / [ ] No — [Issues: ___________] |
+
+**Without a signed financial support letter, the auditor cannot conclude that the going concern basis is appropriate, and a qualified or disclaimer opinion may be required.**
+
+## 9. Cash Flow Forecast (12-Month Assessment)
+
+| Month | Expected Inflows (RM) | Expected Outflows (RM) | Net Cash Flow (RM) | Cumulative (RM) |
+|-------|----------------------|----------------------|-------------------|-----------------|
+| Jun 2025 | [Holding co. injection if needed] | [Operating expenses ~RM10-15K/month] | [Amount] | [Amount] |
+| Jul 2025 | | | | |
+| Aug 2025 | | | | |
+| Sep 2025 | | | | |
+| Oct 2025 | | | | |
+| Nov 2025 | | | | |
+| Dec 2025 | | | | |
+| Jan 2026 | | | | |
+| Feb 2026 | | | | |
+| Mar 2026 | | | | |
+| Apr 2026 | | | | |
+| May 2026 | | | | |
+
+**Key assumptions for cash flow forecast:**
+- Monthly operating expenses approximately RM10,000-15,000 (based on current expense run rate, excluding depreciation)
+- No revenue expected in the next 12 months
+- Holding company will inject funds as needed
+- No major capital expenditure planned (property already acquired)
+
+**Opening cash balance at 1 June 2025:** {{sofp.cash_and_bank_balances|rm}}
+
+**Note:** The cash balance of {{sofp.cash_and_bank_balances|rm}} can sustain approximately 27-40 months of operating expenses (excluding property-related costs funded by holding company). However, this assumes no demand for repayment of the {{sofp.amount_due_to_holding_company|rm}} balance.
+
+## 10. Auditor's Assessment
+
+### 10.1 Is the going concern basis of accounting appropriate?
+
+| Assessment | Conclusion |
+|------------|------------|
+| **Events or conditions identified?** | **Yes** — multiple conditions that individually and collectively cast significant doubt |
+| **Material uncertainty exists?** | **Yes** — the company's ability to continue as a going concern is dependent on continued financial support from {{related_parties.holding_company.name}} |
+| **Going concern basis still appropriate?** | **Yes** — provided a satisfactory financial support letter is obtained |
+| **If financial support letter obtained:** | Going concern basis appropriate; **emphasis of matter paragraph** required in audit report regarding material uncertainty |
+| **If financial support letter NOT obtained:** | Going concern basis may be inappropriate; consider **qualified opinion or disclaimer of opinion** |
+
+### 10.2 Audit Report Implications
+
+| Scenario | Financial Support Letter | Audit Report Impact |
+|----------|------------------------|---------------------|
+| **Best case** | Obtained — unconditional | Unmodified opinion with **Emphasis of Matter — Material Uncertainty Related to Going Concern** paragraph per ISA 570.22 |
+| **Moderate case** | Obtained — with conditions | Assess whether conditions introduce additional uncertainty; may still require EOM paragraph |
+| **Worst case** | Not obtained | **Qualified opinion** (if going concern basis still used but material uncertainty not adequately disclosed) or **Adverse opinion** (if going concern basis inappropriate) |
+
+### 10.3 Disclosure Requirements (MPERS Section 3)
+
+| Disclosure | Required? | Status |
+|------------|-----------|--------|
+| Material uncertainties related to going concern | **Yes** | [ ] Included in FS notes |
+| Events/conditions casting significant doubt | **Yes** | [ ] Included in FS notes |
+| Plans to mitigate the adverse effects | **Yes** | [ ] Included in FS notes |
+| Financial support from holding company | **Yes** | [ ] Included in FS notes |
+| Net liability position | **Yes** | [ ] Disclosed on face of SOFP |
+
+## 11. Assertion-Level Testing
+
+| Assertion | Procedure | Result | Conclusion |
+|-----------|-----------|--------|------------|
+| **Going concern basis** | Evaluated management's assessment; reviewed financial indicators; assessed holding company support | Material uncertainty exists | EOM paragraph required |
+| **Completeness of disclosures** | Verified all going concern disclosures per MPERS s.3 and ISA 570 | [Result] | [Satisfactory / Exception] |
+| **Subsequent events** | Reviewed events after YE — see F2 | [Result] | [Satisfactory / Exception] |
+
+## 12. Evidence Evaluation
+
+| Evidence | Source | Reliability | Sufficiency |
+|----------|--------|-------------|-------------|
+| Financial statements / TB | Internal | Moderate | Sufficient |
+| Financial support letter (if obtained) | External (holding company) | High | Critical |
+| Management representations | Internal | Low | Supplementary — insufficient alone |
+| Cash flow forecast | Internal | Low-Moderate | Corroborative |
+| Bank statements (subsequent period) | External | High | Corroborative |
+| Minutes of board meetings | Internal | Moderate | Corroborative |
+
+## 13. Issues & Findings
+
+| # | Issue | Impact | Status | Resolution |
+|---|-------|--------|--------|------------|
+| 1 | **Financial support letter not yet obtained** | **Critical** — cannot conclude on going concern without it | **OPEN** | Draft T10 template; send to holding company immediately |
+| 2 | **No formal loan agreement** for {{sofp.amount_due_to_holding_company|rm}} | High — terms unclear; on-demand classification | Open | Recommend management formalise arrangement |
+| 3 | **No revenue — business model sustainability** | High | Noted | Discuss with management future business plans |
+| 4 | **Net liability position** | High — exceeds share capital | Noted | Disclose in FS; EOM paragraph in audit report |
+| 5 | **Management's going concern assessment** to be obtained | Moderate | Open | Request written assessment from management/directors |
+
+## 14. Conclusion
+
+Based on the audit procedures performed, a **material uncertainty exists** related to events and conditions that may cast significant doubt on the ability of {{company.name}} to continue as a going concern.
+
+**Key findings:**
+- The company has a net liability position of {{sofp.net_assets|rm}}
+- No revenue-generating activities — sole income is interest of {{soci.interest_income|rm}}
+- Entirely dependent on financial support from {{related_parties.holding_company.name}} ({{sofp.amount_due_to_holding_company|rm}} advanced)
+- Current liabilities (amount due to holding company) exceed current assets
+
+**Conclusion on going concern basis:**
+- Subject to obtaining a satisfactory **financial support letter** from {{related_parties.holding_company.name}}, the going concern basis of accounting remains appropriate
+- The financial statements must include adequate disclosures regarding the material uncertainty
+- The audit report must include an **Emphasis of Matter — Material Uncertainty Related to Going Concern** paragraph per ISA 570.22
+
+**CRITICAL ACTION REQUIRED:** Obtain financial support letter from {{related_parties.holding_company.name}} before issuing the audit report.
 
 ---
 
-## 2. Executive Summary — GOING CONCERN MATERIAL UNCERTAINTY IDENTIFIED
-
-**Assessment: Material uncertainty exists regarding the entity's ability to continue as a going concern.**
-
-The Company has:
-- **Negative equity** of {{sofp.equity.total_equity|rm}} (shareholders' funds are in deficit)
-- **No operating revenue** — total revenue is {{soci.revenue|rm}}; only other income of {{soci.other_income.total_other_income|rm}} (interest income)
-- **Net loss** for the period of {{soci.loss_for_the_period|rm}}
-- **Total dependence** on financial support from the holding company, {{related_parties.holding_company.name}}, with an outstanding balance of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}
-- This is the entity's **first financial period** since incorporation on {{company.date_of_incorporation}}
-
-**Conclusion:** The going concern basis remains appropriate subject to the continued financial support from the holding company. A **Material Uncertainty Related to Going Concern** paragraph is required in the auditor's report. Refer to **F9** for the draft audit report.
-
----
-
-## 3. Indicators of Going Concern Uncertainty
-
-### 3.1 Financial Indicators (ISA 570.A3)
-
-| # | Indicator | Assessment | Reference |
-|---|-----------|------------|-----------|
-| 1 | **Net liability position / negative equity** | The Company's total equity is {{sofp.equity.total_equity|rm}}, comprising share capital of {{sofp.equity.share_capital|rm}} and accumulated losses of {{sofp.equity.retained_earnings|rm}}. Total liabilities of {{sofp.total_liabilities|rm}} exceed total assets of {{sofp.total_assets|rm}}. | D3 — Retained Earnings |
-| 2 | **No operating revenue** | Revenue for the period is {{soci.revenue|rm}}. The Company's sole income is interest income of {{soci.other_income.interest_income|rm}}. The Company is not yet generating rental or other operating income from its property investment. | E1 — Revenue |
-| 3 | **Net loss for the period** | The Company incurred a loss for the period of {{soci.loss_for_the_period|rm}}. Administrative expenses of {{soci.administrative_expenses.total_administrative_expenses|rm}} significantly exceed income. | E4 — Admin Expenses |
-| 4 | **Dependence on holding company funding** | The entire funding of the Company's operations and asset acquisitions (totalling {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}) has been provided by {{related_parties.holding_company.name}}. Without this support, the Company cannot meet its obligations. | D5/D10 — Amount Due to Holding Co |
-| 5 | **Inability to repay debts** | The amount due to holding company of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} far exceeds the Company's total assets of {{sofp.total_assets|rm}} (excluding the intercompany receivable of {{sofp.current_assets.amount_due_from_related_company|rm}} from a related company). | C8 — RPT Receivables |
-| 6 | **First year of operations** | The Company was incorporated on {{company.date_of_incorporation}} and is in its first financial period. There is no historical track record to demonstrate sustainable operations. | A3 — Entity Understanding |
-
-### 3.2 Operating Indicators (ISA 570.A3)
-
-| # | Indicator | Assessment |
-|---|-----------|------------|
-| 1 | **No established revenue stream** | The Company's principal activity is property investment and holding. As at {{company.financial_year_end}}, no rental income has been generated from the property held. |
-| 2 | **Key management dependency** | The Company is managed by a single director, {{directors.director_1.name}}. Loss of this individual could impact operations. |
-| 3 | **Small workforce** | {{payroll.number_of_employees}} employees on payroll — limited operational capacity. |
-
-### 3.3 Other Indicators
-
-| # | Indicator | Assessment |
-|---|-----------|------------|
-| 1 | **Foreign holding company** | The sole shareholder, {{related_parties.holding_company.name}}, is a foreign entity. Assessment of the holding company's own financial position and ability to continue providing support is critical. |
-| 2 | **Significant related party concentration** | Related party balances dominate the SOFP — amount due from related company {{sofp.current_assets.amount_due_from_related_company|rm}} and amount due to holding company {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}. Recoverability of the intercompany receivable is a concern. |
-
----
-
-## 4. Management's Assessment and Plans
-
-### 4.1 Management Representations Obtained
-
-Per inquiry of management ({{directors.director_1.name}} — Director):
-
-| # | Representation | Details |
-|---|----------------|---------|
-| 1 | Going concern basis | Management confirms the financial statements have been prepared on a going concern basis. |
-| 2 | Holding company support | Management represents that {{related_parties.holding_company.name}} will continue to provide financial support to the Company to enable it to meet its obligations as and when they fall due for at least 12 months from the date of the financial statements. |
-| 3 | Business plan | The Company intends to generate rental income from its property investment at No.1, Jalan Eko Botani 2/12, Taman Eko Botani, Johor. Management expects income generation to commence within the next 12–24 months. |
-| 4 | No intention to liquidate | Management confirms there is no intention to liquidate the Company or to cease operations. |
-
-### 4.2 Letter of Financial Support — CRITICAL AUDIT EVIDENCE
-
-**Status: [ ] Obtained / [ ] Outstanding — REQUIRED BEFORE SIGNING**
-
-A **Letter of Financial Support** from {{related_parties.holding_company.name}} is required, confirming:
-
-- The holding company will continue to provide financial support to {{company.name}}
-- Such support will enable the Company to meet its obligations as and when they fall due
-- The support will continue for at least **12 months from the date of approval of the financial statements**
-- The holding company has the ability and intent to provide such support
-
-**Action required:** Obtain the original signed letter of financial support on {{related_parties.holding_company.name}} letterhead, addressed to the directors of {{company.name}} and the auditors. This letter must be dated no earlier than the date of the auditor's report. → **Cross-ref: H2 — Query Log, F7 — MRL**
-
-### 4.3 Assessment of Holding Company's Ability to Provide Support
-
-| Factor | Assessment | Evidence |
-|--------|------------|----------|
-| Financial capacity of {{related_parties.holding_company.name}} | To be confirmed — request holding company's financial statements or other evidence of financial capacity | [ ] Obtained / [ ] Outstanding |
-| History of support | The holding company has provided {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} to date, demonstrating a pattern of support | Bank statements reviewed |
-| Legal enforceability | Letter of support is a statement of intent, not a legally binding guarantee. Consider whether a formal guarantee is necessary. | Professional judgment |
-
----
-
-## 5. Audit Procedures Performed
-
-| # | Procedure | Done | Findings |
-|---|-----------|------|----------|
-| 1 | Inquired of management regarding going concern assessment and future plans | [ ] | See Section 4.1 above |
-| 2 | Reviewed financial statements for indicators of going concern doubt | [ ] | Negative equity, no revenue, net loss — see Section 3 |
-| 3 | Reviewed cash flow forecast/budget (if available) | [ ] | [To be obtained — request management's cash flow projection for 12 months from FYE] |
-| 4 | Obtained letter of financial support from holding company | [ ] | **OUTSTANDING — MUST BE OBTAINED BEFORE SIGNING** |
-| 5 | Reviewed holding company's financial statements (if available) | [ ] | [To be obtained to assess capacity to provide support] |
-| 6 | Confirmed no intention to liquidate per management inquiry | [ ] | Confirmed per management representation |
-| 7 | Reviewed board minutes for any going concern discussions | [ ] | [Cross-ref: F2 — Subsequent Events] |
-| 8 | Reviewed post year-end bank statements for continued funding | [ ] | [Cross-ref: F2 — Subsequent Events] |
-| 9 | Assessed adequacy of going concern disclosures in financial statements | [ ] | Disclosure must state: negative equity, dependence on holding company support, nature/amount of support, material uncertainty |
-| 10 | Reviewed amount due from related company recoverability | [ ] | Balance of {{sofp.current_assets.amount_due_from_related_company|rm}} due from {{related_parties.related_company.name}} — recoverability assessment needed |
-
----
-
-## 6. Period of Assessment
-
-- **Assessment period:** At least 12 months from {{company.financial_year_end}}, i.e., to at least **31 May 2026**
-- **Extended assessment:** Consider whether events or conditions beyond 12 months may be relevant (ISA 570.A14)
-- **Date of auditor's report:** [To be confirmed] — the letter of financial support must cover the period from this date
-
----
-
-## 7. Impact on Financial Statement Disclosures
-
-### Required Disclosures under MPERS Section 3 (per Section 3.9)
-
-The financial statements must disclose:
-
-1. The existence of a **material uncertainty** related to events or conditions that cast significant doubt on the entity's ability to continue as a going concern
-2. The Company's **negative equity** position of {{sofp.equity.total_equity|rm}}
-3. The Company's **dependence** on continued financial support from {{related_parties.holding_company.name}}
-4. The **nature and amount** of the holding company balance of {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}}
-5. The fact that the Company incurred a **net loss** of {{soci.loss_for_the_period|rm}} for the period and has **no operating revenue**
-6. Management's assessment that the going concern basis is appropriate based on the holding company's commitment to continued support
-
-**Assessment of disclosures:** [ ] Adequate / [ ] Inadequate — requires amendment
-
----
-
-## 8. Impact on Auditor's Report
-
-### Decision Matrix
-
-| Scenario | Going Concern Basis Appropriate? | Adequate Disclosure? | Audit Opinion Impact |
-|----------|----------------------------------|---------------------|---------------------|
-| **Scenario A: Letter of support obtained, adequate disclosures** | Yes | Yes | **Unmodified opinion with Material Uncertainty Related to Going Concern paragraph** (ISA 570.22) |
-| Scenario B: Letter of support obtained, inadequate disclosures | Yes | No | Qualified or Adverse opinion (ISA 570.23) |
-| Scenario C: Letter of support NOT obtained | Unable to conclude | N/A | Qualified or Disclaimer (ISA 570.20) — inability to obtain sufficient appropriate audit evidence |
-| Scenario D: Going concern basis not appropriate | No | N/A | Adverse opinion (ISA 570.21) |
-
-### Current Assessment
-
-**Expected outcome: Scenario A** — subject to obtaining the letter of financial support and adequate disclosures in the financial statements.
-
-The auditor's report will include a **"Material Uncertainty Related to Going Concern"** section in accordance with ISA 570.22, drawing attention to the note in the financial statements. This does NOT constitute a modification to the audit opinion itself; rather, it is a separate section required by ISA 570.
-
-→ **Cross-ref: F9 — Audit Report (draft)**
-
----
-
-## 9. Going Concern Impact Matrix
-
-| Financial Statement Area | Impact | Working Paper |
-|--------------------------|--------|---------------|
-| SOFP — Equity | Negative equity of {{sofp.equity.total_equity|rm}} | D3 |
-| SOFP — Amount due to holding company | Classification as non-current (subject to support letter) — {{sofp.non_current_liabilities.amount_due_to_holding_company|rm}} | D10 |
-| SOFP — Amount due from related company | Recoverability assessment of {{sofp.current_assets.amount_due_from_related_company|rm}} | C8 |
-| SOCI — Loss for the period | {{soci.loss_for_the_period|rm}} with no revenue | E4 |
-| Notes to FS — Going concern | Material uncertainty disclosure required | G6 |
-| Auditor's report | Material Uncertainty Related to Going Concern paragraph | F9 |
-| Management representation letter | Specific going concern representations | F7 |
-| Letter of financial support | MUST be obtained from {{related_parties.holding_company.name}} | H2 |
-
----
-
-## 10. Conclusion
-
-### Going Concern Assessment
-
-Based on our audit procedures, we conclude that:
-
-1. **Material uncertainty exists** — Events and conditions have been identified that may cast significant doubt on {{company.name}}'s ability to continue as a going concern. Specifically: the Company has negative equity of {{sofp.equity.total_equity|rm}}, no operating revenue, a net loss of {{soci.loss_for_the_period|rm}}, and is entirely dependent on financial support from {{related_parties.holding_company.name}}.
-
-2. **Going concern basis is appropriate** — Subject to the continued financial support from the holding company as evidenced by the letter of financial support, the use of the going concern basis of accounting in the preparation of the financial statements is appropriate.
-
-3. **Adequate disclosure is required** — The financial statements must include adequate disclosure of the material uncertainty. We have assessed / will assess the adequacy of such disclosures.
-
-4. **Auditor's report impact** — A Material Uncertainty Related to Going Concern paragraph will be included in the auditor's report in accordance with ISA 570.22.
-
-### Outstanding Matters
-
-- [ ] **Letter of Financial Support** from {{related_parties.holding_company.name}} — **MUST BE OBTAINED BEFORE SIGNING THE AUDIT REPORT**
-- [ ] Evidence of holding company's financial capacity to provide support
-- [ ] Management's cash flow projection for 12 months from FYE
-- [ ] Final review of going concern disclosures in financial statements
-
----
-
-| Prepared By | Date | Reviewed By | Date |
-|---|---|---|---|
-| [Preparer] | [Date] | [Reviewer] | [Date] |
-
-**Cross-references:** A4 — Risk Assessment | D3 — Retained Earnings | D10 — Amount Due to Holding Co | F2 — Subsequent Events | F7 — MRL | F9 — Audit Report | G6 — Notes to FS | H2 — Query Log
+| **Prepared by** | **Reviewed by** |
+|-----------------|-----------------|
+| {{audit.preparer}} | {{audit.reviewer}} |
+| Date: {{current_date}} | Date: |
