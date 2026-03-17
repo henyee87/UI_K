@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,29 +8,65 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
+
+  /* -- Light Theme (warm, not pure white) ------- */
+  [data-theme="light"] {
     --primary: #1B2A4A; --accent: #3B82F6; --agent: #8B5CF6;
-    --warning: #F59E0B; --error: #EF4444; --bg: #F8FAFC;
-    --panel: #FFFFFF; --border: #E2E8F0; --text: #1E293B;
-    --text-secondary: #64748B; --font: 'Inter', system-ui, -apple-system, sans-serif;
+    --warning: #F59E0B; --error: #EF4444;
+    --bg: #F0EDE8; --bg-chat: #E8E4DE;
+    --panel: #FAF8F5; --panel-hover: #F0EDE8;
+    --border: #D6D0C6; --text: #1E293B;
+    --text-secondary: #64748B;
+    --msg-user: #E8E1D6; --msg-claude: #FAF8F5;
+    --input-bg: #FAF8F5; --input-placeholder: #94A3B8;
+    --code-bg: #EDE9E3; --code-border: #D6D0C6;
+    --scrollbar: #C4BDB3;
+    --login-gradient: linear-gradient(135deg, #EDE9E3 0%, #F0EDE8 50%, #E8E4DE 100%);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.08);
+    --btn-send-bg: #1B2A4A; --btn-send-hover: #243B5E;
+    --btn-send-disabled-bg: #C4BDB3; --btn-send-disabled-text: #94A3B8;
     --sidebar-w: 260px;
+    --font: 'Inter', system-ui, -apple-system, sans-serif;
   }
+
+  /* -- Dark Theme (navy, not black) ------------- */
+  [data-theme="dark"] {
+    --primary: #93B4E8; --accent: #60A5FA; --agent: #A78BFA;
+    --warning: #FBBF24; --error: #F87171;
+    --bg: #0F1A2E; --bg-chat: #0B1526;
+    --panel: #162036; --panel-hover: #1C2A46;
+    --border: #253352; --text: #E2E8F0;
+    --text-secondary: #94A3B8;
+    --msg-user: #1C2A46; --msg-claude: #162036;
+    --input-bg: #1C2A46; --input-placeholder: #64748B;
+    --code-bg: #1C2A46; --code-border: #253352;
+    --scrollbar: #253352;
+    --login-gradient: linear-gradient(135deg, #0F1A2E 0%, #162036 50%, #0B1526 100%);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.4);
+    --btn-send-bg: #3B82F6; --btn-send-hover: #2563EB;
+    --btn-send-disabled-bg: #253352; --btn-send-disabled-text: #475569;
+    --sidebar-w: 260px;
+    --font: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
   body {
     background: var(--bg); color: var(--text); font-family: var(--font);
     font-size: 14px; line-height: 1.6; min-height: 100vh;
-    overflow: hidden;
+    overflow: hidden; transition: background 0.3s, color 0.3s;
   }
 
   /* -- Login Screen ----------------------------- */
   #login-screen {
     display: flex; flex-direction: column; align-items: center;
     justify-content: center; height: 100vh; gap: 20px;
-    background: linear-gradient(135deg, #EEF2FF 0%, #F8FAFC 50%, #EFF6FF 100%);
+    background: var(--login-gradient);
   }
   #login-screen.hidden { display: none; }
   .login-card {
     background: var(--panel); border-radius: 16px;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    box-shadow: var(--shadow-md); border: 1px solid var(--border);
     padding: 48px 40px; width: 100%; max-width: 400px;
     display: flex; flex-direction: column; align-items: center; gap: 20px;
   }
@@ -48,21 +84,30 @@
     font-size: 13px; font-weight: 500; color: var(--text-secondary);
   }
   .login-field input {
-    background: var(--bg); border: 1px solid var(--border);
+    background: var(--input-bg); border: 1px solid var(--border);
     border-radius: 8px; color: var(--text); font-family: var(--font);
     font-size: 14px; padding: 10px 14px; outline: none; width: 100%;
     transition: border-color 0.2s;
   }
-  .login-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
-  .login-field input::placeholder { color: #94A3B8; }
+  .login-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+  .login-field input::placeholder { color: var(--input-placeholder); }
   #login-error { color: var(--error); font-size: 13px; min-height: 18px; }
   #btn-start {
-    background: var(--primary); border: none; border-radius: 10px;
+    background: var(--btn-send-bg); border: none; border-radius: 10px;
     color: #FFFFFF; font-family: var(--font); font-size: 15px;
     font-weight: 500; padding: 12px 32px; cursor: pointer;
     width: 100%; transition: background 0.2s;
   }
-  #btn-start:hover { background: #243B5E; }
+  #btn-start:hover { background: var(--btn-send-hover); }
+  /* Theme toggle on login */
+  .login-theme-toggle {
+    position: fixed; top: 16px; right: 16px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px; cursor: pointer;
+    font-size: 18px; line-height: 1; transition: background 0.2s;
+    z-index: 10;
+  }
+  .login-theme-toggle:hover { background: var(--panel-hover); }
 
   /* -- Chat Screen ------------------------------ */
   #chat-screen {
@@ -75,6 +120,7 @@
     width: var(--sidebar-w); min-width: var(--sidebar-w);
     background: var(--panel); border-right: 1px solid var(--border);
     display: flex; flex-direction: column; overflow: hidden;
+    transition: background 0.3s;
   }
   #sidebar-header {
     padding: 20px; border-bottom: 1px solid var(--border);
@@ -87,7 +133,6 @@
     font-size: 16px; font-weight: 600; color: var(--primary);
   }
 
-  /* Bot section */
   .sidebar-section {
     padding: 16px 20px 8px; font-size: 11px; font-weight: 600;
     color: var(--text-secondary); text-transform: uppercase;
@@ -97,7 +142,7 @@
     display: flex; align-items: center; gap: 12px;
     padding: 10px 20px; transition: background 0.15s; cursor: default;
   }
-  .sidebar-member:hover { background: #F1F5F9; }
+  .sidebar-member:hover { background: var(--panel-hover); }
   .sidebar-member .avatar {
     width: 36px; height: 36px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
@@ -118,7 +163,6 @@
     font-size: 12px; color: var(--text-secondary);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  /* Online indicator dot */
   .status-dot {
     width: 10px; height: 10px; border-radius: 50%;
     border: 2px solid var(--panel); position: absolute;
@@ -131,26 +175,31 @@
     flex: 1; overflow-y: auto;
   }
   #user-list-container::-webkit-scrollbar { width: 4px; }
-  #user-list-container::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 2px; }
+  #user-list-container::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 2px; }
 
-  /* Sidebar footer with status */
   #sidebar-footer {
     padding: 12px 20px; border-top: 1px solid var(--border);
     font-size: 12px; color: var(--text-secondary);
     display: flex; justify-content: space-between; align-items: center;
   }
+  /* Theme toggle button in sidebar */
+  #theme-toggle {
+    background: var(--panel-hover); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer;
+    font-size: 16px; line-height: 1; transition: background 0.2s;
+  }
+  #theme-toggle:hover { background: var(--border); }
 
   /* -- Main Chat Column ------------------------- */
   #chat-main {
     flex: 1; display: flex; flex-direction: column; min-width: 0;
   }
 
-  /* Top bar (simplified — no user list here anymore) */
   #top-bar {
     display: flex; justify-content: space-between; align-items: center;
     padding: 12px 20px; background: var(--panel);
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    box-shadow: var(--shadow-sm); transition: background 0.3s;
   }
   #top-bar .title { color: var(--primary); font-size: 16px; font-weight: 600; }
   #top-bar .room-info { color: var(--text-secondary); font-size: 13px; }
@@ -159,24 +208,26 @@
   #chat-area {
     flex: 1; overflow-y: auto; padding: 20px;
     display: flex; flex-direction: column; gap: 12px;
-    scroll-behavior: smooth; background: var(--bg);
+    scroll-behavior: smooth; background: var(--bg-chat);
+    transition: background 0.3s;
   }
   #chat-area::-webkit-scrollbar { width: 6px; }
   #chat-area::-webkit-scrollbar-track { background: transparent; }
-  #chat-area::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+  #chat-area::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 3px; }
 
   .msg-box {
     padding: 12px 16px; max-width: 90%;
     word-wrap: break-word; overflow-wrap: break-word;
     position: relative; border-radius: 12px;
+    transition: background 0.3s;
   }
   .msg-box.user {
-    background: #EFF6FF; align-self: flex-start;
+    background: var(--msg-user); align-self: flex-start;
   }
   .msg-box.claude {
-    background: var(--panel); align-self: flex-start;
+    background: var(--msg-claude); align-self: flex-start;
     width: 100%; border-left: 3px solid var(--agent);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    box-shadow: var(--shadow-sm);
   }
   .msg-sender {
     font-size: 13px; margin-bottom: 4px; font-weight: 500;
@@ -188,12 +239,12 @@
     color: var(--text); line-height: 1.6;
   }
   .msg-content code {
-    background: #F1F5F9; color: #0F172A; padding: 2px 6px;
+    background: var(--code-bg); color: var(--text); padding: 2px 6px;
     font-size: 13px; border-radius: 4px;
     font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
   }
   .msg-content pre {
-    background: #F8FAFC; border: 1px solid var(--border);
+    background: var(--code-bg); border: 1px solid var(--code-border);
     padding: 12px; margin: 8px 0; overflow-x: auto;
     color: var(--text); font-size: 13px; border-radius: 8px;
     font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
@@ -213,6 +264,7 @@
     display: flex; justify-content: space-between; align-items: center;
     padding: 8px 20px; background: var(--panel);
     border-top: 1px solid var(--border); gap: 10px;
+    transition: background 0.3s;
   }
   #queue-display { color: var(--text-secondary); font-size: 13px; white-space: nowrap; }
   #now-playing { color: var(--text-secondary); font-size: 13px; white-space: nowrap; }
@@ -227,31 +279,31 @@
   #input-bar {
     display: flex; padding: 12px 20px; gap: 10px;
     background: var(--panel); border-top: 1px solid var(--border);
-    align-items: flex-end;
+    align-items: flex-end; transition: background 0.3s;
   }
   #msg-input {
-    flex: 1; background: var(--bg); border: 1px solid var(--border);
+    flex: 1; background: var(--input-bg); border: 1px solid var(--border);
     border-radius: 10px; color: var(--text); font-family: var(--font);
     font-size: 14px; padding: 10px 14px; outline: none; resize: none;
-    min-height: 42px; max-height: 120px; transition: border-color 0.2s;
+    min-height: 42px; max-height: 120px; transition: border-color 0.2s, background 0.3s;
   }
-  #msg-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.08); }
-  #msg-input::placeholder { color: #94A3B8; }
+  #msg-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+  #msg-input::placeholder { color: var(--input-placeholder); }
   #btn-attach {
     background: transparent; border: 1px solid var(--border); color: var(--text-secondary);
     font-size: 18px; padding: 8px 12px; border-radius: 10px;
     cursor: pointer; white-space: nowrap; line-height: 1;
     transition: background 0.15s, border-color 0.15s;
   }
-  #btn-attach:hover { background: var(--bg); border-color: var(--accent); color: var(--accent); }
+  #btn-attach:hover { background: var(--panel-hover); border-color: var(--accent); color: var(--accent); }
   #btn-send {
-    background: var(--primary); color: #FFFFFF; border: none;
+    background: var(--btn-send-bg); color: #FFFFFF; border: none;
     font-family: var(--font); font-size: 14px; font-weight: 500;
     padding: 10px 20px; border-radius: 10px;
     cursor: pointer; white-space: nowrap; transition: background 0.15s;
   }
-  #btn-send:hover { background: #243B5E; }
-  #btn-send:disabled { background: #CBD5E1; color: #94A3B8; cursor: not-allowed; }
+  #btn-send:hover { background: var(--btn-send-hover); }
+  #btn-send:disabled { background: var(--btn-send-disabled-bg); color: var(--btn-send-disabled-text); cursor: not-allowed; }
   #file-preview {
     display: none; padding: 8px 20px; background: var(--panel);
     border-top: 1px solid var(--border); gap: 8px; align-items: center;
@@ -279,15 +331,15 @@
     display: none; background: none; border: none; font-size: 22px;
     cursor: pointer; color: var(--text); padding: 4px 8px; border-radius: 6px;
   }
-  #sidebar-toggle:hover { background: #F1F5F9; }
+  #sidebar-toggle:hover { background: var(--panel-hover); }
 
   /* -- Responsive ------------------------------- */
   @media (max-width: 768px) {
-    :root { --sidebar-w: 240px; }
+    [data-theme="light"], [data-theme="dark"] { --sidebar-w: 240px; }
     #sidebar {
       position: fixed; left: 0; top: 0; bottom: 0; z-index: 100;
-      transform: translateX(-100%); transition: transform 0.25s ease;
-      box-shadow: 4px 0 16px rgba(0,0,0,0.1);
+      transform: translateX(-100%); transition: transform 0.25s ease, background 0.3s;
+      box-shadow: 4px 0 16px rgba(0,0,0,0.15);
     }
     #sidebar.open { transform: translateX(0); }
     #sidebar-overlay {
@@ -304,6 +356,9 @@
 </style>
 </head>
 <body>
+
+<!-- Theme toggle visible on login screen -->
+<button class="login-theme-toggle" id="login-theme-toggle" title="Toggle theme"></button>
 
 <!-- Login Screen -->
 <div id="login-screen">
@@ -326,10 +381,8 @@
 
 <!-- Chat Screen -->
 <div id="chat-screen">
-  <!-- Overlay for mobile sidebar -->
   <div id="sidebar-overlay"></div>
 
-  <!-- Left Sidebar -->
   <div id="sidebar">
     <div id="sidebar-header">
       <img src="/logo.png" alt="">
@@ -337,7 +390,6 @@
     </div>
 
     <div id="user-list-container">
-      <!-- Bot (always shown) -->
       <div class="sidebar-section">Assistant</div>
       <div class="sidebar-member" id="bot-member">
         <div class="avatar">
@@ -350,24 +402,26 @@
         </div>
       </div>
 
-      <!-- Users -->
       <div class="sidebar-section" id="users-section-label">Team members (0)</div>
       <div id="user-list"></div>
     </div>
 
     <div id="sidebar-footer">
       <span id="queue-display">Pending: 0</span>
+      <button id="theme-toggle" title="Toggle theme"></button>
     </div>
   </div>
 
-  <!-- Main Chat Column -->
   <div id="chat-main">
     <div id="top-bar">
       <div style="display:flex;align-items:center;gap:10px;">
         <button id="sidebar-toggle">&#9776;</button>
         <span class="title">Audit Room</span>
       </div>
-      <span class="room-info" id="players-online">Online: 0</span>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="/dashboard" style="padding:6px 14px;background:rgba(124,58,237,0.15);color:#a78bfa;border:1px solid rgba(124,58,237,0.3);border-radius:6px;text-decoration:none;font-size:12px;font-weight:500;transition:all 0.2s;white-space:nowrap;" onmouseover="this.style.background='rgba(124,58,237,0.3)'" onmouseout="this.style.background='rgba(124,58,237,0.15)'">Dashboard</a>
+        <span class="room-info" id="players-online">Online: 0</span>
+      </div>
     </div>
     <div id="chat-area"></div>
     <div id="hud-bar">
@@ -385,6 +439,28 @@
 
 <script>
 (function() {
+  // -- Theme management -------------------------
+  const LIGHT_ICON = '\u2600\uFE0F'; // sun
+  const DARK_ICON = '\u{1F319}';     // moon
+  function getTheme() {
+    return localStorage.getItem('audit-theme') || 'light';
+  }
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('audit-theme', t);
+    // Update all toggle buttons
+    const icon = t === 'dark' ? LIGHT_ICON : DARK_ICON;
+    document.getElementById('theme-toggle').textContent = icon;
+    document.getElementById('login-theme-toggle').textContent = icon;
+  }
+  function toggleTheme() {
+    setTheme(getTheme() === 'light' ? 'dark' : 'light');
+  }
+  // Init theme from localStorage
+  setTheme(getTheme());
+  document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+  document.getElementById('login-theme-toggle').addEventListener('click', toggleTheme);
+
   // -- Elements ---------------------------------
   const loginScreen = document.getElementById('login-screen');
   const chatScreen = document.getElementById('chat-screen');
@@ -461,6 +537,10 @@
       const url = '/downloads/' + match.replace('Clients/', '');
       const name = url.split('/').pop();
       return `<a href="${url}" download="${name}" style="color:var(--accent);text-decoration:underline;">\u{1F4E5} ${name}</a>`;
+    });
+    s = s.replace(/\/AWP_[^\s<)"]+\//g, (url) => {
+      const name = url.replace(/\//g, '').replace(/^AWP_/, '').replace(/_/g, ' ');
+      return `<a href="${url}" target="_blank" style="color:#a78bfa;text-decoration:underline;">\u{1F310} ${name}</a>`;
     });
     return s;
   }
@@ -605,7 +685,8 @@
     ws = new WebSocket(`${proto}//${location.host}`);
 
     ws.onopen = () => {
-      storedPassword = inputPassword.value;
+      reconnectAttempts = 0; // Reset backoff on successful connection
+      storedPassword = inputPassword.value || storedPassword;
       ws.send(JSON.stringify({ type: 'auth', password: storedPassword }));
     };
 
@@ -619,6 +700,7 @@
             ws.send(JSON.stringify({ type: 'join', username }));
             loginScreen.classList.add('hidden');
             chatScreen.classList.add('active');
+            document.getElementById('login-theme-toggle').style.display = 'none';
             msgInput.focus();
           } else {
             loginError.textContent = msg.error || 'Authentication failed';
@@ -654,7 +736,6 @@
           if (msg.currentUser) {
             nowPlaying.innerHTML = 'Processing: ' + esc(msg.currentUser) +
               ' <span class="thinking-dots"></span>';
-            // Update bot sidebar status
             botStatus.textContent = 'Processing...';
             botDot.className = 'status-dot busy';
           } else {
@@ -701,10 +782,20 @@
       }
     };
 
+    ws.onerror = (err) => {
+      console.warn('WebSocket error:', err);
+    };
+
     ws.onclose = () => {
-      setTimeout(connect, 3000);
+      // Exponential backoff: 1s, 2s, 4s, 8s, ... capped at 30s
+      const delay = Math.min(1000 * Math.pow(2, reconnectAttempts), 30000);
+      reconnectAttempts++;
+      console.log(`WebSocket closed. Reconnecting in ${delay}ms (attempt ${reconnectAttempts})`);
+      setTimeout(connect, delay);
     };
   }
+
+  let reconnectAttempts = 0;
 
   // -- Send message -----------------------------
   function sendMessage() {
