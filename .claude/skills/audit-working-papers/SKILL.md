@@ -802,28 +802,19 @@ ISA 315.6(b) requires analytical procedures as part of risk assessment. Generate
 | Section 5 (Risk Response Matrix) | Section 4 (External Confirmations) | Which confirmations are required |
 | Section 7 (Overall Summary) | Section 3 (all subsections) | RMM level and approach per area |
 
-## Sampling Cross-Reference (ISA 530)
+## Sampling & Testing Integration (ISA 530)
 
-When an audit area requires sample testing, generate a companion sampling paper using `/sampling [area]`. The companion paper is named `[Ref]-S` (e.g., `C6-S` for Trade Receivables sampling).
+When an audit area requires sample testing (e.g., C6, D7, E1, E4), do NOT create a separate `-S` companion paper. Instead, **combine everything into the single main working paper**.
 
-### Integration with Working Papers
+### Combined WP Structure:
+1.  **Objective & Risk Assessment** (standard)
+2.  **Lead Schedule** (standard)
+3.  **Audit Procedures** (standard)
+4.  **Sampling Methodology (ISA 530)** — Include the population definition, MUS calculation, and selection method.
+5.  **Sample Listing (Auto-Populated)** — Always extract and populate the actual sample transactions from the General Ledger (`source/`) using Python. Never leave this table empty.
+6.  **Assertion-Level Testing & Conclusion** (standard)
 
-For areas requiring sampling, include this procedure in the main working paper:
-
-```markdown
-- [ ] Perform audit sampling per ISA 530 — see **[REF]-S** for sample selection and evaluation
-```
-
-### Areas Commonly Requiring Sampling
-
-| Area | Ref | Companion | Key Assertion |
-|------|-----|-----------|---------------|
-| Trade Receivables | C6 | C6-S | Existence, Valuation |
-| Inventories | C5 | C5-S | Existence, Valuation |
-| Trade Payables | D7 | D7-S | Completeness |
-| Revenue | E1 | E1-S | Occurrence, Accuracy |
-| PPE | C1 | C1-S | Existence, Accuracy |
-| Admin Expenses | E4 | E4-S | Occurrence, Classification |
+**Why combine?** This ensures all evidence, calculations, and conclusions for an account area are in one place for easier review.
 
 ---
 

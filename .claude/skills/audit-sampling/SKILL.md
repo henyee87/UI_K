@@ -9,18 +9,30 @@ argument-hint: "[area]"
 
 ## Overview
 
-This skill generates formal audit sampling documentation compliant with ISA 530 *Audit Sampling*. It produces companion working papers (suffixed `-S`) that sit alongside the main substantive testing paper for each audit area.
+This skill provides the methodology for ISA 530 compliant audit sampling. **Mandatory Rule:** Do NOT generate separate `-S` companion papers. All sampling logic, calculations, and sample listings MUST be combined into the single main working paper for that audit area (e.g., C6, E4).
 
-## Naming Convention
+## Combined Working Paper Structure
 
-- Companion papers: `[Ref]-S` (e.g., `C6-S` for Trade Receivables sampling)
-- **Exception: B2 (Journal Entry Testing)** — combined into a single B2 working paper, NOT a separate B2-S companion file. B2 includes everything: JE process, population, MUS, full sample, inquiries, conclusion.
-- Variables: `samp_[area]_[field]` (e.g., `samp_c6_population_value`, `samp_c6_sample_size`)
-- Sampling table markers: `<!-- SAMPLING_TABLE -->` / `<!-- /SAMPLING_TABLE -->` for viewer detection
+When an area requires sampling, the main working paper must include these sections:
+
+### 1. Sampling Methodology (ISA 530)
+Define the population, confidence factor (CF), and tolerable misstatement (TM). Calculate the sample size ($n$) using MUS:
+$$n = CF \times (PV / TM)$$
+
+### 2. Sample Selection (Auto-Populated from GL)
+**NEVER leave the sample table empty.**
+1. **Extract data** from the General Ledger (`source/`) using Python.
+2. **Filter** for the relevant account codes.
+3. **Select samples** based on the chosen method (MUS, Systematic, or 100% test for small populations).
+4. **Populate** the sample listing table with actual transaction dates, references, descriptions, and amounts.
+
+### 3. Evaluation of Results
+Project any misstatements found and conclude on whether the population is materially misstated.
 
 ---
 
-## MUS (Monetary Unit Sampling) Formula
+## master_data.json Variables
+...
 
 ```
 n = CF × (PV / TM)
