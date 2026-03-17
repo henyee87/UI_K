@@ -327,7 +327,11 @@ wb.save("H_Engagement_Tracker/H2_Query_Log.xlsx")
 
 ### Integration Rules
 
-1. **Generate .md FIRST** — the markdown versions are the source of truth for the HTML viewer
-2. **Generate .xlsx SECOND** — Excel files must contain the SAME data as the markdown versions
-3. **Both files go in** `H_Engagement_Tracker/`
-4. **File names are fixed:** `H1_PBC_Checklist.xlsx` and `H2_Query_Log.xlsx` — do not rename
+1. **Generate .md FIRST** — the markdown versions provide the high-level summary and headers for the viewer.
+2. **Generate .xlsx SECOND** — Excel files must contain the SAME data as the markdown versions.
+3. **MANDATORY: Embed XLSX Preview in .md** — After generating both, you MUST embed a WYSIWYG HTML table preview of the Excel file at the bottom of the `.md` file using the `/embed-attachment` pattern.
+4. **Both files go in** `H_Engagement_Tracker/`
+5. **File names are fixed:** `H1_PBC_Checklist.xlsx` and `H2_Query_Log.xlsx` — do not rename.
+
+### Cleanup Rule
+When embedding the XLSX preview in H1 and H2, remove the redundant detailed markdown tables from the `.md` file to avoid duplication. Keep the headers, summary tables (PBC Summary / Query Summary), and objectives, then place the full detailed list inside the HTML preview section.

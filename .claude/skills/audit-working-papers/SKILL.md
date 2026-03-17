@@ -51,10 +51,11 @@ SECTION F - COMPLETION
   F8 - Completion Checklist  F9 - Audit Report
 
 SECTION G - FINANCIAL STATEMENTS
-  G1 - Financial Statements & TB-to-FS Mapping (viewer WP with embedded .docx and .xlsx)
+  G1 - Financial Statements & TB-to-FS Mapping (viewer WP with embedded .docx and .xlsx previews)
 
 SECTION H - ENGAGEMENT TRACKER
-  H1 - PBC Checklist & Tracker    H2 - Audit Query Log
+  H1 - PBC Checklist & Tracker (with embedded .xlsx preview)
+  H2 - Audit Query Log (with embedded .xlsx preview)
   H3 - Engagement Status Dashboard
 
 EMBEDDED DOCUMENTS (T1-T16)
