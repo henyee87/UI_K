@@ -505,6 +505,25 @@
   let pendingFiles = [];
   let storedPassword = '';
 
+  // -- Persistence ------------------------------
+  function saveCredentials(pw, user) {
+    localStorage.setItem('audit-pw', pw);
+    localStorage.setItem('audit-user', user);
+  }
+  function loadCredentials() {
+    const pw = localStorage.getItem('audit-pw');
+    const user = localStorage.getItem('audit-user');
+    if (pw) {
+      inputPassword.value = pw;
+      storedPassword = pw;
+    }
+    if (user) {
+      inputUsername.value = user;
+      username = user;
+    }
+    return !!pw;
+  }
+
   // -- Color from username hash -----------------
   function userColor(name) {
     let h = 0;
@@ -697,6 +716,7 @@
         case 'authResult':
           if (msg.success) {
             username = (inputUsername.value.trim() || 'Anonymous').slice(0, 20);
+            saveCredentials(storedPassword, username);
             ws.send(JSON.stringify({ type: 'join', username }));
             loginScreen.classList.add('hidden');
             chatScreen.classList.add('active');
@@ -878,6 +898,11 @@
   });
 
   inputPassword.focus();
+
+  // -- Auto-login if credentials exist ---------
+  if (loadCredentials()) {
+    connect();
+  }
 })();
 </script>
 </body>
