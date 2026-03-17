@@ -214,7 +214,7 @@ Long Xiongying ─────[%]──► ABC Sdn. Bhd.
 |--------|-------|---------------|
 | **PPE — Land** | Cost model, no depreciation (freehold assumed) | Section 17 |
 | **PPE — Building** | Cost model, straight line, 2% (50-year useful life) | Section 17 |
-| **PPE — Motor vehicle** | Cost model, reducing balance, 20% | Section 17 |
+| **PPE — Motor vehicle** | Cost model, straight line, 20% | Section 17 |
 | **Financial instruments** | Amortised cost for receivables and payables | Section 11 |
 | **Employee benefits** | Short-term — recognised when obligation arises | Section 28 |
 | **Revenue** | Not applicable currently | Section 23 |
@@ -242,14 +242,3 @@ Long Xiongying ─────[%]──► ABC Sdn. Bhd.
 | 15 | Service agreements | [ ] | [ ] |
 | 16 | Board resolutions (key) | [ ] | [ ] |
 
----
-
-**Cross-references:**
-- A1 — Engagement Letter
-- A3 — Entity Understanding
-- C1 — PPE Working Paper
-- C5 — Related Party Receivables
-- D5 — Amount Due to Holding Company
-- H1 — PBC Checklist
-
-**Status:** [ ] Draft | [ ] Reviewed | [ ] Approved

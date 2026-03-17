@@ -155,11 +155,3 @@ To document the planned time allocation for the audit of {{company.name}} for th
    - Significant misstatements are identified requiring extended procedures
    - Going concern assessment requires additional evidence gathering
 
----
-
-**Cross-references:**
-- A2 — Planning Memorandum
-- A4 — Risk Assessment
-- A5 — Audit Strategy
-
-**Status:** [ ] Draft | [ ] Reviewed | [ ] Approved

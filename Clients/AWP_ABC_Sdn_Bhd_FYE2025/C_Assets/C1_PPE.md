@@ -140,7 +140,7 @@ To obtain sufficient appropriate audit evidence that property, plant and equipme
 | **Date of acquisition** | 16 June 2024 |
 | **Total cost** | {{sofp.ppe_mv_cost|rm}} |
 | **Depreciation rate** | 20% per annum |
-| **Depreciation method** | Reducing Balance |
+| **Depreciation method** | Straight Line |
 
 ### 5.2 Cost Composition — Motor Vehicle
 
@@ -185,12 +185,12 @@ To obtain sufficient appropriate audit evidence that property, plant and equipme
 - Per books: {{sofp.ppe_property_building_deprn|rm}}
 - **Result: AGREES** -- no difference noted
 
-### 6.2 Motor Vehicle Depreciation — Reducing Balance Method
+### 6.2 Motor Vehicle Depreciation — Straight Line Method
 
 | Element | Value |
 |---------|-------|
 | Motor vehicle cost | {{sofp.ppe_mv_cost|rm}} |
-| Depreciation rate | 20% per annum (Reducing Balance) |
+| Depreciation rate | 20% per annum (Straight Line) |
 | Date acquired | 16 June 2024 |
 | Year end | 31 May 2025 |
 | Months of use | 11.5 months (mid-June 2024 to May 2025) |
@@ -213,7 +213,7 @@ To obtain sufficient appropriate audit evidence that property, plant and equipme
 | Asset | Recalculated | Per Books | Difference | Status |
 |-------|-------------|-----------|------------|--------|
 | Building (2% SL, 11/12) | RM25,474.42 | {{sofp.ppe_property_building_deprn|rm}} | Nil | Agreed |
-| Motor Vehicle (20% RB, 11/12) | RM51,443.33 | {{sofp.ppe_mv_accum_deprn|rm}} | Nil | Agreed (month-after policy) |
+| Motor Vehicle (20% SL, 11/12) | RM51,443.33 | {{sofp.ppe_mv_accum_deprn|rm}} | Nil | Agreed (month-after policy) |
 | **Total** | **RM76,917.75** | **{{sofp.ppe_total_accum_deprn|rm}}** | **Nil** | **Agreed** |
 
 Total depreciation charge of {{soci.expenses_detail.depreciation|rm}} per income statement agrees to total accumulated depreciation of {{sofp.ppe_total_accum_deprn|rm}} (maiden year — charge = accumulated).
@@ -281,7 +281,7 @@ Based on the audit procedures performed:
 
 1. **PPE balance of {{sofp.ppe_total_nbv|rm}}** is material (32% of total assets {{sofp.total_assets|rm}}).
 
-2. **Depreciation recalculation** — The total depreciation charge of {{sofp.ppe_total_accum_deprn|rm}} has been recalculated and **agrees** to the books. Building depreciation (2% SL, 11/12 months) and motor vehicle depreciation (20% RB, 11/12 months assuming month-after acquisition policy) are both correctly computed.
+2. **Depreciation recalculation** — The total depreciation charge of {{sofp.ppe_total_accum_deprn|rm}} has been recalculated and **agrees** to the books. Building depreciation (2% SL, 11/12 months) and motor vehicle depreciation (20% SL, 11/12 months assuming month-after acquisition policy) are both correctly computed.
 
 3. **Capitalisation** — All costs capitalised appear to be directly attributable to the acquisition of the respective assets and are appropriate under MPERS Section 17.10.
 

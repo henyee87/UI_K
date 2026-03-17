@@ -62,6 +62,33 @@ For each identified risk:
 
 ## Assertion-Level Risk Assessment (ISA 315)
 
+### Assertions Legend
+
+**Balance Sheet Assertions (SOFP items — Sections C, D):**
+- **E** = Existence
+- **C** = Completeness
+- **A** = Accuracy/Valuation
+- **R** = Rights & Obligations
+- **P** = Presentation & Disclosure
+
+**Income Statement Assertions (SOCI items — Sections E):**
+- **O** = Occurrence
+- **CO** = Completeness
+- **AC** = Accuracy
+- **CU** = Cut-off
+- **CL** = Classification
+
+### Risk Levels
+
+- **IR** = Inherent Risk (High / Moderate / Low)
+- **CR** = Control Risk (High / Moderate / Low)
+- **RMM** = Risk of Material Misstatement (High / Moderate / Low)
+
+**Color coding in viewer:** The HTML viewer auto-shades table cells containing risk levels:
+- **Low** → light green (#dcfce7)
+- **Moderate** → light yellow (#fef9c3)
+- **High** → light red (#fee2e2)
+
 ### Risk-to-Assertion Mapping Template
 
 For EVERY material account, map risks to specific assertions with justifications and AWP links:
@@ -106,6 +133,64 @@ For entities where controls are tested:
 | HIGH | **HIGH** | HIGH | MEDIUM |
 | MEDIUM | MEDIUM | MEDIUM | LOW |
 | LOW | LOW | LOW | LOW |
+
+### Efficient Audit Response Guidelines
+
+Our engagements are predominantly **private entities (MPERS)**. Apply the **single most convincing procedure** per assertion — do NOT stack redundant procedures.
+
+**Standardised responses by RMM level:**
+
+| RMM | Response Approach | Example |
+|-----|------------------|---------|
+| **Low** | "Analytical review" | Standard for all Low assertions |
+| **Moderate** | Single most convincing procedure | Confirmation, recalculation, or document inspection |
+| **High** | Focused procedure targeting the specific risk | Confirmation, impairment assessment, compliance verification |
+
+**ISA 500 Evidence Hierarchy — always use the highest available:**
+1. **External confirmation** (ISA 505) — most convincing for counterparty balances (addresses existence, completeness, accuracy simultaneously)
+2. **Recalculation** — most convincing for computational items (depreciation, interest, accruals)
+3. **External documents** — title deeds, SPA, JPJ registration, SSM search
+4. **Analytical review** — sufficient for Low RMM
+5. **Inquiry** — least convincing, never sufficient alone
+
+**Key rule:** If confirmation addresses the assertion, do NOT also require bank statement reviews, GL completeness checks, or reconciliations. One high-quality procedure > multiple lower-quality procedures.
+
+### Planning Analytical Review — A4-AR (ISA 315.6(b)) — MANDATORY
+
+ISA 315.6(b) requires analytical procedures as risk assessment procedures. Generate **A4-AR** alongside A4 for every engagement.
+
+#### Technique by Engagement Type
+
+**Maiden Year (1st Year of Incorporation / First Audit):**
+
+No prior year comparatives available. Focus on:
+
+| Technique | What to Do |
+|-----------|-----------|
+| **Balance sheet composition** | Calculate % of total assets/liabilities for each line item. Flag concentrations >30% (e.g., RPT dominance) |
+| **Key ratios** | Current ratio, debt-to-equity, cash-to-assets, RPT concentration. Assess whether ratios are reasonable for the entity's nature and stage |
+| **Income statement reasonableness** | Comment on each revenue/expense item — is it consistent with the entity's stated nature of business? Flag items that don't fit |
+| **GL transaction scrutiny** | Review GL for: large/unusual transactions, round-amount entries, same-day turnarounds, split transactions, entries near year-end, payments to unusual parties |
+| **Transaction pattern analysis** | Identify related party flow patterns (pass-through funding, circular transactions). Map the money flow |
+| **Anomaly identification** | Flag: debit balances in creditor accounts, credit balances in debtor accounts, penalties, unexplained entries, data discrepancies (e.g., bank name mismatch) |
+
+**Recurring Year (Subsequent Audits):**
+
+Prior year comparatives available. Focus on:
+
+| Technique | What to Do |
+|-----------|-----------|
+| **Variance analysis** | Compare each SOFP and SOCI line item to prior year. Calculate RM movement and % change. Investigate variances >10% or >PM |
+| **Trend analysis** | 3-year trends for key metrics: revenue, gross margin, net profit, total assets, key ratios. Identify deteriorating or improving trends |
+| **Ratio comparison** | Compare key ratios (current, quick, debt-to-equity, gross margin %, net margin %, ROA) to prior year and industry benchmarks where available |
+| **Expectation-based analysis** | For predictable items (rent, depreciation, interest), calculate expected amount and compare to actual. Investigate differences >trivial threshold |
+| **GL transaction scrutiny** | Same as maiden year — review for unusual, large, year-end, round-amount, and related party transactions |
+| **New account analysis** | Identify any new GL accounts opened during the year — assess appropriateness |
+
+**Common to Both:**
+- **Risk conclusions** — link all findings to A4 risk assessment with `[REF](#awp:REF)` cross-references
+- **Source data** — use `master_data.json` for balances and GL file in `source/` folder for transaction-level review
+- All monetary figures use `{{variable}}` placeholders
 
 ### Significant Risks (ISA 315.28)
 

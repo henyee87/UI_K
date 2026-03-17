@@ -21,6 +21,7 @@
 | A3 | Entity Understanding | A3_Entity_Understanding.md |
 | A3-M | Materiality Assessment | A3_Materiality.md |
 | A4 | Risk Assessment (ISA 315) | A4_Risk_Assessment.md |
+| A4-AR | Planning Analytical Review (ISA 315.6(b)) | A4-AR_Planning_Analytical_Review.md |
 | A5 | Audit Strategy | A5_Audit_Strategy.md |
 | A6 | Time Budget | A6_Time_Budget.md |
 | A7 | Permanent File | A7_Permanent_File.md |
@@ -31,7 +32,6 @@
 |-----|--------------|------|
 | B1 | Internal Control Questionnaire | B1_Internal_Control_Questionnaire.md |
 | B2 | Journal Entry Testing (ISA 240) | B2_Journal_Entry_Testing.md |
-| B2-S | Journal Entry Sampling | B2-S_Journal_Entry_Sampling.md |
 | B3 | Walkthrough | B3_Walkthrough.md |
 | B4 | Control Deficiencies | B4_Control_Deficiencies.md |
 
@@ -83,8 +83,9 @@
 
 | Ref | Document | File |
 |-----|----------|------|
-| G-FS | MPERS Audited Financial Statements | ABC Sdn. Bhd. - FS FYE 2025.docx |
-| G-MAP | TB-to-FS Mapping | ABC Sdn. Bhd. - TB to FS Mapping FYE 2025.xlsx |
+| G1 | Financial Statements & TB-to-FS Mapping | G1_Financial_Statements.md |
+| G1 (attach) | MPERS Audited Financial Statements | ABC Sdn. Bhd. - FS FYE 2025.docx |
+| G1 (attach) | TB-to-FS Mapping | ABC Sdn. Bhd. - TB to FS Mapping FYE 2025.xlsx |
 
 ## H — Engagement Tracker
 

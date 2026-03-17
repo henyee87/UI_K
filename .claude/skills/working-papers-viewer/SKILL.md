@@ -63,10 +63,26 @@ Each template is a **separate file** in this skill folder. Read the template fil
    - File navigation with collapsible A-G sections
    - Edit mode (Toast UI WYSIWYG editor)
    - Sign-off system (preparer + reviewer)
+   - Sign-off status dots in sidebar navigation:
+     - **Yellow dot** = Prepared (signed off by preparer, not yet reviewed)
+     - **Green dot** = Reviewed (signed off by reviewer)
+     - No dot = Not yet signed off
+     - Dots update in real-time after sign-off or bulk sign-off
+   - Risk level and result color coding in tables:
+     - **Low / Normal** = light green background (#dcfce7)
+     - **Moderate** = light yellow background (#fef9c3)
+     - **High / Abnormal** = light red background (#fee2e2)
+     - Auto-applied to table cells containing exact text (Low, Moderate, High, Normal, Abnormal)
+   - Risk assessment table fixed column widths:
+     - Tables with Assertion/IR/CR/RMM headers auto-detected and set to `table-layout: fixed`
+     - Column widths: Assertion 14%, IR 7%, CR 7%, RMM 9%, Key Risk 33%, Audit Response 30%
+     - Text wraps within fixed columns for consistent visual alignment
+   - Clickable WP Ref cross-references: `[C1](#awp:C1)` format links navigate to the target working paper in the sidebar
    - Review notes (text selection → highlight → modal)
    - Cross-file review summary
    - Bulk sign-off
    - Download All (standalone offline HTML)
+   - Download Unsigned Docs — collects all .docx/.pdf files across engagement folders into a single flat zip (no subfolders) for client distribution (confirmations, engagement letter, MRL, etc.). Uses `/api/attachments` endpoint to discover files and JSZip to generate the zip client-side.
    - AI chat agent (tool-use, skills integration)
    - Attachment cards for embedded .docx/.pdf documents
    - Document status tracking (unsigned → sent → signed)
@@ -117,12 +133,14 @@ The viewer loads these libraries from CDN (no npm install needed):
 
 Working paper `.md` files use **dot-notation** `{{section.key}}` syntax matching the JSON path:
 
+**All monetary figures are rounded to the nearest dollar (no decimal places).** Values in `master_data.json` should be stored as whole numbers. The viewer's `formatNumber()` uses `maximumFractionDigits: 0`.
+
 | Modifier | Example | Output |
 |----------|---------|--------|
-| (none) | `{{soci.revenue}}` | 1,234,567.00 |
-| `rm` | `{{soci.revenue\|rm}}` | RM 1,234,567.00 |
-| `bracket` | `{{soci.loss_before_tax\|bracket}}` | (1,234.00) if negative |
-| `rm_bracket` | `{{soci.loss_before_tax\|rm_bracket}}` | RM (1,234.00) if negative |
+| (none) | `{{soci.revenue}}` | 1,234,567 |
+| `rm` | `{{soci.revenue\|rm}}` | RM 1,234,567 |
+| `bracket` | `{{soci.loss_before_tax\|bracket}}` | (1,234) if negative |
+| `rm_bracket` | `{{soci.loss_before_tax\|rm_bracket}}` | RM (1,234) if negative |
 | `nil` | `{{sofp.current_liabilities.trade_payables\|nil}}` | NIL if zero |
 | `text` | `{{company.name\|text}}` | Plain text |
 | `raw` | `{{sofp.total_assets\|raw}}` | Raw number |

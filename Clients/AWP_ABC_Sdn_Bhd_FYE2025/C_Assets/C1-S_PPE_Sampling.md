@@ -95,7 +95,7 @@ All 3 PPE items will be tested in full under substantive working paper **C1 — 
 |-------|----------|--------|------|--------|---------------------|----------------|------------|
 | Land | {{sofp.ppe_property_land_cost|rm}} | Not depreciated | N/A | N/A | Nil | Nil | — |
 | Building | {{sofp.ppe_property_building_cost|rm}} | Straight line | 2% | ~11 months | {{sofp.ppe_property_building_deprn|rm}} | {{sofp.ppe_property_building_deprn|rm}} | To verify |
-| Motor Vehicle | {{sofp.ppe_mv_cost|rm}} | Reducing balance | 20% | ~11.5 months | {{sofp.ppe_mv_accum_deprn|rm}} | {{sofp.ppe_mv_accum_deprn|rm}} | To verify |
+| Motor Vehicle | {{sofp.ppe_mv_cost|rm}} | Straight line | 20% | ~11.5 months | {{sofp.ppe_mv_accum_deprn|rm}} | {{sofp.ppe_mv_accum_deprn|rm}} | To verify |
 
 ---
 

@@ -19,19 +19,24 @@ To identify and assess the risks of material misstatement (RMM) at the financial
 
 | # | Risk | Description | IR | CR | RMM | ISA Ref | Response |
 |---|------|-------------|----|----|-----|---------|----------|
-| FS-1 | **Going concern** | Net liability position of {{sofp.net_assets|rm}}, no revenue, dependent on holding company funding of {{sofp.amount_due_to_holding_company|rm}} | High | High | **Significant** | ISA 570 | Financial support letter, cash flow review, disclosure assessment (F1) |
-| FS-2 | **Management override** | Sole director, concentrated authority, no segregation of duties — presumed significant risk | High | High | **Significant** | ISA 240.31 | Journal entry testing (B2), estimates review, unusual transactions |
-| FS-3 | **Related party pervasiveness** | Related party balances dominate the balance sheet — holding co {{sofp.amount_due_to_holding_company|rm}}, related co {{sofp.amount_due_from_related_company|rm}}, director {{sofp.amount_due_from_director|rm}} | High | Moderate | **Significant** | ISA 550 | Confirmations, agreement review, arm's length assessment (F3) |
+| FS-1 | **Going concern** | Net liability position of {{sofp.net_assets|rm}}, no revenue, dependent on holding company funding of {{sofp.amount_due_to_holding_company|rm}} | High | High | **High** | ISA 570 | Financial support letter, cash flow review, disclosure assessment ([F1](#awp:F1)) |
+| FS-2 | **Management override** | Sole director, concentrated authority, no segregation of duties — presumed significant risk | High | High | **High** | ISA 240.31 | Journal entry testing ([B2](#awp:B2)), estimates review, unusual transactions |
+| FS-3 | **Related party pervasiveness** | Related party balances dominate the balance sheet — holding co {{sofp.amount_due_to_holding_company|rm}}, related co {{sofp.amount_due_from_related_company|rm}}, director {{sofp.amount_due_from_director|rm}} | High | Moderate | **High** | ISA 550 | Confirmations, agreement review, arm's length assessment ([F3](#awp:F3)) |
 | FS-4 | **Maiden audit** | No prior period audit history, first-time adoption of MPERS, no opening balance verification needed | Moderate | Moderate | **Moderate** | ISA 510 | Verify incorporation, assess all accounting policies |
 | FS-5 | **Outsourced accounting** | Financial records maintained by {{company.accountant}} — reliance on service organisation | Low | Low | **Low** | ISA 402 | Assess competence, reconcile to source documents |
 
-## 3. Assertion-Level Risk Assessment — Balance Sheet Items
+## 3. Assertion-Level Risk Assessment
 
 ### Legend
 - **IR** = Inherent Risk (High / Moderate / Low)
 - **CR** = Control Risk (High / Moderate / Low)
-- **RMM** = Risk of Material Misstatement (Significant / High / Moderate / Low)
-- Assertions: **E** = Existence, **C** = Completeness, **A** = Accuracy/Valuation, **R** = Rights & Obligations, **P** = Presentation & Disclosure
+- **RMM** = Risk of Material Misstatement (High / Moderate / Low)
+
+**Balance Sheet Assertions:**
+**E** = Existence, **C** = Completeness, **A** = Accuracy/Valuation, **R** = Rights & Obligations, **P** = Presentation & Disclosure
+
+**Income Statement Assertions:**
+**O** = Occurrence, **CO** = Completeness, **AC** = Accuracy, **CU** = Cut-off, **CL** = Classification
 
 ---
 
@@ -41,11 +46,11 @@ To identify and assess the risks of material misstatement (RMM) at the financial
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Existence** | Moderate | Moderate | Moderate | Property may not physically exist or may not be as described | Physical inspection or site visit confirmation; verify via SPA and title |
-| **Completeness** | Low | Moderate | Low | All property costs may not be capitalised; acquisition costs components | Vouch all SPA components (land, building, legal fees, levies) to invoices |
-| **Accuracy/Valuation** | Moderate | Moderate | Moderate | Depreciation calculation — first year, rate appropriateness; potential impairment | Recalculate depreciation (building 2% SL, land nil); assess impairment indicators |
-| **Rights & Obligations** | **High** | Moderate | **High** | Title may not be in company name; maiden acquisition | Obtain title search / SPA; confirm registered owner; verify stamp duty |
-| **Presentation** | Low | Low | Low | Classification between land and building; cost model disclosure | Review MPERS Section 17 disclosure requirements |
+| **Existence** | Moderate | Moderate | Moderate | Property may not physically exist or may not be as described | Verify via SPA and title deed |
+| **Completeness** | Low | Moderate | Low | All property costs may not be capitalised; acquisition costs components | Analytical review |
+| **Accuracy/Valuation** | Moderate | Moderate | Moderate | Depreciation calculation — first year, rate appropriateness; potential impairment | Recalculate depreciation |
+| **Rights & Obligations** | **High** | Moderate | **High** | Title may not be in company name; maiden acquisition | Obtain title search |
+| **Presentation** | Low | Low | Low | Classification between land and building; cost model disclosure | Analytical review |
 
 **Significant risk?** No, but Rights & Obligations is HIGH due to maiden acquisition — enhanced procedures on title verification.
 
@@ -53,11 +58,11 @@ To identify and assess the risks of material misstatement (RMM) at the financial
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Existence** | Low | Moderate | Low | Vehicle may not exist | Inspect registration card (JPJ), verify VG7733 plate |
-| **Completeness** | Low | Low | Low | All costs capitalised | Vouch purchase price + plate cost to invoice |
-| **Accuracy/Valuation** | Moderate | Moderate | Moderate | Reducing balance 20% — appropriateness of rate and method | Recalculate depreciation; assess reasonableness vs industry norm |
-| **Rights & Obligations** | Moderate | Moderate | Moderate | Registered owner may differ | Verify JPJ registration in company name; check for encumbrances |
-| **Presentation** | Low | Low | Low | Correct classification | Review MPERS disclosure |
+| **Existence** | Low | Moderate | Low | Vehicle may not exist | Analytical review |
+| **Completeness** | Low | Low | Low | All costs capitalised | Analytical review |
+| **Accuracy/Valuation** | Moderate | Moderate | Moderate | Straight line 20% — appropriateness of rate and method | Recalculate depreciation |
+| **Rights & Obligations** | Moderate | Moderate | Moderate | Registered owner may differ | Verify JPJ registration |
+| **Presentation** | Low | Low | Low | Correct classification | Analytical review |
 
 ---
 
@@ -67,23 +72,23 @@ To identify and assess the risks of material misstatement (RMM) at the financial
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Existence** | **High** | **High** | **Significant** | Balance may not be genuine; intercompany manipulation risk | Direct confirmation with {{related_parties.related_company.name}}; review GL detail |
-| **Completeness** | Moderate | Moderate | Moderate | Additional advances may be unrecorded | Review bank statements for unrecorded transfers |
-| **Accuracy/Valuation** | **High** | **High** | **Significant** | Recoverability of {{sofp.amount_due_from_related_company|rm}} — counterparty financial health unknown | Obtain financial statements of related co; impairment assessment |
-| **Rights & Obligations** | **High** | Moderate | **High** | No formal agreement may exist; terms not at arm's length | Obtain loan agreement; assess interest-free terms |
-| **Presentation** | Moderate | Low | Moderate | Related party disclosure per MPERS Section 33; current vs non-current | Assess classification; full disclosure of terms and conditions |
+| **Existence** | **High** | **High** | **High** | Balance may not be genuine; intercompany manipulation risk | Direct confirmation |
+| **Completeness** | Moderate | Moderate | Moderate | Additional advances may be unrecorded | Direct confirmation |
+| **Accuracy/Valuation** | **High** | **High** | **High** | Recoverability of {{sofp.amount_due_from_related_company|rm}} — counterparty financial health unknown | Impairment assessment |
+| **Rights & Obligations** | **High** | Moderate | **High** | No formal agreement may exist; terms not at arm's length | Obtain loan agreement |
+| **Presentation** | Moderate | Low | Moderate | Related party disclosure per MPERS Section 33; current vs non-current | Review MPERS Section 33 disclosure |
 
-**Significant risk?** YES — existence and valuation are SIGNIFICANT. Material balance with related party, no formal agreement terms confirmed.
+**Significant risk?** YES — existence and valuation are HIGH. Material balance with related party, no formal agreement terms confirmed.
 
 #### C5 — Amount Due from Director ({{sofp.amount_due_from_director|rm}})
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Existence** | Moderate | Moderate | Moderate | Advance may not be genuine | Direct confirmation with director; review GL |
-| **Completeness** | Low | Moderate | Low | Additional amounts may exist | Review bank statements |
-| **Accuracy/Valuation** | Moderate | Moderate | Moderate | Recoverability; interest-free loan | Assess director's ability to repay |
-| **Rights & Obligations** | **High** | Moderate | **High** | S228 Companies Act 2016 compliance — loans to directors | Verify S228 compliance; board resolution |
-| **Presentation** | **High** | Moderate | **High** | MPERS Section 33 mandatory disclosure; S228 disclosure | Full disclosure of amount, terms, and S228 compliance |
+| **Existence** | Moderate | Moderate | Moderate | Advance may not be genuine | Direct confirmation |
+| **Completeness** | Low | Moderate | Low | Additional amounts may exist | Analytical review |
+| **Accuracy/Valuation** | Moderate | Moderate | Moderate | Recoverability; interest-free loan | Direct confirmation |
+| **Rights & Obligations** | **High** | Moderate | **High** | S228 Companies Act 2016 compliance — loans to directors | Verify S228 compliance |
+| **Presentation** | **High** | Moderate | **High** | MPERS Section 33 mandatory disclosure; S228 disclosure | Review MPERS Section 33 disclosure |
 
 **Significant risk?** No, but qualitatively significant due to S228 and related party nature.
 
@@ -91,32 +96,32 @@ To identify and assess the risks of material misstatement (RMM) at the financial
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Existence** | Moderate | Moderate | Moderate | Debit balance in creditor account may not represent genuine receivable | Verify nature — overpayment to DE Creative Art Design |
-| **Completeness** | Low | Low | Low | Standard | Review creditor aging report |
-| **Accuracy/Valuation** | **High** | Moderate | **High** | Recoverability of {{sofp.other_receivables|rm}} — unusual debit balance in creditor | Investigate nature of debit balance; confirm with supplier; assess recovery |
-| **Rights & Obligations** | Moderate | Low | Moderate | Right to recover overpayment | Review contracts/agreements |
-| **Presentation** | Moderate | Low | Moderate | Classification as receivable vs offset | Assess appropriateness of presentation |
+| **Existence** | Moderate | Moderate | Moderate | Debit balance in creditor account may not represent genuine receivable | Confirm with supplier |
+| **Completeness** | Low | Low | Low | Standard | Analytical review |
+| **Accuracy/Valuation** | **High** | Moderate | **High** | Recoverability of {{sofp.other_receivables|rm}} — unusual debit balance in creditor | Confirm with supplier |
+| **Rights & Obligations** | Moderate | Low | Moderate | Right to recover overpayment | Review agreement |
+| **Presentation** | Moderate | Low | Moderate | Classification as receivable vs offset | Review MPERS classification |
 
 #### C4 — Deposits and Prepayments ({{sofp.deposits_and_prepayments|rm}})
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Existence** | Low | Low | Low | Deposits and prepayments may not be valid | Vouch to agreements and invoices |
-| **Completeness** | Low | Low | Low | Standard | Review for unrecorded items |
-| **Accuracy/Valuation** | Low | Low | Low | Below PM — limited risk | Verify amounts to source documents |
-| **Rights & Obligations** | Low | Low | Low | Recoverability of deposits | Assess refundability |
-| **Presentation** | Low | Low | Low | Current vs non-current classification | Review nature and timing |
+| **Existence** | Low | Low | Low | Deposits and prepayments may not be valid | Analytical review |
+| **Completeness** | Low | Low | Low | Standard | Analytical review |
+| **Accuracy/Valuation** | Low | Low | Low | Below PM — limited risk | Analytical review |
+| **Rights & Obligations** | Low | Low | Low | Recoverability of deposits | Analytical review |
+| **Presentation** | Low | Low | Low | Current vs non-current classification | Analytical review |
 
 #### C9 — Cash and Bank Balances ({{sofp.cash_and_bank_balances|rm}})
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Existence** | Low | Low | Low | Bank balance verified via confirmation | Bank confirmation letter to {{company.banker}} |
-| **Completeness** | Moderate | Moderate | Moderate | Undisclosed bank accounts | Confirmation to cover all accounts; SSM search |
-| **Accuracy/Valuation** | Low | Low | Low | Bank reconciliation reviewed | Verify reconciliation; test reconciling items |
-| **Rights & Obligations** | Low | Low | Low | Verify no liens or restrictions | Bank confirmation to include restrictions/charges |
-| **Presentation** | Low | Low | Low | Standard | Verify cash equivalents definition |
-| **Cutoff** | Moderate | Moderate | Moderate | Year-end cutoff — transactions around {{company.financial_year_end}} | Review last bank statement entries before/after year end |
+| **Existence** | Low | Low | Low | Bank balance verified via confirmation | Analytical review |
+| **Completeness** | Moderate | Moderate | Moderate | Undisclosed bank accounts | Bank confirmation |
+| **Accuracy/Valuation** | Low | Low | Low | Bank reconciliation reviewed | Analytical review |
+| **Rights & Obligations** | Low | Low | Low | Verify no liens or restrictions | Analytical review |
+| **Presentation** | Low | Low | Low | Standard | Analytical review |
+| **Cutoff** | Moderate | Moderate | Moderate | Year-end cutoff — transactions around {{company.financial_year_end}} | Review bank statement cutoff |
 
 ---
 
@@ -126,19 +131,19 @@ To identify and assess the risks of material misstatement (RMM) at the financial
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Existence** | Low | Low | Low | Shares may not be validly issued | SSM search; verify share register |
-| **Completeness** | Low | Low | Low | All share issues recorded | SSM annual return |
-| **Accuracy** | Low | Low | Low | Correct number and par value | Verify to Form 24/SSM records |
-| **Rights & Obligations** | Low | Low | Low | Shareholders correctly recorded | Verify share register |
-| **Presentation** | Moderate | Low | Moderate | Disclosure of authorised vs issued | MPERS Section 22 compliance |
+| **Existence** | Low | Low | Low | Shares may not be validly issued | Analytical review |
+| **Completeness** | Low | Low | Low | All share issues recorded | Analytical review |
+| **Accuracy** | Low | Low | Low | Correct number and par value | Analytical review |
+| **Rights & Obligations** | Low | Low | Low | Shareholders correctly recorded | Analytical review |
+| **Presentation** | Moderate | Low | Moderate | Disclosure of authorised vs issued | Review MPERS Section 22 disclosure |
 
 #### D3 — Retained Earnings / Accumulated Losses ({{sofp.retained_earnings|rm}})
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Existence/Accuracy** | Low | Low | Low | Maiden year — equals current year P&L | Verify computation = loss after tax |
-| **Completeness** | Low | Low | Low | All items passed through P&L | Cross-check to SOCI |
-| **Presentation** | Moderate | Low | Moderate | Negative equity disclosure; going concern impact | Adequate disclosure of net liability position |
+| **Existence/Accuracy** | Low | Low | Low | Maiden year — equals current year P&L | Analytical review |
+| **Completeness** | Low | Low | Low | All items passed through P&L | Analytical review |
+| **Presentation** | Moderate | Low | Moderate | Negative equity disclosure; going concern impact | Review MPERS disclosure |
 
 ---
 
@@ -148,22 +153,22 @@ To identify and assess the risks of material misstatement (RMM) at the financial
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Existence** | Moderate | Moderate | Moderate | Balance may be overstated | Direct confirmation with {{related_parties.holding_company.name}} |
-| **Completeness** | **High** | **High** | **Significant** | Additional amounts may exist; unrecorded funding | Review bank statements for all receipts from holding co; GL completeness |
-| **Accuracy/Valuation** | Moderate | Moderate | Moderate | Correct recording of all funding injections | Reconcile to bank statements and holding company records |
-| **Rights & Obligations** | **High** | Moderate | **High** | Terms of funding not formalised; interest-free — fair value implications | Obtain agreement/terms; assess MPERS Section 11 requirements |
-| **Presentation** | **High** | Moderate | **High** | Current vs non-current; demand feature; going concern nexus; MPERS Section 33 | Assess classification; ensure full related party disclosure |
+| **Existence** | Moderate | Moderate | Moderate | Balance may be overstated | Direct confirmation |
+| **Completeness** | **High** | **High** | **High** | Additional amounts may exist; unrecorded funding | Direct confirmation |
+| **Accuracy/Valuation** | Moderate | Moderate | Moderate | Correct recording of all funding injections | Direct confirmation |
+| **Rights & Obligations** | **High** | Moderate | **High** | Terms of funding not formalised; interest-free — fair value implications | Obtain agreement |
+| **Presentation** | **High** | Moderate | **High** | Current vs non-current; demand feature; going concern nexus; MPERS Section 33 | Review MPERS Section 33 disclosure |
 
-**Significant risk?** YES — completeness is SIGNIFICANT. This is the primary funding source; any understatement directly impacts going concern assessment.
+**Significant risk?** YES — completeness is HIGH. This is the primary funding source; any understatement directly impacts going concern assessment.
 
 #### D8 — Other Payables and Accruals ({{accruals_proposed.total|rm}})
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Existence** | Low | Low | Low | Accruals may be overstated | Vouch to subsequent payments/invoices |
-| **Completeness** | **High** | **High** | **High** | Proposed accruals of {{accruals_proposed.total|rm}} may not be posted; other unrecorded liabilities | Search for unrecorded liabilities; review post year-end payments |
-| **Accuracy** | Moderate | Moderate | Moderate | Accrual estimates — salary, audit fee, tax fee | Verify reasonableness of estimates |
-| **Presentation** | Low | Low | Low | Standard | Review classification |
+| **Existence** | Low | Low | Low | Accruals may be overstated | Analytical review |
+| **Completeness** | **High** | **High** | **High** | Proposed accruals of {{accruals_proposed.total|rm}} may not be posted; other unrecorded liabilities | Search for unrecorded liabilities |
+| **Accuracy** | Moderate | Moderate | Moderate | Accrual estimates — salary, audit fee, tax fee | Recalculate estimates |
+| **Presentation** | Low | Low | Low | Standard | Analytical review |
 
 ---
 
@@ -173,22 +178,22 @@ To identify and assess the risks of material misstatement (RMM) at the financial
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Occurrence** | Low | Low | Low | Interest income may be fictitious | Trace to bank statements |
-| **Completeness** | Moderate | Moderate | Moderate | All interest income recorded | Recalculate expected interest; compare to bank |
-| **Accuracy** | Low | Low | Low | Below PM | Verify to bank interest certificates |
-| **Cutoff** | Low | Low | Low | Standard | Review period of interest |
-| **Presentation** | Low | Low | Low | Classification as other income | Verify MPERS presentation |
+| **Occurrence** | Low | Low | Low | Interest income may be fictitious | Analytical review |
+| **Completeness** | Moderate | Moderate | Moderate | All interest income recorded | Recalculate expected interest |
+| **Accuracy** | Low | Low | Low | Below PM | Analytical review |
+| **Cutoff** | Low | Low | Low | Standard | Analytical review |
+| **Presentation** | Low | Low | Low | Classification as other income | Analytical review |
 
 #### E4 — Administrative Expenses ({{soci.administrative_expenses|rm}})
 
 | Assertion | IR | CR | RMM | Key Risk | Audit Response |
 |-----------|----|----|-----|----------|----------------|
-| **Occurrence** | Moderate | Moderate | Moderate | Expenses may include personal expenditure of director | Review nature of expenses; professional scepticism |
-| **Completeness** | Moderate | Moderate | Moderate | Expenses may be incomplete (proposed accruals) | Review post year-end invoices; accruals completeness |
-| **Accuracy** | Low | Moderate | Low | Standard | Analytical review; vouch items above performance materiality |
-| **Cutoff** | Moderate | Moderate | Moderate | Maiden year — period allocation | Review for pre-incorporation expenses |
-| **Classification** | Moderate | Low | Moderate | Expenses correctly classified as administrative | Review nature; ensure no capital items expensed |
-| **Presentation** | Low | Low | Low | Adequate breakdown in notes | MPERS disclosure requirements |
+| **Occurrence** | Moderate | Moderate | Moderate | Expenses may include personal expenditure of director | Vouch to supporting documents |
+| **Completeness** | Moderate | Moderate | Moderate | Expenses may be incomplete (proposed accruals) | Recalculate accruals |
+| **Accuracy** | Low | Moderate | Low | Standard | Analytical review |
+| **Cutoff** | Moderate | Moderate | Moderate | Maiden year — period allocation | Review cutoff |
+| **Classification** | Moderate | Low | Moderate | Expenses correctly classified as administrative | Review classification |
+| **Presentation** | Low | Low | Low | Adequate breakdown in notes | Analytical review |
 
 ##### Expense Detail — Items Above Trivial Threshold ({{audit.materiality.trivial_threshold|rm}})
 
@@ -209,30 +214,30 @@ To identify and assess the risks of material misstatement (RMM) at the financial
 
 | # | Significant Risk | Assertion | Balance/Area | RMM | WP Ref |
 |---|-----------------|-----------|--------------|-----|--------|
-| 1 | **Going concern** | N/A — pervasive | Financial statements as a whole | **Significant** | F1 |
-| 2 | **Management override of controls** | All | All journal entries, estimates | **Significant** | B2 |
-| 3 | **Related party — existence of related co receivable** | Existence | C5 — {{sofp.amount_due_from_related_company|rm}} | **Significant** | C5 |
-| 4 | **Related party — valuation of related co receivable** | Valuation | C5 — {{sofp.amount_due_from_related_company|rm}} | **Significant** | C5 |
-| 5 | **Completeness of holding company liability** | Completeness | D5 — {{sofp.amount_due_to_holding_company|rm}} | **Significant** | D5 |
-| 6 | **Related party transactions — arm's length** | All | All RPT balances | **Significant** | F3 |
+| 1 | **Going concern** | N/A — pervasive | Financial statements as a whole | **High** | [F1](#awp:F1) |
+| 2 | **Management override of controls** | All | All journal entries, estimates | **High** | [B2](#awp:B2) |
+| 3 | **Related party — existence of related co receivable** | Existence | C5 — {{sofp.amount_due_from_related_company|rm}} | **High** | [C5](#awp:C5) |
+| 4 | **Related party — valuation of related co receivable** | Valuation | C5 — {{sofp.amount_due_from_related_company|rm}} | **High** | [C5](#awp:C5) |
+| 5 | **Completeness of holding company liability** | Completeness | D5 — {{sofp.amount_due_to_holding_company|rm}} | **High** | [D5](#awp:D5) |
+| 6 | **Related party transactions — arm's length** | All | All RPT balances | **High** | [F3](#awp:F3) |
 
 ## 5. Risk Response Matrix (ISA 330 Linkage)
 
 | Risk # | Significant Risk | Planned Response | Nature | Timing | Extent |
 |--------|-----------------|-----------------|--------|--------|--------|
-| 1 | Going concern | Financial support letter; cash flow review; disclosure assessment | Substantive | Year-end | Full |
-| 2 | Management override | Journal entry testing; estimates review; unusual transactions | Substantive | Full period | Full — all entries |
-| 3 | RPT existence — related co | Direct confirmation; GL review; bank statement tracing | Substantive | Year-end | 100% |
-| 4 | RPT valuation — related co | Financial position of counterparty; impairment assessment | Substantive | Year-end | Full |
-| 5 | Holding co liability completeness | Direct confirmation; bank statement review; GL completeness | Substantive | Year-end | 100% |
-| 6 | RPT arm's length | Review terms; compare to market; transfer pricing assessment | Substantive | Year-end | All transactions |
+| 1 | Going concern | Obtain financial support letter | Substantive | Year-end | Full |
+| 2 | Management override | Journal entry testing | Substantive | Full period | Full — all entries |
+| 3 | RPT existence — related co | Direct confirmation | Substantive | Year-end | 100% |
+| 4 | RPT valuation — related co | Impairment assessment | Substantive | Year-end | Full |
+| 5 | Holding co liability completeness | Direct confirmation | Substantive | Year-end | 100% |
+| 6 | RPT arm's length | Review agreement terms | Substantive | Year-end | All transactions |
 
 ## 6. Fraud Risk Assessment (ISA 240)
 
 | Risk Factor | Assessment | Fraud Risk | Response |
 |-------------|------------|------------|----------|
 | Revenue fraud presumption | **Not applicable** — no revenue | N/A | Reassess when revenue commences |
-| Management override | Sole director, concentrated authority | **Significant** | JE testing (B2), estimates review |
+| Management override | Sole director, concentrated authority | **High** | JE testing ([B2](#awp:B2)), estimates review |
 | Related party manipulation | Material intercompany balances | **Elevated** | Confirmations, scrutiny of terms |
 | Asset misappropriation | Property and motor vehicle | **Low** | Title verification, physical existence |
 | Payroll fraud | {{payroll.total_employees}} employees | **Low-Moderate** | Payroll verification to EPF records |
@@ -241,33 +246,19 @@ To identify and assess the risks of material misstatement (RMM) at the financial
 
 | Area | WP Ref | Balance | RMM | Approach |
 |------|--------|---------|-----|----------|
-| PPE — Property | C1 | {{sofp.ppe_property_nbv|rm}} | Moderate-High | Substantive — title, SPA, depreciation |
-| PPE — Motor Vehicle | C1 | {{sofp.ppe_mv_nbv|rm}} | Moderate | Substantive — registration, depreciation |
-| Deposits & Prepayments | C4 | {{sofp.deposits_and_prepayments|rm}} | Low | Substantive — vouch to source |
-| Related Co Receivable | C5 | {{sofp.amount_due_from_related_company|rm}} | **Significant** | Enhanced substantive — confirmation, recoverability |
-| Director's Account | C5 | {{sofp.amount_due_from_director|rm}} | High | Substantive — S228, confirmation |
-| Other Receivables | C6 | {{sofp.other_receivables|rm}} | High | Substantive — verify nature, recoverability |
-| Cash and Bank | C9 | {{sofp.cash_and_bank_balances|rm}} | Low | Substantive — bank confirmation |
-| Share Capital | D1 | {{sofp.share_capital|rm}} | Low | Substantive — SSM search |
-| Retained Earnings | D3 | {{sofp.retained_earnings|rm}} | Low | Computational — cross to SOCI |
-| Holding Co Payable | D5 | {{sofp.amount_due_to_holding_company|rm}} | **Significant** | Enhanced substantive — confirmation, completeness |
-| Other Payables | D8 | {{accruals_proposed.total|rm}} | High | Substantive — completeness search |
-| Other Income | E3 | {{soci.other_income|rm}} | Low | Substantive — trace to bank |
-| Admin Expenses | E4 | {{soci.administrative_expenses|rm}} | Moderate | Analytical + vouch material items |
-| Going Concern | F1 | N/A | **Significant** | Enhanced — financial support, cash flow |
+| PPE — Property | [C1](#awp:C1) | {{sofp.ppe_property_nbv|rm}} | Moderate-High | Title search; recalculate depreciation |
+| PPE — Motor Vehicle | [C1](#awp:C1) | {{sofp.ppe_mv_nbv|rm}} | Moderate | JPJ registration; recalculate depreciation |
+| Deposits & Prepayments | [C4](#awp:C4) | {{sofp.deposits_and_prepayments|rm}} | Low | Analytical review |
+| Related Co Receivable | [C5](#awp:C5) | {{sofp.amount_due_from_related_company|rm}} | **High** | Direct confirmation; impairment assessment |
+| Director's Account | [C5](#awp:C5) | {{sofp.amount_due_from_director|rm}} | High | Direct confirmation; verify S228 |
+| Other Receivables | [C6](#awp:C6) | {{sofp.other_receivables|rm}} | High | Confirm with supplier |
+| Cash and Bank | [C9](#awp:C9) | {{sofp.cash_and_bank_balances|rm}} | Low | Bank confirmation |
+| Share Capital | [D1](#awp:D1) | {{sofp.share_capital|rm}} | Low | Analytical review |
+| Retained Earnings | [D3](#awp:D3) | {{sofp.retained_earnings|rm}} | Low | Analytical review |
+| Holding Co Payable | [D5](#awp:D5) | {{sofp.amount_due_to_holding_company|rm}} | **High** | Direct confirmation |
+| Other Payables | [D8](#awp:D8) | {{accruals_proposed.total|rm}} | High | Search for unrecorded liabilities |
+| Other Income | [E3](#awp:E3) | {{soci.other_income|rm}} | Low | Recalculate expected interest |
+| Admin Expenses | [E4](#awp:E4) | {{soci.administrative_expenses|rm}} | Moderate | Vouch to supporting documents |
+| Going Concern | [F1](#awp:F1) | N/A | **High** | Obtain financial support letter |
 
----
-
-**Cross-references:**
-- A2 — Planning Memorandum
-- A3 — Entity Understanding
-- A3-MAT — Materiality Assessment
-- A5 — Audit Strategy
-- B2 — Journal Entry Testing (management override)
-- C1–C9 — Asset working papers
-- D1–D8 — Liability/equity working papers
-- E3–E4 — Income statement working papers
-- F1 — Going Concern
-- F3 — Related Party Transactions
-
-**Status:** [ ] Draft | [ ] Reviewed | [ ] Approved
+<!-- SIGNOFF:{"preparer":{"name":"CWK","date":"2026-03-17"},"reviews":[]} -->

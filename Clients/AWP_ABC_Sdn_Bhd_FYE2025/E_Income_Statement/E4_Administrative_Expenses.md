@@ -90,7 +90,7 @@ To obtain sufficient appropriate audit evidence that:
 |------|--------|
 | Cross-reference | C1_PPE.md — independent depreciation recalculation |
 | Building depreciation | 2% SL on {{sofp.ppe_property_building_cost|rm}} = [Recalculated amount] |
-| Motor vehicle depreciation | 20% RB on {{sofp.ppe_mv_cost|rm}} = [Recalculated amount] |
+| Motor vehicle depreciation | 20% SL on {{sofp.ppe_mv_cost|rm}} = [Recalculated amount] |
 | Land depreciation | Nil (freehold land not depreciated) |
 | Total recalculated | [Amount] |
 | Per GL | {{soci.expenses_detail.depreciation|rm}} |

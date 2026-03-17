@@ -265,3 +265,136 @@ Based on the audit procedures performed:
 | **Prepared by** | {{audit.preparer}} | **Date** | {{current_date}} |
 |---|---|---|---|
 | **Reviewed by** | {{audit.reviewer}} | **Date** | |
+
+---
+
+## 12. Confirmation Letters (ISA 505)
+
+### 12.1 Related Company Confirmation — ABC Related Co Sdn. Bhd.
+
+> **DRAFT TEMPLATE — REQUIRES PARTNER REVIEW AND SIGNING**
+> *This is a draft template prepared for review. It does not constitute a professional opinion.*
+
+<p style="margin: 15px 0;">
+<a href="C_Assets/C5_Confirmation_Related_Company.docx" download style="display: inline-block; padding: 10px 20px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px;">&#11015; Download C5_Confirmation_Related_Company.docx</a>
+</p>
+
+***
+
+<div style="border: 1px solid #ccc; padding: 30px 40px; margin: 20px 0; background: #fff; font-family: 'Times New Roman', serif; line-height: 1.6; max-width: 800px;">
+
+<p style="text-align: center; font-weight: bold;">[FIRM LETTERHEAD]</p>
+<p><strong>Our Ref:</strong>&emsp;[FIRM REF]/CONF/RPT-RC</p>
+<p><strong>Date:</strong>&emsp;&emsp;[DATE]</p>
+<br>
+<p><strong>The Director</strong><br>ABC Related Co Sdn. Bhd.<br>[Address of Related Company]</p>
+<br>
+<p>Dear Sir/Madam,</p>
+<br>
+<p style="text-align: center; font-weight: bold; text-decoration: underline;">CONFIRMATION OF BALANCES AND TRANSACTIONS</p>
+<br>
+<p>In connection with the audit of the financial statements of {{company.name}} (Company No. {{company.registration_number}}) for the financial period ended {{company.financial_year_end}}, we would be grateful if you could confirm directly to us the following information as at {{company.financial_year_end}}.</p>
+
+<p><strong>1.&emsp;Balance Confirmation</strong></p>
+
+<p>According to the accounting records of {{company.name}}, the following balance was due from your company as at {{company.financial_year_end}}:</p>
+
+| Description | Amount (RM) |
+|-------------|-------------|
+| **Amount due from ABC Related Co Sdn. Bhd.** | **{{sofp.amount_due_from_related_company|rm}}** |
+
+<p><strong>2.&emsp;Transaction Listing</strong></p>
+
+<p>The following transactions were recorded during the financial period ended {{company.financial_year_end}}:</p>
+
+| Date | Reference | Description | Debit (RM) | Credit (RM) |
+|------|-----------|-------------|-----------|------------|
+| 17/06/2024 | OR-2406001 | Fund received | | 1,000 |
+| 04/07/2024 | JV-2407002 | Government fee, car wrap, power door for car | | 3,100 |
+| 22/07/2024 | PV-2407001 | Payment for dormant activation | 200 | |
+| 31/07/2024 | JV-2407001 | Reclassification of payments on behalf | | 26,167 |
+| 12/08/2024 | OR-2408001 | Refund — discount from motor vehicle purchase | | 5,000 |
+| 08/03/2025 | PV-2503001 | Loan to related company | 3,950,000 | |
+| | | **Total** | **3,950,200** | **35,267** |
+| | | **Net balance due from your company** | | **3,914,933** |
+
+<p><strong>3.&emsp;Terms and Conditions</strong></p>
+
+<p>Please also confirm:</p>
+<p>(a)&emsp;The terms of the balance (interest rate, repayment terms, security)</p>
+<p>(b)&emsp;Whether any formal agreement exists for the above balance</p>
+<p>(c)&emsp;Whether the balance is subject to any right of set-off</p>
+<p>(d)&emsp;Whether there are any other balances or transactions not listed above</p>
+
+<br>
+<p>Yours faithfully,</p>
+<br>
+<p>______________________________<br><strong>[SIGNING PARTNER]</strong><br>[FIRM NAME]</p>
+
+</div>
+
+---
+
+### 12.2 Director Confirmation — Tan Leng Zai
+
+> **DRAFT TEMPLATE — REQUIRES PARTNER REVIEW AND SIGNING**
+> *This is a draft template prepared for review. It does not constitute a professional opinion.*
+
+<p style="margin: 15px 0;">
+<a href="C_Assets/C5_Confirmation_Director.docx" download style="display: inline-block; padding: 10px 20px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px;">&#11015; Download C5_Confirmation_Director.docx</a>
+</p>
+
+***
+
+<div style="border: 1px solid #ccc; padding: 30px 40px; margin: 20px 0; background: #fff; font-family: 'Times New Roman', serif; line-height: 1.6; max-width: 800px;">
+
+<p style="text-align: center; font-weight: bold;">[FIRM LETTERHEAD]</p>
+<p><strong>Our Ref:</strong>&emsp;[FIRM REF]/CONF/DIR</p>
+<p><strong>Date:</strong>&emsp;&emsp;[DATE]</p>
+<br>
+<p><strong>Tan Leng Zai</strong><br>Director<br>{{company.name}}<br>[Director Address]</p>
+<br>
+<p>Dear Sir,</p>
+<br>
+<p style="text-align: center; font-weight: bold; text-decoration: underline;">CONFIRMATION OF DIRECTOR BALANCE AND TRANSACTIONS</p>
+<br>
+<p>In connection with the audit of the financial statements of {{company.name}} (Company No. {{company.registration_number}}) for the financial period ended {{company.financial_year_end}}, we would be grateful if you could confirm directly to us the following information as at {{company.financial_year_end}}.</p>
+
+<p><strong>1.&emsp;Balance Confirmation</strong></p>
+
+<p>According to the accounting records of {{company.name}}, the following balance was due from you as at {{company.financial_year_end}}:</p>
+
+| Description | Amount (RM) |
+|-------------|-------------|
+| **Amount due from Director — Tan Leng Zai** | **{{sofp.amount_due_from_director|rm}}** |
+
+<p><strong>2.&emsp;Transaction Listing</strong></p>
+
+| Date | Reference | Description | Debit (RM) | Credit (RM) |
+|------|-----------|-------------|-----------|------------|
+| 03/09/2024 | PV-2409001 | Advance to director for business purpose | 10,000 | |
+| 03/09/2024 | PV-2409001 | Advance to director for business purpose | 10,000 | |
+| 02/12/2024 | PV-2412001 | Advance to director for business purpose | 5,000 | |
+| | | **Total balance due from director** | **25,000** | |
+
+<p><strong>3.&emsp;Terms and Conditions</strong></p>
+
+<p>Please confirm:</p>
+<p>(a)&emsp;The purpose of the above advances</p>
+<p>(b)&emsp;The terms of repayment (if any)</p>
+<p>(c)&emsp;Whether interest is charged on the balance</p>
+<p>(d)&emsp;Whether a board resolution was passed approving the advance</p>
+<p>(e)&emsp;Whether there are any other amounts due to/from the company</p>
+
+<p><strong>4.&emsp;Section 228, Companies Act 2016</strong></p>
+
+<p>We note that advances to directors are subject to Section 228 of the Companies Act 2016. Please confirm that the above advance complies with the requirements of Section 228, including any necessary approvals.</p>
+
+<br>
+<p>Yours faithfully,</p>
+<br>
+<p>______________________________<br><strong>[SIGNING PARTNER]</strong><br>[FIRM NAME]</p>
+
+</div>
+
+<!-- SIGNOFF:{"preparer":{"name":"CWK","date":"2026-03-17"},"reviews":[]} -->

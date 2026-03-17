@@ -76,6 +76,31 @@
             cursor: not-allowed;
             transform: none;
         }
+        #download-unsigned-btn {
+            margin: 0 16px 12px;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        #download-unsigned-btn:hover {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            transform: translateY(-1px);
+        }
+        #download-unsigned-btn:disabled {
+            background: #6b7280;
+            cursor: not-allowed;
+            transform: none;
+        }
         #master-data-btn { background: #7c3aed; display: flex; padding: 6px 12px; font-size: 11px; color: #fff; border: none; border-radius: 6px; cursor: pointer; align-items: center; justify-content: center; gap: 6px; margin: 6px 16px 0; font-weight: 500; transition: all 0.2s; }
         #master-data-btn:hover { background: #6d28d9; }
         #master-data-btn svg { width: 14px; height: 14px; }
@@ -323,9 +348,21 @@
             color: #94a3b8;
             transition: all 0.2s;
             border-left: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         .nav-item:hover { background: #1e293b; color: #e2e8f0; }
         .nav-item.active { background: #1e40af; color: #fff; border-left-color: #60a5fa; }
+        .nav-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: none;
+        }
+        .nav-status-dot.prepared { display: inline-block; background: #eab308; box-shadow: 0 0 4px rgba(234,179,8,0.5); }
+        .nav-status-dot.reviewed { display: inline-block; background: #22c55e; box-shadow: 0 0 4px rgba(34,197,94,0.5); }
         #stats-bar { padding: 8px 16px; background: #0f172a; border-top: 1px solid #334155; font-size: 11px; color: #64748b; }
         #resizer { width: 4px; background: #334155; cursor: col-resize; }
         #resizer:hover { background: #60a5fa; }
@@ -347,9 +384,10 @@
         #preview-content p { font-size: 14px; line-height: 1.7; color: #475569; margin-bottom: 12px; }
         #preview-content ul, #preview-content ol { margin: 12px 0 12px 24px; color: #475569; }
         #preview-content li { font-size: 14px; line-height: 1.7; margin-bottom: 8px; }
-        #preview-content table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+        #preview-content table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; table-layout: auto; }
+        #preview-content table.risk-table { table-layout: fixed; }
         #preview-content th { background: #e2e8f0; padding: 10px 12px; text-align: left; font-weight: 700; color: #1e293b; border: 1px solid #cbd5e1; }
-        #preview-content td { padding: 10px 12px; border: 1px solid #e2e8f0; color: #475569; line-height: 1.6; }
+        #preview-content td { padding: 10px 12px; border: 1px solid #e2e8f0; color: #475569; line-height: 1.6; word-wrap: break-word; overflow-wrap: break-word; }
         #preview-content tbody tr:nth-child(odd) { background: #fafbfc; }
         #preview-content tr:hover td { background: #f8fafc; }
         #preview-content code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, Monaco, monospace; font-size: 13px; color: #e11d48; }
@@ -824,6 +862,12 @@
             </svg>
             Download All Working Papers
         </button>
+        <button id="download-unsigned-btn" onclick="downloadUnsignedDocs()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Download Unsigned Docs
+        </button>
         <button id="master-data-btn" onclick="showMasterDataEditor()">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7M9 3h6l1 4H8L9 3zM8 11h8M8 15h5" />
@@ -876,7 +920,7 @@ fetch('/api/master')
     .catch(function() { masterData = { _meta: {}, variables: {}, categories: {} }; });
 
 function formatNumber(num) {
-    return Math.abs(num).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return Math.abs(Math.round(num)).toLocaleString('en-MY', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }
 
 function formatValue(value, defaultFormat, modifier) {
@@ -921,6 +965,81 @@ function wrapVariableMarkers(html) {
         var cls = 'var-inline' + (isCalc ? ' var-calc' : '');
         var titlePrefix = isCalc ? 'Calculated: ' : 'Click to edit: ';
         return '<span class="' + cls + '" data-var="' + varName + '" title="' + titlePrefix + label + '">' + val + '</span>';
+    });
+}
+
+// ========== RISK LEVEL COLOR CODING ==========
+
+function applyRiskLevelColors() {
+    var cells = document.querySelectorAll('#preview-content td');
+    cells.forEach(function(td) {
+        var text = td.textContent.trim();
+        var inner = td.querySelector('strong');
+        var checkText = inner ? inner.textContent.trim() : text;
+        if (/^(Low|LOW|Normal)$/.test(checkText)) {
+            td.style.backgroundColor = '#dcfce7';
+        } else if (/^(Moderate|MODERATE|Medium|MEDIUM|Moderate-High)$/.test(checkText)) {
+            td.style.backgroundColor = '#fef9c3';
+        } else if (/^(High|HIGH|Abnormal)$/.test(checkText)) {
+            td.style.backgroundColor = '#fee2e2';
+        }
+    });
+}
+
+// ========== RISK TABLE FIXED WIDTHS ==========
+
+function applyRiskTableWidths() {
+    var tables = document.querySelectorAll('#preview-content table');
+    tables.forEach(function(table) {
+        var headers = table.querySelectorAll('th');
+        if (headers.length < 4) return;
+        var hTexts = [];
+        headers.forEach(function(th) { hTexts.push(th.textContent.trim().toLowerCase()); });
+        var hStr = hTexts.join('|');
+
+        // Pattern: Assertion | IR | CR | RMM | Key Risk | Audit Response (6 cols)
+        if (hStr.indexOf('assertion') >= 0 && hStr.indexOf('ir') >= 0 && hStr.indexOf('cr') >= 0 && hStr.indexOf('rmm') >= 0) {
+            table.classList.add('risk-table');
+            var widths = headers.length === 6
+                ? ['14%', '7%', '7%', '9%', '33%', '30%']
+                : headers.length === 5
+                ? ['16%', '8%', '8%', '10%', '58%']
+                : null;
+            if (widths) {
+                headers.forEach(function(th, i) { if (widths[i]) th.style.width = widths[i]; });
+            }
+            return;
+        }
+
+        // Pattern: # | Risk | Description | IR | CR | RMM | ISA Ref | Response (8 cols)
+        if (headers.length >= 7 && hStr.indexOf('ir') >= 0 && hStr.indexOf('cr') >= 0 && hStr.indexOf('rmm') >= 0) {
+            table.classList.add('risk-table');
+            if (headers.length === 8) {
+                var w8 = ['3%', '12%', '25%', '6%', '6%', '7%', '7%', '34%'];
+                headers.forEach(function(th, i) { th.style.width = w8[i]; });
+            }
+            return;
+        }
+
+        // Pattern: Area | WP Ref | Balance | RMM | Approach (5 cols)
+        if (hStr.indexOf('wp ref') >= 0 && hStr.indexOf('rmm') >= 0) {
+            table.classList.add('risk-table');
+            if (headers.length === 5) {
+                var w5 = ['20%', '8%', '16%', '12%', '44%'];
+                headers.forEach(function(th, i) { th.style.width = w5[i]; });
+            }
+            return;
+        }
+
+        // Pattern: # | Significant Risk | Assertion | Balance/Area | RMM | WP Ref (6 cols)
+        if (hStr.indexOf('significant risk') >= 0 || hStr.indexOf('rmm') >= 0 && hStr.indexOf('wp ref') >= 0) {
+            table.classList.add('risk-table');
+            if (headers.length === 6) {
+                var w6 = ['4%', '22%', '12%', '28%', '8%', '8%'];
+                headers.forEach(function(th, i) { th.style.width = w6[i]; });
+            }
+            return;
+        }
     });
 }
 
@@ -1073,6 +1192,8 @@ function saveVariableInline(varName, newValue, varDef) {
             var scrollPos = document.getElementById('preview-content').scrollTop;
             var parsed = parseFileContent(currentFile.content);
             document.getElementById('preview-content').innerHTML = wrapVariableMarkers(marked.parse(substituteVariables(parsed.docContent, true)));
+            applyRiskLevelColors();
+            applyRiskTableWidths();
             if (parsed.reviewNotes.length > 0) applyReviewNoteHighlights(parsed.reviewNotes);
             renderReviewNoteSummary(parsed.reviewNotes);
             renderSignoffPanel(parsed.signoff);
@@ -1348,7 +1469,13 @@ function buildSidebar(fileList) {
         files.forEach(function(file) {
             var item = document.createElement('div');
             item.className = 'nav-item';
-            item.textContent = file.display;
+            var dot = document.createElement('span');
+            dot.className = 'nav-status-dot';
+            dot.title = 'Not signed off';
+            item.appendChild(dot);
+            var label = document.createElement('span');
+            label.textContent = file.display;
+            item.appendChild(label);
             item.setAttribute('data-folder', folder);
             item.setAttribute('data-file', file.name);
             item.onclick = function() { loadFile(folder, file.name, file.display); };
@@ -1363,8 +1490,40 @@ function buildSidebar(fileList) {
     });
 
     document.getElementById('stats-bar').textContent = totalFiles + ' documents in ' + sections.length + ' sections';
+    refreshAllSignoffDots();
     var firstSection = document.querySelector('.nav-section');
     if (firstSection) firstSection.classList.add('expanded');
+}
+
+// ========== SIGN-OFF STATUS DOTS ==========
+
+function refreshAllSignoffDots() {
+    allFiles.forEach(function(f) {
+        fetch(f.folder + '/' + f.name + '?t=' + Date.now())
+            .then(function(r) { return r.ok ? r.text() : ''; })
+            .then(function(md) { updateNavDot(f.folder, f.name, md); })
+            .catch(function() {});
+    });
+}
+
+function updateNavDot(folder, filename, markdown) {
+    var dot = document.querySelector('.nav-item[data-folder="' + folder + '"][data-file="' + filename + '"] .nav-status-dot');
+    if (!dot) return;
+    dot.className = 'nav-status-dot';
+    dot.title = 'Not signed off';
+    if (!markdown) return;
+    var match = markdown.match(/<!-- SIGNOFF:([\s\S]*?) -->/);
+    if (!match) return;
+    try {
+        var signoff = JSON.parse(match[1]);
+        if (signoff.reviews && signoff.reviews.length > 0) {
+            dot.className = 'nav-status-dot reviewed';
+            dot.title = 'Reviewed by ' + signoff.reviews[signoff.reviews.length - 1].name + ' (' + signoff.reviews[signoff.reviews.length - 1].date + ')';
+        } else if (signoff.preparer && signoff.preparer.name) {
+            dot.className = 'nav-status-dot prepared';
+            dot.title = 'Prepared by ' + signoff.preparer.name + ' (' + signoff.preparer.date + ')';
+        }
+    } catch(e) {}
 }
 
 // Fetch file list from server and build sidebar dynamically
@@ -1405,6 +1564,8 @@ function loadFile(folder, filename, displayName) {
             currentFile.content = markdown;
             var parsed = parseFileContent(markdown);
             document.getElementById('preview-content').innerHTML = wrapVariableMarkers(marked.parse(substituteVariables(parsed.docContent, true)));
+            applyRiskLevelColors();
+            applyRiskTableWidths();
             document.getElementById('edit-btn').style.display = 'flex';
             if (parsed.reviewNotes.length > 0) {
                 applyReviewNoteHighlights(parsed.reviewNotes);
@@ -1829,6 +1990,8 @@ function saveAttachmentUpdate(parsed) {
         // Re-render
         var p2 = parseFileContent(currentFile.content);
         document.getElementById('preview-content').innerHTML = wrapVariableMarkers(marked.parse(substituteVariables(p2.docContent, true)));
+        applyRiskLevelColors();
+        applyRiskTableWidths();
         if (p2.reviewNotes.length > 0) applyReviewNoteHighlights(p2.reviewNotes);
         renderReviewNoteSummary(p2.reviewNotes);
         renderSignoffPanel(p2.signoff);
@@ -2085,6 +2248,7 @@ function saveSignoff(signoffData) {
     .then(function() {
         currentFile.content = fullContent;
         renderSignoffPanel(signoffData);
+        updateNavDot(currentFile.folder, currentFile.name, fullContent);
     })
     .catch(function(err) {
         alert('Failed to save sign-off: ' + err.message);
@@ -2196,6 +2360,8 @@ function saveFile() {
     .then(function() {
         currentFile.content = fullContent;
         document.getElementById('preview-content').innerHTML = wrapVariableMarkers(marked.parse(substituteVariables(editedContent, true)));
+        applyRiskLevelColors();
+        applyRiskTableWidths();
         if (parsed.reviewNotes.length > 0) applyReviewNoteHighlights(parsed.reviewNotes);
         renderReviewNoteSummary(parsed.reviewNotes);
         renderSignoffPanel(parsed.signoff);
@@ -2359,6 +2525,8 @@ function submitNewReviewNote() {
     .then(function() {
         currentFile.content = fullContent;
         document.getElementById('preview-content').innerHTML = wrapVariableMarkers(marked.parse(substituteVariables(parsed.docContent, true)));
+        applyRiskLevelColors();
+        applyRiskTableWidths();
         applyReviewNoteHighlights(parsed.reviewNotes);
         renderReviewNoteSummary(parsed.reviewNotes);
         renderSignoffPanel(parsed.signoff);
@@ -2449,6 +2617,8 @@ function saveAndRerender(parsed, modalId) {
     .then(function() {
         currentFile.content = fullContent;
         document.getElementById('preview-content').innerHTML = wrapVariableMarkers(marked.parse(substituteVariables(parsed.docContent, true)));
+        applyRiskLevelColors();
+        applyRiskTableWidths();
         if (parsed.reviewNotes.length > 0) applyReviewNoteHighlights(parsed.reviewNotes);
         renderReviewNoteSummary(parsed.reviewNotes);
         renderSignoffPanel(parsed.signoff);
@@ -2857,6 +3027,8 @@ async function applyBulkSignoff() {
 
     setTimeout(function() { renderBulkSignoffModal(); }, 1000);
 
+    refreshAllSignoffDots();
+
     if (currentFile.folder && currentFile.name) {
         loadFile(currentFile.folder, currentFile.name, currentFile.display);
     }
@@ -2976,6 +3148,76 @@ async function downloadAllDocuments() {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+
+    btn.disabled = false;
+    btn.innerHTML = originalText;
+}
+
+// ============================================================
+// DOWNLOAD UNSIGNED DOCUMENTS
+// ============================================================
+
+async function downloadUnsignedDocs() {
+    var btn = document.getElementById('download-unsigned-btn');
+    var originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = 'Scanning documents...';
+
+    try {
+        var resp = await fetch('/api/attachments');
+        if (!resp.ok) throw new Error('Failed to fetch attachments list');
+        var data = await resp.json();
+        var attachments = data.attachments || [];
+
+        if (attachments.length === 0) {
+            alert('No .docx/.pdf documents found in the engagement folder.');
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+            return;
+        }
+
+        btn.innerHTML = 'Downloading ' + attachments.length + ' files...';
+
+        if (typeof JSZip === 'undefined') {
+            await new Promise(function(resolve, reject) {
+                var script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+
+        var zip = new JSZip();
+        var loaded = 0;
+
+        for (var i = 0; i < attachments.length; i++) {
+            var att = attachments[i];
+            try {
+                var fileResp = await fetch(att.folder + '/' + att.filename);
+                if (fileResp.ok) {
+                    var blob = await fileResp.blob();
+                    zip.file(att.filename, blob);
+                }
+            } catch(e) { console.log('Could not fetch: ' + att.filename); }
+            loaded++;
+            btn.innerHTML = 'Downloading... ' + loaded + '/' + attachments.length;
+        }
+
+        btn.innerHTML = 'Zipping...';
+        var zipBlob = await zip.generateAsync({ type: 'blob' });
+
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(zipBlob);
+        a.download = 'Unsigned_Documents.zip';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(a.href);
+
+    } catch(err) {
+        alert('Error downloading unsigned documents: ' + err.message);
+    }
 
     btn.disabled = false;
     btn.innerHTML = originalText;

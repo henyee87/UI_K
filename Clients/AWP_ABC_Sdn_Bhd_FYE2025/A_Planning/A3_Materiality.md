@@ -144,12 +144,5 @@ Any revision will be documented in a supplementary working paper.
 | Revision provisions documented | ISA 320.12-13 | Done — Section 6 above |
 | Qualitative factors considered | ISA 320.A1 | Done — Section 5.3 above |
 
----
 
-**Cross-references:**
-- A2 — Planning Memorandum (materiality summary)
-- A4 — Risk Assessment (risk levels linked to materiality)
-- A5 — Audit Strategy (scope driven by materiality)
-- F6 — Summary of Audit Differences
-
-**Status:** [ ] Draft | [ ] Reviewed | [ ] Approved
+<!-- SIGNOFF:{"preparer":{"name":"CWK","date":"2026-03-17"},"reviews":[]} -->

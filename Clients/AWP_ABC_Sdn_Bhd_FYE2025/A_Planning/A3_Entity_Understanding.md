@@ -98,7 +98,7 @@ To document the auditor's understanding of {{company.name}} and its environment 
 |--------|-------------------|---------------|
 | PPE — Property (land) | Cost model, no depreciation (freehold) | Section 17 |
 | PPE — Property (building) | Cost model, straight line 2% (50 years) | Section 17 |
-| PPE — Motor vehicle | Cost model, reducing balance 20% | Section 17 |
+| PPE — Motor vehicle | Cost model, straight line 20% | Section 17 |
 | Related party receivables | Amortised cost, impairment assessment | Section 11 |
 | Revenue recognition | N/A — no revenue | Section 23 |
 | Employee benefits | Recognised when obligation arises | Section 28 |
@@ -254,14 +254,5 @@ Limited formal monitoring. Director reviews financial information on an ad hoc b
 | 6 | PPE — Motor vehicle | **Low-Moderate** | Verify ownership, depreciation |
 | 7 | Cash and bank | **Low** | Straightforward, bank confirmation |
 
----
 
-**Cross-references:**
-- A1 — Engagement Letter
-- A2 — Planning Memorandum
-- A4 — Risk Assessment (assertion-level detail)
-- B1 — Internal Control Questionnaire
-- F1 — Going Concern
-- F3 — Related Party Transactions
-
-**Status:** [ ] Draft | [ ] Reviewed | [ ] Approved
+<!-- SIGNOFF:{"preparer":{"name":"CWK","date":"2026-03-17"},"reviews":[]} -->

@@ -189,14 +189,5 @@ Given the maiden audit nature and size of the entity:
 | **Going concern** | Heightened risk — no track record | Enhanced procedures — financial support letter required |
 | **Related parties** | Material from inception — unusual for new company | Thorough investigation of nature and business rationale |
 
----
 
-**Cross-references:**
-- A1 — Engagement Letter
-- A3 — Materiality Calculation
-- A4 — Risk Assessment
-- A5 — Audit Strategy
-- A6 — Time Budget
-- F1 — Going Concern
-
-**Status:** [ ] Draft | [ ] Reviewed | [ ] Approved
+<!-- SIGNOFF:{"preparer":{"name":"CWK","date":"2026-03-17"},"reviews":[{"name":"Khjan","date":"2026-03-17","note":""}]} -->

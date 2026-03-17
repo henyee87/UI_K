@@ -23,6 +23,30 @@ When generating audit reports (F9), management representation letters (F7), enga
 - **ISA** as adopted in Malaysia
 - **Income Tax Act 1967**, SSM compliance, EPF/SOCSO, SST, Transfer Pricing
 
+## Audit Methodology — Efficient Substantive Approach
+
+Our audit engagements are **predominantly private entities** (MPERS). Apply an efficient, substantive-focused audit methodology. Avoid over-auditing.
+
+### Core Principles
+
+1. **Single most convincing procedure per assertion.** Do NOT stack multiple procedures when one high-quality procedure provides sufficient appropriate audit evidence (ISA 330.A4). If a confirmation addresses existence, completeness, and accuracy — do not also require bank statement reviews and GL completeness checks on top.
+
+2. **ISA 500 Evidence Hierarchy — use the highest available:**
+   - External confirmation (ISA 505) — most convincing for balances
+   - Recalculation — most convincing for computational items (depreciation, interest, accruals)
+   - External documents — title deeds, SPA, JPJ registration, SSM search
+   - Analytical review — sufficient for Low RMM assertions
+   - Inquiry — least convincing, never sufficient alone
+
+3. **Standardised audit responses by RMM level:**
+   - **Low RMM** → "Analytical review"
+   - **Moderate RMM** → Single most convincing substantive procedure (confirmation, recalculation, or document inspection)
+   - **High RMM** → Focused substantive procedure addressing the specific risk (confirmation, impairment assessment, or compliance verification)
+
+4. **No fully substantive approach bloat.** For private entities with no internal controls, we adopt a fully substantive approach (ISA 330.8) — but "fully substantive" means efficient substantive procedures, NOT exhaustive testing of every transaction. Focus audit effort on material and high-risk areas.
+
+5. **Confirmation is king.** For balance assertions (existence, completeness, accuracy) of counterparty balances (bank, related parties, debtors, creditors), external confirmation is the most efficient single procedure that addresses multiple assertions simultaneously.
+
 ## Client Output Directory
 
 All client work MUST go under `Clients/`. Structure: `Clients/AWP_[ClientName]_FYE[Year]/`
@@ -69,6 +93,7 @@ AWP_[Client]_FYE[Year]/
   - `{{company.name}}`, `{{sofp.total_assets|rm}}`, `{{soci.revenue|rm}}`, `{{audit.materiality.planning_materiality|rm}}`
   - Leaf aliases also work: `{{total_assets}}` resolves same as `{{sofp.total_assets}}`
 - **NEVER hardcode financial numbers** in working paper `.md` files — the HTML viewer resolves `{{variables}}` at runtime
+- **All monetary values rounded to nearest dollar** — no decimal places. Store whole numbers in `master_data.json`. The viewer displays with zero decimal places.
 - Use format modifiers: `{{var|rm}}`, `{{var|bracket}}`, `{{var|nil}}`, `{{var|raw}}`, `{{var|text}}`
 - Special variable: `{{current_date}}` — auto-injected by server.py as today's date
 
@@ -105,6 +130,7 @@ Before Step 10, verify:
 - [ ] `master_data.json` exists and has all sections (company, sofp, soci, audit, directors, prior_year)
 - [ ] All `.md` files use `{{variable}}` placeholders (grep for hardcoded RM amounts — if found, fix them)
 - [ ] Folders A–H all exist with content
+- [ ] `G_Financial_Statements/G1_Financial_Statements.md` exists (viewer WP with consistency cross-check)
 - [ ] `G_Financial_Statements/[Company] - FS FYE [Year].docx` exists (MPERS audited financial statements)
 - [ ] `G_Financial_Statements/[Company] - TB to FS Mapping FYE [Year].xlsx` exists (TB-to-FS cross-reference)
 - [ ] `H1_PBC_Checklist.md` + `.xlsx` and `H2_Query_Log.md` + `.xlsx` exist in `H_Engagement_Tracker/`
@@ -164,6 +190,7 @@ ALL sections A–H using `{{variable}}` placeholders.
 - **Skip zero-balance areas** — check master_data.json; if an account group is zero/nil, skip that working paper
 - **Every WP** must have: assertion-level testing table, risk linkage to A4, evidence evaluation, conclusion
 - Cross-reference TB line items to working paper sections
+- **Confirmation letters (.docx)** — for counterparty balances (related parties, bank, debtors, creditors), generate pre-populated confirmation letters with actual GL balances and transactions, then embed into the working paper using `/embed-attachment` (download link + WYSIWYG preview). Confirmations must include both balance and transaction listing extracted from the GL.
 
 ### Step 5.5: Generate Financial Statements .docx (`/fs-docx`)
 After working papers, generate the MPERS-compliant .docx financial statements:
@@ -172,7 +199,13 @@ After working papers, generate the MPERS-compliant .docx financial statements:
 3. Generate `G_Financial_Statements/[Company] - FS FYE [Year].docx` with (AUDITED) label
 4. Generate `G_Financial_Statements/[Company] - TB to FS Mapping FYE [Year].xlsx`
 5. Use [PLACEHOLDER] markers for any missing info (reg no, addresses, report date)
-6. The .docx FS is the ONLY financial statement output — no markdown FS files
+6. Generate `G_Financial_Statements/G1_Financial_Statements.md` — the viewer working paper that:
+   - Embeds the FS .docx and TB-to-FS mapping .xlsx with download links
+   - Contains a consistency cross-check table (every SOFP/SOCI line item vs master_data.json vs WP Ref)
+   - Contains balancing checks and a 12-point review checklist
+   - All figures use `{{variable}}` placeholders to ensure consistency with AWP
+   - **WYSIWYG preview of FS .docx** — inline SOFP and SOCI rendered as HTML tables with `{{variable}}` placeholders
+   - **WYSIWYG preview of TB-to-FS mapping .xlsx** — full account-by-account mapping table with every TB code, FS caption, WP Ref links, amounts, and reconciliation summary
 
 The .docx contains: Cover, Contents, Corporate Info, Directors' Report, Statement by Directors,
 Statutory Declaration, SOFP, SOCI, SOCE, SOCF, Notes. All with (AUDITED) label.
@@ -260,6 +293,7 @@ MUST be the LAST content step so the viewer discovers all files.
 | `/fraud-risk` | ISA 240 fraud procedures + ISA 330 risk-response design |
 | `/sampling [area]` | Generate ISA 530 audit sampling working papers (MUS calculation, selection, evaluation) |
 | `/templates [type]` | Generate .docx audit letters & templates with embedded document tracking (engagement, confirmations, MRL, etc.) |
+| `/embed-attachment [wp_ref] [filename]` | Embed .docx/.pdf into working paper with WYSIWYG preview + download link |
 | `/skill-creation` | Guide for creating new skills |
 
 ## Professional Standards

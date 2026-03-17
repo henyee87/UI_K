@@ -13,6 +13,7 @@ argument-hint: "[area]"
 SECTION A - PLANNING & ADMINISTRATION
   A1 - Engagement Letter          A2 - Planning Memorandum
   A3 - Understanding the Entity   A4 - Risk Assessment & Materiality
+  A4-AR - Planning Analytical Review (ISA 315.6(b))
   A5 - Audit Strategy & Programme A6 - Time Budget
   A7 - Permanent File Updates
 
@@ -49,12 +50,8 @@ SECTION F - COMPLETION
   F7 - Management Representation Letter
   F8 - Completion Checklist  F9 - Audit Report
 
-SECTION G - FINANCIAL STATEMENTS (DRAFT)
-  G1 - Directors' Report   G2 - Statement of Financial Position
-  G3 - Statement of Comprehensive Income
-  G4 - Statement of Changes in Equity
-  G5 - Statement of Cash Flows
-  G6 - Notes to Financial Statements  G7 - Supplementary Information
+SECTION G - FINANCIAL STATEMENTS
+  G1 - Financial Statements & TB-to-FS Mapping (viewer WP with embedded .docx and .xlsx)
 
 SECTION H - ENGAGEMENT TRACKER
   H1 - PBC Checklist & Tracker    H2 - Audit Query Log
@@ -136,6 +133,42 @@ CROSS-REFERENCES:
 | Rights | Verify ownership documents, check for charges |
 | Presentation | Proper classification, disclosure requirements |
 
+**Depreciation method default:** For Malaysian private entities (MPERS), use **Straight Line** for ALL asset classes (property, motor vehicles, furniture, equipment, etc.). Reducing Balance is used for tax capital allowance computation only, NOT for financial reporting depreciation. Common rates:
+
+| Asset Class | Rate | Method |
+|------------|------|--------|
+| Freehold land | Nil | Not depreciated |
+| Buildings | 2% | Straight Line |
+| Motor vehicles | 20% | Straight Line |
+| Furniture & fittings | 10% | Straight Line |
+| Office equipment | 10% | Straight Line |
+| Computer equipment | 20-33% | Straight Line |
+| Renovation | 10% | Straight Line |
+
+### Related Party Receivables (C5) — Confirmation Letters MANDATORY
+
+For ALL counterparty balances (related companies, directors, holding company), generate **pre-populated confirmation letters (.docx)** during initial engagement generation. Each confirmation must include:
+
+1. **Balance confirmation** — closing balance per books as at year-end
+2. **Transaction listing** — ALL individual transactions from the GL, with date, reference, description, debit, credit
+3. **Terms and conditions** — request confirmation of interest rate, repayment terms, security, formal agreements
+4. **S228 compliance** (for director balances) — specific confirmation of Companies Act compliance
+5. **Reply form** — agree/disagree section with signature block
+
+**Generation process:**
+- Extract GL transactions from `source/` ledger file using Python/openpyxl
+- Filter by RPT account codes (450-xxxx or equivalent)
+- Group by counterparty
+- Generate one .docx per counterparty using `python-docx`
+- Embed into the C5 working paper using `/embed-attachment` (download link + WYSIWYG preview)
+
+**Naming:** `C5_Confirmation_[Counterparty].docx` (e.g., `C5_Confirmation_Related_Company.docx`, `C5_Confirmation_Director.docx`)
+
+**Same approach applies to:**
+- **C9 (Bank)** — bank confirmation with balance and account details
+- **D5 (Holding Company)** — confirmation of amount due TO holding company
+- **D7 (Trade Payables)** — creditor confirmations if material
+
 ### Cash & Bank (C9)
 | Assertion | Procedure |
 |-----------|-----------|
@@ -185,6 +218,30 @@ CROSS-REFERENCES:
 | Cutoff | Test transactions around year end |
 | Classification | Review for principal vs agent |
 | Presentation | Proper disaggregation |
+
+### Financial Statements (G1) — MANDATORY VIEWER WORKING PAPER
+
+Generate `G_Financial_Statements/G1_Financial_Statements.md` for every engagement. This is the **viewer-facing working paper** that embeds the .docx FS and .xlsx mapping file. Sections:
+
+1. **Consistency Cross-Check** — table comparing every SOFP and SOCI line item from `master_data.json` against the FS .docx, with WP Ref links and `[ ]` checkboxes. Include:
+   - SOFP line items (all non-current assets, current assets, equity, liabilities)
+   - SOCI line items (revenue, expenses, profit/loss)
+   - Balancing checks (Total Assets = Total Equity + Total Liabilities; Loss = Retained Earnings for maiden year; TB debits = credits)
+
+2. **Financial Statements (.docx)** — download button + **WYSIWYG inline preview** using `/embed-attachment` pattern:
+   - Render SOFP and SOCI as formatted HTML tables inside a styled `<div>` container
+   - All figures use `{{variable}}` placeholders
+   - Show company header, "(AUDITED)" label, and full line-item breakdown
+
+3. **TB-to-FS Mapping (.xlsx)** — download button + **WYSIWYG inline preview**:
+   - Render full account-by-account mapping table: Account Code | Account Name | FS Section | FS Caption | WP Ref | Amount | Status
+   - Include every TB account (not just summary — all 30+ individual expense codes under 9xx-xxxx)
+   - Add reconciliation summary at bottom (Total Assets, Total Equity, Total Liabilities — Per TB vs Per FS vs Difference)
+   - All amounts use `{{variable}}` placeholders, WP Refs use `[REF](#awp:REF)` clickable links
+
+4. **Review Checklist** — 12-point checklist (SOFP agrees, SOCI agrees, balances, TB mapping complete, MPERS disclosures, RPT, going concern, etc.)
+
+**Key rule:** All figures MUST use `{{variable}}` placeholders so they auto-resolve from `master_data.json` and stay in sync with the rest of the AWP.
 
 ## Substantive Analytical Procedures Framework (ISA 520)
 
@@ -437,9 +494,44 @@ When generating working papers via `/awp`:
 6. **SAP reduces but does not eliminate TOD:** Even when SAP is satisfactory, the auditor should still vouch selected high-value or unusual items for corroboration
 7. **GL-driven population:** When GL data is available, auto-populate all SAP tables and B2 journal entry testing with actual figures — do not leave tables empty or pending when the data exists in the source documents
 
+### B2 — Journal Entry Testing (ISA 240) — SINGLE COMBINED WORKING PAPER
+
+B2 is a **single combined working paper** — do NOT create a separate B2-S companion file. B2 contains everything: JE process understanding, population definition, MUS calculation, full sample results, management inquiries, and conclusion.
+
+When GL data is available in `source/`, B2 **must** be fully populated with actual sample results, not left as empty templates. Follow this approach:
+
+1. **Extract all GL entries** from the ledger file using Python/openpyxl
+2. **Group by unique journal reference** (e.g., JV-2505001, PV-2412001) — this gives the true population count
+3. **Compare population to MUS sample size** — if population < sample, test **100%** of all journals
+4. **Populate the full sample table** with all journal entries including: Date, JE Ref, Type, Accounts, Description, Amount, D/C
+5. **Auto-flag** each entry against risk criteria: Round >10K, Manual JV, RPT account, Director, Year-end, Above PM
+6. **Pre-assess** each entry with a concise auditor assessment (e.g., "Holding co funding — confirm with holding co", "Year-end depreciation — recalculate in C1")
+7. **Add "Result" column** with pre-assessed values: **Normal** (routine, no concerns) or **Abnormal** (unusual pattern, requires investigation). The viewer auto-shades Normal = green, Abnormal = red.
+8. **Flag Summary** section counting entries per flag category
+9. **Key Observations** pre-populated highlighting anomalies (pass-through patterns, director advances, unusual balances)
+
+**Result column values:**
+- **Normal** — entry is routine, supported, consistent with entity activities (viewer shades green)
+- **Abnormal** — entry has unusual characteristics requiring investigation: pass-through patterns, debit balances in creditors, split transactions, manual JVs to RPT accounts, overpayments (viewer shades red)
+
+**B2 section structure (all in one file):**
+1. Objective
+2. Understanding the JE Process (ISA 315 — who posts, approval process, IT controls)
+3. Population Definition (GL lines, unique journals, MUS vs actual)
+4. Sample Size Calculation (MUS formula)
+5. Selection Criteria — Risk-Based Flagging (flag criteria + entity-specific focus areas)
+6. Sample Selection Results — Full Population (the actual 91-row table + flag summary)
+7. Testing Procedures
+8. Assertion Testing Summary
+9. Inquiries of Management (ISA 240.33 — mandatory fraud inquiries)
+10. Evaluation of Results (exceptions, materiality evaluation, key observations)
+11. Conclusion
+
 ## MANDATORY: Variable Usage Rules
 
 **EVERY monetary figure in .md files MUST use `{{variable}}` placeholders — no exceptions.**
+
+**All monetary values are rounded to the nearest dollar (no decimal places).** Store whole numbers in `master_data.json`. The viewer displays numbers with zero decimal places.
 
 When generating or editing working papers, NEVER hardcode financial figures. All numbers must come from `master_data.json` via the variable substitution system.
 
@@ -471,6 +563,8 @@ Before delivering any working paper set, verify:
 - [ ] All cross-references between working papers are consistent
 - [ ] Working paper headers complete (client, year end, subject, preparer, date)
 - [ ] Clear conclusion on each audit area
+- [ ] **No trailing "Status: Draft/Reviewed/Approved" lines** — the viewer's sign-off system (yellow/green dots) handles this
+- [ ] **No trailing "Cross-references" sections** — use clickable `[REF](#awp:REF)` links inline within tables and text instead
 
 ---
 
@@ -597,15 +691,27 @@ Based on procedures performed, [balance] is fairly stated / requires adjustment.
 
 ### Assertion-Level Conclusion Table (ISA 315.25)
 
-Every substantive working paper (C/D/E sections) MUST include an assertion-level conclusion table after the audit procedures section:
+Every substantive working paper (C/D/E sections) MUST include an assertion-level conclusion table after the audit procedures section.
+
+**Balance Sheet items (C/D sections)** — use: E (Existence), C (Completeness), A (Accuracy/Valuation), R (Rights & Obligations), P (Presentation & Disclosure)
 
 | Assertion | Tested? | Procedure Ref | Evidence Obtained | Conclusion |
 |-----------|---------|---------------|-------------------|------------|
-| Existence/Occurrence | [x] | Proc 1, 3 | [Bank confirmation, physical count, etc.] | Satisfied / Exception noted |
+| Existence | [x] | Proc 1, 3 | [Bank confirmation, physical count, etc.] | Satisfied / Exception noted |
 | Completeness | [x] | Proc 2, 4 | [Cutoff testing, search for unrecorded items] | Satisfied / Exception noted |
 | Accuracy/Valuation | [x] | Proc 5 | [Recalculation, independent estimate] | Satisfied / Exception noted |
 | Rights & Obligations | [x] | Proc 6 | [Title documents, agreements] | Satisfied / Exception noted |
-| Classification/Presentation | [x] | Proc 7 | [Review against MPERS/MFRS requirements] | Satisfied / Exception noted |
+| Presentation & Disclosure | [x] | Proc 7 | [Review against MPERS/MFRS requirements] | Satisfied / Exception noted |
+
+**Income Statement items (E sections)** — use: O (Occurrence), CO (Completeness), AC (Accuracy), CU (Cut-off), CL (Classification)
+
+| Assertion | Tested? | Procedure Ref | Evidence Obtained | Conclusion |
+|-----------|---------|---------------|-------------------|------------|
+| Occurrence | [x] | Proc 1 | [Vouch to supporting documents] | Satisfied / Exception noted |
+| Completeness | [x] | Proc 2 | [Search for unrecorded items, cutoff] | Satisfied / Exception noted |
+| Accuracy | [x] | Proc 3 | [Recalculation, analytical review] | Satisfied / Exception noted |
+| Cut-off | [x] | Proc 4 | [Review transactions around year-end] | Satisfied / Exception noted |
+| Classification | [x] | Proc 5 | [Review nature and MPERS classification] | Satisfied / Exception noted |
 
 ### Evidence Evaluation (ISA 500)
 
@@ -618,14 +724,82 @@ Every working paper MUST document the evidence obtained and its quality:
 
 ### Risk Linkage (ISA 330)
 
-Every working paper MUST include a risk linkage section connecting to the A4 risk assessment:
+Every working paper MUST include a risk linkage section connecting to the A4 risk assessment.
 
-**Risks Addressed:** [Reference to A4 assertion-level risk assessment — e.g., "A4 Ref: C6-EX HIGH, C6-VAL HIGH, C6-COMP MEDIUM"]
+**Cross-reference format:** All WP Ref values MUST use `[REF](#awp:REF)` format for clickable navigation in the viewer (e.g., `[A4](#awp:A4)`, `[C6](#awp:C6)`, `[F1](#awp:F1)`).
+
+**Risks Addressed:** [Reference to A4 assertion-level risk assessment — e.g., "[A4](#awp:A4) Ref: C6-EX HIGH, C6-VAL HIGH, C6-COMP MEDIUM"]
 **Inherent Risk Justification (per A4):** [Summarize why inherent risk is at the assessed level — e.g., "HIGH — 93% decline in loan book; borrower creditworthiness uncertain"]
 **Control Risk:** HIGH — fully substantive approach; no tests of controls performed (ISA 330.8)
-**RMM Level:** [HIGH/MEDIUM/LOW per A4]
-**Planned Response per A4:** [Nature, timing, extent + Test Method (SAP/TOD/Combined)]
-**Actual Response:** [What was actually performed and any deviations from plan]
+**RMM Level:** [HIGH/MODERATE/LOW per A4] *(viewer auto-shades: High=red, Moderate=yellow, Low=green)*
+**Planned Response per A4:** [Single most convincing procedure — see Efficient Audit Methodology below]
+**Actual Response:** [What was actually performed]
+
+### Efficient Audit Methodology (Private Entities)
+
+Our engagements are predominantly **private entities (MPERS)** using a fully substantive approach. Apply the **single most convincing procedure** per assertion — do NOT stack redundant procedures (ISA 330.A4).
+
+| RMM | Audit Response | Rationale |
+|-----|---------------|-----------|
+| **Low** | Analytical review | Proportionate to low risk (ISA 330.A11) |
+| **Moderate** | Single best procedure: confirmation, recalculation, or document inspection | One high-quality procedure is sufficient |
+| **High** | Focused procedure targeting the specific risk | Confirmation for balances, recalculation for estimates, document for rights |
+
+**Key rules:**
+- If **confirmation** addresses the assertion (existence, completeness, accuracy) — do NOT also add bank statement reviews, GL completeness checks, or reconciliations
+- If **recalculation** addresses accuracy — do NOT also add analytical review
+- Keep audit responses **concise** (2-5 words) — detailed procedures are in the individual working papers, not in A4
+
+### A4-AR — Planning Analytical Review (ISA 315.6(b)) — MANDATORY
+
+ISA 315.6(b) requires analytical procedures as part of risk assessment. Generate **A4-AR_Planning_Analytical_Review.md** for every engagement.
+
+**Source data:** Use `master_data.json` for balances and the general ledger file in `source/` folder for transaction-level scrutiny.
+
+#### Sections (all engagement types):
+
+1. **Balance Sheet Composition** — % of total assets/liabilities for each line item, flag concentrations >30%
+2. **Key Financial Ratios** — Current ratio, debt-to-equity, cash-to-assets, RPT concentration, loss/profit ratio
+3. **Income Statement Reasonableness** — Comment on each revenue/expense item's nature and reasonableness
+4. **GL Transaction Scrutiny** — Review GL for anomalies (see technique tables below)
+5. **Risk Assessment Conclusions** — Link findings to A4 with `[REF](#awp:REF)` cross-references
+
+#### Technique by Engagement Type
+
+**Maiden Year (1st year / first audit):**
+
+| Technique | What to Do |
+|-----------|-----------|
+| Balance sheet composition | % breakdown per line item. Flag concentrations >30% |
+| Ratio reasonableness | Assess whether ratios are reasonable for entity's nature and stage |
+| Income statement reasonableness | Is each item consistent with stated nature of business? |
+| GL transaction scrutiny | Large/unusual entries, round amounts, same-day turnarounds, year-end entries, split transactions |
+| Transaction pattern analysis | Map related party money flows (pass-through, circular) |
+| Anomaly identification | Debit balances in creditors, credit balances in debtors, penalties, data discrepancies |
+
+**Recurring Year (subsequent audits):**
+
+| Technique | What to Do |
+|-----------|-----------|
+| Variance analysis | Compare each SOFP/SOCI line to prior year. Calculate RM movement and % change. Investigate >10% or >PM |
+| Trend analysis | 3-year trends for revenue, margins, assets, key ratios |
+| Ratio comparison | Compare ratios to prior year and industry benchmarks |
+| Expectation-based analysis | Calculate expected amount for predictable items (rent, depreciation, interest). Investigate differences >trivial |
+| GL transaction scrutiny | Same as maiden year — unusual, large, year-end, round-amount, RPT transactions |
+| New account analysis | Identify new GL accounts opened during year — assess appropriateness |
+
+**Common to both:** All findings link to A4 risk assessment. All figures use `{{variable}}` placeholders.
+
+### A4 ↔ A5 Consistency Rule
+
+**A5 (Audit Strategy) must mirror A4 (Risk Assessment) procedures.** A5's "Key Procedures" column should be a summary of A4's efficient audit responses grouped by audit area — NOT a separate laundry list of procedures. When A4 is streamlined, A5 must be updated to match.
+
+| A4 Section | A5 Section | Must Agree On |
+|-----------|-----------|---------------|
+| Section 3 (Assertion-level) | Section 3 (Strategy by Section) | Key procedures per area |
+| Section 4 (Significant Risks) | Section 3 (Strategy column: "significant risk" label) | Which areas are significant risks |
+| Section 5 (Risk Response Matrix) | Section 4 (External Confirmations) | Which confirmations are required |
+| Section 7 (Overall Summary) | Section 3 (all subsections) | RMM level and approach per area |
 
 ## Sampling Cross-Reference (ISA 530)
 

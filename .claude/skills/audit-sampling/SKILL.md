@@ -14,6 +14,7 @@ This skill generates formal audit sampling documentation compliant with ISA 530 
 ## Naming Convention
 
 - Companion papers: `[Ref]-S` (e.g., `C6-S` for Trade Receivables sampling)
+- **Exception: B2 (Journal Entry Testing)** — combined into a single B2 working paper, NOT a separate B2-S companion file. B2 includes everything: JE process, population, MUS, full sample, inquiries, conclusion.
 - Variables: `samp_[area]_[field]` (e.g., `samp_c6_population_value`, `samp_c6_sample_size`)
 - Sampling table markers: `<!-- SAMPLING_TABLE -->` / `<!-- /SAMPLING_TABLE -->` for viewer detection
 
@@ -298,6 +299,21 @@ When generating a sampling paper, add these variables to `master_data.json` unde
 Replace `[ref]` with the lowercase area reference (e.g., `c6`, `d7`, `e1`) and `[Area]` with the area name.
 
 ---
+
+## MANDATORY: Pre-Populate When GL Data Available
+
+When GL data exists in `source/`, sampling working papers **must be fully populated** with actual data — never leave tables empty.
+
+1. **Extract GL data** using Python/openpyxl from the ledger file
+2. **Group by unique journal/transaction reference** to determine true population count
+3. **If population < MUS sample size** → test 100% of all items (common for small entities)
+4. **Pre-populate the sample table** with actual entries from GL
+5. **Auto-flag** entries against risk criteria (round amounts, RPT, manual JV, year-end, above PM, director)
+6. **Pre-assess** each entry with a concise auditor conclusion
+7. **Add "Result" column** with pre-assessed values: **Normal** (green) or **Abnormal** (red) — viewer auto-shades
+8. **Flag Summary** — count entries per flag category
+
+**Result column:** Normal = routine entry, no concerns (viewer shades green). Abnormal = unusual pattern requiring investigation (viewer shades red).
 
 ## Procedure Checklist Integration
 

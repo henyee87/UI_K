@@ -98,7 +98,7 @@ To perform an overall analytical review of the financial statements as a final c
 | Ratio | Value | Assessment |
 |-------|-------|------------|
 | Admin expenses / Total assets | {{soci.administrative_expenses|rm}} / {{sofp.total_assets|rm}} = **~2.4%** | Reasonable for investment holding entity |
-| Depreciation / PPE gross cost | {{soci.expenses_detail.depreciation|rm}} / {{sofp.ppe_total_cost|rm}} = **~3.4%** | Blended rate — consistent with 2% building + 20% RB on vehicle |
+| Depreciation / PPE gross cost | {{soci.expenses_detail.depreciation|rm}} / {{sofp.ppe_total_cost|rm}} = **~3.4%** | Blended rate — consistent with 2% building + 20% SL on vehicle |
 | Interest income / Cash balance | {{soci.interest_income|rm}} / {{sofp.cash_and_bank_balances|rm}} = **~1.1%** | Reasonable for bank deposit rates |
 
 ## 5. Analytical Observations
