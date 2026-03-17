@@ -661,13 +661,27 @@ class AuditorHandler(http.server.BaseHTTPRequestHandler):
 
     # ==================== API: files ====================
 
+    @staticmethod
+    def _wp_sort_key(fname):
+        """Sort: parent WP (E4_) before sub-WPs (E4.1_, E4.2_) before companion (E4-S_)."""
+        m = re.match(r'^([A-Z]\d+)(?:\.(\d+)|-([\w]+))?', fname)
+        if m:
+            base = m.group(1)
+            if m.group(2):
+                return (base, int(m.group(2)), '', fname)
+            elif m.group(3):
+                return (base, 9000, m.group(3), fname)
+            else:
+                return (base, 0, '', fname)
+        return (fname, 0, '', fname)
+
     def _api_files(self, eng_dir):
         try:
             files = []
             for folder in sorted(os.listdir(eng_dir)):
                 folder_path = os.path.join(eng_dir, folder)
                 if os.path.isdir(folder_path) and re.match(r'^[A-Z]_', folder):
-                    for fname in sorted(os.listdir(folder_path)):
+                    for fname in sorted(os.listdir(folder_path), key=self._wp_sort_key):
                         if fname.endswith('.md'):
                             files.append({'folder': folder, 'file': fname})
             self._send_json(200, {'files': files})

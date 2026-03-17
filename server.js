@@ -60,7 +60,7 @@ function log(level, category, message, extra = {}) {
 
 // ── Express Setup ─────────────────────────────────────────────────
 const app = express();
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), { etag: false, maxAge: 0 }));
 // Serve uploaded images for display in chat
 app.use('/uploads', express.static(UPLOAD_DIR));
 // Serve audit engagement folders for download
@@ -158,10 +158,13 @@ function readEngagementMeta(slug) {
   const meta = { slug, name: slug.replace('AWP_', '').replace(/_/g, ' '), fye: '', framework: '', wp_count: 0, last_modified: '' };
   try {
     const data = JSON.parse(fs.readFileSync(masterPath, 'utf8'));
+    // Support both nested format (data.company.name) and flat format (data.variables['company.name'].value)
     const co = data.company || {};
-    meta.name = co.name || meta.name;
-    meta.fye = co.financial_year_end || '';
-    meta.framework = co.reporting_framework || '';
+    const v = data.variables || {};
+    const getVal = (nested, flat) => nested || (v[flat] && v[flat].value) || '';
+    meta.name = getVal(co.name, 'company.name') || meta.name;
+    meta.fye = getVal(co.financial_year_end, 'company.financial_year_end');
+    meta.framework = getVal(co.reporting_framework, 'company.reporting_framework');
     let count = 0;
     for (const folder of fs.readdirSync(engDir)) {
       const fp = path.join(engDir, folder);
@@ -247,6 +250,39 @@ app.get('/dashboard', (req, res) => {
   if (!metas.length) {
     cardsHtml = '<div style="text-align:center;padding:60px;color:#94a3b8;"><h3 style="color:#475569;">No engagements found</h3><p>Create an engagement via the chatroom to get started.</p></div>';
   }
+  // Discover skills
+  const skillsDir = path.join(__dirname, '..', '.claude', 'skills');
+  let skillsList = [];
+  try {
+    for (const d of fs.readdirSync(skillsDir)) {
+      const sp = path.join(skillsDir, d, 'SKILL.md');
+      if (fs.existsSync(sp)) {
+        const content = fs.readFileSync(sp, 'utf8');
+        const nameMatch = content.match(/^name:\s*(.+)$/m);
+        const descMatch = content.match(/^description:\s*(.+)$/m);
+        skillsList.push({ folder: d, name: nameMatch ? nameMatch[1] : d, desc: descMatch ? descMatch[1].slice(0, 120) : '' });
+      }
+    }
+  } catch {}
+  // Read CLAUDE.md
+  const claudeMdPath = path.join(__dirname, '..', 'CLAUDE.md');
+  let claudeMdContent = '';
+  try { claudeMdContent = fs.readFileSync(claudeMdPath, 'utf8'); } catch {}
+  const claudeMdLines = claudeMdContent.split('\n').length;
+
+  let skillsHtml = '';
+  // CLAUDE.md card
+  skillsHtml += `<div class="card skill-card" onclick="openViewer('claude-md','CLAUDE.md')">
+    <div class="card-avatar" style="background:linear-gradient(135deg,#059669,#10b981);">CM</div>
+    <div class="card-body"><h2>CLAUDE.md</h2><div class="card-stats"><span>Project instructions &middot; ${claudeMdLines} lines</span></div></div>
+    <div class="card-arrow"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></div></div>`;
+  for (const s of skillsList) {
+    skillsHtml += `<div class="card skill-card" onclick="openViewer('skill/${esc(s.folder)}','${esc(s.name)}')">
+      <div class="card-avatar" style="background:linear-gradient(135deg,#d97706,#f59e0b);">SK</div>
+      <div class="card-body"><h2>${esc(s.name)}</h2><div class="card-stats"><span>${esc(s.desc)}</span></div></div>
+      <div class="card-arrow"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></div></div>`;
+  }
+
   res.send(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Auditor Dashboard</title>
 <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f1f5f9;min-height:100vh}
 header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0;padding:32px 40px;border-bottom:3px solid #7c3aed;display:flex;align-items:center;justify-content:space-between}
@@ -254,6 +290,10 @@ header h1{font-size:24px;font-weight:700;color:#fff;margin-bottom:4px}header p{f
 .back-link{color:#60a5fa;text-decoration:none;font-size:13px;padding:8px 16px;border:1px solid #334155;border-radius:8px;transition:all .2s}
 .back-link:hover{background:#334155;color:#fff}
 .container{max-width:900px;margin:32px auto;padding:0 24px}
+.tabs{display:flex;gap:0;margin-bottom:24px;border-bottom:2px solid #e2e8f0}
+.tab{padding:12px 24px;font-size:14px;font-weight:600;color:#64748b;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s}
+.tab:hover{color:#1e293b}.tab.active{color:#7c3aed;border-bottom-color:#7c3aed}
+.tab-panel{display:none}.tab-panel.active{display:block}
 .section-title{font-size:14px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px}
 .card{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px 24px;margin-bottom:12px;text-decoration:none;color:inherit;transition:all .2s;cursor:pointer}
 .card:hover{border-color:#7c3aed;box-shadow:0 4px 16px rgba(124,58,237,.1);transform:translateY(-1px)}
@@ -261,13 +301,198 @@ header h1{font-size:24px;font-weight:700;color:#fff;margin-bottom:4px}header p{f
 .card-body{flex:1}.card-body h2{font-size:17px;font-weight:600;color:#1e293b;margin-bottom:6px}
 .card-meta{display:flex;gap:8px;margin-bottom:6px}
 .badge{font-size:11px;font-weight:600;padding:2px 10px;border-radius:10px}
-.badge-blue{background:#dbeafe;color:#1d4ed8}.badge-gray{background:#f1f5f9;color:#475569}
+.badge-blue{background:#dbeafe;color:#1d4ed8}.badge-gray{background:#f1f5f9;color:#475569}.badge-green{background:#d1fae5;color:#065f46}
 .card-stats{font-size:12px;color:#94a3b8;display:flex;gap:16px}
 .card-arrow{color:#cbd5e1;flex-shrink:0}.card:hover .card-arrow{color:#7c3aed}
-.footer{text-align:center;padding:32px;font-size:12px;color:#94a3b8}</style></head>
+.footer{text-align:center;padding:32px;font-size:12px;color:#94a3b8}
+#md-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center}
+#md-modal-inner{background:#fff;border-radius:12px;width:95%;max-width:1000px;max-height:90vh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+#md-header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;border-bottom:1px solid #e2e8f0;background:#f8fafc}
+#md-header h3{font-size:16px;color:#1e293b;margin:0}
+#md-header-actions{display:flex;gap:8px}
+.md-btn{padding:6px 14px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #e2e8f0;background:#fff;color:#475569;transition:all .2s}
+.md-btn:hover{background:#f1f5f9}.md-btn-primary{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.md-btn-primary:hover{background:#6d28d9}.md-btn-save{background:#059669;color:#fff;border-color:#059669;display:none}
+.md-btn-save:hover{background:#047857}
+#md-rendered{flex:1;overflow-y:auto;padding:24px 32px;font-size:14px;line-height:1.7;color:#334155}
+#md-rendered h1{font-size:24px;font-weight:700;color:#1e293b;margin:24px 0 12px;padding-bottom:8px;border-bottom:2px solid #e2e8f0}
+#md-rendered h2{font-size:20px;font-weight:600;color:#334155;margin:20px 0 10px}
+#md-rendered h3{font-size:16px;font-weight:600;color:#475569;margin:16px 0 8px}
+#md-rendered p{margin:8px 0}#md-rendered ul,#md-rendered ol{margin:8px 0 8px 24px}
+#md-rendered li{margin:4px 0}
+#md-rendered table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+#md-rendered th{background:#e2e8f0;padding:8px 10px;text-align:left;font-weight:700;border:1px solid #cbd5e1}
+#md-rendered td{padding:8px 10px;border:1px solid #e2e8f0}
+#md-rendered code{background:#f1f5f9;padding:2px 5px;border-radius:3px;font-size:12px;color:#e11d48}
+#md-rendered pre{background:#1e293b;padding:14px;border-radius:8px;overflow-x:auto;margin:12px 0}
+#md-rendered pre code{background:none;color:#e2e8f0;padding:0}
+#md-rendered blockquote{border-left:3px solid #7c3aed;padding-left:16px;color:#64748b;margin:12px 0}
+#md-rendered strong{color:#1e293b}
+#md-editor{flex:1;display:none;overflow:hidden}
+#md-save-status{font-size:12px;color:#059669;margin-right:8px;display:none}
+.md-btn-cancel{display:none}
+.toastui-editor-defaultUI{border:none!important}
+</style>
+<link rel="stylesheet" href="https://uicdn.toast.com/editor/3.2.2/toastui-editor.min.css" />
+</head>
 <body><header><div><h1>Auditor Dashboard</h1><p>Audit Engagement Portal</p></div><a href="/" class="back-link">&larr; Back to Chatroom</a></header>
-<div class="container"><div class="section-title">Engagements (${metas.length})</div>${cardsHtml}</div>
-<div class="footer">Powered by UI-K Audit Assistant</div></body></html>`);
+<div class="container">
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('engagements')">Engagements (${metas.length})</div>
+    <div class="tab" onclick="switchTab('skills')">Skills & Config (${skillsList.length + 1})</div>
+  </div>
+  <div id="tab-engagements" class="tab-panel active">${cardsHtml}</div>
+  <div id="tab-skills" class="tab-panel">${skillsHtml}</div>
+</div>
+<div id="md-modal">
+  <div id="md-modal-inner">
+    <div id="md-header">
+      <h3 id="md-title">Loading...</h3>
+      <div id="md-header-actions">
+        <span id="md-save-status"></span>
+        <button class="md-btn" id="md-edit-btn" onclick="enterEdit()">Edit</button>
+        <button class="md-btn md-btn-save" id="md-save-btn" onclick="saveContent()">Save</button>
+        <button class="md-btn md-btn-cancel" id="md-cancel-btn" onclick="cancelEdit()">Cancel</button>
+        <button class="md-btn" onclick="closeViewer()">&times; Close</button>
+      </div>
+    </div>
+    <div id="md-rendered"></div>
+    <div id="md-editor"></div>
+  </div>
+</div>
+<div class="footer">Powered by UI-K Audit Assistant</div>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://uicdn.toast.com/editor/3.2.2/toastui-editor-all.min.js"></script>
+<script>
+var currentApiPath = '';
+var currentContent = '';
+var editor = null;
+var isEditing = false;
+
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});
+  event.target.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+function openViewer(apiPath, title) {
+  currentApiPath = apiPath;
+  document.getElementById('md-title').textContent = title;
+  document.getElementById('md-modal').style.display = 'flex';
+  document.getElementById('md-rendered').style.display = 'block';
+  document.getElementById('md-editor').style.display = 'none';
+  document.getElementById('md-edit-btn').style.display = 'inline-block';
+  document.getElementById('md-save-btn').style.display = 'none';
+  document.getElementById('md-cancel-btn').style.display = 'none';
+  document.getElementById('md-save-status').style.display = 'none';
+  isEditing = false;
+  fetch('/api/' + apiPath).then(function(r){return r.json()}).then(function(d){
+    currentContent = d.content || '';
+    document.getElementById('md-rendered').innerHTML = marked.parse(currentContent);
+  });
+}
+
+function enterEdit() {
+  isEditing = true;
+  document.getElementById('md-rendered').style.display = 'none';
+  document.getElementById('md-editor').style.display = 'block';
+  document.getElementById('md-edit-btn').style.display = 'none';
+  document.getElementById('md-save-btn').style.display = 'inline-block';
+  document.getElementById('md-cancel-btn').style.display = 'inline-block';
+  // Destroy old editor if exists
+  if (editor) { editor.destroy(); editor = null; }
+  editor = new toastui.Editor({
+    el: document.getElementById('md-editor'),
+    height: '100%',
+    initialEditType: 'wysiwyg',
+    initialValue: currentContent,
+    previewStyle: 'tab',
+    usageStatistics: false,
+    toolbarItems: [
+      ['heading', 'bold', 'italic', 'strike'],
+      ['hr', 'quote'],
+      ['ul', 'ol', 'task'],
+      ['table', 'link'],
+      ['code', 'codeblock'],
+      ['scrollSync']
+    ]
+  });
+}
+
+function cancelEdit() {
+  isEditing = false;
+  if (editor) { editor.destroy(); editor = null; }
+  document.getElementById('md-editor').style.display = 'none';
+  document.getElementById('md-rendered').style.display = 'block';
+  document.getElementById('md-edit-btn').style.display = 'inline-block';
+  document.getElementById('md-save-btn').style.display = 'none';
+  document.getElementById('md-cancel-btn').style.display = 'none';
+}
+
+function saveContent() {
+  if (!editor) return;
+  var content = editor.getMarkdown();
+  currentContent = content;
+  fetch('/api/' + currentApiPath, {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ content: content })
+  }).then(function(r){return r.json()}).then(function(d){
+    var status = document.getElementById('md-save-status');
+    status.textContent = 'Saved!';
+    status.style.display = 'inline';
+    setTimeout(function(){ status.style.display = 'none'; }, 2000);
+    // Update rendered view
+    document.getElementById('md-rendered').innerHTML = marked.parse(content);
+  });
+}
+
+function closeViewer() {
+  if (editor) { editor.destroy(); editor = null; }
+  isEditing = false;
+  document.getElementById('md-modal').style.display = 'none';
+}
+
+document.getElementById('md-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeViewer();
+});
+</script></body></html>`);
+});
+
+// Skill/config file APIs
+app.get('/api/skill/:folder', (req, res) => {
+  const sp = path.join(__dirname, '..', '.claude', 'skills', req.params.folder, 'SKILL.md');
+  if (!fs.existsSync(sp)) return res.status(404).json({ error: 'Not found' });
+  res.json({ name: req.params.folder, content: fs.readFileSync(sp, 'utf8') });
+});
+app.put('/api/skill/:folder', express.json({ limit: '5mb' }), (req, res) => {
+  const sp = path.join(__dirname, '..', '.claude', 'skills', req.params.folder, 'SKILL.md');
+  if (!fs.existsSync(sp)) return res.status(404).json({ error: 'Not found' });
+  fs.writeFileSync(sp, req.body.content, 'utf8');
+  res.json({ status: 'ok' });
+});
+app.get('/api/claude-md', (req, res) => {
+  const cp = path.join(__dirname, '..', 'CLAUDE.md');
+  if (!fs.existsSync(cp)) return res.status(404).json({ error: 'Not found' });
+  res.json({ name: 'CLAUDE.md', content: fs.readFileSync(cp, 'utf8') });
+});
+app.put('/api/claude-md', express.json({ limit: '5mb' }), (req, res) => {
+  const cp = path.join(__dirname, '..', 'CLAUDE.md');
+  fs.writeFileSync(cp, req.body.content, 'utf8');
+  // Also sync to UI_K/CLAUDE.md (keep in sync)
+  const ucp = path.join(__dirname, 'CLAUDE.md');
+  if (fs.existsSync(ucp)) {
+    // Read UI_K version, preserve the Chat Commands section (lines before ## Content Filter)
+    const uiContent = fs.readFileSync(ucp, 'utf8');
+    const chatCmdMatch = uiContent.match(/## Chat Commands & Controls[\s\S]*?(?=\n## Content Filter)/);
+    if (chatCmdMatch) {
+      const rootContent = req.body.content;
+      const synced = rootContent.replace(/\n## Content Filter/, '\n' + chatCmdMatch[0] + '\n## Content Filter');
+      fs.writeFileSync(ucp, synced, 'utf8');
+    }
+  }
+  res.json({ status: 'ok' });
 });
 
 // Engagements JSON API
@@ -316,6 +541,27 @@ app.put('/AWP_:slug/api/master', express.json({ limit: '10mb' }), (req, res) => 
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+function wpSortKey(fname) {
+  // Sort: parent WP (E4_) before sub-WPs (E4.1_, E4.2_) before companion (E4-S_)
+  const m = fname.match(/^([A-Z]\d+)(?:\.(\d+)|-([\w]+))?/);
+  if (m) {
+    const base = m[1];
+    const sub = m[2] ? parseInt(m[2], 10) : m[3] ? 9000 : 0;
+    const suffix = m[3] || '';
+    return [base, sub, suffix, fname];
+  }
+  return [fname, 0, '', fname];
+}
+
+function compareWpSort(a, b) {
+  const ka = wpSortKey(a), kb = wpSortKey(b);
+  for (let i = 0; i < ka.length; i++) {
+    if (ka[i] < kb[i]) return -1;
+    if (ka[i] > kb[i]) return 1;
+  }
+  return 0;
+}
+
 app.get('/AWP_:slug/api/files', (req, res) => {
   const slug = 'AWP_' + req.params.slug;
   const engDir = path.join(CLIENTS_DIR, slug);
@@ -324,7 +570,7 @@ app.get('/AWP_:slug/api/files', (req, res) => {
     for (const folder of fs.readdirSync(engDir).sort()) {
       const fp = path.join(engDir, folder);
       if (fs.statSync(fp).isDirectory() && /^[A-Z]_/.test(folder)) {
-        for (const fname of fs.readdirSync(fp).sort()) {
+        for (const fname of fs.readdirSync(fp).sort(compareWpSort)) {
           if (fname.endsWith('.md')) files.push({ folder, file: fname });
         }
       }
@@ -445,6 +691,9 @@ const messageQueue = [];
 let currentTurn = null;
 let claudeProcess = null;
 let sessionId = null;
+let sessionStartTime = Date.now();
+let activeModel = 'opus';
+let sessionStats = { messages: 0, turns: 0, toolCalls: 0, costUsd: 0, model: null, inputTokens: 0, outputTokens: 0, cacheRead: 0, cacheCreate: 0, contextWindow: 1000000 };
 
 // ── HTML escape ────────────────────────────────────────────────────
 function esc(str) {
@@ -462,9 +711,13 @@ function broadcast(msg) {
 }
 
 function broadcastUserList() {
+  const seen = new Set();
   const users = [];
   for (const [, info] of clients) {
-    if (info.authenticated && info.username) users.push(info.username);
+    if (info.authenticated && info.username && !seen.has(info.username)) {
+      seen.add(info.username);
+      users.push(info.username);
+    }
   }
   broadcast({ type: 'userList', users });
 }
@@ -489,8 +742,10 @@ function sendToClaude(username, content) {
     '-p',
     '--output-format', 'stream-json',
     '--verbose',
+    '--model', activeModel,
     '--dangerously-skip-permissions',
     '--max-turns', '500',
+    '--append-system-prompt', 'IMPORTANT: You are running in non-interactive mode (-p). NEVER ask for confirmation, approval, or permission. NEVER say "waiting for approval" or "shall I proceed". Always execute tasks immediately and completely in one shot.',
   ];
 
   if (sessionId) {
@@ -555,6 +810,29 @@ function sendToClaude(username, content) {
         if (ev.session_id) {
           sessionId = ev.session_id;
         }
+        sessionStats.messages++;
+        sessionStats.turns += turnCount;
+        sessionStats.toolCalls += toolCalls.length;
+        sessionStats.costUsd += ev.total_cost_usd || ev.cost_usd || 0;
+        if (ev.model) sessionStats.model = ev.model;
+        // Extract token usage from result event
+        const usage = ev.usage || {};
+        const mUsage = ev.modelUsage || {};
+        // Aggregate across all models (opusplan uses both Opus + Sonnet)
+        let totalInput = 0, totalOutput = 0, maxWindow = 0;
+        for (const m of Object.values(mUsage)) {
+          totalInput += (m.inputTokens || 0) + (m.cacheReadInputTokens || 0) + (m.cacheCreationInputTokens || 0);
+          totalOutput += m.outputTokens || 0;
+          if (m.contextWindow > maxWindow) maxWindow = m.contextWindow;
+        }
+        // Fallback to usage object if modelUsage is empty
+        if (!totalInput && !totalOutput) {
+          totalInput = (usage.input_tokens || 0) + (usage.cache_read_input_tokens || 0) + (usage.cache_creation_input_tokens || 0);
+          totalOutput = usage.output_tokens || 0;
+        }
+        sessionStats.inputTokens = totalInput;
+        sessionStats.outputTokens = totalOutput;
+        sessionStats.contextWindow = maxWindow || 1000000;
         const finalText = ev.result || responseText || '(empty response)';
         const duration = Date.now() - startTime;
         log('info', 'claude', 'Claude response complete', {
@@ -567,11 +845,25 @@ function sendToClaude(username, content) {
             tool_calls: toolCalls.length,
             response_length: finalText.length,
             response_preview: finalText.slice(0, 300),
-            cost_usd: ev.cost_usd || null,
+            cost_usd: ev.total_cost_usd || ev.cost_usd || null,
             model: ev.model || null,
+            tokens: { input: sessionStats.inputTokens, output: sessionStats.outputTokens, window: sessionStats.contextWindow },
           },
         });
         broadcast({ type: 'claudeResponse', content: finalText });
+        broadcast({
+          type: 'sessionStats',
+          messages: sessionStats.messages,
+          turns: sessionStats.turns,
+          toolCalls: sessionStats.toolCalls,
+          costUsd: sessionStats.costUsd,
+          model: sessionStats.model,
+          inputTokens: sessionStats.inputTokens,
+          outputTokens: sessionStats.outputTokens,
+          contextWindow: sessionStats.contextWindow,
+          uptimeMin: Math.round((Date.now() - sessionStartTime) / 60000),
+          sessionId: sessionId ? sessionId.slice(0, 8) : null,
+        });
         chatHistory.push({ type: 'claude', content: finalText, timestamp: Date.now() });
         if (chatHistory.length > MAX_HISTORY) chatHistory.shift();
         currentTurn = null;
@@ -703,8 +995,31 @@ wss.on('connection', (ws) => {
         currentUser: currentTurn ? currentTurn.username : null,
         queue: messageQueue.map((m, i) => ({ username: m.username, position: i + 1 })),
       }));
+      // Send current model and session stats
+      ws.send(JSON.stringify({ type: 'modelChanged', model: activeModel }));
+      ws.send(JSON.stringify({
+        type: 'sessionStats',
+        messages: sessionStats.messages, turns: sessionStats.turns,
+        toolCalls: sessionStats.toolCalls, costUsd: sessionStats.costUsd,
+        model: activeModel, inputTokens: sessionStats.inputTokens,
+        outputTokens: sessionStats.outputTokens, contextWindow: sessionStats.contextWindow,
+        uptimeMin: Math.round((Date.now() - sessionStartTime) / 60000), sessionId: sessionId ? sessionId.slice(0, 8) : null,
+      }));
       broadcastUserList();
       broadcastQueueStatus();
+      return;
+    }
+
+    if (msg.type === 'setModel') {
+      const allowed = ['opus', 'sonnet', 'haiku'];
+      const newModel = String(msg.model || '').toLowerCase();
+      if (!allowed.includes(newModel)) return;
+      activeModel = newModel;
+      const labels = { opus: 'Opus 4.6 (1M)', sonnet: 'Sonnet 4.6 (200K)', haiku: 'Haiku 4.5 (200K)' };
+      log('info', 'model', `Model changed to ${activeModel} by ${info.username}`, { username: info.username });
+      broadcast({ type: 'modelChanged', model: activeModel });
+      broadcast({ type: 'claudeResponse', content: `🔄 Model switched to **${labels[activeModel]}**. Next message uses the new model.` });
+      chatHistory.push({ type: 'claude', content: `Model switched to ${activeModel}.`, timestamp: Date.now() });
       return;
     }
 
@@ -712,6 +1027,68 @@ wss.on('connection', (ws) => {
       if (!info.username) return;
       const content = String(msg.content || '').slice(0, 4000).trim();
       if (!content && !msg.files?.length) return;
+
+      // /new command — reset session to save tokens
+      if (content.toLowerCase().trim() === '/new') {
+        const oldSession = sessionId;
+        sessionId = null;
+        sessionStartTime = Date.now();
+        sessionStats = { messages: 0, turns: 0, toolCalls: 0, costUsd: 0, model: null, inputTokens: 0, outputTokens: 0, cacheRead: 0, cacheCreate: 0, contextWindow: 1000000 };
+        log('info', 'session', `Session reset by ${info.username}`, {
+          username: info.username,
+          data: { old_session: oldSession },
+        });
+        broadcast({ type: 'claudeResponse', content: '🔄 Session reset. Next message starts a fresh conversation.' });
+        broadcast({ type: 'sessionStats', messages: 0, turns: 0, toolCalls: 0, costUsd: 0, model: 'opusplan', inputTokens: 0, outputTokens: 0, contextWindow: 1000000, uptimeMin: 0, sessionId: null });
+        chatHistory.push({ type: 'claude', content: '🔄 Session reset.', timestamp: Date.now() });
+        return;
+      }
+
+      // /context command — show session context info
+      if (content.toLowerCase().trim() === '/context') {
+        const uptime = Math.round((Date.now() - sessionStartTime) / 60000);
+        const status = sessionId ? `Active (${sessionId.slice(0, 8)}...)` : 'No active session';
+        const contextMsg = [
+          `📊 **Session Context**`,
+          `├ Status: ${status}`,
+          `├ Session age: ${uptime} min`,
+          `├ Messages in session: ${sessionStats.messages}`,
+          `├ Total turns: ${sessionStats.turns}`,
+          `├ Tool calls: ${sessionStats.toolCalls}`,
+          `├ Model: ${sessionStats.model || 'opusplan'}`,
+          `└ Chat history buffer: ${chatHistory.length} items`,
+          ``,
+          `💡 Type **/new** to reset session and save tokens.`,
+        ].join('\n');
+        broadcast({ type: 'claudeResponse', content: contextMsg });
+        chatHistory.push({ type: 'claude', content: contextMsg, timestamp: Date.now() });
+        return;
+      }
+
+      // /usage command — show cost tracking
+      if (content.toLowerCase().trim() === '/usage') {
+        const uptime = Math.round((Date.now() - sessionStartTime) / 60000);
+        const cost = sessionStats.costUsd;
+        const costDisplay = cost > 0 ? `$${cost.toFixed(4)}` : 'Not available (API key may not report cost)';
+        const avgCost = sessionStats.messages > 0 && cost > 0
+          ? `$${(cost / sessionStats.messages).toFixed(4)}`
+          : 'N/A';
+        const usageMsg = [
+          `💰 **Session Usage**`,
+          `├ Total cost: ${costDisplay}`,
+          `├ Messages: ${sessionStats.messages}`,
+          `├ Avg cost/message: ${avgCost}`,
+          `├ Total turns: ${sessionStats.turns}`,
+          `├ Tool calls: ${sessionStats.toolCalls}`,
+          `├ Session duration: ${uptime} min`,
+          `└ Model: ${sessionStats.model || 'opusplan'}`,
+          ``,
+          `💡 Type **/new** to reset session and save tokens.`,
+        ].join('\n');
+        broadcast({ type: 'claudeResponse', content: usageMsg });
+        chatHistory.push({ type: 'claude', content: usageMsg, timestamp: Date.now() });
+        return;
+      }
 
       let displayContent = content;
       let claudeContent = content;

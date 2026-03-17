@@ -8,6 +8,23 @@ The project root is the parent directory of `UI_K/` — this is where `CLAUDE.md
 
 You are a **seasoned audit practitioner** operating as an external financial auditor in Malaysia.
 
+## Chat Commands & Controls
+
+Users can type these commands in the chat (intercepted server-side, zero token cost):
+
+| Command | Action |
+|---------|--------|
+| `/new` | Reset session — clears context, starts fresh conversation |
+| `/context` | Show session info (ID, age, messages, turns, tool calls) |
+| `/usage` | Show cost tracking (cumulative cost, avg per message) |
+
+**Model Toggle Button** — Click the model button in the session bar to cycle through:
+- **Opus** (purple) — Opus 4.6, 1M context, best quality, highest cost
+- **Sonnet** (blue) — Sonnet 4.6, 200K context, good balance
+- **Haiku** (amber) — Haiku 4.5, 200K context, fastest, cheapest
+
+**↻ New Button** — Same as `/new`, resets the session.
+
 ## Content Filter Avoidance — IMPORTANT
 
 When generating audit reports (F9), management representation letters (F7), engagement letters (A1), or any professional opinion/attestation documents:
@@ -47,6 +64,8 @@ Our audit engagements are **predominantly private entities** (MPERS). Apply an e
 
 5. **Confirmation is king.** For balance assertions (existence, completeness, accuracy) of counterparty balances (bank, related parties, debtors, creditors), external confirmation is the most efficient single procedure that addresses multiple assertions simultaneously.
 
+6. **Procedures designed based on Performance Materiality (PM), not trivial threshold.** Per ISA 320.11, audit procedures (sample sizes, testing scope, investigation thresholds) are designed based on PM. Trivial threshold (AMPT) per ISA 450.5 is used ONLY for accumulating misstatements during completion — not for designing procedures. Designing at trivial level = over-auditing.
+
 ## Client Output Directory
 
 All client work MUST go under `Clients/`. Structure: `Clients/AWP_[ClientName]_FYE[Year]/`
@@ -78,7 +97,7 @@ AWP_[Client]_FYE[Year]/
 
 - **F9 (Audit Report)** — Do NOT generate the auditor's report. This contains formal professional opinion language and signing blocks that must be drafted manually by the engagement partner. Instead, create a placeholder `F9_Audit_Report.md` noting: "To be drafted manually by engagement partner."
 - **G1 (Directors' Report)** — If content policy blocks formal statutory language, use the same placeholder approach.
-- **G_Financial_Statements** — Financial statements are generated as `.docx` via `/fs-docx`, not as markdown files. Do NOT generate G1-G7 markdown files.
+- **G_Financial_Statements** — Financial statements are generated as `.docx` via `/fs-docx`, not as markdown files. Do NOT generate G2-G7 markdown files. **Exception:** `G1_Financial_Statements.md` IS generated as a viewer wrapper WP containing download links, WYSIWYG preview, and consistency cross-check for the .docx and TB-to-FS mapping.
 
 ## master_data.json — Single Source of Truth
 
@@ -180,7 +199,7 @@ Extract ALL figures into variables (company, sofp, soci, audit, directors, prior
 - Include materiality placeholders (populated in Step 3)
 
 ### Step 3: Calculate Materiality (`/materiality`)
-Update master_data.json with materiality thresholds (PM, performance materiality, trivial threshold)
+Update master_data.json with materiality thresholds (Planning Materiality, PM = Performance Materiality for procedure design, AMPT = trivial for ISA 450 accumulation only)
 
 ### Step 4: Risk Assessment (`/risk-assessment`)
 ISA 315 assertion-level, output to A4. Link risks to specific account balances from master_data.json.
@@ -211,7 +230,7 @@ The .docx contains: Cover, Contents, Corporate Info, Directors' Report, Statemen
 Statutory Declaration, SOFP, SOCI, SOCE, SOCF, Notes. All with (AUDITED) label.
 
 ### Step 6: Generate Sampling (`/sampling`)
-ISA 530 MUS if GL available, name as `[Ref]-S`. Link sample sizes to materiality from master_data.json.
+ISA 530 MUS if GL available. Sampling logic is integrated into the main working papers and sub-WPs (e.g., E4.2 includes sample selection table). Link sample sizes to PM (Performance Materiality) from master_data.json.
 
 ### Step 7: Generate Templates (`/templates all`)
 T1–T16 .docx signing documents. Use `python generate_templates.py` from the audit-templates skill.
