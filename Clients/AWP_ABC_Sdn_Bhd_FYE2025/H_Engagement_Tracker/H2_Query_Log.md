@@ -239,4 +239,4 @@ To track all audit queries raised during the engagement, monitor client response
 
 </div>
 
-<!-- SIGNOFF: PREPARED BY {{audit.preparer}} ON {{current_date}} -->
+<!-- SIGNOFF:{"preparer":{"name":"CWK","date":"2026-03-17"},"reviews":[]} -->

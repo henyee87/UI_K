@@ -325,13 +325,40 @@ wb.save("H_Engagement_Tracker/H2_Query_Log.xlsx")
 
 **Pre-populate queries:** Standard queries arising from working papers — unexplained variances >5% in analytical review, missing supporting documents for sampled items, unconfirmed bank/debtor/creditor balances, unusual journal entries identified in B2, related party transaction disclosures, tax computation differences, subsequent events requiring adjustment.
 
+## Proactive Audit Update Workflow
+
+When a client provides a document (PBC item) or a reply to an audit query, the AI agent MUST execute this proactive synchronization workflow:
+
+### Step 1: Information Extraction & Validation
+1. **Analyze the input:** Determine which PBC item (H1) or Query (H2) the information relates to.
+2. **Extract Data:** Parse the provided document or text for specific data points (e.g., invoice amounts, dates, board resolution decisions, revised account balances).
+3. **Cross-Verify:** Compare the new information against existing data in `master_data.json` and the General Ledger.
+
+### Step 2: Global Propagation (The "Ripple Effect")
+The agent MUST proactively update every component affected by the new information:
+
+| Component | Update Action |
+|-----------|---------------|
+| **master_data.json** | Update any relevant variables (e.g., `company.directors`, `sofp.accruals`, `audit.materiality`). This is the priority as it drives all `{{variables}}`. |
+| **Tracking Logs (H1/H2)** | Update status to "Received" or "Closed". Add "Received Date" and a summary of the evidence obtained in the "Notes/Response" column of the Excel and Markdown versions. |
+| **Primary Working Paper** | Navigate to the "Required for WP Ref" (e.g., C1 for Property, E4 for Expenses). Update the **Audit Procedures** (mark as done), **Assertion Table** (update conclusion), and **Issues Noted** (clear if resolved). |
+| **Sub-Working Papers** | If the info relates to a TOD sample (e.g., E4/5), update the specific sub-WP with the actual document details and result. |
+| **Financial Statements (.docx)** | If the info changes a financial figure, regenerate the `.docx` using `fs-docx` to ensure the printed report matches the new `master_data.json`. |
+| **TB-to-FS Mapping (.xlsx)** | Update the mapping Excel if new account categories or reclassifications are identified. |
+
+### Step 3: Consistency Check
+- Run a global search for any hardcoded or stale references to the old info.
+- Verify that all cross-references `[REF](#awp:REF)` remain valid.
+- Regenerate the **Engagement Dashboard (H3)** to reflect the updated completion percentage.
+
 ### Integration Rules
 
 1. **Generate .md FIRST** — the markdown versions provide the high-level summary and headers for the viewer.
 2. **Generate .xlsx SECOND** — Excel files must contain the SAME data as the markdown versions.
 3. **MANDATORY: Embed XLSX Preview in .md** — After generating both, you MUST embed a WYSIWYG HTML table preview of the Excel file at the bottom of the `.md` file using the `/embed-attachment` pattern.
-4. **Both files go in** `H_Engagement_Tracker/`
-5. **File names are fixed:** `H1_PBC_Checklist.xlsx` and `H2_Query_Log.xlsx` — do not rename.
+4. **Proactive Updates** — Do not wait for the user to ask "please update C1". If a client provides the C1 SPA, automatically update H1, H2, master_data, and C1 in one turn.
+5. **Both files go in** `H_Engagement_Tracker/`
+6. **File names are fixed:** `H1_PBC_Checklist.xlsx` and `H2_Query_Log.xlsx` — do not rename.
 
 ### Cleanup Rule
 When embedding the XLSX preview in H1 and H2, remove the redundant detailed markdown tables from the `.md` file to avoid duplication. Keep the headers, summary tables (PBC Summary / Query Summary), and objectives, then place the full detailed list inside the HTML preview section.
