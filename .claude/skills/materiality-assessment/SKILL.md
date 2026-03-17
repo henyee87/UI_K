@@ -18,19 +18,20 @@ user-invocable: true
 
 ## Calculation Framework
 
-### Planning Materiality (PM)
+### Planning Materiality
 - Select appropriate benchmark based on entity type
 - Apply percentage within the typical range
 - Consider: entity size, industry norms, user reliance, prior year
 
-### Performance Materiality (PerfM)
+### Performance Materiality (PM)
 - **Range**: 50% - 75% of Planning Materiality
 - Use **50-60%** for: first-year audit, higher risk, history of adjustments
 - Use **65-75%** for: recurring audit, lower risk, few prior adjustments
 
-### Trivial Threshold (TT)
+### Trivial Threshold (AMPT)
 - **Range**: 3% - 5% of Planning Materiality
-- Misstatements below this are clearly trivial and need not be accumulated
+- Per ISA 450.5, used ONLY for accumulating misstatements — items below AMPT are clearly trivial and need not be accumulated
+- **NOT for designing procedures** — audit procedures (sample sizes, testing scope) are designed based on PM per ISA 320.11
 
 ## Calculation Template
 
@@ -47,10 +48,10 @@ Planning Materiality:
   [Benchmark] x [%] = RM [Amount]
 
 Performance Materiality:
-  PM x [%] = RM [Amount]
+  Planning Materiality x [%] = RM [Amount]
 
 Trivial Threshold:
-  PM x [%] = RM [Amount]
+  Planning Materiality x [%] = RM [Amount]
 
 Justification:
 [Why this benchmark and percentage were selected]
@@ -68,21 +69,21 @@ Reassess materiality if during the audit:
 
 ## Performance Materiality Justification Framework (ISA 320)
 
-### PM% Selection Guide
+### PM Selection Guide (% of Planning Materiality)
 
 | PM% Range | When to Use | Risk Profile |
 |-----------|-------------|-------------|
-| **50-60%** of PM | First-year engagement; history of many audit adjustments; weak internal controls; complex entity; significant estimation uncertainty; prior fraud indicators | **Higher risk** |
-| **60-70%** of PM | Recurring engagement with some adjustments PY; moderate controls; some complexity | **Moderate risk** |
-| **70-75%** of PM | Recurring engagement; few/no PY adjustments; reasonable controls; straightforward entity | **Lower risk** |
+| **50-60%** of Planning Materiality | First-year engagement; history of many audit adjustments; weak internal controls; complex entity; significant estimation uncertainty; prior fraud indicators | **Higher risk** |
+| **60-70%** of Planning Materiality | Recurring engagement with some adjustments PY; moderate controls; some complexity | **Moderate risk** |
+| **70-75%** of Planning Materiality | Recurring engagement; few/no PY adjustments; reasonable controls; straightforward entity | **Lower risk** |
 
 ### Factors to Document
 
-When selecting the PM percentage, document assessment of ALL these factors:
+When selecting the PM percentage (i.e., Performance Materiality as % of Planning Materiality), document assessment of ALL these factors:
 
-| Factor | Assessment | Impact on PM% |
+| Factor | Assessment | Impact on PM % |
 |--------|-----------|---------------|
-| Nature of entity (complexity, size) | [Simple/Moderate/Complex] | [Lower/Higher PM%] |
+| Nature of entity (complexity, size) | [Simple/Moderate/Complex] | [Lower/Higher PM %] |
 | First year vs recurring engagement | [First/Recurring] | [Lower for first year] |
 | Prior year audit adjustments | [None/Few/Many] | [Lower if many] |
 | Control environment assessment | [Weak/Moderate/Strong] | [Lower if weak] |
@@ -93,14 +94,14 @@ When selecting the PM percentage, document assessment of ALL these factors:
 ### Documentation Template
 
 ```
-Performance Materiality: PM x [%] = RM [Amount]
+Performance Materiality (PM): Planning Materiality x [%] = RM [Amount]
 
 Selected percentage: [X]%
 
 Justification:
-- [Factor 1]: [Assessment] — supports [higher/lower] PM%
-- [Factor 2]: [Assessment] — supports [higher/lower] PM%
-- [Factor 3]: [Assessment] — supports [higher/lower] PM%
+- [Factor 1]: [Assessment] — supports [higher/lower] PM %
+- [Factor 2]: [Assessment] — supports [higher/lower] PM %
+- [Factor 3]: [Assessment] — supports [higher/lower] PM %
 
 Overall assessment: [X]% is appropriate because [summary rationale]
 ```
@@ -115,7 +116,7 @@ Certain items may be material at amounts BELOW the calculated planning materiali
 
 | Item | Why Lower Threshold | Typical Approach |
 |------|-------------------|-----------------|
-| Related party transactions | User sensitivity; regulatory focus; potential non-arm's length | Apply 50% of PM or lower |
+| Related party transactions | User sensitivity; regulatory focus; potential non-arm's length | Apply 50% of Planning Materiality or lower |
 | Director remuneration | Disclosure requirement; user interest | Test 100% regardless of amount |
 | Regulatory breaches (fines, penalties) | May be material regardless of amount | Qualitative assessment |
 | Going concern items | Small amounts can trigger GC doubt | Qualitative assessment |

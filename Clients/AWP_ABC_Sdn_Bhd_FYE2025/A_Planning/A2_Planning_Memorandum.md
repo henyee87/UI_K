@@ -78,9 +78,9 @@ Key facts:
 | **Benchmark** | {{audit.materiality.benchmark}} | {{audit.materiality.basis_justification}} |
 | **Benchmark value** | {{audit.materiality.benchmark_value|rm}} | |
 | **Percentage applied** | {{audit.materiality.percentage}}% | |
-| **Planning materiality (PM)** | {{audit.materiality.planning_materiality|rm}} | |
-| **Performance materiality** | {{audit.materiality.performance_materiality|rm}} | 75% of PM |
-| **Trivial threshold (AMPT)** | {{audit.materiality.trivial_threshold|rm}} | 5% of PM |
+| **Planning materiality** | {{audit.materiality.planning_materiality|rm}} | |
+| **Performance materiality** | {{audit.materiality.performance_materiality|rm}} | 75% of Planning Materiality |
+| **Trivial threshold (AMPT)** | {{audit.materiality.trivial_threshold|rm}} | 5% of Planning Materiality |
 
 Refer to WP **A3_Materiality** for full calculation and justification.
 

@@ -40,14 +40,16 @@ SECTION D - EQUITY & LIABILITIES (SUBSTANTIVE)
 SECTION E - INCOME STATEMENT (SUBSTANTIVE)
   E1 - Revenue             E2 - Cost of Sales
   E3 - Other Income        E4 - Administrative Expenses
+    E4.1 - SARP Fixed Rentals (ISA 520)
+    E4.2 - 100% Examination (ISA 500)
   E5 - Selling & Distribution  E6 - Other Expenses
   E7 - Finance Costs       E8 - Tax Expense
 
 SECTION F - COMPLETION
   F1 - Going Concern       F2 - Subsequent Events
   F3 - Related Party Transactions  F4 - Commitments & Contingencies
-  F5 - Analytical Review   F6 - Summary of Audit Differences
-  F7 - Management Representation Letter
+  F5 - Final Analytical Review (ISA 520)   F6 - Summary of Audit Differences (with embedded .xlsx for 4.1 AJE, 4.2 Unadjusted, 4.3 Classification)
+  F7 - Management Representation Letter (.docx via python-docx + .md wrapper with embedded WYSIWYG preview)
   F8 - Completion Checklist  F9 - Audit Report
 
 SECTION G - FINANCIAL STATEMENTS
@@ -475,7 +477,7 @@ The **Reasonableness of Accruals** test (typically in D8 Other Payables or F5 An
 7. **Cross-reference to GL account codes** — include the GL account number in the SAP table for traceability back to the source data
 
 **Same principle applies to all SAP-testable items across working papers:**
-- **E4 (Admin Expenses):** Extract each expense line from GL, compare to auditor expectation (rental × 12, EPF rate × remuneration, etc.)
+- **E4 (Admin Expenses):** Extract each expense line from GL. For **fixed monthly rentals** (hostel/office/motor vehicle rental, equipment lease, etc.) — SAR is the **sole** procedure: monthly rate × contracted months in period = expected → compare to GL (with full ISA 520.5 documentation per QS-3; period completeness check per QS-7). Do NOT include rental items in the TOD population. For all other admin expense items above the trivial threshold (extended from PM for additional assurance given the small population), perform 100% examination (ISA 500, not ISA 530 — per QS-4). Address catch-all "Various/Other" items per QS-5. Include business purpose assessment (Step 6A) per QS-6 if A4 flags director personal expenditure risk.
 - **E1 (Revenue):** Extract revenue total from GL, compare to SAP calculation from loan data
 - **C1 (PPE — Depreciation):** Extract depreciation charge from GL, compare to FAR recalculation
 - **D8 (Accruals):** Extract accrual balances from GL, compare to expected statutory accruals
@@ -492,7 +494,7 @@ When generating working papers via `/awp`:
 3. **TOD items:** Build the vouching/sampling framework as the PRIMARY substantive test
 4. **COMBINED items:** Build both SAP calculation AND TOD sampling, with a reconciliation section
 5. **Exceptions from SAP:** Any difference exceeding the threshold must be investigated — document cause, assess whether it represents a misstatement, and record in F6 if applicable
-6. **SAP reduces but does not eliminate TOD:** Even when SAP is satisfactory, the auditor should still vouch selected high-value or unusual items for corroboration
+6. **SAP reduces but does not eliminate TOD — except fixed monthly rentals:** For most items, even when SAP is satisfactory, vouch selected high-value or unusual items for corroboration. **Exception: fixed monthly rental expenses** (hostel rental, office rental, motor vehicle rental, equipment rental, etc.) are tested by SAR alone — do NOT mix with test of details sampling. SAR is the sole and sufficient procedure: monthly rate (agreed to tenancy/rental agreement) × contracted months in period = auditor expectation → compare to GL balance. If variance is within threshold → satisfactory, no further vouching needed.
 7. **GL-driven population:** When GL data is available, auto-populate all SAP tables and B2 journal entry testing with actual figures — do not leave tables empty or pending when the data exists in the source documents
 
 ### B2 — Journal Entry Testing (ISA 240) — SINGLE COMBINED WORKING PAPER
@@ -586,32 +588,50 @@ Clients/AWP_[Client]_FYE[Year]/
 │   ├── B2_Journal_Entry_Testing.md
 │   ├── B3_Walkthrough_Tests.md
 │   └── B4_Control_Deficiencies.md
-├── C_Assets/
-│   ├── C1_PPE.md
-│   ├── C2_Investment_Properties.md
+├── C_Assets/                                       ← Main WP + Sub-WP pattern
+│   ├── C1_PPE.md                                    ← Main: lead schedule, risk mapping
+│   ├── C1.1_PPE_Additions_Vouching.md               ← Sub: vouch additions to SPA/invoice
+│   ├── C1.2_Depreciation_Recalculation.md           ← Sub: recalculate depreciation
+│   ├── C1-S_PPE_Sampling.md                         ← Sampling (if applicable)
 │   ├── C5_Inventories.md
 │   ├── C6_Trade_Receivables.md
-│   ├── C7_Other_Receivables.md
-│   └── C9_Cash_Bank.md
+│   ├── C6.1_Debtor_Confirmation.md                  ← Sub: confirmation + embedded .docx
+│   ├── C6.2_Subsequent_Receipts.md                  ← Sub: alternative procedure
+│   ├── C9_Cash_Bank.md
+│   ├── C9.1_Bank_Confirmation.md                    ← Sub: confirmation + embedded .docx
+│   ├── C9.2_Bank_Reconciliation.md                  ← Sub: reconciliation testing
+│   └── ... (other asset areas follow same pattern)
 ├── D_Liabilities_Equity/
-│   ├── D1_Share_Capital.md
-│   ├── D3_Retained_Earnings.md
+│   ├── D1_Share_Capital.md                           ← Simple — procedure inline (exception)
+│   ├── D3_Retained_Earnings.md                       ← Simple — procedure inline (exception)
 │   ├── D5_Borrowings.md
+│   ├── D5.1_RPT_Confirmation.md                     ← Sub: confirmation + balance verification
 │   ├── D7_Trade_Payables.md
-│   └── D8_Other_Payables.md
+│   ├── D7.1_Creditor_Confirmation.md                ← Sub: confirmation + embedded .docx
+│   ├── D7.2_Statement_Reconciliation.md             ← Sub: alternative procedure
+│   ├── D8_Other_Payables.md
+│   ├── D8.1_Accruals_Completeness.md               ← Sub: search for unrecorded liabilities
+│   └── ... (other liability areas follow same pattern)
 ├── E_Income_Statement/
 │   ├── E1_Revenue.md
-│   ├── E2_Cost_of_Sales.md
-│   ├── E4_Admin_Expenses.md
-│   ├── E7_Finance_Costs.md
-│   └── E8_Tax_Expense.md
+│   ├── E1.1_Revenue_TOD.md                          ← Sub: test of details
+│   ├── E1.2_Revenue_Cutoff.md                       ← Sub: cut-off testing
+│   ├── E4_Administrative_Expenses.md
+│   ├── E4.1_SARP_Fixed_Rentals.md                   ← Sub: SARP recalculation
+│   ├── E4.2_100_Percent_Examination.md              ← Sub: vouching / examination
+│   ├── E8_Tax_Expense.md
+│   └── ... (other P&L areas follow same pattern)
 ├── F_Completion/
 │   ├── F1_Going_Concern.md
 │   ├── F2_Subsequent_Events.md
 │   ├── F3_Related_Party.md
-│   ├── F5_Analytical_Review.md
-│   ├── F6_Audit_Differences.md
-│   ├── F7_Management_Representation.md
+│   ├── F5_Analytical_Review.md                     ← Final Analytical Review with GL-sourced remarks
+│   ├── F6_Summary_of_Differences.md               ← with embedded download links for .xlsx
+│   ├── F6_4.1_Proposed_Adjustments.xlsx            ← AJE schedule (send to client)
+│   ├── F6_4.2_Unadjusted_Differences.xlsx          ← unadjusted misstatements
+│   ├── F6_4.3_Classification_Differences.xlsx       ← reclassification items
+│   ├── F7_Management_Representation.docx          ← .docx letter (python-docx)
+│   ├── F7_Management_Representation_Letter.md      ← wrapper WP with embedded .docx preview
 │   ├── F8_Completion_Checklist.md
 │   └── F9_Audit_Report.md
 ├── G_Financial_Statements/
@@ -785,7 +805,7 @@ ISA 315.6(b) requires analytical procedures as part of risk assessment. Generate
 | Variance analysis | Compare each SOFP/SOCI line to prior year. Calculate RM movement and % change. Investigate >10% or >PM |
 | Trend analysis | 3-year trends for revenue, margins, assets, key ratios |
 | Ratio comparison | Compare ratios to prior year and industry benchmarks |
-| Expectation-based analysis | Calculate expected amount for predictable items (rent, depreciation, interest). Investigate differences >trivial |
+| Expectation-based analysis | Calculate expected amount for predictable items (rent, depreciation, interest). Investigate differences >PM or >5% of the line item |
 | GL transaction scrutiny | Same as maiden year — unusual, large, year-end, round-amount, RPT transactions |
 | New account analysis | Identify new GL accounts opened during year — assess appropriateness |
 
@@ -802,19 +822,133 @@ ISA 315.6(b) requires analytical procedures as part of risk assessment. Generate
 | Section 5 (Risk Response Matrix) | Section 4 (External Confirmations) | Which confirmations are required |
 | Section 7 (Overall Summary) | Section 3 (all subsections) | RMM level and approach per area |
 
+## Mandatory WP Quality Standards (Senior Review Requirements)
+
+These standards apply to ALL working papers. They reflect recurring senior review findings.
+
+### QS-1: Risk Response Section (ISA 330.6–7) — MANDATORY on every WP
+Every working paper MUST include a **"Risk Response — A4 to Procedures Mapping"** section immediately after the Objective. This maps each assertion's assessed RMM (from A4) to the specific procedure chosen, including:
+- Assertion name
+- RMM level from A4 (Low / Moderate / High)
+- Risk driver (the specific reason from A4)
+- Planned response (procedure name)
+- Nature / Timing / Extent
+- Procedure reference (section number in the WP)
+
+Without this, a reviewer cannot trace risk → response per ISA 330.6–7.
+
+### QS-2: GL Code Accuracy — Verify against TB
+All GL codes in lead schedules MUST be verified against the actual trial balance data in `master_data.json`. Never guess or infer GL codes — extract them directly from the source. Cross-reference: `trial_balance.[GL_CODE].description` in master_data.
+
+### QS-3: ISA 520.5 SARP Documentation — All 4 requirements
+When using SARP (Substantive Analytical Review Procedures), document ALL four ISA 520.5 requirements:
+- **(a) Suitability** — why SARP is appropriate for this assertion
+- **(b) Reliability** — source and authenticity of data (original agreement inspected? signed? identity verified?)
+- **(c) Precision** — how precise is the expectation (exact/100% for fixed amounts, or range)
+- **(d) Acceptable difference** — the investigation threshold amount
+
+### QS-4: 100% Examination vs ISA 530 Sampling — Correct terminology
+Audit procedures are designed based on PM (Performance Materiality) per ISA 320.11. When the population of items above PM is small enough for full examination, this is **100% examination per ISA 500**, NOT sampling per ISA 530. For small populations, the auditor may extend examination to items above the trivial threshold for additional assurance. ISA 530 only applies when examining less than 100% of the selected population. Use correct terminology:
+- Small populations where full examination is practicable → "100% examination (ISA 500)"
+- Large populations requiring selection → "Sampling (ISA 530)" with MUS/judgemental methodology
+
+### QS-5: "Various / Other" Catch-all Items — Must be addressed
+Aggregated catch-all GL items (e.g., "Other secretarial charges", "Other general expenses") that appear in the vouching population MUST be explicitly addressed:
+- If the catch-all amount **exceeds trivial threshold** → break down into individual testable transactions (raise client query if needed)
+- If the catch-all amount is **below trivial** → document as "immaterial aggregated remainder — no further testing required"
+- Never present a catch-all item as if it can be vouched to a single invoice
+
+### QS-6: Director Personal Expenditure — Fraud-adjacent risk (ISA 240)
+When A4 flags director personal expenditure risk (common in private entities), the TOD vouching procedures MUST include a **business purpose assessment step** (Step 6A) that:
+- Assesses whether each expense has a bona fide business purpose
+- Flags items that may benefit directors personally (accommodation, vehicle, subscriptions, travel)
+- Documents the business nexus for each item tested
+
+### QS-7: SARP Completeness Check — Period coverage
+For SARP items with recurring monthly charges, verify that the number of GL postings matches the expected number of months within the FYE period. If a month is missing:
+- Identify the gap and assess whether an accrual is needed
+- Raise a client query to confirm whether the service continued
+- Cross-reference to D8 (accruals) if accrual is proposed
+
+---
+
 ## Sampling & Testing Integration (ISA 530)
 
 When an audit area requires sample testing (e.g., C6, D7, E1, E4), do NOT create a separate `-S` companion paper. Instead, **combine everything into the single main working paper**.
 
 ### Combined WP Structure:
-1.  **Objective & Risk Assessment** (standard)
-2.  **Lead Schedule** (standard)
-3.  **Audit Procedures** (standard)
-4.  **Sampling Methodology (ISA 530)** — Include the population definition, MUS calculation, and selection method.
-5.  **Sample Listing (Auto-Populated)** — Always extract and populate the actual sample transactions from the General Ledger (`source/`) using Python. Never leave this table empty.
-6.  **Assertion-Level Testing & Conclusion** (standard)
+1.  **Objective** (standard)
+2.  **Risk Response — A4 to Procedures Mapping (ISA 330.6–7)** ← MANDATORY (QS-1)
+3.  **Lead Schedule** (standard — GL codes verified per QS-2)
+4.  **Population Analysis & Testing Strategy** (allocate 100% of population)
+5.  **SARP** (if applicable — with ISA 520.5 documentation per QS-3)
+6.  **Test of Details / 100% Examination** (correct terminology per QS-4; address catch-alls per QS-5)
+7.  **Items Below Trivial** (analytical scan)
+8.  **Assertion-Level Testing Summary** (with RMM from A4)
+9.  **Conclusion** (with outstanding matters listed)
 
-**Why combine?** This ensures all evidence, calculations, and conclusions for an account area are in one place for easier review.
+**Note:** The above sections describe what MUST be covered. In practice, the main WP holds the control sections (1–4, 7–9) while procedure detail (5–6) is split into sub-working papers per the pattern below.
+
+### DEFAULT: Main WP + Sub-Working Paper Structure (C/D/E sections)
+
+**All substantive working papers in sections C, D, and E** MUST follow the main WP + sub-WP hierarchy pattern. This is the **default standard**, not optional.
+
+#### Structure
+
+```
+[Ref]_[Area].md                    ← Main WP (control document)
+[Ref].1_[Test_Name].md             ← Sub-WP: first substantive test
+[Ref].2_[Test_Name].md             ← Sub-WP: second substantive test
+[Ref]-S_[Area]_Sampling.md         ← Sampling WP (if MUS/statistical sampling used)
+```
+
+#### Examples across C/D/E sections:
+
+```
+C1_PPE.md                          ← Main: lead schedule, risk mapping, conclusion
+C1.1_PPE_Additions_Vouching.md     ← Sub: vouch additions to SPA/invoice
+C1.2_Depreciation_Recalculation.md ← Sub: recalculate depreciation
+
+C9_Cash_and_Bank.md                ← Main: lead schedule, risk mapping, conclusion
+C9.1_Bank_Confirmation.md          ← Sub: confirmation procedure + embedded .docx
+C9.2_Bank_Reconciliation.md        ← Sub: reconciliation testing
+
+D5_Amount_Due_To_Holding.md        ← Main: lead schedule, risk mapping, conclusion
+D5.1_RPT_Confirmation.md           ← Sub: confirmation + balance verification
+
+E4_Administrative_Expenses.md      ← Main: population breakdown, testing allocation
+E4.1_SARP_Fixed_Rentals.md         ← Sub: SARP recalculation (ISA 520)
+E4.2_100_Percent_Examination.md    ← Sub: vouching / 100% examination
+```
+
+#### Main WP contains:
+- Objective, scope, standards
+- Risk response mapping (A4 → procedures)
+- Lead schedule with all line items
+- Population breakdown & testing allocation (which items go to which sub-WP)
+- Below-trivial scan (items < AMPT)
+- Assertion-level conclusion table
+- Overall conclusion
+- Cross-references to sub-WPs: `→ [C1.1](#awp:C1.1)`, `→ [C1.2](#awp:C1.2)`
+
+#### Each sub-WP contains:
+- Frontmatter with `ref: C1.1` and `parent: C1`
+- Self-contained objective for that specific test
+- Full procedural documentation (the actual audit work)
+- Evidence evaluation
+- Own conclusion and sign-off block
+
+#### Rules:
+
+1. **Main WP is the control document** — retains lead schedule, risk mapping, assertion summary, conclusion. Procedure sections are replaced with cross-references to sub-WPs
+2. **Each sub-WP is self-contained** — has its own frontmatter (`ref: C1.1`, `parent: C1`), header, objective, procedures, conclusion, and sign-off
+3. **Naming convention:** `[Ref].[N]_[Descriptive_Name].md` — e.g., `C1.1_PPE_Additions_Vouching.md`
+4. **Cross-references use `[C1.1](#awp:C1.1)` links** — the viewer resolves these as clickable navigation
+5. **SAMPLING_TABLE and SAMPLES comments** go in the relevant sub-WP (typically the vouching/examination paper), not the main WP
+6. **Confirmation .docx files** are embedded in the relevant sub-WP using `/embed-attachment`
+7. **Minimum: 1 sub-WP per main WP** — even if only one test, separate the procedure detail from the lead schedule for clean organisation
+
+**Exception — simple WPs:** For very simple areas with a single short procedure (e.g., D1 Share Capital — just verify SSM search), the main WP can include the procedure inline without a sub-WP. Use judgement — if the procedure section is < 30 lines, keep it in the main WP.
 
 ---
 

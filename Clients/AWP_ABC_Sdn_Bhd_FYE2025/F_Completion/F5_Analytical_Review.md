@@ -1,4 +1,4 @@
-# F5 - Overall Analytical Review
+# F5 - Final Analytical Review
 
 | Field | Detail |
 |-------|--------|
@@ -32,40 +32,59 @@ To perform an overall analytical review of the financial statements as a final c
 
 ### 3.1 Statement of Financial Position — Key Figures
 
-| Item | Amount (RM) | % of Total Assets |
-|------|-------------|-------------------|
-| **Non-Current Assets** | | |
-| PPE — Property (land + building) | {{sofp.ppe_property_nbv|rm}} | ~28.7% |
-| PPE — Motor vehicle | {{sofp.ppe_mv_nbv|rm}} | ~3.4% |
-| **Total non-current assets** | {{sofp.total_non_current_assets|rm}} | **~32.1%** |
-| **Current Assets** | | |
-| Amount due from related company | {{sofp.amount_due_from_related_company|rm}} | ~57.4% |
-| Cash and bank balances | {{sofp.cash_and_bank_balances|rm}} | ~5.9% |
-| Other receivables | {{sofp.other_receivables|rm}} | ~4.0% |
-| Amount due from director | {{sofp.amount_due_from_director|rm}} | ~0.4% |
-| Deposits and prepayments | {{sofp.deposits_and_prepayments|rm}} | ~0.2% |
-| **Total current assets** | {{sofp.total_current_assets|rm}} | **~67.9%** |
-| **Total assets** | **{{sofp.total_assets|rm}}** | **100%** |
-| | | |
-| **Equity** | | |
-| Share capital | {{sofp.share_capital|rm}} | |
-| Retained earnings (accumulated losses) | {{sofp.retained_earnings|rm}} | |
-| **Total equity** | **{{sofp.total_equity|rm}}** | **Deficit** |
-| **Current Liabilities** | | |
-| Amount due to holding company | {{sofp.amount_due_to_holding_company|rm}} | |
-| **Total liabilities** | **{{sofp.total_liabilities|rm}}** | |
-| **Total equity and liabilities** | **{{sofp.total_equity_and_liabilities|rm}}** | |
+| Item | Amount (RM) | % of Total Assets | Remark — Major Components & Transactions (per GL) |
+|------|-------------|-------------------|----------------------------------------------------|
+| **Non-Current Assets** | | | |
+| PPE — Property (land + building) | {{sofp.ppe_property_nbv|rm}} | ~28.7% | No.1, Jalan Eko Botani 2/12 — purchased at RM 1,850,000 (10% deposit Jun 2024 + 90% balance). Additional costs: consent runner fees RM 5,000, legal fees RM 139,020. Depreciation RM 25,474 (2% SL). |
+| PPE — Motor vehicle | {{sofp.ppe_mv_nbv|rm}} | ~3.4% | Toyota Alphard VG7733 — cost RM 273,200 + car plate RM 7,400. Depreciation RM 51,443 (20% SL). Purchased via Aspirasi Utara Sdn Bhd. |
+| **Total non-current assets** | {{sofp.total_non_current_assets|rm}} | **~32.1%** | Two fixed assets only — property and vehicle. |
+| **Current Assets** | | | |
+| Amount due from related company | {{sofp.amount_due_from_related_company|rm}} | ~57.4% | Loan to ABC Related Co Sdn. Bhd. — RM 3,950,000 advanced, RM 35,267 repaid. Interest-free, no formal agreement. Largest single asset — concentration risk. |
+| Cash and bank balances | {{sofp.cash_and_bank_balances|rm}} | ~5.9% | Single bank account (CIMB). Major inflows: advances from holding co (RM 6,974,388). Major outflows: loan to related co (RM 3,950,000), property purchase (RM 1,813,000). Interest earned RM 4,280. |
+| Other receivables | {{sofp.other_receivables|rm}} | ~4.0% | DE Creative Art Design — debit balance of RM 275,699 in creditor ledger (overpayment/advance). Single counterparty — unusual, requires investigation. |
+| Amount due from director | {{sofp.amount_due_from_director|rm}} | ~0.4% | 3 advances to Tan Leng Zai for business purposes (RM 10,000 + RM 10,000 + RM 5,000). Interest-free. |
+| Deposits and prepayments | {{sofp.deposits_and_prepayments|rm}} | ~0.2% | Professional advisory fee deposit RM 6,000, renovation security deposit RM 3,000, hostel deposit RM 2,800, other deposits RM 3,621. |
+| **Total current assets** | {{sofp.total_current_assets|rm}} | **~67.9%** | Dominated by related party receivable (85% of current assets). |
+| **Total assets** | **{{sofp.total_assets|rm}}** | **100%** | |
+| | | | |
+| **Equity** | | | |
+| Share capital | {{sofp.share_capital|rm}} | | RM 2,000 ordinary shares — minimal capitalisation. |
+| Retained earnings (accumulated losses) | {{sofp.retained_earnings|rm}} | | Maiden year accumulated losses — no dividends, no prior year balance. |
+| **Total equity** | **{{sofp.total_equity|rm}}** | **Deficit** | Net liability position — equity eroded by maiden year losses. Going concern material uncertainty. |
+| **Current Liabilities** | | | |
+| Amount due to holding company | {{sofp.amount_due_to_holding_company|rm}} | | ABC Holding Co., Ltd — 4 advances totalling RM 6,974,388 (RM 4,329,000 + RM 1,788,177 + RM 515,211 + RM 342,000). Interest-free, on demand. Sole source of funding. |
+| **Total liabilities** | **{{sofp.total_liabilities|rm}}** | | 100% funded by holding company — no external borrowings. |
+| **Total equity and liabilities** | **{{sofp.total_equity_and_liabilities|rm}}** | | |
 
 ### 3.2 Statement of Comprehensive Income — Key Figures
 
-| Item | Amount (RM) |
-|------|-------------|
-| Revenue | {{soci.revenue|rm}} |
-| Other income (interest income) | {{soci.other_income|rm}} |
-| Administrative expenses | {{soci.administrative_expenses|rm}} |
-| **Loss before tax** | **{{soci.loss_before_tax|rm}}** |
-| Tax expense | {{soci.tax_expense|rm}} |
-| **Loss after tax / Total comprehensive loss** | **{{soci.loss_after_tax|rm}}** |
+| Item | Amount (RM) | % of Total Expenses | Remark — Major Components & Transactions (per GL) |
+|------|-------------|---------------------|----------------------------------------------------|
+| Revenue | {{soci.revenue|rm}} | — | Nil — investment holding company in maiden year, no revenue-generating activities. |
+| Other income (interest income) | {{soci.other_income|rm}} | — | Bank interest from CIMB: 8 monthly deposits (Mar–May 2025 highest at RM 1,251, RM 1,080, RM 961). Rate ~1.1% p.a. on average balance. |
+| **Administrative expenses breakdown:** | | | |
+| Depreciation | {{soci.expenses_detail.depreciation|rm}} | ~46.9% | Property RM 25,474 (2% SL) + motor vehicle RM 51,443 (20% SL). Largest single expense — non-cash. |
+| Agent fee | {{soci.expenses_detail.agent_fee|rm}} | ~12.6% | Property agent fee RM 19,980 (No.1, Jalan Eko Botani 2/12) + hostel agent fee RM 700 (Nusa Heights). |
+| Secretarial fee | {{soci.expenses_detail.secretarial_fee|rm}} | ~12.8% | 28 transactions to Elegant Management: advisory fee RM 12,000 (Dec 2023–Nov 2024), incorporation RM 3,000, retainer fees, resolutions, MBRS filings. |
+| Hostel rental | {{soci.expenses_detail.hostel_rental|rm}} | ~6.0% | Block C 08-01 Nusa Heights — 7 months rental at RM 1,400/month (Oct 2024–Apr 2025). |
+| Road tax & insurance | {{soci.expenses_detail.road_tax_insurance|rm}} | ~5.1% | Toyota Alphard VG7733 — insurance RM 7,505 + road tax RM 836. |
+| Design fee | {{soci.expenses_detail.design_fee|rm}} | ~4.6% | Proteam Design — 2 x 50% design fee for No.1, Jalan Eko Botani 2/12 at RM 3,780 each. Assess if capital in nature. |
+| Motor vehicle rental | {{soci.expenses_detail.rental_motor_vehicle|rm}} | ~3.2% | TTH Travel Tour — rental of motor vehicle for customer reception purposes. One-off. |
+| General expenses | {{soci.expenses_detail.general_expenses|rm}} | ~2.8% | Submission fees, permit & processing fees for property renovation (7 transactions). |
+| Subscription fee | {{soci.expenses_detail.subscription_fee|rm}} | ~2.1% | Malaysia Foshan Chamber of Commerce — single payment. |
+| Upkeep of motor vehicle | {{soci.expenses_detail.upkeep_motor_vehicle|rm}} | ~1.3% | Car wrap RM 1,800 + power door RM 350 for Toyota Alphard. |
+| Maintenance & sinking fund | {{soci.expenses_detail.maintenance_sinking_fund|rm}} | ~1.0% | Property management charges Jan–May 2025. |
+| Quit rent & assessment | {{soci.expenses_detail.quit_rent_assessment|rm}} | ~0.6% | Assessment tax RM 504 + quit rent RM 412 for property (Jan–May 2025). |
+| Tax fee | {{soci.expenses_detail.tax_fee|rm}} | ~0.4% | YYC Management — Form E YA 2023 (RM 300) + YA 2024 (RM 300) + Form CP204 (RM 48). |
+| Telephone & internet | {{soci.expenses_detail.telephone_internet|rm}} | ~0.4% | Maxis — 3 billing cycles (Dec 2024–May 2025). |
+| Legal & professional fees | {{soci.expenses_detail.legal_professional_fees|rm}} | ~0.1% | Contract fee & stamp duty for hostel tenancy agreement. |
+| Bank charges | {{soci.expenses_detail.bank_charges|rm}} | ~0.1% | CIMB bank charges (2 transactions). |
+| Penalty charges | {{soci.expenses_detail.penalty_charges|rm}} | ~0.0% | Late payment of maintenance & sinking fund — RM 12 only. |
+| Water & electricity | {{soci.expenses_detail.water_electricity|rm}} | ~0.0% | Water charges for property — minimal usage (property not occupied). |
+| **Total administrative expenses** | **{{soci.administrative_expenses|rm}}** | **100%** | |
+| **Loss before tax** | **{{soci.loss_before_tax|rm}}** | | All expenses are administrative — no COGS, no selling & distribution. |
+| Tax expense | {{soci.tax_expense|rm}} | | Nil — loss-making entity. |
+| **Loss after tax / Total comprehensive loss** | **{{soci.loss_after_tax|rm}}** | | Maiden year loss driven primarily by depreciation (47%) and setup costs. |
 
 ## 4. Key Financial Ratios
 
@@ -178,3 +197,5 @@ The analytical review supports the conclusions reached in the individual working
 |-----------------|-----------------|
 | {{audit.preparer}} | {{audit.reviewer}} |
 | Date: {{current_date}} | Date: |
+
+<!-- SIGNOFF:{"preparer":{"name":"CWK","date":"2026-03-17"},"reviews":[]} -->

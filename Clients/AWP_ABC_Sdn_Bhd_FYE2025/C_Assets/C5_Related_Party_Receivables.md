@@ -20,7 +20,7 @@ To obtain sufficient appropriate audit evidence that amounts due from related pa
 - The entity has **rights** to collect these amounts
 - Are **properly disclosed** in accordance with MPERS Section 33 (Related Party Disclosures) and ISA 550
 
-**Cross-reference:** Risk assessment A4 (significant risk — RPT), Materiality assessment (PM: {{audit.materiality.planning_materiality|rm}})
+**Cross-reference:** Risk assessment A4 (significant risk — RPT), Materiality assessment (PM: {{audit.materiality.performance_materiality|rm}})
 
 ## 2. Standards Reference
 

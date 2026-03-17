@@ -347,11 +347,85 @@ When generating F2, include this structured procedure checklist:
 | Any going concern developments? | | | |
 | Any legal proceedings commenced/settled? | | | |
 
-## F7 — Management Representation Letter Template (ISA 580)
+## F5 — Final Analytical Review (ISA 520)
 
-When generating F7, include ALL of the following representations:
+Name this working paper **"Final Analytical Review"** (not "Overall Analytical Review").
 
-### Standard Representations
+### Sections 3.1 (SOFP) and 3.2 (SOCI) — MUST include Remark column
+
+Both the SOFP and SOCI summary tables MUST include a **Remark** column that provides:
+- **Major components and transactions** sourced from the General Ledger (counterparties, transaction counts, key amounts)
+- **Nature and composition** of each balance (what makes up the number)
+- **Unusual items or observations** worth noting
+
+#### For maiden year / newly incorporated companies (no prior year):
+- No variance analysis possible — focus the Remark on describing the composition and GL transactions
+- The Remark should give the reviewer a clear overview of what the company did during the period
+
+#### For engagements with comparative figures:
+- The table should include Current Year, Prior Year, Movement (RM), Movement (%), and Remark columns
+- The Remark should explain the variance (why it moved) AND describe current year major components/transactions
+- Focus on material movements (>PM or >5% of the line item)
+
+#### How to source Remark content:
+1. Read the General Ledger from the `source/` folder
+2. For each SOFP/SOCI line item, identify the GL accounts that make up the balance
+3. Summarise: number of transactions, top counterparties, largest individual transactions, nature of balance
+4. Keep remarks concise but informative — 1-3 sentences per line item
+
+### Section 3.2 (SOCI) — Expense breakdown for administrative expenses:
+For the SOCI table, break down administrative expenses into individual expense line items (not just the total), showing each expense category with its amount, % of total expenses, and GL-sourced remark. This gives the reviewer a complete picture of what the company spent money on.
+
+## F6 — Summary of Audit Differences (ISA 450) — with Excel attachments
+
+F6 has **four outputs**: one `.md` working paper + three `.xlsx` Excel files for client/team sharing.
+
+### Working Paper: F6_Summary_of_Differences.md
+
+Contains sections:
+1. Objective (ISA 450)
+2. Standards reference
+3. Materiality thresholds table (Planning Materiality, PM, AMPT)
+4. Summary of Audit Differences:
+   - **4.1 Proposed Adjustments (AJE)** — with embedded `.xlsx` download link
+   - **4.2 Unadjusted Differences** — with embedded `.xlsx` download link
+   - **4.3 Classification / Presentation Differences** — with embedded `.xlsx` download link
+5. Aggregate impact assessment
+6. Management's response
+7. Communication with TCWG (ISA 260)
+8. Conclusion
+
+### Excel Files (for client distribution)
+
+Generate three `.xlsx` files in `F_Completion/` using Python with openpyxl:
+
+**F6_4.1_Proposed_Adjustments.xlsx** — columns:
+| AJE # | Description | WP Ref | Dr (RM) | Cr (RM) | Impact on P&L | Impact on BS |
+Pre-populated with actual AJE entries from the audit.
+
+**F6_4.2_Unadjusted_Differences.xlsx** — columns:
+| # | Description | WP Ref | Impact on P&L (RM) | Impact on Assets (RM) | Impact on Liabilities (RM) |
+
+**F6_4.3_Classification_Differences.xlsx** — columns:
+| # | Description | WP Ref | Current Classification | Proposed Classification | Amount (RM) |
+
+Each `.xlsx` must:
+- Use actual amounts from master_data.json (resolve values, do NOT use `{{variable}}` placeholders)
+- Include header styling (dark blue header, white text)
+- Include borders and number formatting (RM #,##0)
+- Include a totals row where applicable
+
+The `.md` working paper embeds download buttons for each `.xlsx` using the `/embed-attachment` pattern (download link only, no WYSIWYG preview needed for these).
+
+## F7 — Management Representation Letter (ISA 580)
+
+F7 is a **two-file output**: a `.docx` letter + a `.md` wrapper working paper.
+
+### Step 1: Generate F7_Management_Representation.docx
+
+Use Python with `python-docx` to generate a proper `.docx` MRL in `F_Completion/`. The letter must include:
+
+#### Standard Representations (ISA 580)
 1. **Financial Statements** — Directors acknowledge responsibility for preparation of FS in accordance with MPERS/MFRS
 2. **Completeness of information** — All transactions recorded; all records and documents made available
 3. **Fraud** — Disclosure of knowledge of fraud or suspected fraud involving management, employees, or others
@@ -365,18 +439,33 @@ When generating F7, include ALL of the following representations:
 11. **Provisions** — All known liabilities have been recorded or disclosed
 12. **Tax** — Tax returns filed; tax liabilities adequately provided
 
-### Malaysia-Specific Representations
+#### Malaysia-Specific Representations
 13. **Companies Act 2016** — Compliance with applicable provisions
 14. **EPF/SOCSO/EIS** — Statutory contributions are up to date
 15. **SST** — Compliance with SST requirements (if applicable)
 16. **Transfer pricing** — Related party transactions are on arm's length terms
-17. **Moneylending/specific licence** — Licence is current and conditions complied with
 
-### Template Format
+#### Template Format
 - Date: Same date as or after the audit report date
 - Addressed to: The auditor
 - Signed by: Those with overall responsibility for the FS (typically directors)
 - Period: Covering the financial year under audit
+- Prefix: "DRAFT TEMPLATE — requires partner review and signing"
+
+**Important:** Read `master_data.json` to populate actual company name, FYE, related party names, balances, going concern indicators, and uncorrected misstatements. Do NOT use `{{variable}}` placeholders in the .docx — resolve all values from master_data.json when generating.
+
+### Step 2: Generate F7_Management_Representation_Letter.md (viewer wrapper)
+
+The `.md` working paper is a **wrapper** — it does NOT contain the letter text. It contains:
+1. Standard WP header (client, year end, preparer, date, reviewer)
+2. Objective (ISA 580 requirement)
+3. ISA standards reference table
+4. Status tracking table (draft prepared, sent to management, signed, filed)
+5. Timing requirement note
+6. **Download button** for the .docx (using `/embed-attachment` pattern)
+7. **WYSIWYG inline preview** of the .docx content rendered as formatted HTML
+
+Use the `/embed-attachment` skill pattern for the download link and WYSIWYG preview. The letter content should appear as a realistic document preview (Times New Roman, page-like styling) so the reviewer can read it without downloading.
 
 ## F8 — Completion Checklist Template (Best Practice)
 

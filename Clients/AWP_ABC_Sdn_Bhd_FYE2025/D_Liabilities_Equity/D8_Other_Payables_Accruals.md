@@ -93,7 +93,7 @@ YYC (the accountant) has identified the following accruals that should be record
 | Planning materiality | {{audit.materiality.planning_materiality|rm}} | |
 | Performance materiality | {{audit.materiality.performance_materiality|rm}} | |
 | Trivial threshold | {{audit.materiality.trivial_threshold|rm}} | |
-| **Accruals as % of PM** | ~56% | Material |
+| **Accruals as % of PM** | ~75% | Material |
 | **Exceeds trivial threshold?** | **Yes** | Must be included in summary of differences |
 | **Exceeds performance materiality?** | No | Below PM but above trivial |
 | **Impact on loss for the period** | Would increase loss by ~24% | Significant |

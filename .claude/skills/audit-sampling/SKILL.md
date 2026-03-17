@@ -9,7 +9,7 @@ argument-hint: "[area]"
 
 ## Overview
 
-This skill provides the methodology for ISA 530 compliant audit sampling. **Mandatory Rule:** Do NOT generate separate `-S` companion papers. All sampling logic, calculations, and sample listings MUST be combined into the single main working paper for that audit area (e.g., C6, E4).
+This skill provides the methodology for ISA 530 compliant audit sampling. **Mandatory Rule:** Sampling logic (MUS calculation, sample selection, evaluation) MUST be integrated into the relevant sub-working paper (e.g., E4.2 for vouching, C6.1 for confirmation) — NOT in a separate `-S` companion paper. The sub-WP contains both the sampling methodology and the test results.
 
 ## Combined Working Paper Structure
 

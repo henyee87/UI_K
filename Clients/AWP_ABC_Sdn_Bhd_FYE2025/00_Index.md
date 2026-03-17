@@ -62,6 +62,8 @@
 |-----|--------------|------|
 | E3 | Other Income | E3_Other_Income.md |
 | E4 | Administrative Expenses | E4_Administrative_Expenses.md |
+| E4.1 | SARP — Fixed Rentals (ISA 520) | E4.1_SARP_Fixed_Rentals.md |
+| E4.2 | 100% Examination (ISA 500) | E4.2_100_Percent_Examination.md |
 | E4-S | Expenses Sampling | E4-S_Expenses_Sampling.md |
 | E8 | Tax Expense | E8_Tax_Expense.md |
 

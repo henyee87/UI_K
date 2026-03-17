@@ -377,6 +377,14 @@
         }
         #preview-header .breadcrumb { font-size: 12px; color: #64748b; }
         #preview-header .filename { font-size: 16px; font-weight: 600; color: #1e293b; }
+        #materiality-box {
+            display: flex; gap: 12px; align-items: center;
+            background: #fef2f2; border: 1px solid #fca5a5; border-radius: 6px;
+            padding: 4px 12px; font-size: 11px; white-space: nowrap;
+        }
+        #materiality-box .mat-item { display: flex; flex-direction: column; align-items: center; }
+        #materiality-box .mat-label { color: #991b1b; font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        #materiality-box .mat-value { color: #dc2626; font-weight: 700; font-size: 13px; }
         #preview-content { flex: 1; overflow-y: auto; padding: 24px 40px; }
         #preview-content h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0; }
         #preview-content h2 { font-size: 22px; font-weight: 600; color: #334155; margin: 32px 0 16px; }
@@ -882,6 +890,11 @@
         <div id="preview-header">
             <span class="breadcrumb">Select a file from the navigation</span>
             <span class="filename" style="flex:1;"></span>
+            <div id="materiality-box">
+                <div class="mat-item"><span class="mat-label">Materiality</span><span class="mat-value" id="mat-pm">—</span></div>
+                <div class="mat-item"><span class="mat-label">PM</span><span class="mat-value" id="mat-perf">—</span></div>
+                <div class="mat-item"><span class="mat-label">AMPT</span><span class="mat-value" id="mat-trivial">—</span></div>
+            </div>
             <span id="save-status" class="save-status"></span>
             <button id="edit-btn" class="header-btn" onclick="enterEditMode()">Edit</button>
             <button id="save-btn" class="header-btn" onclick="saveFile()">Save</button>
@@ -916,8 +929,20 @@ var lastViewedFile = null;
 
 fetch('/api/master')
     .then(function(r) { return r.json(); })
-    .then(function(data) { masterData = data; })
+    .then(function(data) { masterData = data; updateMaterialityBox(); })
     .catch(function() { masterData = { _meta: {}, variables: {}, categories: {} }; });
+
+function updateMaterialityBox() {
+    if (!masterData || !masterData.variables) return;
+    var v = masterData.variables;
+    var pm = v.planning_materiality || v['audit.materiality.planning_materiality'];
+    var perf = v.performance_materiality || v['audit.materiality.performance_materiality'];
+    var triv = v.trivial_threshold || v['audit.materiality.trivial_threshold'];
+    var fmt = function(d) { return d && d.value ? 'RM ' + Math.round(d.value).toLocaleString('en-MY') : '—'; };
+    document.getElementById('mat-pm').textContent = fmt(pm);
+    document.getElementById('mat-perf').textContent = fmt(perf);
+    document.getElementById('mat-trivial').textContent = fmt(triv);
+}
 
 function formatNumber(num) {
     return Math.abs(Math.round(num)).toLocaleString('en-MY', { minimumFractionDigits: 0, maximumFractionDigits: 0 });

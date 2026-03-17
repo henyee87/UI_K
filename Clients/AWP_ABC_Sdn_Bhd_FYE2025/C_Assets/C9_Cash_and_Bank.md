@@ -20,7 +20,7 @@ To obtain sufficient appropriate audit evidence that cash and bank balances as p
 - The entity has **rights** to the balances (unrestricted access)
 - Are **properly classified** and disclosed
 
-**Cross-reference:** Risk assessment A4, Materiality assessment (PM: {{audit.materiality.planning_materiality|rm}})
+**Cross-reference:** Risk assessment A4, Materiality assessment (PM: {{audit.materiality.performance_materiality|rm}})
 
 ## 2. Standards Reference
 
@@ -40,7 +40,7 @@ To obtain sufficient appropriate audit evidence that cash and bank balances as p
 | Cash in hand | {{sofp.cash_in_hand|rm}} | Below trivial threshold |
 | Total cash and bank | {{sofp.cash_and_bank_balances|rm}} | Material — 5.93% of total assets |
 | Planning materiality | {{audit.materiality.planning_materiality|rm}} | |
-| Performance materiality | {{audit.materiality.performance_materiality|rm}} | |
+| Performance materiality (PM) | {{audit.materiality.performance_materiality|rm}} | |
 | Trivial threshold | {{audit.materiality.trivial_threshold|rm}} | |
 
 ## 4. Lead Schedule

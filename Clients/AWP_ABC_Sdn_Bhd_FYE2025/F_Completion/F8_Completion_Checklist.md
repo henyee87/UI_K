@@ -36,7 +36,7 @@ To ensure all required audit procedures have been completed and all ISA requirem
 | 4 | Understanding of entity and environment | ISA 315 | [ ] Done / [ ] Pending | A3 | |
 | 5 | Risk assessment completed (assertion-level) | ISA 315 | [ ] Done / [ ] Pending | A4 | |
 | 6 | Audit strategy documented | ISA 300 | [ ] Done / [ ] Pending | A5 | |
-| 7 | Materiality determined | ISA 320 | [ ] Done / [ ] Pending | A5 | PM: {{audit.materiality.planning_materiality|rm}} |
+| 7 | Materiality determined | ISA 320 | [ ] Done / [ ] Pending | A5 | Planning Materiality: {{audit.materiality.planning_materiality|rm}}, PM: {{audit.materiality.performance_materiality|rm}} |
 | 8 | Time budget prepared | ISA 300 | [ ] Done / [ ] Pending | A6 | |
 | 9 | Predecessor auditor (ISA 510) | ISA 510 | [ ] N/A | — | Maiden audit — no predecessor |
 | 10 | Fraud risk assessment | ISA 240 | [ ] Done / [ ] Pending | A4/B2 | Revenue fraud rebutted (no revenue); management override always present |

@@ -571,6 +571,24 @@
       "category": "soci",
       "format": "number"
     },
+    "soci.expenses_detail.sarp_total": {
+      "value": 15000,
+      "label": "soci.expenses detail.sarp total",
+      "category": "soci",
+      "format": "number"
+    },
+    "soci.expenses_detail.below_trivial_total": {
+      "value": 6401,
+      "label": "soci.expenses detail.below trivial total",
+      "category": "soci",
+      "format": "number"
+    },
+    "soci.expenses_detail.vouching_population": {
+      "value": 65722,
+      "label": "soci.expenses detail.vouching population",
+      "category": "soci",
+      "format": "number"
+    },
     "trial_balance.100-0000.description": {
       "value": "Capital",
       "label": "trial balance.100-0000.description",

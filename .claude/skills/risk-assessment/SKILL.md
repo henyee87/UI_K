@@ -183,7 +183,7 @@ Prior year comparatives available. Focus on:
 | **Variance analysis** | Compare each SOFP and SOCI line item to prior year. Calculate RM movement and % change. Investigate variances >10% or >PM |
 | **Trend analysis** | 3-year trends for key metrics: revenue, gross margin, net profit, total assets, key ratios. Identify deteriorating or improving trends |
 | **Ratio comparison** | Compare key ratios (current, quick, debt-to-equity, gross margin %, net margin %, ROA) to prior year and industry benchmarks where available |
-| **Expectation-based analysis** | For predictable items (rent, depreciation, interest), calculate expected amount and compare to actual. Investigate differences >trivial threshold |
+| **Expectation-based analysis** | For predictable items (rent, depreciation, interest), calculate expected amount and compare to actual. Investigate differences >PM or >5% of the line item |
 | **GL transaction scrutiny** | Same as maiden year — review for unusual, large, year-end, round-amount, and related party transactions |
 | **New account analysis** | Identify any new GL accounts opened during the year — assess appropriateness |
 

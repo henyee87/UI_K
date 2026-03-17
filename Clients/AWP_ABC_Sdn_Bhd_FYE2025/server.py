@@ -209,9 +209,25 @@ class AuditViewerHandler(http.server.SimpleHTTPRequestHandler):
         elif self.path == '/api/files':
             try:
                 files = []
+                def wp_sort_key(fname):
+                    """Sort: parent WP (E4_) → sub-WPs (E4.1_, E4.2_) → companion (E4-S_).
+                    Parse ref prefix and assign sub-order:
+                      E4_ = (E4, 0, '')    E4.1_ = (E4, 1, '')
+                      E4.2_ = (E4, 2, '')  E4-S_ = (E4, 9000, 'S')
+                    """
+                    m = re.match(r'^([A-Z]\d+)(?:\.(\d+)|-([\w]+))?', fname)
+                    if m:
+                        base = m.group(1)
+                        if m.group(2):  # sub-WP like E4.1
+                            return (base, int(m.group(2)), '', fname)
+                        elif m.group(3):  # companion like E4-S
+                            return (base, 9000, m.group(3), fname)
+                        else:  # parent like E4
+                            return (base, 0, '', fname)
+                    return (fname, 0, '', fname)
                 for folder in sorted(os.listdir('.')):
                     if os.path.isdir(folder) and re.match(r'^[A-Z]_', folder):
-                        for fname in sorted(os.listdir(folder)):
+                        for fname in sorted(os.listdir(folder), key=wp_sort_key):
                             if fname.endswith('.md'):
                                 files.append({'folder': folder, 'file': fname})
                 self._send_json(200, {'files': files})

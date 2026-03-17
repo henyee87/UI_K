@@ -20,7 +20,7 @@ To obtain sufficient appropriate audit evidence that deposits and prepayments as
 - Are **properly classified** between deposits (refundable) and prepayments (amortisable)
 - The entity has **rights** to recover/utilise these amounts
 
-**Cross-reference:** Risk assessment A4, Materiality assessment (PM: {{audit.materiality.planning_materiality|rm}})
+**Cross-reference:** Risk assessment A4, Materiality assessment (PM: {{audit.materiality.performance_materiality|rm}})
 
 ## 2. Materiality Assessment
 

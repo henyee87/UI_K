@@ -46,7 +46,7 @@ To document the overall audit strategy for the audit of {{company.name}} for the
 | [A1](#awp:A1) | Engagement Letter | Obtain signed engagement letter before substantive fieldwork |
 | [A2](#awp:A2) | Planning Memorandum | Document overall plan (this section) |
 | [A3](#awp:A3) | Entity Understanding | Comprehensive ISA 315 understanding — completed |
-| [A3-MAT](#awp:A3_Materiality) | Materiality | PM {{audit.materiality.planning_materiality|rm}}, Performance {{audit.materiality.performance_materiality|rm}} |
+| [A3-MAT](#awp:A3_Materiality) | Materiality | Planning Materiality {{audit.materiality.planning_materiality|rm}}, PM {{audit.materiality.performance_materiality|rm}} |
 | [A4](#awp:A4) | Risk Assessment | Assertion-level risk assessment — completed |
 | [A4-AR](#awp:A4-AR) | Planning Analytical Review | ISA 315.6(b) — composition analysis, ratio review, GL anomalies |
 | [A5](#awp:A5) | Audit Strategy | This working paper |
@@ -107,7 +107,7 @@ To document the overall audit strategy for the audit of {{company.name}} for the
 | [F3](#awp:F3) | Related Party Transactions | Enhanced ISA 550 | Review RPT disclosure per MPERS Section 33 |
 | [F4](#awp:F4) | Commitments & Contingencies | Standard | Inquiry of management |
 | [F5](#awp:F5) | Analytical Review | Limited — maiden year | Overall reasonableness review |
-| [F6](#awp:F6) | Summary of Differences | Standard | Evaluate misstatements against PM {{audit.materiality.planning_materiality|rm}} |
+| [F6](#awp:F6) | Summary of Differences | Standard | Evaluate misstatements against Planning Materiality {{audit.materiality.planning_materiality|rm}} |
 | [F7](#awp:F7) | Management Representation Letter | Standard ISA 580 | Obtain before audit opinion |
 | [F8](#awp:F8) | Completion Checklist | Standard | Clear all items before issuing opinion |
 | F9 | Audit Report | Partner to draft | Placeholder — to be drafted by {{audit.engagement_partner}} |

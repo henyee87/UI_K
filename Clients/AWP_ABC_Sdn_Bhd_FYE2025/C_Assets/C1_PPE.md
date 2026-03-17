@@ -20,7 +20,7 @@ To obtain sufficient appropriate audit evidence that property, plant and equipme
 - **Properly classified** and disclosed in the financial statements
 - **Rights and obligations** — the entity holds legal title
 
-**Cross-reference:** Risk assessment A4, Materiality assessment (PM: {{audit.materiality.planning_materiality|rm}})
+**Cross-reference:** Risk assessment A4, Materiality assessment (PM: {{audit.materiality.performance_materiality|rm}})
 
 ## 2. Materiality Assessment
 

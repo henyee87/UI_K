@@ -27,13 +27,17 @@ To summarise all identified misstatements (adjusted and unadjusted) and assess t
 
 | Threshold | Amount (RM) |
 |-----------|-------------|
-| Planning materiality (PM) | {{audit.materiality.planning_materiality|rm}} |
+| Planning materiality | {{audit.materiality.planning_materiality|rm}} |
 | Performance materiality | {{audit.materiality.performance_materiality|rm}} |
 | Trivial threshold (below which = clearly trivial) | {{audit.materiality.trivial_threshold|rm}} |
 
 ## 4. Summary of Audit Differences
 
 ### 4.1 Proposed Adjustments (Adjusting Journal Entries — AJE)
+
+<p style="margin: 10px 0;">
+<a href="F_Completion/F6_4.1_Proposed_Adjustments.xlsx" download style="display: inline-block; padding: 8px 16px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 12px;">&#11015; Download F6_4.1_Proposed_Adjustments.xlsx</a>
+</p>
 
 | AJE # | Description | WP Ref | Dr (RM) | Cr (RM) | Impact on P&L | Impact on BS |
 |--------|-------------|--------|---------|---------|---------------|-------------|
@@ -54,11 +58,19 @@ To summarise all identified misstatements (adjusted and unadjusted) and assess t
 
 ### 4.2 Unadjusted Differences (if management declines to post)
 
+<p style="margin: 10px 0;">
+<a href="F_Completion/F6_4.2_Unadjusted_Differences.xlsx" download style="display: inline-block; padding: 8px 16px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 12px;">&#11015; Download F6_4.2_Unadjusted_Differences.xlsx</a>
+</p>
+
 | # | Description | WP Ref | Impact on P&L (RM) | Impact on Assets (RM) | Impact on Liabilities (RM) |
 |---|-------------|--------|--------------------|-----------------------|---------------------------|
 | 1 | Proposed accruals — if not posted by management | D8 | Loss understated by {{accruals_proposed.total|rm}} | No impact | Liabilities understated by {{accruals_proposed.total|rm}} |
 
 ### 4.3 Classification / Presentation Differences
+
+<p style="margin: 10px 0;">
+<a href="F_Completion/F6_4.3_Classification_Differences.xlsx" download style="display: inline-block; padding: 8px 16px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 12px;">&#11015; Download F6_4.3_Classification_Differences.xlsx</a>
+</p>
 
 | # | Description | WP Ref | Current Classification | Proposed Classification | Amount (RM) |
 |---|-------------|--------|----------------------|------------------------|-------------|
@@ -85,9 +97,9 @@ To summarise all identified misstatements (adjusted and unadjusted) and assess t
 | Total unadjusted differences | {{accruals_proposed.total|rm}} | |
 | Exceeds trivial threshold ({{audit.materiality.trivial_threshold|rm}})? | **Yes** | Must be communicated to TCWG |
 | Exceeds performance materiality ({{audit.materiality.performance_materiality|rm}})? | **No** | Below performance materiality |
-| Exceeds planning materiality ({{audit.materiality.planning_materiality|rm}})? | **No** | Below PM |
-| Impact on audit opinion | **Not expected to modify opinion** — below PM | But must be evaluated in aggregate |
-| Percentage of PM | ~56% | Significant but below threshold |
+| Exceeds planning materiality ({{audit.materiality.planning_materiality|rm}})? | **No** | Below Planning Materiality |
+| Impact on audit opinion | **Not expected to modify opinion** — below Planning Materiality | But must be evaluated in aggregate |
+| Percentage of Planning Materiality | ~56% | Significant but below threshold |
 | Qualitative assessment | Accruals relate to normal business obligations; not indicative of management bias or fraud | |
 
 ### 5.3 Cumulative Effect — All Differences
@@ -139,3 +151,5 @@ The aggregate uncorrected misstatement of {{accruals_proposed.total|rm}} is:
 |-----------------|-----------------|
 | {{audit.preparer}} | {{audit.reviewer}} |
 | Date: {{current_date}} | Date: |
+
+<!-- SIGNOFF:{"preparer":{"name":"CWK","date":"2026-03-17"},"reviews":[]} -->

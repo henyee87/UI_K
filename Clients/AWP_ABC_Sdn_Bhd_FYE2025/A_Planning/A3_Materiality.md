@@ -19,7 +19,7 @@ To determine appropriate levels of materiality for the audit of {{company.name}}
 
 ### 2.1 Available Benchmarks
 
-| Benchmark | Value | Typical % | Resulting PM | Suitability |
+| Benchmark | Value | Typical % | Resulting Materiality | Suitability |
 |-----------|-------|-----------|--------------|-------------|
 | Revenue | {{soci.revenue|rm}} | 0.5%-1% | N/A — Nil revenue | **Not suitable** |
 | Profit before tax | {{soci.profit_before_tax|rm}} | 5%-10% | Volatile / loss | **Not suitable** |
@@ -41,7 +41,7 @@ Specific reasons for rejecting alternative benchmarks:
 
 ## 3. Materiality Calculation
 
-### 3.1 Planning Materiality (PM)
+### 3.1 Planning Materiality
 
 | Component | Value |
 |-----------|-------|
@@ -52,7 +52,7 @@ Specific reasons for rejecting alternative benchmarks:
 
 Calculation: {{audit.materiality.benchmark_value|rm}} x {{audit.materiality.percentage}}% = {{audit.materiality.planning_materiality|rm}}
 
-### 3.2 Performance Materiality
+### 3.2 Performance Materiality (PM)
 
 | Component | Value |
 |-----------|-------|
@@ -60,7 +60,7 @@ Calculation: {{audit.materiality.benchmark_value|rm}} x {{audit.materiality.perc
 | Percentage applied | 75% |
 | **Performance Materiality** | **{{audit.materiality.performance_materiality|rm}}** |
 
-**Justification for 75%:** This is a maiden audit with no prior period history. While there is no history of audit misstatements, the lack of prior audit experience with the client and the elevated risk profile (going concern, related parties) warrant a performance materiality at 75% of PM rather than a higher percentage. This provides an appropriate buffer for the risk of undetected misstatements.
+**Justification for 75%:** This is a maiden audit with no prior period history. While there is no history of audit misstatements, the lack of prior audit experience with the client and the elevated risk profile (going concern, related parties) warrant a performance materiality at 75% of Planning Materiality rather than a higher percentage. This provides an appropriate buffer for the risk of undetected misstatements.
 
 Factors considered in setting performance materiality:
 - Maiden audit — no history of misstatements (neutral factor)
@@ -84,13 +84,13 @@ Misstatements below {{audit.materiality.trivial_threshold|rm}} are considered cl
 
 | Level | Amount | Purpose |
 |-------|--------|---------|
-| **Planning Materiality (PM)** | {{audit.materiality.planning_materiality|rm}} | Determines overall scope of audit, sample sizes, extent of testing |
-| **Performance Materiality** | {{audit.materiality.performance_materiality|rm}} | Applied at individual account/assertion level to reduce aggregation risk |
+| **Planning Materiality** | {{audit.materiality.planning_materiality|rm}} | Overall materiality for FS as a whole (ISA 320.10) |
+| **Performance Materiality (PM)** | {{audit.materiality.performance_materiality|rm}} | Determines nature, timing, and extent of audit procedures (ISA 320.11) |
 | **Trivial Threshold (AMPT)** | {{audit.materiality.trivial_threshold|rm}} | Threshold below which misstatements are clearly trivial |
 
 ## 5. Application of Materiality to Audit Areas
 
-### 5.1 Balances Exceeding Planning Materiality
+### 5.1 Balances Exceeding PM
 
 | Account | Balance | Multiple of PM | Audit Response |
 |---------|---------|----------------|----------------|
@@ -102,7 +102,7 @@ Misstatements below {{audit.materiality.trivial_threshold|rm}} are considered cl
 | PPE — Motor vehicle | {{sofp.ppe_mv_nbv|rm}} | ~3x | Verify registration, depreciation recalc |
 | Administrative expenses | {{soci.administrative_expenses|rm}} | ~2x | Analytical review, vouch material items |
 
-### 5.2 Balances Below Planning Materiality but Above Trivial
+### 5.2 Balances Below PM but Above Trivial
 
 | Account | Balance | Treatment |
 |---------|---------|-----------|

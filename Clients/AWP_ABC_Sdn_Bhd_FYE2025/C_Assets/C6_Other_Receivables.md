@@ -20,15 +20,15 @@ To obtain sufficient appropriate audit evidence that other receivables as presen
 - Are **properly classified** (particularly the reclassification from accounts payable to receivables)
 - The entity has **rights** to collect these amounts
 
-**Cross-reference:** Risk assessment A4, Materiality assessment (PM: {{audit.materiality.planning_materiality|rm}})
+**Cross-reference:** Risk assessment A4, Materiality assessment (PM: {{audit.materiality.performance_materiality|rm}})
 
 ## 2. Materiality Assessment
 
 | Measure | Amount | Comment |
 |---------|--------|---------|
-| Other receivables | {{sofp.other_receivables|rm}} | **Material** — exceeds PM ({{audit.materiality.planning_materiality|rm}}) |
-| Planning materiality | {{audit.materiality.planning_materiality|rm}} | Balance is 3.96x PM |
-| Performance materiality | {{audit.materiality.performance_materiality|rm}} | Balance is 5.27x PerM |
+| Other receivables | {{sofp.other_receivables|rm}} | **Material** — exceeds PM ({{audit.materiality.performance_materiality|rm}}) |
+| Performance materiality (PM) | {{audit.materiality.performance_materiality|rm}} | Balance is 5.27x PM |
+| Planning materiality | {{audit.materiality.planning_materiality|rm}} | |
 | Total assets | {{sofp.total_assets|rm}} | Other receivables = 3.96% of total assets |
 
 ## 3. Nature of Balance
