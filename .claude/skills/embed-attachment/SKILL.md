@@ -7,25 +7,23 @@ argument-hint: "[wp_ref] [filename]"
 
 # Embed Attachment in Working Paper
 
-Embeds a `.docx` or `.pdf` attachment into a markdown working paper with:
+Embeds a `.docx`, `.pdf`, or `.xlsx` attachment into a markdown working paper with:
 1. **Downloadable link** — styled button that triggers browser download via the viewer's static file server
-2. **WYSIWYG inline preview** — full document content rendered as formatted HTML at the bottom of the working paper
+2. **WYSIWYG inline preview** — full document content (Docx) or table content (Excel) rendered as formatted HTML
 
 ## When to Use
 
-- After generating a `.docx` document (engagement letter, confirmation, MRL, etc.)
+- After generating a `.docx` or `.xlsx` document (engagement letter, PBC checklist, query log, etc.)
 - When the user asks to "attach", "embed", "preview", or "link" a document in a working paper
-- During full engagement generation, for any working paper that has a companion `.docx` file
+- During full engagement generation, for any working paper that has a companion attachment file
 
 ## How It Works
 
-The audit viewer (`server.py`) serves all files in the engagement folder as static files via `SimpleHTTPRequestHandler`. This means any `.docx` or `.pdf` file is accessible via its relative path from the engagement root (e.g., `A_Planning/A1_Engagement_Letter.docx`).
+The audit viewer (`server.py`) serves all files in the engagement folder as static files. This means any `.docx`, `.pdf`, or `.xlsx` file is accessible via its relative path from the engagement root (e.g., `H_Engagement_Tracker/H1_PBC_Checklist.xlsx`).
 
 ### Step 1: Add the Download Button
 
-Insert a styled download link in the working paper markdown. Place it just before the WYSIWYG preview section.
-
-**Template:**
+Insert a styled download link in the working paper markdown.
 
 ```html
 <p style="margin: 15px 0;">
@@ -33,31 +31,34 @@ Insert a styled download link in the working paper markdown. Place it just befor
 </p>
 ```
 
-**Variables:**
-- `[FOLDER]` — the section folder (e.g., `A_Planning`, `F_Completion`, `C_Assets`)
-- `[FILENAME]` — the .docx or .pdf filename (e.g., `A1_Engagement_Letter.docx`)
-
-**Example:**
-```html
-<p style="margin: 15px 0;">
-<a href="A_Planning/A1_Engagement_Letter.docx" download style="display: inline-block; padding: 10px 20px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px;">&#11015; Download A1_Engagement_Letter.docx</a>
-</p>
-```
-
 ### Step 2: Add the WYSIWYG Inline Preview
 
-Render the full document content as HTML within a styled `<div>` container that visually resembles a printed page. This goes at the **bottom** of the working paper markdown.
-
-**Container Template:**
+#### For Word (.docx)
+Render content within a container styled like a page.
 
 ```html
 <div style="border: 1px solid #ccc; padding: 30px 40px; margin: 20px 0; background: #fff; font-family: 'Times New Roman', serif; line-height: 1.6; max-width: 800px;">
-
-<!-- Document content goes here using <p>, <strong>, <br>, &emsp; etc. -->
-<!-- Use {{variable}} placeholders for dynamic data from master_data.json -->
-
+<!-- Content -->
 </div>
 ```
+
+#### For Excel (.xlsx)
+Render the active sheet as a styled HTML table within a scrollable container.
+
+```html
+<div style="border: 1px solid #ccc; padding: 20px; margin: 20px 0; background: #fff; max-width: 100%; overflow-x: auto;">
+  <div style="overflow-x: auto;">
+    <table style="border-collapse: collapse; width: 100%; font-family: Calibri, sans-serif; font-size: 11pt; border: 1px solid #ccc;">
+      <!-- Table rows and cells -->
+    </table>
+  </div>
+</div>
+```
+
+**Excel Styling Guidelines:**
+- Header row: `background-color: #1F4E79; color: #FFFFFF; font-weight: bold;`
+- Borders: `1px solid #ccc` for all cells.
+- Padding: `4px 8px` for readability.
 
 **Formatting Guidelines:**
 
