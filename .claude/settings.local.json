@@ -22,6 +22,10 @@
       "Bash(cloudflared:*)",
       "Bash(nslookup:*)",
       "Bash(find:*)",
+      "Bash(playwright:*)",
+      "Bash(soffice:*)",
+      "Bash(node:*)",
+      "Bash(npx:*)",
       "WebFetch(domain:raw.githubusercontent.com)",
       "Bash(gh api:*)",
       "Bash(for f:*)",
@@ -29,17 +33,7 @@
       "Read(//c/Users/khjan/Downloads/Pilot - UI K - Audit Associate/**)",
       "Bash(done)",
       "Bash(netstat:*)",
-      "Bash(where cloudflared:*)",
-      "Bash(node --check channel.mjs)",
-      "Bash(node --check web.mjs)",
-      "Bash(cp UI_K/channel.mjs .)",
-      "Bash(cp UI_K/web.mjs .)",
-      "Bash(cp UI_K/public/index.html public/index.html)",
-      "Bash(cp UI_K/package.json .)",
-      "Bash(cp UI_K/package-lock.json .)",
-      "Bash(rm -rf .git/modules/UI_K)",
-      "Bash(rm -rf UI_K)",
-      "Bash(npm install:*)"
+      "Bash(where cloudflared:*)"
     ]
   }
 }

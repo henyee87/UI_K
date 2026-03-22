@@ -34,7 +34,7 @@ Messages from the web UI arrive as <channel source="ui-k-channel" username="..."
 ## How to respond
 - Call the \`reply\` tool with your response content. The content supports markdown.
 - Set \`for_user\` to the username from the channel tag.
-- For long operations (audit generation, multi-step tasks), send progress updates by calling \`reply\` with \`is_progress: true\` at each major step (e.g., "STEP 2/10: Generating master_data.json").
+- For long operations (admin tasks, multi-step tasks), send progress updates by calling \`reply\` with \`is_progress: true\` at each major step (e.g., "STEP 2/10: Generating master_data.json").
 - When you are completely done processing a message, call \`turn_complete\` with the username. This is MANDATORY — the multi-user queue will not advance until you call it.
 
 ## File attachments
