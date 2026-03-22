@@ -1861,6 +1861,9 @@ function renderAttachmentCards() {
     if (!container || !currentFile.content) return;
     var parsed = parseFileContent(currentFile.content);
     var attachments = parsed.attachments || [];
+    // Remove any existing attachments section before re-rendering
+    var existingSection = container.querySelector('.attachments-section');
+    if (existingSection) existingSection.remove();
     if (attachments.length === 0) return;
 
     // Append attachment cards at the end of preview content
@@ -1911,7 +1914,7 @@ function renderAttachmentCards() {
         cardsHtml += '</div>';
     }
     cardsHtml += '</div>';
-    container.innerHTML += cardsHtml;
+    container.insertAdjacentHTML('beforeend', cardsHtml);
 
     // Render document previews
     for (var j = 0; j < attachments.length; j++) {
@@ -2284,6 +2287,7 @@ function saveSignoff(signoffData) {
 
 var isEditMode = false;
 var tuiEditor = null;
+var protectedHtmlBlocks = []; // HTML blocks extracted before editing
 
 function enterEditMode() {
     if (!currentFile.content) return;
@@ -2291,6 +2295,14 @@ function enterEditMode() {
     removeAddNotePopup();
 
     var editableContent = parseFileContent(currentFile.content).docContent;
+
+    // Protect HTML blocks from Toast UI WYSIWYG mangling.
+    protectedHtmlBlocks = [];
+    editableContent = editableContent.replace(/<(div|p|a|br|span)\b[^>]*>[\s\S]*?<\/\1>|<(div|p|a|br|span)\b[^>]*\/?>(?:\s*<\/\2>)?/gi, function(match) {
+        var idx = protectedHtmlBlocks.length;
+        protectedHtmlBlocks.push(match);
+        return '<!-- HTML_BLOCK_' + idx + ' -->';
+    });
 
     document.getElementById('editor-container').style.display = 'block';
     document.getElementById('preview-content').style.display = 'none';
@@ -2365,6 +2377,17 @@ function saveFile() {
     statusEl.textContent = 'Saving...';
 
     var editedContent = tuiEditor.getMarkdown();
+
+    // Toast UI WYSIWYG mode re-escapes markdown special chars on each save cycle.
+    // Strip the extra backslash escaping to prevent cumulative distortion.
+    editedContent = editedContent
+        .replace(/\\([[\]|,(){}])/g, '$1')       // unescape brackets, pipes, commas, parens, braces
+        .replace(/\\\\/g, '\\');                   // collapse double backslashes to single
+
+    // Restore protected HTML blocks
+    editedContent = editedContent.replace(/<!-- HTML_BLOCK_(\d+) -->/g, function(m, idx) {
+        return protectedHtmlBlocks[parseInt(idx)] || m;
+    });
 
     var parsed = parseFileContent(currentFile.content);
     var fullContent = buildFileContent(editedContent, parsed.signoff, parsed.reviewNotes, parsed.samples, parsed.attachments);

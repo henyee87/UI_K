@@ -60,13 +60,25 @@ SECTION H - ENGAGEMENT TRACKER
   H2 - Audit Query Log (with embedded .xlsx preview)
   H3 - Engagement Status Dashboard
 
-EMBEDDED DOCUMENTS (T1-T16)
-  Templates are embedded as .docx attachments within their parent working papers.
-  Use `/templates` to generate .docx files and add ATTACHMENT comments to WPs.
-  Status tracking: unsigned → sent → signed (via viewer attachment cards).
+EMBEDDED DOCUMENTS (auto-attached during generation)
+  Every .docx generated (confirmations, letters, templates) MUST be embedded into its parent
+  working paper with download link + WYSIWYG inline preview using `/embed-attachment` pattern.
+  Status lifecycle: UNSIGNED (auto-generated) → SIGNED (user uploads signed version).
+  See `/embed-attachment` skill for complete document-to-WP mapping and replacement workflow.
 ```
 
 After generating working papers, run `/templates all` to generate all required letters and document templates.
+
+**MANDATORY: Auto-Embed All .docx into Working Papers**
+
+Every .docx file generated during the engagement (confirmations, authorization letters, support letters, adjustment schedules, management letter, etc.) MUST be automatically embedded into its parent working paper with:
+1. UNSIGNED status indicator
+2. Blue download button
+3. WYSIWYG inline preview (full document content as styled HTML)
+
+See the `/embed-attachment` skill for the complete document-to-WP mapping table. Do NOT generate .docx files without embedding them.
+
+When a user later uploads a signed version of any document, use the `/embed-attachment` signed replacement workflow to update the working paper (add green SIGNED button, update status, keep unsigned for audit trail).
 
 ## CRITICAL: Generation Order
 

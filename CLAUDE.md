@@ -155,6 +155,7 @@ Before Step 10, verify:
 - [ ] `H1_PBC_Checklist.md` + `.xlsx` and `H2_Query_Log.md` + `.xlsx` exist in `H_Engagement_Tracker/`
 - [ ] `audit_viewer.html`, `server.py`, `START_VIEWER.bat` exist in engagement root
 - [ ] `00_Index.md` lists all working papers generated
+- [ ] Every `.docx` file is embedded into its parent WP with download link + WYSIWYG preview (no orphan .docx files)
 
 ---
 
@@ -210,6 +211,8 @@ ALL sections A–H using `{{variable}}` placeholders.
 - **Every WP** must have: assertion-level testing table, risk linkage to A4, evidence evaluation, conclusion
 - Cross-reference TB line items to working paper sections
 - **Confirmation letters (.docx)** — for counterparty balances (related parties, bank, debtors, creditors), generate pre-populated confirmation letters with actual GL balances and transactions, then embed into the working paper using `/embed-attachment` (download link + WYSIWYG preview). Confirmations must include both balance and transaction listing extracted from the GL.
+- **MANDATORY: Auto-embed ALL .docx into parent WPs** — Every .docx file generated (confirmations, authorization letters, support letters, adjustment schedules, management letter, MRL, engagement letter) MUST be embedded into its parent working paper with: (1) UNSIGNED status badge, (2) download button, (3) WYSIWYG inline preview. See `/embed-attachment` for the complete document-to-WP mapping. Do NOT leave any .docx unattached.
+- **Signed document replacement** — When a user uploads a signed version of any document, save it as `[OriginalName]_SIGNED.[ext]`, update the WP status to SIGNED (green badge + green download button), and keep the unsigned original for audit trail.
 
 ### Step 5.5: Generate Financial Statements .docx (`/fs-docx`)
 After working papers, generate the MPERS-compliant .docx financial statements:
