@@ -1,8 +1,8 @@
 @echo off
-title UI-K Audit Assistant - auditor.aitomate.it.com
+title UI-K Audit Assistant - tax.aitomate.it.com
 echo ============================================================
 echo.
-echo   UI-K AUDIT ASSISTANT (Channels Mode)
+echo   UI-K TAX ASSISTANT (Channels Mode)
 echo.
 echo   /              Chatroom (AI Agent)
 echo   /dashboard     Audit Engagements
@@ -34,7 +34,7 @@ echo     http://localhost:8080              Chatroom
 echo     http://localhost:8080/dashboard    Engagements
 echo.
 echo   PUBLIC:
-echo     https://auditor.aitomate.it.com
+echo     https://tax.aitomate.it.com
 echo.
 echo ============================================================
 echo.

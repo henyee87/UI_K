@@ -1,6 +1,6 @@
-# UI-K Audit Assistant
+# UI-K Tax Assistant
 
-A comprehensive, AI-powered audit assistant tailored for the Malaysian market (MPERS/MFRS). This project provides a full-stack solution for generating, managing, and viewing audit working papers, financial statements, and engagement trackers.
+A comprehensive, AI-powered tax assistant tailored for the Malaysian market (MPERS/MFRS). This project provides a full-stack solution for generating, managing, and viewing audit working papers, financial statements, and engagement trackers.
 
 Built on the [Anthropic Channels](https://code.claude.com/docs/en/channels) architecture — Claude Code runs as the primary process and UI-K operates as an MCP channel server, providing a multi-user web chat interface.
 

@@ -1,488 +1,12 @@
-# Viewer Templates
+# Working Papers Viewer - Template Resources
 
-This file contains the complete templates for all 4 viewer files. When generating a viewer for a client engagement, copy these templates and replace the placeholders.
-
-**Placeholders to replace:**
-- `[CLIENT_NAME]` — e.g., "ACME SDN. BHD."
-- `[COMPANY_NUMBER]` — e.g., "202401012345 (1550123-A)"
-- `[FYE_DATE]` — e.g., "31 December 2025"
-- `[FYE_YEAR]` — e.g., "2025"
-- `[REPORTING_FRAMEWORK]` — e.g., "MPERS" or "MFRS"
-- `[AUDITOR_FIRM]` — e.g., "ABC & Associates"
+This file contains the complete templates for generating HTML viewers, batch files, and the local server for Form C tax computation working papers.
 
 ---
 
-## 1. server.py
+## Section 1: tax_viewer.html Template
 
-```python
-"""
-Audit Working Papers Viewer - Local Server
-Serves static files, handles PUT requests to save .md file edits,
-and proxies AI chat requests to the Anthropic API.
-Usage: python server.py
-"""
-
-import base64
-import http.server
-import json
-import mimetypes
-import os
-import re
-import urllib.request
-import urllib.error
-import glob as globmod
-from datetime import datetime
-
-
-# Ensure MIME types for document files
-mimetypes.add_type('application/vnd.openxmlformats-officedocument.wordprocessingml.document', '.docx')
-mimetypes.add_type('application/pdf', '.pdf')
-
-
-class AuditViewerHandler(http.server.SimpleHTTPRequestHandler):
-
-    def do_PUT(self):
-        if self.path == '/api/master':
-            try:
-                content_length = int(self.headers.get('Content-Length', 0))
-                body = self.rfile.read(content_length)
-                data = json.loads(body.decode('utf-8'))
-
-                master_path = os.path.join(os.getcwd(), 'master_data.json')
-
-                if '_meta' in data:
-                    data['_meta']['lastModified'] = datetime.now().isoformat()
-
-                with open(master_path, 'w', encoding='utf-8') as f:
-                    json.dump(data, f, indent=2, ensure_ascii=False)
-
-                self._send_json(200, {'status': 'ok'})
-
-            except json.JSONDecodeError:
-                self._send_json(400, {'error': 'Invalid JSON'})
-            except Exception as e:
-                self._send_json(500, {'error': str(e)})
-
-        elif self.path == '/api/upload':
-            try:
-                content_length = int(self.headers.get('Content-Length', 0))
-                body = self.rfile.read(content_length)
-                data = json.loads(body.decode('utf-8'))
-
-                folder = data.get('folder', '')
-                filename = data.get('file', '')
-                file_data = data.get('data', '')
-
-                # Validate folder name pattern
-                if not re.match(r'^[A-Z]_[A-Za-z_]+$', folder):
-                    self._send_json(400, {'error': 'Invalid folder name'})
-                    return
-
-                # Validate filename pattern (.docx or .pdf)
-                if not re.match(r'^[A-Za-z0-9_\-\.]+\.(pdf|docx)$', filename):
-                    self._send_json(400, {'error': 'Invalid filename (must be .pdf or .docx)'})
-                    return
-
-                folder_path = os.path.join(os.getcwd(), folder)
-                if not os.path.isdir(folder_path):
-                    self._send_json(404, {'error': 'Folder not found'})
-                    return
-
-                # Decode base64 and write file
-                file_bytes = base64.b64decode(file_data)
-                filepath = os.path.join(folder_path, filename)
-                with open(filepath, 'wb') as f:
-                    f.write(file_bytes)
-
-                self._send_json(200, {
-                    'status': 'ok',
-                    'folder': folder,
-                    'file': filename,
-                    'size': len(file_bytes)
-                })
-
-            except base64.binascii.Error:
-                self._send_json(400, {'error': 'Invalid base64 data'})
-            except json.JSONDecodeError:
-                self._send_json(400, {'error': 'Invalid JSON'})
-            except Exception as e:
-                self._send_json(500, {'error': str(e)})
-
-        elif self.path == '/api/save':
-            try:
-                content_length = int(self.headers.get('Content-Length', 0))
-                body = self.rfile.read(content_length)
-                data = json.loads(body.decode('utf-8'))
-
-                folder = data.get('folder', '')
-                filename = data.get('file', '')
-                content = data.get('content', '')
-
-                # Validate folder name pattern (e.g. A_Planning, C_Assets)
-                if not re.match(r'^[A-Z]_[A-Za-z_]+$', folder):
-                    self._send_json(400, {'error': 'Invalid folder name'})
-                    return
-
-                # Validate filename pattern (e.g. A1_Planning_Memo.md)
-                if not re.match(r'^[A-Za-z0-9_-]+\.md$', filename):
-                    self._send_json(400, {'error': 'Invalid filename'})
-                    return
-
-                filepath = os.path.join(os.getcwd(), folder, filename)
-
-                # Only allow overwriting existing files
-                if not os.path.exists(filepath):
-                    self._send_json(404, {'error': 'File not found'})
-                    return
-
-                with open(filepath, 'w', encoding='utf-8') as f:
-                    f.write(content)
-
-                self._send_json(200, {'status': 'ok'})
-
-            except json.JSONDecodeError:
-                self._send_json(400, {'error': 'Invalid JSON'})
-            except Exception as e:
-                self._send_json(500, {'error': str(e)})
-        else:
-            self._send_json(405, {'error': 'Method not allowed'})
-
-    def do_POST(self):
-        if self.path == '/api/chat':
-            try:
-                content_length = int(self.headers.get('Content-Length', 0))
-                body = self.rfile.read(content_length)
-                data = json.loads(body.decode('utf-8'))
-
-                api_key = data.get('apiKey', '')
-                if not api_key:
-                    self._send_json(400, {'error': 'API key is required'})
-                    return
-
-                # Build request payload for Anthropic API
-                payload = {
-                    'model': data.get('model', 'claude-sonnet-4-20250514'),
-                    'max_tokens': data.get('max_tokens', 8192),
-                    'messages': data.get('messages', []),
-                }
-                if data.get('system'):
-                    payload['system'] = data['system']
-                if data.get('tools'):
-                    payload['tools'] = data['tools']
-
-                req_body = json.dumps(payload).encode('utf-8')
-                req = urllib.request.Request(
-                    'https://api.anthropic.com/v1/messages',
-                    data=req_body,
-                    headers={
-                        'Content-Type': 'application/json',
-                        'x-api-key': api_key,
-                        'anthropic-version': '2023-06-01',
-                    },
-                    method='POST'
-                )
-
-                try:
-                    with urllib.request.urlopen(req, timeout=120) as resp:
-                        result = resp.read().decode('utf-8')
-                        self.send_response(200)
-                        self.send_header('Content-Type', 'application/json')
-                        self.send_header('Access-Control-Allow-Origin', '*')
-                        self.end_headers()
-                        self.wfile.write(result.encode('utf-8'))
-                except urllib.error.HTTPError as e:
-                    error_body = e.read().decode('utf-8')
-                    self._send_json(e.code, {'error': error_body})
-                except urllib.error.URLError as e:
-                    self._send_json(502, {'error': str(e.reason)})
-
-            except json.JSONDecodeError:
-                self._send_json(400, {'error': 'Invalid JSON'})
-            except Exception as e:
-                self._send_json(500, {'error': str(e)})
-        else:
-            self._send_json(405, {'error': 'Method not allowed'})
-
-    def do_GET(self):
-        if self.path == '/api/master':
-            try:
-                master_path = os.path.join(os.getcwd(), 'master_data.json')
-                if os.path.exists(master_path):
-                    with open(master_path, 'r', encoding='utf-8') as f:
-                        data = json.load(f)
-                    # Auto-detect format: if no 'variables' key, it's nested domain format
-                    if 'variables' not in data:
-                        data = self._transform_master_data(data)
-                    self._send_json(200, data)
-                else:
-                    self._send_json(200, {
-                        '_meta': {'version': '1.0'},
-                        'variables': {},
-                        'categories': {}
-                    })
-            except Exception as e:
-                self._send_json(500, {'error': str(e)})
-
-    @staticmethod
-    def _transform_master_data(raw):
-        """Transform nested domain master_data.json into flat {variables, categories} viewer format.
-
-        The agent generates master_data.json in a readable nested structure like:
-            { "company": { "name": "..." }, "sofp": { "total_assets": 123 } }
-        The viewer expects a flat structure with dot-notation keys:
-            { "variables": { "company.name": { "value": "...", ... } }, "categories": {...} }
-        This method bridges the two formats automatically.
-        """
-        variables = {}
-        categories = {}
-
-        cat_labels = {
-            'company': 'Company Information', 'directors': 'Directors',
-            'shareholders': 'Shareholders', 'sofp': 'Statement of Financial Position',
-            'soci': 'Statement of Comprehensive Income', 'audit': 'Audit Parameters',
-            'ppe_schedule': 'PPE Schedule', 'bank': 'Bank & Cash',
-            'related_parties': 'Related Parties', 'director_account': 'Director Account',
-            'related_company_account': 'Related Company Accounts',
-            'deposits_prepayments': 'Deposits & Prepayments',
-            'other_creditors_accruals': 'Other Creditors & Accruals',
-            'payroll': 'Payroll', 'prior_year': 'Prior Year',
-            'tax': 'Tax', 'scf': 'Statement of Cash Flows', 'metadata': 'Metadata',
-        }
-
-        def flatten(obj, prefix, category):
-            if isinstance(obj, dict):
-                for k, v in obj.items():
-                    key = f"{prefix}.{k}" if prefix else k
-                    if isinstance(v, dict):
-                        flatten(v, key, category)
-                    elif isinstance(v, list):
-                        variables[key] = {
-                            'value': '; '.join(str(i) for i in v),
-                            'label': key.replace('_', ' ').title(),
-                            'category': category, 'format': 'text'
-                        }
-                    else:
-                        fmt = 'number' if isinstance(v, (int, float)) and not isinstance(v, bool) else 'text'
-                        variables[key] = {
-                            'value': v, 'label': key.replace('_', ' ').title(),
-                            'category': category, 'format': fmt
-                        }
-
-        for section, content in raw.items():
-            categories[section] = {'label': cat_labels.get(section, section.replace('_', ' ').title())}
-            if isinstance(content, dict):
-                flatten(content, section, section)
-            else:
-                variables[section] = {
-                    'value': content, 'label': section.replace('_', ' ').title(),
-                    'category': section, 'format': 'text'
-                }
-
-        # Add current_date variable
-        variables['current_date'] = {
-            'value': datetime.now().strftime('%d %B %Y'),
-            'label': 'Current Date', 'category': 'metadata', 'format': 'text'
-        }
-
-        # Add non-prefixed aliases so {{total_assets}} works alongside {{sofp.total_assets}}
-        aliases = {}
-        for key, var in variables.items():
-            leaf = key.rsplit('.', 1)[-1] if '.' in key else key
-            if leaf not in variables and leaf not in aliases:
-                aliases[leaf] = var
-        variables.update(aliases)
-
-        return {
-            '_meta': {
-                'lastModified': raw.get('metadata', {}).get('generated_date', ''),
-                'source': 'master_data.json'
-            },
-            'variables': variables,
-            'categories': categories
-        }
-
-        elif self.path == '/api/files':
-            try:
-                files = []
-                for folder in sorted(os.listdir('.')):
-                    if os.path.isdir(folder) and re.match(r'^[A-Z]_', folder):
-                        for fname in sorted(os.listdir(folder)):
-                            if fname.endswith('.md'):
-                                files.append({'folder': folder, 'file': fname})
-                self._send_json(200, {'files': files})
-            except Exception as e:
-                self._send_json(500, {'error': str(e)})
-
-        elif self.path == '/api/attachments':
-            try:
-                attachments = []
-                for folder in sorted(os.listdir('.')):
-                    if os.path.isdir(folder) and re.match(r'^[A-Z]_', folder):
-                        for fname in sorted(os.listdir(folder)):
-                            if fname.endswith('.docx') or fname.endswith('.pdf'):
-                                fpath = os.path.join(folder, fname)
-                                stat = os.stat(fpath)
-                                attachments.append({
-                                    'folder': folder,
-                                    'filename': fname,
-                                    'size': stat.st_size,
-                                    'modified': datetime.fromtimestamp(stat.st_mtime).isoformat(),
-                                })
-                self._send_json(200, {'attachments': attachments})
-            except Exception as e:
-                self._send_json(500, {'error': str(e)})
-
-        elif self.path == '/api/skills':
-            try:
-                skills_dir = os.path.join(os.getcwd(), '..', '..', '.claude', 'skills')
-                skills_dir = os.path.normpath(skills_dir)
-                result = []
-                if os.path.isdir(skills_dir):
-                    for name in sorted(os.listdir(skills_dir)):
-                        skill_file = os.path.join(skills_dir, name, 'SKILL.md')
-                        if os.path.isfile(skill_file):
-                            with open(skill_file, 'r', encoding='utf-8') as f:
-                                content = f.read()
-                            lines = content.count('\n') + 1
-                            # Extract first heading as display name
-                            heading = name
-                            for line in content.split('\n'):
-                                if line.startswith('# '):
-                                    heading = line[2:].strip()
-                                    break
-                            result.append({'id': name, 'name': heading, 'lines': lines})
-                self._send_json(200, {'skills': result})
-            except Exception as e:
-                self._send_json(500, {'error': str(e)})
-
-        elif self.path.startswith('/api/skills/'):
-            try:
-                skill_id = self.path[len('/api/skills/'):]
-                if not re.match(r'^[a-z0-9-]+$', skill_id):
-                    self._send_json(400, {'error': 'Invalid skill ID'})
-                    return
-                skills_dir = os.path.join(os.getcwd(), '..', '..', '.claude', 'skills')
-                skill_file = os.path.normpath(os.path.join(skills_dir, skill_id, 'SKILL.md'))
-                if not os.path.isfile(skill_file):
-                    self._send_json(404, {'error': 'Skill not found'})
-                    return
-                with open(skill_file, 'r', encoding='utf-8') as f:
-                    content = f.read()
-                self._send_json(200, {'id': skill_id, 'content': content})
-            except Exception as e:
-                self._send_json(500, {'error': str(e)})
-        else:
-            super().do_GET()
-
-    def end_headers(self):
-        # Disable browser caching so viewer always loads fresh files
-        self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
-        self.send_header('Pragma', 'no-cache')
-        self.send_header('Expires', '0')
-        super().end_headers()
-
-    def do_OPTIONS(self):
-        self.send_response(200)
-        self.send_header('Access-Control-Allow-Origin', '*')
-        self.send_header('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS')
-        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
-        self.end_headers()
-
-    def _send_json(self, code, data):
-        self.send_response(code)
-        self.send_header('Content-Type', 'application/json')
-        self.send_header('Access-Control-Allow-Origin', '*')
-        self.end_headers()
-        self.wfile.write(json.dumps(data).encode('utf-8'))
-
-    def log_message(self, format, *args):
-        # Log all requests
-        super().log_message(format, *args)
-
-
-if __name__ == '__main__':
-    PORT = 8000
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
-    server = http.server.ThreadingHTTPServer(('', PORT), AuditViewerHandler)
-    print(f'Audit Viewer Server running on http://localhost:{PORT}')
-    print(f'Serving files from: {os.getcwd()}')
-    print('Press Ctrl+C to stop.')
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        print('\nServer stopped.')
-```
-
----
-
-## 2. START_VIEWER.bat
-
-```batch
-@echo off
-title Audit Working Papers Viewer - [CLIENT_NAME]
-echo ============================================================
-echo.
-echo   [CLIENT_NAME]
-echo   Company No: [COMPANY_NUMBER]
-echo.
-echo   AUDIT WORKING PAPERS
-echo   Financial Year End: [FYE_DATE]
-echo   Reporting Framework: [REPORTING_FRAMEWORK]
-echo.
-echo ============================================================
-echo.
-echo   DELIVERABLES:
-echo   -------------
-echo   [A]  Planning & Risk Assessment
-echo   [B]  Internal Control
-echo   [C]  Assets Testing
-echo   [D]  Liabilities & Equity
-echo   [E]  Income Statement
-echo   [F]  Completion
-echo   [G]  Outstanding Items
-echo.
-echo ============================================================
-echo.
-echo Starting local server...
-echo.
-
-cd /d "%~dp0"
-
-:: Try to open browser after 2 seconds
-start "" cmd /c "timeout /t 2 >nul && start http://localhost:8000/audit_viewer.html"
-
-:: Start Python server
-echo Server running at: http://localhost:8000/audit_viewer.html
-echo.
-echo Press Ctrl+C to stop the server when done.
-echo ============================================================
-echo.
-
-python server.py
-
-:: If Python fails, try python3
-if %errorlevel% neq 0 (
-    echo.
-    echo Python not found. Trying python3...
-    python3 server.py
-)
-
-:: If still fails, show error
-if %errorlevel% neq 0 (
-    echo.
-    echo ============================================================
-    echo ERROR: Python is not installed.
-    echo.
-    echo Please install Python from:
-    echo https://www.python.org/downloads/
-    echo ============================================================
-    pause
-)
-```
-
----
-
-## 3. audit_viewer.html
+The complete HTML template for the tax working papers viewer. This file should be saved as `tax_viewer.html` in the root of each tax computation folder.
 
 ```html
 <!DOCTYPE html>
@@ -490,14 +14,10 @@ if %errorlevel% neq 0 (
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[CLIENT_NAME] - Audit Working Papers Viewer</title>
+    <title>[CLIENT NAME] - Tax Working Papers Viewer</title>
     <link rel="stylesheet" href="https://uicdn.toast.com/editor/3.2.2/toastui-editor.min.css" />
     <script src="https://uicdn.toast.com/editor/3.2.2/toastui-editor-all.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script>if(typeof pdfjsLib!=='undefined')pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
-    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/docx-preview@0.3.3/dist/docx-preview.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -508,7 +28,7 @@ if %errorlevel% neq 0 (
             background: #f5f5f5;
         }
         #nav-panel {
-            width: 280px;
+            width: 320px;
             background: #1e293b;
             color: #e2e8f0;
             overflow-y: auto;
@@ -798,7 +318,7 @@ if %errorlevel% neq 0 (
             font-weight: 600;
             font-size: 11px;
         }
-        .nav-section-header .title { flex: 1; font-size: 13px; font-weight: 600; color: #f1f5f9; }
+        .nav-section-header .title { flex: 1; font-size: 13px; font-weight: 500; }
         .nav-section-header .arrow { font-size: 10px; transition: transform 0.2s; color: #64748b; }
         .nav-section.expanded .arrow { transform: rotate(90deg); }
         .nav-section-items { display: none; background: #0f172a; }
@@ -828,16 +348,15 @@ if %errorlevel% neq 0 (
         #preview-header .breadcrumb { font-size: 12px; color: #64748b; }
         #preview-header .filename { font-size: 16px; font-weight: 600; color: #1e293b; }
         #preview-content { flex: 1; overflow-y: auto; padding: 24px 40px; }
-        #preview-content h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0; }
-        #preview-content h2 { font-size: 22px; font-weight: 600; color: #334155; margin: 32px 0 16px; }
-        #preview-content h3 { font-size: 18px; font-weight: 600; color: #475569; margin: 24px 0 12px; }
+        #preview-content h1 { font-size: 28px; font-weight: 700; color: #1e293b; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0; }
+        #preview-content h2 { font-size: 22px; font-weight: 600; color: #334155; margin: 28px 0 12px; }
+        #preview-content h3 { font-size: 18px; font-weight: 600; color: #475569; margin: 24px 0 10px; }
         #preview-content p { font-size: 14px; line-height: 1.7; color: #475569; margin-bottom: 12px; }
         #preview-content ul, #preview-content ol { margin: 12px 0 12px 24px; color: #475569; }
-        #preview-content li { font-size: 14px; line-height: 1.7; margin-bottom: 8px; }
-        #preview-content table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
-        #preview-content th { background: #e2e8f0; padding: 10px 12px; text-align: left; font-weight: 700; color: #1e293b; border: 1px solid #cbd5e1; }
-        #preview-content td { padding: 10px 12px; border: 1px solid #e2e8f0; color: #475569; line-height: 1.6; }
-        #preview-content tbody tr:nth-child(odd) { background: #fafbfc; }
+        #preview-content li { font-size: 14px; line-height: 1.7; margin-bottom: 4px; }
+        #preview-content table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+        #preview-content th { background: #f1f5f9; padding: 10px 12px; text-align: left; font-weight: 600; color: #334155; border: 1px solid #e2e8f0; }
+        #preview-content td { padding: 10px 12px; border: 1px solid #e2e8f0; color: #475569; }
         #preview-content tr:hover td { background: #f8fafc; }
         #preview-content code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-family: Consolas, Monaco, monospace; font-size: 13px; color: #e11d48; }
         #preview-content pre { background: #1e293b; padding: 16px; border-radius: 8px; overflow-x: auto; margin: 16px 0; }
@@ -936,8 +455,8 @@ if %errorlevel% neq 0 (
         .save-status.error { background: #fee2e2; color: #991b1b; display: inline-block; }
         /* Sign-off panel styles */
         #signoff-panel {
-            margin-top: 40px;
-            padding: 28px;
+            margin-top: 32px;
+            padding: 20px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
@@ -1010,7 +529,6 @@ if %errorlevel% neq 0 (
             align-items: center; justify-content: center; gap: 5px; transition: all 0.2s; color: #fff;
         }
         .nav-action-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
-        .nav-action-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
         #bulk-signoff-btn { background: #7c3aed; }
         #bulk-signoff-btn:hover { background: #6d28d9; }
         #review-summary-btn { background: #0891b2; }
@@ -1096,7 +614,7 @@ if %errorlevel% neq 0 (
         }
         /* Review notes summary panel */
         #review-notes-panel {
-            margin-top: 32px; padding: 20px; background: #fffbeb; border: 1px solid #fde68a;
+            margin-top: 24px; padding: 16px; background: #fffbeb; border: 1px solid #fde68a;
             border-radius: 8px;
         }
         #review-notes-panel h3 {
@@ -1211,7 +729,6 @@ if %errorlevel% neq 0 (
         .ai-typing span:nth-child(2) { animation-delay: 0.2s; }
         .ai-typing span:nth-child(3) { animation-delay: 0.4s; }
         @keyframes aiBounce { 0%,80%,100% { transform: scale(0); } 40% { transform: scale(1); } }
-        @keyframes spin { to { transform: rotate(360deg); } }
         .ai-welcome { text-align: center; color: #94a3b8; padding: 40px 20px; font-size: 13px; line-height: 1.8; }
         .ai-welcome h3 { color: #475569; font-size: 16px; margin-bottom: 8px; }
         .ai-actions { display: flex; gap: 6px; padding: 0 12px 8px; background: #fff; }
@@ -1224,72 +741,14 @@ if %errorlevel% neq 0 (
         .ai-skill-chip.more-btn { font-style: italic; color: #94a3b8; border-style: dashed; }
         .ai-skill-chip.more-btn:hover { color: #7c3aed; border-color: #7c3aed; }
         @media print { #nav-panel, #resizer { display: none; } #preview-panel { width: 100%; } #signoff-panel button, #signoff-panel input { display: none; } .review-note-highlight { background: #fef9c3 !important; -webkit-print-color-adjust: exact; } .add-note-popup, .modal-overlay, .ai-chat-toggle, #ai-chat-panel { display: none !important; } }
-        /* Sampling table styles */
-        .sampling-wrapper { margin: 16px 0; }
-        .sampling-progress { display: flex; align-items: center; gap: 10px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 8px 14px; margin-bottom: 10px; font-size: 13px; font-weight: 600; color: #166534; }
-        .sampling-progress-bar { flex: 1; height: 6px; background: #dcfce7; border-radius: 3px; overflow: hidden; }
-        .sampling-progress-fill { height: 100%; background: #22c55e; border-radius: 3px; transition: width 0.3s; }
-        .sampling-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        .sampling-table thead th { background: #1e40af; color: #fff; padding: 10px 12px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid #1e3a8a; }
-        .sampling-table tbody td { padding: 8px 10px; border: 1px solid #e2e8f0; vertical-align: middle; }
-        .sampling-table tbody tr:hover td { background: #eff6ff; }
-        .sampling-table tbody tr.sampling-exception td { background: #fef2f2; }
-        .sampling-table tbody tr.sampling-exception:hover td { background: #fee2e2; }
-        .sampling-table .samp-num { text-align: center; font-weight: 600; color: #64748b; width: 40px; }
-        .sampling-table .samp-check { text-align: center; width: 60px; }
-        .sampling-table .samp-check input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: #22c55e; }
-        .sampling-table .samp-remark input { width: 100%; padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; background: #fff; }
-        .sampling-table .samp-remark input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.15); }
-        .sampling-table .samp-disc input { width: 90px; padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 12px; text-align: right; background: #fff; }
-        .sampling-table .samp-disc input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.15); }
-        .sampling-table .samp-disc input.has-value { border-color: #ef4444; background: #fef2f2; color: #dc2626; font-weight: 600; }
-        .sampling-save-btn { margin-top: 8px; padding: 6px 16px; background: #1e40af; color: #fff; border: none; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; transition: background 0.2s; }
-        .sampling-save-btn:hover { background: #1e3a8a; }
-        /* Attachment card styles */
-        .attachment-card { border: 2px solid #e2e8f0; border-radius: 10px; padding: 20px; margin: 24px 0; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.06); transition: box-shadow 0.2s; }
-        .attachment-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        .attachment-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-        .attachment-card-icon { font-size: 20px; }
-        .attachment-card-title { font-weight: 600; font-size: 14px; color: #1e293b; flex: 1; }
-        .attachment-card-meta { font-size: 11px; color: #64748b; display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-        .attachment-card-meta span { display: inline-flex; align-items: center; gap: 4px; }
-        .attachment-status { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.3px; }
-        .attachment-status.unsigned { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-        .attachment-status.sent { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
-        .attachment-status.signed { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
-        .attachment-preview { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; margin: 10px 0; min-height: 80px; overflow: hidden; position: relative; }
-        .attachment-preview .docx-icon { font-size: 36px; }
-        .attachment-preview .file-info { font-size: 11px; color: #94a3b8; text-align: center; padding: 4px 0; }
-        .attachment-preview canvas { border: 1px solid #e2e8f0; border-radius: 4px; max-width: 100%; }
-        .attachment-preview .docx-preview-container { max-height: 300px; overflow-y: auto; padding: 10px; background: #fff; }
-        .attachment-preview .docx-preview-container section.docx { padding: 10px !important; }
-        .attachment-preview .pdf-preview-container { max-height: 300px; overflow-y: auto; text-align: center; background: #fff; padding: 10px; }
-        .attachment-preview .pdf-preview-container canvas { max-width: 100%; height: auto; }
-        .attachment-preview .preview-loading { padding: 20px; text-align: center; color: #94a3b8; font-size: 12px; }
-        .attachment-preview .preview-fallback { padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
-        .attachment-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-        .attachment-btn { padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; border: 1px solid #e2e8f0; background: #fff; color: #475569; transition: all 0.2s; display: inline-flex; align-items: center; gap: 5px; }
-        .attachment-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
-        .attachment-btn.primary { background: #1e40af; color: #fff; border-color: #1e40af; }
-        .attachment-btn.primary:hover { background: #1e3a8a; }
-        .attachment-btn.success { background: #059669; color: #fff; border-color: #059669; }
-        .attachment-btn.success:hover { background: #047857; }
-        .attachment-dates { display: flex; gap: 16px; font-size: 11px; color: #64748b; margin-top: 8px; }
-        .attachment-dates .date-item { display: flex; align-items: center; gap: 4px; }
-        .attachment-dates .date-label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; font-size: 10px; }
-        /* H1 attachment summary table */
-        .attachment-summary-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 12px 0; }
-        .attachment-summary-table thead th { background: #1e293b; color: #fff; padding: 8px 10px; text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .attachment-summary-table tbody td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; }
-        .attachment-summary-table tbody tr:hover td { background: #f8fafc; }
     </style>
 </head>
 <body>
     <div id="nav-panel">
         <div id="nav-header">
             <div class="header-text">
-                <h1>[CLIENT_NAME]</h1>
-                <h2>FYE [FYE_YEAR] - Audit Working Papers</h2>
+                <h1>[CLIENT NAME]</h1>
+                <h2>YA [YEAR] - Tax Working Papers</h2>
             </div>
         </div>
         <div id="search-box">
@@ -1333,20 +792,19 @@ if %errorlevel% neq 0 (
         <div id="editor-container" style="display:none; flex:1; overflow:hidden;"></div>
         <div id="preview-content">
             <div class="welcome">
-                <h2>Audit Working Papers Viewer</h2>
-                <p>[CLIENT_NAME] ([COMPANY_NUMBER])</p>
-                <p>Financial Year End: [FYE_DATE]</p>
-                <p>Reporting Framework: MPERS</p>
+                <h2>Form C Tax Computation Viewer</h2>
+                <p>[CLIENT NAME] ([COMPANY NO.])</p>
+                <p>Year of Assessment [YEAR]</p>
+                <p>Basis Period: [START DATE] to [END DATE]</p>
                 <br>
                 <p style="font-size:12px; color:#94a3b8;">
-                    <strong>Audit Sections:</strong><br>
-                    A - Planning & Risk Assessment<br>
-                    B - Internal Control<br>
-                    C - Assets Testing<br>
-                    D - Liabilities & Equity<br>
-                    E - Income Statement<br>
-                    F - Completion<br>
-                    G - Outstanding Items
+                    <strong>Main Deliverables:</strong><br>
+                    TC - Main Tax Computation<br>
+                    Sch A - Analysis of Accounts<br>
+                    Sch B - Capital Allowance<br>
+                    Sch C - Directors Details<br>
+                    Sch D - Shareholders Details<br>
+                    Sch E - Beneficial Ownership
                 </p>
             </div>
         </div>
@@ -1387,13 +845,16 @@ function formatValue(value, defaultFormat, modifier) {
 
 function substituteVariables(markdown, interactive) {
     if (!masterData || !masterData.variables) return markdown;
+    // Match variable placeholders — handle escaped underscores (\_) from Toast UI markdown saving
     return markdown.replace(/\{\{([^}|]+?)(?:\|([^}]+?))?\}\}/g, function(match, varName, modifier) {
+        // Strip backslash escapes: company\_name -> company_name
         varName = varName.replace(/\\_/g, '_').replace(/\\/g, '');
         if (modifier) modifier = modifier.replace(/\\_/g, '_').replace(/\\/g, '');
         var varDef = masterData.variables[varName];
         if (!varDef) return match;
         var val = formatValue(varDef.value, varDef.format, modifier);
         if (interactive) {
+            // Use text markers that survive marked.parse(), then post-process with wrapVariableMarkers()
             return '\x01VSTART:' + varName + '\x01' + val + '\x01VEND\x01';
         }
         return val;
@@ -1401,7 +862,7 @@ function substituteVariables(markdown, interactive) {
 }
 
 function wrapVariableMarkers(html) {
-    return html.replace(/\x01VSTART:([\w.]+)\x01(.*?)\x01VEND\x01/g, function(match, varName, val) {
+    return html.replace(/\x01VSTART:(\w+)\x01(.*?)\x01VEND\x01/g, function(match, varName, val) {
         var varDef = masterData && masterData.variables ? masterData.variables[varName] : null;
         var label = varDef ? varDef.label : varName;
         var isCalc = varDef && varDef.formula;
@@ -1425,6 +886,7 @@ function attachVariableClickHandlers() {
 }
 
 function resolveFormulaDisplay(formula, clickable) {
+    // Build a human-readable formula with resolved values
     if (!masterData || !masterData.variables || !formula) return '';
     var html = formula.replace(/([a-z][a-z0-9_]+)/g, function(m, ref) {
         var v = masterData.variables[ref];
@@ -1456,6 +918,7 @@ function openVarPopover(el) {
     var calcBadge = isCalc ? ' <span class="var-calc-badge">CALC</span>' : '';
 
     if (isCalc) {
+        // Read-only popover for calculated fields
         var displayVal = formatValue(varDef.value, varDef.format);
         popover.innerHTML =
             '<div class="var-popover-label">' + varDef.label + calcBadge + '</div>' +
@@ -1467,6 +930,7 @@ function openVarPopover(el) {
             '</div>' +
             '<div class="var-popover-readonly-hint">Calculated field &mdash; edit the source variables above</div>';
     } else {
+        // Editable popover for input fields
         popover.innerHTML =
             '<div class="var-popover-label">' + varDef.label + '</div>' +
             '<div class="var-popover-key">{{' + varName + '}} &middot; ' + catLabel + '</div>' +
@@ -1477,6 +941,7 @@ function openVarPopover(el) {
             '</div>';
     }
 
+    // Position below the clicked element, or above if near bottom
     var top = rect.bottom + 8;
     if (top + 180 > window.innerHeight) top = rect.top - 180;
     popover.style.top = top + 'px';
@@ -1486,10 +951,12 @@ function openVarPopover(el) {
     activeVarPopover = popover;
 
     if (isCalc) {
+        // Bind click on formula variable links to open that variable's popover
         popover.querySelectorAll('.formula-ref-link').forEach(function(link) {
             link.addEventListener('click', function(e) {
                 e.stopPropagation();
                 var refVar = this.getAttribute('data-formula-var');
+                // Find the first visible instance of this variable in the page
                 var target = document.querySelector('.var-inline[data-var="' + refVar + '"]');
                 if (target) {
                     closeVarPopover();
@@ -1503,6 +970,7 @@ function openVarPopover(el) {
                 }
             });
         });
+        // Close on Escape
         document.addEventListener('keydown', function handler(e) {
             if (e.key === 'Escape') { closeVarPopover(); document.removeEventListener('keydown', handler); }
         });
@@ -1537,14 +1005,17 @@ document.addEventListener('click', function(e) {
 });
 
 function saveVariableInline(varName, newValue, varDef) {
+    // Update in-memory
     if (typeof varDef.value === 'number') {
         masterData.variables[varName].value = parseFloat(newValue) || 0;
     } else {
         masterData.variables[varName].value = newValue;
     }
 
+    // Update timestamp
     if (masterData._meta) masterData._meta.lastModified = new Date().toISOString();
 
+    // Save to server
     fetch('/api/master', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -1556,6 +1027,7 @@ function saveVariableInline(varName, newValue, varDef) {
     })
     .then(function() {
         closeVarPopover();
+        // Re-render preview with updated values
         if (currentFile.content) {
             var scrollPos = document.getElementById('preview-content').scrollTop;
             var parsed = parseFileContent(currentFile.content);
@@ -1565,8 +1037,6 @@ function saveVariableInline(varName, newValue, varDef) {
             renderSignoffPanel(parsed.signoff);
             attachSelectionListener();
             attachVariableClickHandlers();
-            renderSamplingTable();
-            renderAttachmentCards();
             document.getElementById('preview-content').scrollTop = scrollPos;
         }
         showVarToast('Updated: ' + varDef.label, 'success');
@@ -1589,6 +1059,7 @@ function showVarToast(message, type) {
 }
 
 function showVariableContextBar() {
+    // Remove existing bar
     var existing = document.getElementById('var-context-bar');
     if (existing) existing.remove();
 
@@ -1671,6 +1142,9 @@ function showMasterDataEditor() {
             var v = masterData.variables[varKey];
             if (v.category !== catKey) return;
             var displayVal = v.value;
+            if (v.format && v.format !== 'text' && typeof v.value === 'number') {
+                displayVal = v.value;
+            }
             html += '<div class="master-field">';
             html += '<label>' + v.label + '</label>';
             html += '<input type="' + (typeof v.value === 'number' ? 'number' : 'text') + '" data-var="' + varKey + '" value="' + String(displayVal).replace(/"/g, '&quot;') + '"' + (typeof v.value === 'number' ? ' step="0.01"' : '') + ' />';
@@ -1700,10 +1174,10 @@ function switchMasterTab(catKey) {
 }
 
 function addMasterVariable(category) {
-    var varKey = prompt('Variable key (snake_case, e.g., total_assets):');
+    var varKey = prompt('Variable key (snake_case, e.g., motor_vehicle_cost):');
     if (!varKey || !/^\w+$/.test(varKey)) return;
     if (masterData.variables[varKey]) { alert('Variable already exists.'); return; }
-    var label = prompt('Display label (e.g., Total Assets):');
+    var label = prompt('Display label (e.g., Motor Vehicle Cost):');
     if (!label) return;
     var fmt = prompt('Format (text, currency, currency_bracket, currency_nil):', 'text');
     var value = fmt !== 'text' ? 0 : '';
@@ -1754,7 +1228,7 @@ function cancelMasterEditor() {
     if (lastViewedFile) {
         loadFile(lastViewedFile.folder, lastViewedFile.name, lastViewedFile.display);
     } else {
-        document.getElementById('preview-content').innerHTML = '<div class="welcome"><h2>Audit Working Papers Viewer</h2><p>Select a file from the navigation</p></div>';
+        document.getElementById('preview-content').innerHTML = '<div class="welcome"><h2>Form C Tax Computation Viewer</h2><p>Select a file from the navigation</p></div>';
         document.querySelector('#preview-header .breadcrumb').textContent = 'Select a file from the navigation';
         document.querySelector('#preview-header .filename').textContent = '';
     }
@@ -1762,105 +1236,107 @@ function cancelMasterEditor() {
 
 // ========== END MASTER DATA ==========
 
-// ========== SECTIONS - AUTO-DISCOVERED FROM SERVER ==========
+// UPDATE sections array based on actual files created
+var sections = [
+    {id: "01_TAX_COMPUTATION", icon: "TC", title: "01 - Tax Computation (MAIN)", files: [
+        {name: "TC_01_Cover_Page.md", display: "TC 01 - Cover Page"},
+        {name: "TC_02_Main_Tax_Computation.md", display: "TC 02 - Main Tax Computation"},
+        {name: "TC_03_Tax_Summary.md", display: "TC 03 - Tax Summary"},
+        {name: "TC_04_CP204_Comparison.md", display: "TC 04 - CP204 Comparison"}
+    ]},
+    {id: "02_ANALYSIS_OF_ACCOUNTS", icon: "A", title: "02 - Analysis of Accounts (Sch A)", files: [
+        {name: "AA_01_Analysis_Summary.md", display: "AA 01 - Analysis Summary"},
+        {name: "AA_02_Revenue_Analysis.md", display: "AA 02 - Revenue Analysis"},
+        {name: "AA_03_Expenditure_Analysis.md", display: "AA 03 - Expenditure Analysis"},
+        {name: "AA_04_Add_Back_Schedule.md", display: "AA 04 - Add Back Schedule"},
+        {name: "AA_05_Non_Taxable_Income.md", display: "AA 05 - Non-Taxable Income"},
+        {name: "AA_06_Reconciliation.md", display: "AA 06 - Reconciliation"}
+    ]},
+    {id: "03_CAPITAL_ALLOWANCE", icon: "B", title: "03 - Capital Allowance (Sch B)", files: [
+        {name: "CA_01_CA_Summary.md", display: "CA 01 - CA Summary"},
+        {name: "CA_02_Plant_Machinery.md", display: "CA 02 - Plant & Machinery"},
+        {name: "CA_03_Motor_Vehicles.md", display: "CA 03 - Motor Vehicles"},
+        {name: "CA_04_Office_Equipment.md", display: "CA 04 - Office Equipment"},
+        {name: "CA_05_Computer_Equipment.md", display: "CA 05 - Computer Equipment"},
+        {name: "CA_06_Small_Value_Assets.md", display: "CA 06 - Small Value Assets"},
+        {name: "CA_07_Balancing_Adjustment.md", display: "CA 07 - Balancing Adjustment"},
+        {name: "CA_08_CA_Brought_Forward.md", display: "CA 08 - CA Brought Forward"}
+    ]},
+    {id: "04_DIRECTORS_DETAILS", icon: "C", title: "04 - Directors Details (Sch C)", files: [
+        {name: "DD_01_Directors_Particulars.md", display: "DD 01 - Directors Particulars"},
+        {name: "DD_02_Directors_Remuneration.md", display: "DD 02 - Directors Remuneration"},
+        {name: "DD_03_Directors_Interest.md", display: "DD 03 - Directors Interest in Shares"}
+    ]},
+    {id: "05_SHAREHOLDERS_DETAILS", icon: "D", title: "05 - Shareholders Details (Sch D)", files: [
+        {name: "SH_01_Share_Capital_Info.md", display: "SH 01 - Share Capital Information"},
+        {name: "SH_02_Shareholders_List.md", display: "SH 02 - Shareholders List"},
+        {name: "SH_03_Corporate_Shareholders.md", display: "SH 03 - Corporate Shareholders"},
+        {name: "SH_04_SME_Status_Verification.md", display: "SH 04 - SME Status Verification"}
+    ]},
+    {id: "06_BENEFICIAL_OWNERSHIP", icon: "E", title: "06 - Beneficial Ownership (Sch E)", files: [
+        {name: "BO_01_Beneficial_Owners_List.md", display: "BO 01 - Beneficial Owners List"},
+        {name: "BO_02_Ownership_Structure.md", display: "BO 02 - Ownership Structure Chart"},
+        {name: "BO_03_Declaration.md", display: "BO 03 - Declaration"}
+    ]},
+    {id: "07_PBC_QUERY", icon: "P", title: "07 - PBC & Query", files: [
+        {name: "PBC_01_Document_Checklist.md", display: "PBC 01 - Document Checklist"},
+        {name: "PBC_02_Outstanding_Items.md", display: "PBC 02 - Outstanding Items"},
+        {name: "QRY_01_Query_List.md", display: "QRY 01 - Query List"},
+        {name: "QRY_02_Query_Response.md", display: "QRY 02 - Query Response"}
+    ]},
+    {id: "08_SUPPORTING_WORKINGS", icon: "S", title: "08 - Supporting Workings", files: [
+        {name: "SW_01_Depreciation_vs_CA.md", display: "SW 01 - Depreciation vs CA"},
+        {name: "SW_02_Entertainment_50_Percent.md", display: "SW 02 - Entertainment 50%"},
+        {name: "SW_03_Motor_Vehicle_Restriction.md", display: "SW 03 - Motor Vehicle Restriction"},
+        {name: "SW_04_Bad_Debts_Analysis.md", display: "SW 04 - Bad Debts Analysis"},
+        {name: "SW_05_Donations_Approved.md", display: "SW 05 - Approved Donations"},
+        {name: "SW_06_Related_Party_Trans.md", display: "SW 06 - Related Party Trans"},
+        {name: "SW_07_Losses_BF_Utilization.md", display: "SW 07 - Losses B/F Utilization"},
+        {name: "SW_08_WHT_Summary.md", display: "SW 08 - Withholding Tax Summary"}
+    ]},
+    {id: "09_PRIOR_YEAR_REFERENCE", icon: "PY", title: "09 - Prior Year Reference", files: [
+        {name: "PY_01_Prior_Year_Tax_Comp.md", display: "PY 01 - Prior Year Tax Computation"},
+        {name: "PY_02_Prior_Year_CA.md", display: "PY 02 - Prior Year CA Schedule"}
+    ]}
+];
 
-var SECTION_TITLES = {
-    'A_Planning': 'A - Planning & Risk Assessment',
-    'B_Internal_Control': 'B - Internal Control',
-    'C_Assets': 'C - Assets',
-    'D_Liabilities_Equity': 'D - Liabilities & Equity',
-    'E_Income_Statement': 'E - Income Statement',
-    'F_Completion': 'F - Completion',
-    'G_Financial_Statements': 'G - Financial Statements'
-};
-
-function folderToTitle(folder) {
-    if (SECTION_TITLES[folder]) return SECTION_TITLES[folder];
-    var parts = folder.split('_');
-    var icon = parts[0] || '';
-    return icon + ' - ' + parts.slice(1).join(' ');
-}
-
-function fileToDisplay(filename) {
-    var base = filename.replace(/\.md$/, '');
-    var parts = base.split('_');
-    var index = parts[0] || '';
-    var rest = parts.slice(1).join(' ');
-    return index + ' - ' + rest;
-}
-
-var sections = [];
 var allFiles = [];
 var navContent = document.getElementById('nav-content');
 var totalFiles = 0;
 var currentFile = { folder: '', name: '', display: '', content: '' };
 
-function buildSidebar(fileList) {
-    navContent.innerHTML = '';
-    sections = [];
-    allFiles = [];
-    totalFiles = 0;
+sections.forEach(function(sec) {
+    var section = document.createElement('div');
+    section.className = 'nav-section';
+    section.setAttribute('data-folder', sec.id);
 
-    var grouped = {};
-    var folderOrder = [];
-    fileList.forEach(function(f) {
-        if (!grouped[f.folder]) {
-            grouped[f.folder] = [];
-            folderOrder.push(f.folder);
-        }
-        grouped[f.folder].push(f.file);
+    var header = document.createElement('div');
+    header.className = 'nav-section-header';
+    header.innerHTML = '<span class="icon">' + sec.icon + '</span><span class="title">' + sec.title + '</span><span class="arrow">&#9658;</span>';
+    header.onclick = function() { section.classList.toggle('expanded'); };
+
+    var items = document.createElement('div');
+    items.className = 'nav-section-items';
+
+    sec.files.forEach(function(file) {
+        var item = document.createElement('div');
+        item.className = 'nav-item';
+        item.textContent = file.display;
+        item.setAttribute('data-folder', sec.id);
+        item.setAttribute('data-file', file.name);
+        item.onclick = function() { loadFile(sec.id, file.name, file.display); };
+        items.appendChild(item);
+        allFiles.push({folder: sec.id, name: file.name, display: file.display, element: item});
+        totalFiles++;
     });
 
-    folderOrder.forEach(function(folder) {
-        var icon = folder.charAt(0);
-        var title = folderToTitle(folder);
-        var files = grouped[folder].map(function(fname) {
-            return { name: fname, display: fileToDisplay(fname) };
-        });
-        var sec = { id: folder, icon: icon, title: title, files: files };
-        sections.push(sec);
+    section.appendChild(header);
+    section.appendChild(items);
+    navContent.appendChild(section);
+});
 
-        var sectionEl = document.createElement('div');
-        sectionEl.className = 'nav-section';
-        sectionEl.setAttribute('data-folder', folder);
-
-        var header = document.createElement('div');
-        header.className = 'nav-section-header';
-        header.innerHTML = '<span class="icon">' + icon + '</span><span class="title">' + title + '</span><span class="arrow">&#9658;</span>';
-        header.onclick = function() { sectionEl.classList.toggle('expanded'); };
-
-        var items = document.createElement('div');
-        items.className = 'nav-section-items';
-
-        files.forEach(function(file) {
-            var item = document.createElement('div');
-            item.className = 'nav-item';
-            item.textContent = file.display;
-            item.setAttribute('data-folder', folder);
-            item.setAttribute('data-file', file.name);
-            item.onclick = function() { loadFile(folder, file.name, file.display); };
-            items.appendChild(item);
-            allFiles.push({ folder: folder, name: file.name, display: file.display, element: item });
-            totalFiles++;
-        });
-
-        sectionEl.appendChild(header);
-        sectionEl.appendChild(items);
-        navContent.appendChild(sectionEl);
-    });
-
-    document.getElementById('stats-bar').textContent = totalFiles + ' documents in ' + sections.length + ' sections';
-    var firstSection = document.querySelector('.nav-section');
-    if (firstSection) firstSection.classList.add('expanded');
-}
-
-// Fetch file list from server and build sidebar dynamically
-fetch('/api/files')
-    .then(function(r) { return r.json(); })
-    .then(function(data) { buildSidebar(data.files || []); })
-    .catch(function() {
-        document.getElementById('stats-bar').textContent = 'Could not load file list from server';
-    });
+document.getElementById('stats-bar').textContent = totalFiles + ' documents in ' + sections.length + ' sections';
+document.querySelector('.nav-section').classList.add('expanded');
 
 function loadFile(folder, filename, displayName) {
     if (isEditMode) {
@@ -1879,6 +1355,7 @@ function loadFile(folder, filename, displayName) {
     document.getElementById('preview-content').innerHTML = '<div class="welcome"><p>Loading...</p></div>';
     document.getElementById('edit-btn').style.display = 'none';
 
+    // Exit edit mode if active
     if (isEditMode) cancelEdit();
 
     currentFile = { folder: folder, name: filename, display: displayName, content: '' };
@@ -1893,16 +1370,18 @@ function loadFile(folder, filename, displayName) {
             var parsed = parseFileContent(markdown);
             document.getElementById('preview-content').innerHTML = wrapVariableMarkers(marked.parse(substituteVariables(parsed.docContent, true)));
             document.getElementById('edit-btn').style.display = 'flex';
+            // Apply review note highlights
             if (parsed.reviewNotes.length > 0) {
                 applyReviewNoteHighlights(parsed.reviewNotes);
             }
+            // Render review notes summary panel
             renderReviewNoteSummary(parsed.reviewNotes);
+            // Render sign-off panel
             renderSignoffPanel(parsed.signoff);
+            // Attach text selection listener for adding notes
             attachSelectionListener();
+            // Attach inline variable click handlers
             attachVariableClickHandlers();
-            attachInternalLinkHandlers();
-            renderSamplingTable();
-            renderAttachmentCards();
         })
         .catch(function(error) {
             document.getElementById('preview-content').innerHTML = '<div class="welcome"><h2>Cannot Load File</h2><p>Run START_VIEWER.bat to view files.</p></div>';
@@ -1910,42 +1389,11 @@ function loadFile(folder, filename, displayName) {
         });
 }
 
-function attachInternalLinkHandlers() {
-    document.getElementById('preview-content').querySelectorAll('a[href]').forEach(function(link) {
-        var href = link.getAttribute('href');
-        if (href && href.match(/^#awp:/)) {
-            link.style.cursor = 'pointer';
-            link.style.color = '#1a73e8';
-            link.style.textDecoration = 'underline';
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                var ref = href.replace('#awp:', '').toUpperCase();
-                var found = allFiles.find(function(f) {
-                    var nameUpper = f.name.toUpperCase().replace('.MD', '');
-                    return nameUpper.indexOf(ref + '_') === 0 || nameUpper === ref || nameUpper.indexOf('_' + ref + '_') >= 0;
-                });
-                if (!found) {
-                    found = allFiles.find(function(f) {
-                        return f.name.toUpperCase().indexOf(ref) >= 0;
-                    });
-                }
-                if (found) {
-                    loadFile(found.folder, found.name, found.display);
-                } else {
-                    alert('Working paper ' + ref + ' not found in sidebar.');
-                }
-            });
-        }
-    });
-}
-
 // ========== CONTENT PARSING (unified) ==========
 
 function parseFileContent(markdown) {
     var signoff = null;
     var reviewNotes = [];
-    var samples = [];
-    var attachments = [];
     var clean = markdown;
     var signoffMatch = clean.match(/\n*<!-- SIGNOFF:([\s\S]*?) -->/);
     if (signoffMatch) {
@@ -1957,31 +1405,11 @@ function parseFileContent(markdown) {
         try { reviewNotes = JSON.parse(notesMatch[1]); } catch(e) {}
         clean = clean.replace(notesMatch[0], '');
     }
-    var samplesMatch = clean.match(/\n*<!-- SAMPLES:([\s\S]*?) -->/);
-    if (samplesMatch) {
-        try { samples = JSON.parse(samplesMatch[1]); } catch(e) {}
-        clean = clean.replace(samplesMatch[0], '');
-    }
-    // Extract all ATTACHMENT comments (multiple per file)
-    var attRegex = /\n*<!-- ATTACHMENT:([\s\S]*?) -->/g;
-    var attMatch;
-    while ((attMatch = attRegex.exec(clean)) !== null) {
-        try { attachments.push(JSON.parse(attMatch[1])); } catch(e) {}
-    }
-    clean = clean.replace(/\n*<!-- ATTACHMENT:[\s\S]*? -->/g, '');
-    return { docContent: clean.trim(), signoff: signoff, reviewNotes: reviewNotes, samples: samples, attachments: attachments };
+    return { docContent: clean.trim(), signoff: signoff, reviewNotes: reviewNotes };
 }
 
-function buildFileContent(docContent, signoff, reviewNotes, samples, attachments) {
+function buildFileContent(docContent, signoff, reviewNotes) {
     var content = docContent;
-    if (attachments && attachments.length > 0) {
-        for (var a = 0; a < attachments.length; a++) {
-            content += '\n\n<!-- ATTACHMENT:' + JSON.stringify(attachments[a]) + ' -->';
-        }
-    }
-    if (samples && samples.length > 0) {
-        content += '\n\n<!-- SAMPLES:' + JSON.stringify(samples) + ' -->';
-    }
     if (reviewNotes && reviewNotes.length > 0) {
         content += '\n\n<!-- REVIEWNOTES:' + JSON.stringify(reviewNotes) + ' -->';
     }
@@ -1991,158 +1419,9 @@ function buildFileContent(docContent, signoff, reviewNotes, samples, attachments
     return content;
 }
 
+// Backward-compatible wrappers
 function extractSignoff(markdown) { return parseFileContent(markdown).signoff; }
 function extractDocContent(markdown) { return parseFileContent(markdown).docContent; }
-
-// ========== SAMPLING TABLE (ISA 530) ==========
-
-function renderSamplingTable() {
-    var container = document.getElementById('preview-content');
-    if (!container) return;
-    var html = container.innerHTML;
-    // Detect <!-- SAMPLING_TABLE --> markers in the rendered HTML (they appear as HTML comments)
-    var startMarker = '<!-- SAMPLING_TABLE -->';
-    var endMarker = '<!-- /SAMPLING_TABLE -->';
-    var startIdx = html.indexOf(startMarker);
-    if (startIdx === -1) return; // no sampling table in this file
-
-    var parsed = parseFileContent(currentFile.content);
-    var savedSamples = parsed.samples || [];
-
-    // Find the table between markers
-    var endIdx = html.indexOf(endMarker, startIdx);
-    if (endIdx === -1) return;
-
-    // Extract the markdown table HTML between markers and parse rows
-    var tableHtml = html.substring(startIdx + startMarker.length, endIdx);
-    // Find all <tr> in the table body to count rows
-    var tempDiv = document.createElement('div');
-    tempDiv.innerHTML = tableHtml;
-    var table = tempDiv.querySelector('table');
-    if (!table) return;
-    var rows = table.querySelectorAll('tbody tr');
-    if (!rows.length) return;
-
-    // Build interactive replacement
-    var rowCount = rows.length;
-    var vouchedCount = 0;
-
-    var interactive = '<div class="sampling-wrapper">';
-    // Progress bar placeholder - filled after counting
-    interactive += '<div class="sampling-progress" id="sampling-progress">';
-    interactive += '<span id="sampling-progress-text">0 of ' + rowCount + ' vouched</span>';
-    interactive += '<div class="sampling-progress-bar"><div class="sampling-progress-fill" id="sampling-progress-fill" style="width:0%"></div></div>';
-    interactive += '</div>';
-    interactive += '<table class="sampling-table"><thead><tr>';
-    interactive += '<th>#</th><th>Item Ref</th><th>Description</th><th>Amount (RM)</th><th>Vouched</th><th>Remark</th><th>Discrepancy (RM)</th>';
-    interactive += '</tr></thead><tbody>';
-
-    for (var i = 0; i < rowCount; i++) {
-        var cells = rows[i].querySelectorAll('td');
-        var rowNum = cells[0] ? cells[0].textContent.trim() : (i + 1);
-        var itemRef = cells[1] ? cells[1].textContent.trim() : '';
-        var desc = cells[2] ? cells[2].textContent.trim() : '';
-        var amount = cells[3] ? cells[3].textContent.trim() : '';
-
-        // Overlay saved state
-        var saved = null;
-        for (var s = 0; s < savedSamples.length; s++) {
-            if (savedSamples[s].row === (i + 1)) { saved = savedSamples[s]; break; }
-        }
-        var isVouched = saved ? saved.vouched : false;
-        var remark = saved ? (saved.remark || '') : '';
-        var discrepancy = saved ? (saved.discrepancy || 0) : 0;
-        if (isVouched) vouchedCount++;
-
-        var hasDisc = discrepancy && parseFloat(discrepancy) !== 0;
-        var rowClass = hasDisc ? ' class="sampling-exception"' : '';
-
-        interactive += '<tr' + rowClass + ' data-samp-row="' + (i + 1) + '">';
-        interactive += '<td class="samp-num">' + escapeHtml(String(rowNum)) + '</td>';
-        interactive += '<td>' + escapeHtml(itemRef) + '</td>';
-        interactive += '<td>' + escapeHtml(desc) + '</td>';
-        interactive += '<td>' + escapeHtml(amount) + '</td>';
-        interactive += '<td class="samp-check"><input type="checkbox" data-samp-vouched="' + (i + 1) + '"' + (isVouched ? ' checked' : '') + '></td>';
-        interactive += '<td class="samp-remark"><input type="text" data-samp-remark="' + (i + 1) + '" value="' + escapeHtml(remark) + '" placeholder="Enter remark..."></td>';
-        interactive += '<td class="samp-disc"><input type="number" data-samp-disc="' + (i + 1) + '" value="' + (hasDisc ? discrepancy : '') + '" placeholder="0.00" step="0.01" class="' + (hasDisc ? 'has-value' : '') + '"></td>';
-        interactive += '</tr>';
-    }
-
-    interactive += '</tbody></table>';
-    interactive += '<button class="sampling-save-btn" onclick="saveSamplingState()">Save Sampling State</button>';
-    interactive += '</div>';
-
-    // Replace the marker region
-    var before = html.substring(0, startIdx);
-    var after = html.substring(endIdx + endMarker.length);
-    container.innerHTML = before + interactive + after;
-
-    // Update progress
-    updateSamplingProgress(vouchedCount, rowCount);
-
-    // Attach change listeners
-    container.querySelectorAll('[data-samp-vouched]').forEach(function(cb) {
-        cb.addEventListener('change', function() {
-            var total = container.querySelectorAll('[data-samp-vouched]').length;
-            var checked = container.querySelectorAll('[data-samp-vouched]:checked').length;
-            updateSamplingProgress(checked, total);
-        });
-    });
-    container.querySelectorAll('[data-samp-disc]').forEach(function(inp) {
-        inp.addEventListener('input', function() {
-            var val = parseFloat(this.value);
-            var row = this.closest('tr');
-            if (val && val !== 0) {
-                this.classList.add('has-value');
-                if (row) row.classList.add('sampling-exception');
-            } else {
-                this.classList.remove('has-value');
-                if (row) row.classList.remove('sampling-exception');
-            }
-        });
-    });
-}
-
-function updateSamplingProgress(vouched, total) {
-    var textEl = document.getElementById('sampling-progress-text');
-    var fillEl = document.getElementById('sampling-progress-fill');
-    if (textEl) textEl.textContent = vouched + ' of ' + total + ' vouched';
-    if (fillEl) fillEl.style.width = (total > 0 ? Math.round(vouched / total * 100) : 0) + '%';
-}
-
-function saveSamplingState() {
-    if (!currentFile || !currentFile.content) return;
-    var container = document.getElementById('preview-content');
-    var sampRows = container.querySelectorAll('tr[data-samp-row]');
-    var samples = [];
-    sampRows.forEach(function(row) {
-        var rowNum = parseInt(row.getAttribute('data-samp-row'));
-        var vouched = row.querySelector('[data-samp-vouched]');
-        var remark = row.querySelector('[data-samp-remark]');
-        var disc = row.querySelector('[data-samp-disc]');
-        samples.push({
-            row: rowNum,
-            vouched: vouched ? vouched.checked : false,
-            remark: remark ? remark.value : '',
-            discrepancy: disc && disc.value ? parseFloat(disc.value) : 0
-        });
-    });
-
-    var parsed = parseFileContent(currentFile.content);
-    var fullContent = buildFileContent(parsed.docContent, parsed.signoff, parsed.reviewNotes, samples, parsed.attachments);
-
-    fetch('/api/save', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ folder: currentFile.folder, file: currentFile.name, content: fullContent })
-    })
-    .then(function(r) { if (!r.ok) throw new Error('Save failed'); return r.json(); })
-    .then(function() {
-        currentFile.content = fullContent;
-        showVarToast('Sampling state saved', 'success');
-    })
-    .catch(function(err) { showVarToast('Error: ' + err.message, 'error'); });
-}
 
 function todayStr() {
     var d = new Date();
@@ -2155,333 +1434,6 @@ function escapeHtml(str) {
     return div.innerHTML;
 }
 
-// ========== ATTACHMENT CARDS ==========
-
-function renderAttachmentCards() {
-    var container = document.getElementById('preview-content');
-    if (!container || !currentFile.content) return;
-    var parsed = parseFileContent(currentFile.content);
-    var attachments = parsed.attachments || [];
-    if (attachments.length === 0) return;
-
-    // Append attachment cards at the end of preview content
-    var cardsHtml = '<div class="attachments-section" style="margin-top:24px;"><h3 style="font-size:14px;color:#1e293b;margin-bottom:12px;">Attached Documents</h3>';
-    for (var i = 0; i < attachments.length; i++) {
-        var att = attachments[i];
-        var statusClass = att.status || 'unsigned';
-        var statusLabel = statusClass === 'signed' ? '✅ SIGNED' : statusClass === 'sent' ? '📤 SENT' : '⬜ UNSIGNED';
-        var iconEmoji = att.signed_file ? '📄' : '📎';
-
-        cardsHtml += '<div class="attachment-card" data-att-idx="' + i + '">';
-        cardsHtml += '<div class="attachment-card-header">';
-        cardsHtml += '<span class="attachment-card-icon">' + iconEmoji + '</span>';
-        cardsHtml += '<span class="attachment-card-title">' + escapeHtml(att.title) + '</span>';
-        cardsHtml += '<span class="attachment-status ' + statusClass + '">' + statusLabel + '</span>';
-        cardsHtml += '</div>';
-
-        cardsHtml += '<div class="attachment-card-meta">';
-        cardsHtml += '<span>' + escapeHtml(att.ref) + '</span>';
-        if (att.date_prepared) cardsHtml += '<span>Prepared: ' + escapeHtml(att.date_prepared) + '</span>';
-        if (att.date_sent) cardsHtml += '<span>Sent: ' + escapeHtml(att.date_sent) + '</span>';
-        if (att.date_signed) cardsHtml += '<span>Signed: ' + escapeHtml(att.date_signed) + '</span>';
-        cardsHtml += '</div>';
-
-        // Preview area
-        cardsHtml += '<div class="attachment-preview">';
-        if (att.signed_file) {
-            cardsHtml += '<div id="preview-container-' + i + '" class="pdf-preview-container"><div class="preview-loading">Loading PDF preview...</div></div>';
-            cardsHtml += '<div class="file-info">' + escapeHtml(att.signed_file) + '</div>';
-        } else {
-            cardsHtml += '<div id="preview-container-' + i + '" class="docx-preview-container"><div class="preview-loading">Loading document preview...</div></div>';
-            cardsHtml += '<div class="file-info">' + escapeHtml(att.file) + '</div>';
-        }
-        cardsHtml += '</div>';
-
-        // Action buttons
-        cardsHtml += '<div class="attachment-actions">';
-        cardsHtml += '<button class="attachment-btn" onclick="downloadAttachment(' + i + ')">📥 Download .docx</button>';
-
-        if (statusClass === 'unsigned') {
-            cardsHtml += '<button class="attachment-btn primary" onclick="markAttachmentSent(' + i + ')">📤 Mark as Sent</button>';
-        } else if (statusClass === 'sent') {
-            cardsHtml += '<button class="attachment-btn primary" onclick="uploadSignedPdf(' + i + ')">📤 Upload Signed PDF</button>';
-        } else if (statusClass === 'signed' && att.signed_file) {
-            cardsHtml += '<button class="attachment-btn success" onclick="viewSignedPdf(' + i + ')">📄 View Signed PDF</button>';
-        }
-        cardsHtml += '</div>';
-        cardsHtml += '</div>';
-    }
-    cardsHtml += '</div>';
-    container.innerHTML += cardsHtml;
-
-    // Render document previews
-    for (var j = 0; j < attachments.length; j++) {
-        if (attachments[j].signed_file) {
-            renderPdfPreview(j, currentFile.folder + '/' + attachments[j].signed_file);
-        } else {
-            renderDocxPreview(j, currentFile.folder + '/' + attachments[j].file);
-        }
-    }
-
-    // Build H1 attachment summary if this is H1
-    if (currentFile.name && currentFile.name.indexOf('H1_') === 0) {
-        buildAttachmentSummary();
-    }
-}
-
-function downloadAttachment(idx) {
-    var parsed = parseFileContent(currentFile.content);
-    var att = parsed.attachments[idx];
-    if (!att) return;
-    var url = currentFile.folder + '/' + att.file;
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = att.file;
-    a.click();
-}
-
-function markAttachmentSent(idx) {
-    var parsed = parseFileContent(currentFile.content);
-    var att = parsed.attachments[idx];
-    if (!att) return;
-    att.status = 'sent';
-    att.date_sent = todayStr();
-    saveAttachmentUpdate(parsed);
-}
-
-function uploadSignedPdf(idx) {
-    var input = document.createElement('input');
-    input.type = 'file';
-    input.accept = '.pdf';
-    input.onchange = function() {
-        var file = input.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function(e) {
-            var base64 = e.target.result.split(',')[1];
-            var parsed = parseFileContent(currentFile.content);
-            var att = parsed.attachments[idx];
-            if (!att) return;
-            var signedFilename = att.file.replace('.docx', '_signed.pdf');
-            fetch('/api/upload', {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    folder: currentFile.folder,
-                    file: signedFilename,
-                    data: base64
-                })
-            })
-            .then(function(r) {
-                if (!r.ok) throw new Error('Upload failed');
-                return r.json();
-            })
-            .then(function() {
-                att.signed_file = signedFilename;
-                att.status = 'signed';
-                att.date_signed = todayStr();
-                saveAttachmentUpdate(parsed);
-            })
-            .catch(function(err) { alert('Upload error: ' + err.message); });
-        };
-        reader.readAsDataURL(file);
-    };
-    input.click();
-}
-
-function viewSignedPdf(idx) {
-    var parsed = parseFileContent(currentFile.content);
-    var att = parsed.attachments[idx];
-    if (!att || !att.signed_file) return;
-    window.open(currentFile.folder + '/' + att.signed_file, '_blank');
-}
-
-function saveAttachmentUpdate(parsed) {
-    var fullContent = buildFileContent(parsed.docContent, parsed.signoff, parsed.reviewNotes, parsed.samples, parsed.attachments);
-    fetch('/api/save', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            folder: currentFile.folder,
-            file: currentFile.name,
-            content: fullContent
-        })
-    })
-    .then(function(r) {
-        if (!r.ok) throw new Error('Save failed');
-        return r.json();
-    })
-    .then(function() {
-        currentFile.content = fullContent;
-        // Re-render
-        var p2 = parseFileContent(currentFile.content);
-        document.getElementById('preview-content').innerHTML = wrapVariableMarkers(marked.parse(substituteVariables(p2.docContent, true)));
-        if (p2.reviewNotes.length > 0) applyReviewNoteHighlights(p2.reviewNotes);
-        renderReviewNoteSummary(p2.reviewNotes);
-        renderSignoffPanel(p2.signoff);
-        attachSelectionListener();
-        attachVariableClickHandlers();
-        renderSamplingTable();
-        renderAttachmentCards();
-    })
-    .catch(function(err) { alert('Save error: ' + err.message); });
-}
-
-function renderPdfPreview(idx, url) {
-    var container = document.getElementById('preview-container-' + idx);
-    if (!container) return;
-    if (typeof pdfjsLib === 'undefined') {
-        container.innerHTML = '<div class="preview-fallback"><div class="docx-icon">📄</div><div style="font-size:11px;color:#94a3b8;">PDF preview unavailable</div></div>';
-        return;
-    }
-    pdfjsLib.getDocument(url).promise.then(function(pdf) {
-        container.innerHTML = '';
-        var numPages = Math.min(pdf.numPages, 3);
-        for (var p = 1; p <= numPages; p++) {
-            (function(pageNum) {
-                pdf.getPage(pageNum).then(function(page) {
-                    var scale = 1.0;
-                    var viewport = page.getViewport({ scale: scale });
-                    var canvas = document.createElement('canvas');
-                    canvas.width = viewport.width;
-                    canvas.height = viewport.height;
-                    canvas.style.marginBottom = '4px';
-                    container.appendChild(canvas);
-                    page.render({ canvasContext: canvas.getContext('2d'), viewport: viewport });
-                });
-            })(p);
-        }
-        if (pdf.numPages > 3) {
-            var more = document.createElement('div');
-            more.style.cssText = 'font-size:11px;color:#64748b;padding:6px;text-align:center;';
-            more.textContent = '... and ' + (pdf.numPages - 3) + ' more page(s)';
-            container.appendChild(more);
-        }
-    }).catch(function() {
-        container.innerHTML = '<div class="preview-fallback"><div class="docx-icon">📄</div><div style="font-size:11px;color:#94a3b8;">Could not load PDF</div></div>';
-    });
-}
-
-function renderDocxPreview(idx, url) {
-    var container = document.getElementById('preview-container-' + idx);
-    if (!container) return;
-    if (typeof docx === 'undefined' || !docx.renderAsync) {
-        container.innerHTML = '<div class="preview-fallback"><div class="docx-icon">📝</div><div style="font-size:11px;color:#94a3b8;">Preview unavailable</div></div>';
-        return;
-    }
-    fetch(url).then(function(r) {
-        if (!r.ok) throw new Error('Not found');
-        return r.arrayBuffer();
-    }).then(function(buffer) {
-        container.innerHTML = '';
-        return docx.renderAsync(buffer, container, null, {
-            className: 'docx',
-            inWrapper: true,
-            ignoreWidth: true,
-            ignoreHeight: true,
-            ignoreFonts: false,
-            breakPages: false,
-            renderHeaders: true,
-            renderFooters: true,
-            renderFootnotes: true
-        });
-    }).catch(function() {
-        container.innerHTML = '<div class="preview-fallback"><div class="docx-icon">📝</div><div style="font-size:11px;color:#94a3b8;">Could not load preview</div></div>';
-    });
-}
-
-function buildAttachmentSummary() {
-    var container = document.getElementById('preview-content');
-    if (!container) return;
-    var html = container.innerHTML;
-
-    // Scan all loaded files for ATTACHMENT comments
-    var allAttachments = [];
-    if (!allFiles || !allFiles.length) return;
-
-    var fetched = 0;
-    var total = allFiles.length;
-    var fileContents = {};
-
-    // Use cached content if available
-    allFiles.forEach(function(f) {
-        var key = f.folder + '/' + f.name;
-        fetch(key + '?t=' + Date.now())
-            .then(function(r) { return r.ok ? r.text() : ''; })
-            .then(function(md) {
-                fileContents[key] = md;
-                fetched++;
-                if (fetched >= total) {
-                    finishAttachmentSummary(fileContents);
-                }
-            })
-            .catch(function() {
-                fetched++;
-                if (fetched >= total) {
-                    finishAttachmentSummary(fileContents);
-                }
-            });
-    });
-}
-
-function finishAttachmentSummary(fileContents) {
-    var container = document.getElementById('preview-content');
-    if (!container) return;
-
-    var allAtts = [];
-    var keys = Object.keys(fileContents);
-    for (var i = 0; i < keys.length; i++) {
-        var md = fileContents[keys[i]];
-        var parsed = parseFileContent(md);
-        if (parsed.attachments && parsed.attachments.length > 0) {
-            var parts = keys[i].split('/');
-            var wpName = parts[1] ? parts[1].replace('.md', '') : keys[i];
-            for (var j = 0; j < parsed.attachments.length; j++) {
-                var att = parsed.attachments[j];
-                att._wp = wpName;
-                allAtts.push(att);
-            }
-        }
-    }
-
-    if (allAtts.length === 0) return;
-
-    var summaryHtml = '<div style="margin:16px 0;"><h3 style="font-size:14px;color:#1e293b;margin-bottom:8px;">Document Tracking Summary</h3>';
-    summaryHtml += '<table class="attachment-summary-table"><thead><tr>';
-    summaryHtml += '<th>#</th><th>Document</th><th>WP</th><th>Status</th><th>Prepared</th><th>Sent</th><th>Signed</th>';
-    summaryHtml += '</tr></thead><tbody>';
-
-    for (var k = 0; k < allAtts.length; k++) {
-        var a = allAtts[k];
-        var statusIcon = a.status === 'signed' ? '✅ SIGNED' : a.status === 'sent' ? '📤 SENT' : '⬜ UNSIGNED';
-        var statusCls = a.status || 'unsigned';
-        summaryHtml += '<tr>';
-        summaryHtml += '<td>' + (k + 1) + '</td>';
-        summaryHtml += '<td>' + escapeHtml(a.title) + '</td>';
-        summaryHtml += '<td>' + escapeHtml(a._wp || '') + '</td>';
-        summaryHtml += '<td><span class="attachment-status ' + statusCls + '">' + statusIcon + '</span></td>';
-        summaryHtml += '<td>' + (a.date_prepared || '-') + '</td>';
-        summaryHtml += '<td>' + (a.date_sent || '-') + '</td>';
-        summaryHtml += '<td>' + (a.date_signed || '-') + '</td>';
-        summaryHtml += '</tr>';
-    }
-    summaryHtml += '</tbody></table></div>';
-
-    // Insert at the ATTACHMENT_SUMMARY marker, or append after first heading
-    var markerPos = container.innerHTML.indexOf('<!-- ATTACHMENT_SUMMARY -->');
-    if (markerPos !== -1) {
-        container.innerHTML = container.innerHTML.replace('<!-- ATTACHMENT_SUMMARY -->', summaryHtml);
-    } else {
-        // Insert after the first h1 or h2
-        var firstHeading = container.querySelector('h1, h2');
-        if (firstHeading) {
-            firstHeading.insertAdjacentHTML('afterend', summaryHtml);
-        } else {
-            container.innerHTML = summaryHtml + container.innerHTML;
-        }
-    }
-}
-
 function renderSignoffPanel(signoffData) {
     var existing = document.getElementById('signoff-panel');
     if (existing) existing.remove();
@@ -2492,6 +1444,7 @@ function renderSignoffPanel(signoffData) {
 
     var html = '<h3>Sign-Off Record</h3>';
 
+    // Preparer section
     if (data.preparer && data.preparer.name) {
         html += '<div class="signoff-row">';
         html += '<label>Preparer:</label>';
@@ -2506,6 +1459,7 @@ function renderSignoffPanel(signoffData) {
         html += '</div>';
     }
 
+    // Reviewer section - always show input for new reviews
     html += '<div class="signoff-row">';
     html += '<label>Reviewer:</label>';
     html += '<input type="text" id="reviewer-name" placeholder="Reviewer name">';
@@ -2514,6 +1468,7 @@ function renderSignoffPanel(signoffData) {
     html += '<button onclick="signOffReviewer()">Sign Off</button>';
     html += '</div>';
 
+    // Review history table
     if (data.reviews && data.reviews.length > 0) {
         html += '<div class="review-history">';
         html += '<h4>Review History</h4>';
@@ -2554,7 +1509,7 @@ function signOffReviewer() {
 
 function saveSignoff(signoffData) {
     var parsed = parseFileContent(currentFile.content);
-    var fullContent = buildFileContent(parsed.docContent, signoffData, parsed.reviewNotes, parsed.samples, parsed.attachments);
+    var fullContent = buildFileContent(parsed.docContent, signoffData, parsed.reviewNotes);
 
     fetch('/api/save', {
         method: 'PUT',
@@ -2611,6 +1566,7 @@ function enterEditMode() {
         ]
     });
 
+    // Add Insert Variable button to toolbar
     if (masterData && masterData.variables && Object.keys(masterData.variables).length > 0) {
         var toolbar = document.querySelector('#editor-container .toastui-editor-toolbar');
         if (toolbar) {
@@ -2624,7 +1580,7 @@ function enterEditMode() {
                     var v = masterData.variables[k];
                     options.push(k + ' - ' + v.label + ' (' + (cats[v.category] ? cats[v.category].label : v.category) + ')');
                 });
-                var choice = prompt('Select variable (type number):\n' + options.map(function(o, i) { return (i+1) + '. ' + o; }).join('\n'));
+                var choice = prompt('Select variable (type number):\\n' + options.map(function(o, i) { return (i+1) + '. ' + o; }).join('\\n'));
                 if (choice) {
                     var idx = parseInt(choice) - 1;
                     var keys = Object.keys(masterData.variables);
@@ -2641,6 +1597,7 @@ function enterEditMode() {
     document.getElementById('save-btn').style.display = 'flex';
     document.getElementById('cancel-btn').style.display = 'flex';
 
+    // Show variable context bar
     showVariableContextBar();
 }
 
@@ -2664,8 +1621,9 @@ function saveFile() {
 
     var editedContent = tuiEditor.getMarkdown();
 
+    // Preserve existing sign-off and review notes data
     var parsed = parseFileContent(currentFile.content);
-    var fullContent = buildFileContent(editedContent, parsed.signoff, parsed.reviewNotes, parsed.samples, parsed.attachments);
+    var fullContent = buildFileContent(editedContent, parsed.signoff, parsed.reviewNotes);
 
     fetch('/api/save', {
         method: 'PUT',
@@ -2688,8 +1646,6 @@ function saveFile() {
         renderSignoffPanel(parsed.signoff);
         attachSelectionListener();
         attachVariableClickHandlers();
-        renderSamplingTable();
-        renderAttachmentCards();
         cancelEdit();
         statusEl.className = 'save-status saved';
         statusEl.textContent = 'Saved';
@@ -2717,6 +1673,7 @@ function escapeRegExp(str) {
 function applyReviewNoteHighlights(reviewNotes) {
     var contentEl = document.getElementById('preview-content');
     var html = contentEl.innerHTML;
+    // Remove signoff panel temporarily
     var signoffPanel = document.getElementById('signoff-panel');
     if (signoffPanel) signoffPanel.remove();
     var rnPanel = document.getElementById('review-notes-panel');
@@ -2750,6 +1707,7 @@ function attachSelectionListener() {
 }
 
 function handleTextSelection(e) {
+    // Don't show popup if clicking on existing highlights or panels
     if (e.target.closest('#signoff-panel') || e.target.closest('#review-notes-panel') ||
         e.target.closest('.review-note-highlight') || e.target.closest('.add-note-popup')) return;
 
@@ -2760,6 +1718,7 @@ function handleTextSelection(e) {
 
         if (text.length < 3 || text.length > 500) return;
 
+        // Check selection is within preview-content
         if (!sel.rangeCount) return;
         var range = sel.getRangeAt(0);
         var container = document.getElementById('preview-content');
@@ -2782,6 +1741,7 @@ function handleTextSelection(e) {
     }, 10);
 }
 
+// Hide popup on click elsewhere
 document.addEventListener('mousedown', function(e) {
     if (addNotePopupEl && !e.target.closest('.add-note-popup')) {
         removeAddNotePopup();
@@ -2835,7 +1795,7 @@ function submitNewReviewNote() {
 
     var parsed = parseFileContent(currentFile.content);
     parsed.reviewNotes.push(noteObj);
-    var fullContent = buildFileContent(parsed.docContent, parsed.signoff, parsed.reviewNotes, parsed.samples, parsed.attachments);
+    var fullContent = buildFileContent(parsed.docContent, parsed.signoff, parsed.reviewNotes);
 
     fetch('/api/save', {
         method: 'PUT',
@@ -2845,14 +1805,13 @@ function submitNewReviewNote() {
     .then(function(r) { if (!r.ok) throw new Error('Save failed'); return r.json(); })
     .then(function() {
         currentFile.content = fullContent;
+        // Re-render
         document.getElementById('preview-content').innerHTML = wrapVariableMarkers(marked.parse(substituteVariables(parsed.docContent, true)));
         applyReviewNoteHighlights(parsed.reviewNotes);
         renderReviewNoteSummary(parsed.reviewNotes);
         renderSignoffPanel(parsed.signoff);
         attachSelectionListener();
         attachVariableClickHandlers();
-        renderSamplingTable();
-        renderAttachmentCards();
         closeModal('add-note-overlay');
     })
     .catch(function(err) { alert('Failed to save review note: ' + err.message); });
@@ -2926,7 +1885,7 @@ function deleteReviewNote(noteId) {
 }
 
 function saveAndRerender(parsed, modalId) {
-    var fullContent = buildFileContent(parsed.docContent, parsed.signoff, parsed.reviewNotes, parsed.samples, parsed.attachments);
+    var fullContent = buildFileContent(parsed.docContent, parsed.signoff, parsed.reviewNotes);
     fetch('/api/save', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -2941,8 +1900,6 @@ function saveAndRerender(parsed, modalId) {
         renderSignoffPanel(parsed.signoff);
         attachSelectionListener();
         attachVariableClickHandlers();
-        renderSamplingTable();
-        renderAttachmentCards();
         if (modalId) closeModal(modalId);
     })
     .catch(function(err) { alert('Failed to save: ' + err.message); });
@@ -3113,6 +2070,7 @@ function renderCrossFileSummary(allNotes) {
         '</div>';
 
     overlay.querySelector('.modal-body').innerHTML = html;
+    // Store allNotes for filter
     window._crossReviewNotes = allNotes;
 }
 
@@ -3124,6 +2082,7 @@ function crossFilterRN(status) {
 function goToNote(folder, filename, display, noteId) {
     closeModal('cross-review-overlay');
     loadFile(folder, filename, display);
+    // After load, scroll to note
     setTimeout(function() { scrollToNote(noteId); }, 800);
 }
 
@@ -3146,17 +2105,19 @@ async function clearAllResolvedNotes() {
             var md = await resp.text();
             var parsed = parseFileContent(md);
             parsed.reviewNotes = parsed.reviewNotes.filter(function(n) { return n.status !== 'resolved'; });
-            var fullContent = buildFileContent(parsed.docContent, parsed.signoff, parsed.reviewNotes, parsed.samples, parsed.attachments);
+            var fullContent = buildFileContent(parsed.docContent, parsed.signoff, parsed.reviewNotes);
             await fetch('/api/save', {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ folder: info.folder, file: info.filename, content: fullContent })
             });
+            // Update currentFile if it matches
             if (currentFile.folder === info.folder && currentFile.name === info.filename) {
                 currentFile.content = fullContent;
             }
         } catch(e) {}
     }
+    // Refresh
     closeModal('cross-review-overlay');
     openCrossFileReviewSummary();
     if (currentFile.folder && currentFile.name) loadFile(currentFile.folder, currentFile.name, currentFile.display);
@@ -3179,6 +2140,7 @@ async function openBulkSignoff() {
         '</div>';
     document.body.appendChild(overlay);
 
+    // Fetch all files
     var total = 0;
     for (var i = 0; i < sections.length; i++) total += sections[i].files.length;
     var loaded = 0;
@@ -3305,6 +2267,7 @@ async function applyBulkSignoff() {
         var idx = selected[i];
         var item = bulkSignoffData[idx];
         try {
+            // Fetch fresh content
             var resp = await fetch(item.folder + '/' + item.filename + '?t=' + Date.now());
             if (!resp.ok) { failed++; continue; }
             var md = await resp.text();
@@ -3317,7 +2280,7 @@ async function applyBulkSignoff() {
                 signoff.reviews.push({ name: name, date: date, note: note });
             }
 
-            var fullContent = buildFileContent(parsed.docContent, signoff, parsed.reviewNotes, parsed.samples, parsed.attachments);
+            var fullContent = buildFileContent(parsed.docContent, signoff, parsed.reviewNotes);
             var saveResp = await fetch('/api/save', {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
@@ -3328,6 +2291,7 @@ async function applyBulkSignoff() {
             bulkSignoffData[idx].signoff = signoff;
             bulkSignoffData[idx].content = fullContent;
 
+            // Update currentFile if it matches
             if (currentFile.folder === item.folder && currentFile.name === item.filename) {
                 currentFile.content = fullContent;
             }
@@ -3342,8 +2306,10 @@ async function applyBulkSignoff() {
     document.getElementById('bs-progress-text').textContent = 'Complete! ' + (done - failed) + ' signed' + (failed > 0 ? ', ' + failed + ' failed' : '');
     document.getElementById('bs-apply-btn').disabled = false;
 
+    // Refresh the table
     setTimeout(function() { renderBulkSignoffModal(); }, 1000);
 
+    // Refresh current file view if it was modified
     if (currentFile.folder && currentFile.name) {
         loadFile(currentFile.folder, currentFile.name, currentFile.display);
     }
@@ -3417,9 +2383,9 @@ async function downloadAllDocuments() {
 
     var html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">';
     html += '<meta name="viewport" content="width=device-width, initial-scale=1.0">';
-    html += '<title>[CLIENT_NAME] - Audit Working Papers (Offline)</title>';
+    html += '<title>[CLIENT NAME] - Tax Working Papers (Offline)</title>';
     html += '<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;height:100vh;overflow:hidden;background:#f5f5f5}#nav-panel{width:320px;background:#1e293b;color:#e2e8f0;overflow-y:auto;display:flex;flex-direction:column}#nav-header{background:#0f172a;padding:16px 20px;border-bottom:1px solid #334155}#nav-header h1{font-size:14px;font-weight:600;color:#60a5fa;margin-bottom:4px}#nav-header h2{font-size:11px;color:#94a3b8}#nav-content{flex:1;overflow-y:auto}.nav-section{border-bottom:1px solid #334155}.nav-section-header{display:flex;align-items:center;padding:12px 16px;cursor:pointer;background:#1e293b}.nav-section-header:hover{background:#334155}.nav-section-header .icon{width:24px;height:24px;margin-right:10px;display:flex;align-items:center;justify-content:center;background:#374151;border-radius:4px;color:#60a5fa;font-weight:600;font-size:11px}.nav-section-header .title{flex:1;font-size:13px;font-weight:500}.nav-section-header .arrow{font-size:10px;color:#64748b;transition:transform .2s}.nav-section.expanded .arrow{transform:rotate(90deg)}.nav-section-items{display:none;background:#0f172a}.nav-section.expanded .nav-section-items{display:block}.nav-item{padding:8px 16px 8px 50px;cursor:pointer;font-size:12px;color:#94a3b8;border-left:3px solid transparent}.nav-item:hover{background:#1e293b;color:#e2e8f0}.nav-item.active{background:#1e40af;color:#fff;border-left-color:#60a5fa}#preview-panel{flex:1;display:flex;flex-direction:column;background:#fff;overflow:hidden}#preview-header{padding:16px 24px;background:#fff;border-bottom:1px solid #e2e8f0}#preview-header .breadcrumb{font-size:12px;color:#64748b;margin-right:8px}#preview-header .filename{font-size:16px;font-weight:600;color:#1e293b}#preview-content{flex:1;overflow-y:auto;padding:24px 40px}#preview-content h1{font-size:28px;font-weight:700;color:#1e293b;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #e2e8f0}#preview-content h2{font-size:22px;font-weight:600;color:#334155;margin:28px 0 12px}#preview-content h3{font-size:18px;font-weight:600;color:#475569;margin:24px 0 10px}#preview-content p{font-size:14px;line-height:1.7;color:#475569;margin-bottom:12px}#preview-content ul,#preview-content ol{margin:12px 0 12px 24px;color:#475569}#preview-content li{font-size:14px;line-height:1.7;margin-bottom:4px}#preview-content table{width:100%;border-collapse:collapse;margin:16px 0;font-size:12px}#preview-content th{background:#f1f5f9;padding:10px 12px;text-align:left;font-weight:600;color:#334155;border:1px solid #e2e8f0}#preview-content td{padding:10px 12px;border:1px solid #e2e8f0;color:#475569}#preview-content tr:hover td{background:#f8fafc}#preview-content code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-family:Consolas,Monaco,monospace;font-size:13px;color:#e11d48}#preview-content pre{background:#1e293b;padding:16px;border-radius:8px;overflow-x:auto;margin:16px 0}#preview-content pre code{background:none;color:#e2e8f0;padding:0}#preview-content strong{font-weight:600;color:#1e293b}.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:#64748b;text-align:center}.welcome h2{font-size:24px;color:#334155;margin-bottom:12px}</style></head><body>';
-    html += '<div id="nav-panel"><div id="nav-header"><h1>[CLIENT_NAME]</h1><h2>Audit Working Papers (Offline)</h2></div><div id="nav-content">';
+    html += '<div id="nav-panel"><div id="nav-header"><h1>[CLIENT NAME]</h1><h2>Tax Working Papers (Offline)</h2></div><div id="nav-content">';
 
     Object.keys(filesBySection).forEach(function(secId) {
         var sec = filesBySection[secId];
@@ -3434,7 +2400,7 @@ async function downloadAllDocuments() {
     });
 
     html += '</div></div><div id="preview-panel"><div id="preview-header"><span class="breadcrumb">Select a file</span><span class="filename"></span></div>';
-    html += '<div id="preview-content"><div class="welcome"><h2>[CLIENT_NAME]</h2><p>Audit Working Papers - FYE [FYE_YEAR]</p></div></div></div>';
+    html += '<div id="preview-content"><div class="welcome"><h2>[CLIENT NAME]</h2><p>Tax Working Papers - YA [YEAR]</p></div></div></div>';
 
     html += '<scr' + 'ipt>\n';
     html += 'var filesData = ' + JSON.stringify(loadedFiles.map(function(f) {
@@ -3458,7 +2424,7 @@ async function downloadAllDocuments() {
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = '[CLIENT_NAME]_Audit_Working_Papers_FYE[FYE_YEAR].html';
+    a.download = '[CLIENT_NAME]_Tax_Working_Papers_YA[YEAR].html';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -3484,18 +2450,17 @@ function buildFileIndex() {
     return idx;
 }
 
-var aiSystemPrompt = 'You are a professional Malaysian audit workpaper assistant embedded in an audit working papers viewer.\n\n' +
-    'You help prepare and maintain audit working papers for statutory audits. You have expertise in:\n' +
-    '- ISA (International Standards on Auditing) as adopted in Malaysia\n' +
-    '- MPERS (Malaysian Private Entities Reporting Standards)\n' +
-    '- MFRS (Malaysian Financial Reporting Standards)\n' +
-    '- Companies Act 2016\n' +
-    '- Ensuring consistency and completeness across all audit working papers\n\n' +
+var aiSystemPrompt = 'You are a professional Malaysian tax workpaper assistant embedded in a tax working papers viewer.\n\n' +
+    'You help prepare and maintain tax working papers for Form C submission. You have expertise in:\n' +
+    '- Malaysian Income Tax Act 1967\n' +
+    '- Capital allowance schedules (Schedule 3)\n' +
+    '- Tax computation preparation\n' +
+    '- Ensuring consistency across all working papers\n\n' +
     'AVAILABLE WORKPAPER FILES:\n' + buildFileIndex() + '\n\n' +
     'MASTER DATA VARIABLE SYSTEM:\n' +
     'Working papers use {{variable_name}} placeholders instead of hardcoded values. These are substituted at render time from master_data.json.\n' +
-    'Examples: {{company_name}}, {{fye_date}}, {{total_revenue}}, {{total_assets}}, {{materiality_level}}\n' +
-    'Modifiers: {{total_revenue|rm}} adds RM prefix, {{amount|bracket}} shows negative in brackets, {{amount|rm_bracket}} combines both.\n\n' +
+    'Examples: {{company_name}}, {{tax_file_no}}, {{revenue}}, {{chargeable_income}}, {{director_1_name}}\n' +
+    'Modifiers: {{revenue|rm}} adds RM prefix, {{amount|bracket}} shows negative in brackets, {{amount|rm_bracket}} combines both.\n\n' +
     'CRITICAL RULES FOR VARIABLES:\n' +
     '- When editing files, ALWAYS preserve existing {{variable}} placeholders. NEVER replace them with hardcoded values.\n' +
     '- If a value appears repeatedly across files (company name, figures, addresses), it MUST use a {{variable}} placeholder.\n' +
@@ -3504,15 +2469,14 @@ var aiSystemPrompt = 'You are a professional Malaysian audit workpaper assistant
     '- When creating new content that references company info or financial figures, use the appropriate {{variable}} placeholder.\n\n' +
     'RULES:\n' +
     '1. ALWAYS use read_file to read a file BEFORE updating it.\n' +
-    '2. When updating a file with update_file, you MUST preserve any <!-- ATTACHMENT:... -->, <!-- SIGNOFF:... -->, <!-- REVIEWNOTES:... -->, and <!-- SAMPLES:... --> HTML comments at the end of the file. Do NOT remove or alter them.\n' +
+    '2. When updating a file with update_file, you MUST preserve any <!-- SIGNOFF:... --> and <!-- REVIEWNOTES:... --> HTML comments at the end of the file. Do NOT remove or alter them.\n' +
     '3. NEVER replace {{variable}} placeholders with hardcoded values. To change a value, use update_master_data instead.\n' +
     '4. When a user asks for changes, identify ALL related files that need updating and update them all to maintain consistency.\n' +
-    '5. Ensure all audit procedures are documented per ISA requirements.\n' +
-    '6. Use proper Malaysian audit terminology.\n' +
+    '5. Ensure all numerical figures are accurate and cross-referenced.\n' +
+    '6. Use proper Malaysian tax terminology.\n' +
     '7. Format content in Markdown.\n' +
     '8. Be concise in chat responses but thorough in file updates.\n' +
-    '9. Maintain professional skepticism in all audit conclusions.\n' +
-    '10. You have access to specialized skill documents with detailed audit knowledge. Active skills (if any) are appended below. Use the read_skill tool to fetch additional skills not pre-loaded.';
+    '9. You have access to specialized skill documents with detailed tax knowledge. Active skills (if any) are appended below. Use the read_skill tool to fetch additional skills not pre-loaded.';
 
 var aiToolDefs = [
     {
@@ -3521,15 +2485,15 @@ var aiToolDefs = [
         input_schema: {
             type: 'object',
             properties: {
-                folder: { type: 'string', description: 'Folder name, e.g. A_Planning, C_Assets' },
-                filename: { type: 'string', description: 'File name, e.g. A1_Planning_Memo.md' }
+                folder: { type: 'string', description: 'Folder name, e.g. 01_TAX_COMPUTATION' },
+                filename: { type: 'string', description: 'File name, e.g. TC_02_Main_Tax_Computation.md' }
             },
             required: ['folder', 'filename']
         }
     },
     {
         name: 'update_file',
-        description: 'Update (overwrite) a workpaper markdown file with new content. Always read the file first. Preserve ATTACHMENT, SIGNOFF, REVIEWNOTES, and SAMPLES comments.',
+        description: 'Update (overwrite) a workpaper markdown file with new content. Always read the file first. Preserve SIGNOFF and REVIEWNOTES comments.',
         input_schema: {
             type: 'object',
             properties: {
@@ -3556,7 +2520,7 @@ var aiToolDefs = [
         input_schema: {
             type: 'object',
             properties: {
-                variable_name: { type: 'string', description: 'Variable name, e.g. company_name, total_revenue, materiality_level' },
+                variable_name: { type: 'string', description: 'Variable name, e.g. company_name, revenue, director_1_name' },
                 new_value: { type: 'string', description: 'New value for the variable. Use string for text, number string for currency values.' }
             },
             required: ['variable_name', 'new_value']
@@ -3564,11 +2528,11 @@ var aiToolDefs = [
     },
     {
         name: 'read_skill',
-        description: 'Read a specialized audit knowledge document for detailed reference. Available skills: audit-working-papers (AWP templates, index structure), financial-statements (MPERS/MFRS FS preparation), pbc-query-management (PBC checklists, query lists), materiality (materiality calculation), risk-assessment (risk assessment procedures). Use when you need detailed audit standards, procedures, or templates.',
+        description: 'Read a specialized tax knowledge document for detailed reference. Available skills: malaysian-tax-computation (ITA 1967, tax rates, Form C), capital-allowance (CA rates, Schedule 3, TWDV), pbc-query-management (PBC checklists, query lists), excel-generation (Excel export), pdf-operations (PDF export), email-automation (Outlook emails). Use when you need detailed tax rules, rates, or procedures.',
         input_schema: {
             type: 'object',
             properties: {
-                skill_id: { type: 'string', description: 'Skill ID, e.g. audit-working-papers, financial-statements, pbc-query-management' }
+                skill_id: { type: 'string', description: 'Skill ID, e.g. malaysian-tax-computation, capital-allowance, pbc-query-management' }
             },
             required: ['skill_id']
         }
@@ -3579,6 +2543,7 @@ var aiToolDefs = [
 var aiSkillCache = {};
 var aiActiveSkills = [];
 
+// Load saved active skills from localStorage
 (function() {
     try {
         var saved = localStorage.getItem('ai_active_skills');
@@ -3595,6 +2560,7 @@ function toggleSkillChip(el) {
     } else {
         aiActiveSkills.push(skillId);
         el.classList.add('active');
+        // Pre-fetch and cache the skill content
         if (!aiSkillCache[skillId]) {
             fetch('/api/skills/' + encodeURIComponent(skillId))
                 .then(function(r) { return r.json(); })
@@ -3613,16 +2579,19 @@ function toggleMoreSkills() {
     btn.textContent = showing ? '+ More' : '- Less';
 }
 
+// Restore active state on skill chips after DOM loads
 function restoreSkillChips() {
     aiActiveSkills.forEach(function(skillId) {
         var chip = document.querySelector('.ai-skill-chip[data-skill="' + skillId + '"]');
         if (chip) {
             chip.classList.add('active');
+            // Show extra row if an extra skill is active
             if (chip.getAttribute('data-extra')) {
                 document.querySelectorAll('.ai-skill-chip[data-extra]').forEach(function(el) { el.style.display = ''; });
                 document.getElementById('ai-more-skills-btn').textContent = '- Less';
             }
         }
+        // Pre-fetch active skills
         if (!aiSkillCache[skillId]) {
             fetch('/api/skills/' + encodeURIComponent(skillId))
                 .then(function(r) { return r.json(); })
@@ -3671,8 +2640,8 @@ function toggleAIChat() {
 
 function showAIWelcome() {
     var msgs = document.getElementById('ai-chat-messages');
-    msgs.innerHTML = '<div class="ai-welcome"><h3>AI Audit Assistant</h3>' +
-        '<p>I can help you read, update, and maintain your audit working papers.</p>' +
+    msgs.innerHTML = '<div class="ai-welcome"><h3>AI Tax Assistant</h3>' +
+        '<p>I can help you read, update, and maintain your tax working papers.</p>' +
         '<p style="margin-top:8px;font-size:12px;color:#94a3b8;">Enter your API key in settings (gear icon) to get started.</p></div>';
 }
 
@@ -3928,6 +2897,7 @@ async function sendAIMessage() {
     showTyping();
 
     try {
+        // Build enriched system prompt with active skills
         var skillContent = await buildSkillPrompt();
         aiEnrichedPrompt = aiSystemPrompt + skillContent;
         var response = await callClaudeAPI(messages);
@@ -3979,29 +2949,30 @@ toggleAIChat = function() {
 </script>
 
 <!-- AI Chat Toggle Button -->
-<button class="ai-chat-toggle" onclick="toggleAIChat()" title="AI Audit Assistant">AI</button>
+<button class="ai-chat-toggle" onclick="toggleAIChat()" title="AI Tax Assistant">AI</button>
 
 <!-- AI Chat Panel -->
 <div id="ai-chat-panel" style="display:none">
     <div class="ai-chat-header">
-        <span>AI Audit Assistant</span>
+        <span>AI Tax Assistant</span>
         <button onclick="clearAIChat()" title="Clear chat" style="font-size:12px;">&#x1f5d1;</button>
         <button onclick="openAISettings()" title="Settings">&#9881;</button>
         <button onclick="toggleAIChat()" title="Close">&#10005;</button>
     </div>
     <div class="ai-skills-bar" id="ai-skills-bar">
-        <span class="ai-skill-chip" data-skill="audit-working-papers" onclick="toggleSkillChip(this)" title="AWP templates, index structure">Working Papers</span>
-        <span class="ai-skill-chip" data-skill="financial-statements" onclick="toggleSkillChip(this)" title="MPERS/MFRS FS preparation">Financial Statements</span>
-        <span class="ai-skill-chip" data-skill="pbc-query-management" onclick="toggleSkillChip(this)" title="PBC checklists, query lists">PBC & Queries</span>
+        <span class="ai-skill-chip" data-skill="malaysian-tax-computation" onclick="toggleSkillChip(this)" title="ITA 1967, tax rates, Form C framework">Tax Computation</span>
+        <span class="ai-skill-chip" data-skill="capital-allowance" onclick="toggleSkillChip(this)" title="CA rates, Schedule 3, TWDV">Capital Allowance</span>
+        <span class="ai-skill-chip" data-skill="pbc-query-management" onclick="toggleSkillChip(this)" title="PBC checklists, query lists">PBC &amp; Queries</span>
         <span class="ai-skill-chip more-btn" onclick="toggleMoreSkills()" id="ai-more-skills-btn" title="Show more skills">+ More</span>
-        <span class="ai-skill-chip" data-skill="materiality" onclick="toggleSkillChip(this)" title="Materiality calculation" style="display:none" data-extra="1">Materiality</span>
-        <span class="ai-skill-chip" data-skill="risk-assessment" onclick="toggleSkillChip(this)" title="Risk assessment" style="display:none" data-extra="1">Risk Assessment</span>
+        <span class="ai-skill-chip" data-skill="excel-generation" onclick="toggleSkillChip(this)" title="Excel export" style="display:none" data-extra="1">Excel Export</span>
+        <span class="ai-skill-chip" data-skill="pdf-operations" onclick="toggleSkillChip(this)" title="PDF export" style="display:none" data-extra="1">PDF Export</span>
+        <span class="ai-skill-chip" data-skill="email-automation" onclick="toggleSkillChip(this)" title="Outlook emails" style="display:none" data-extra="1">Email</span>
     </div>
     <div id="ai-chat-messages"></div>
     <div class="ai-actions">
         <button class="ai-action-btn" onclick="document.getElementById('ai-input').value='List all workpaper files';sendAIMessage();">List files</button>
         <button class="ai-action-btn" onclick="if(currentFile.folder){document.getElementById('ai-input').value='Read and summarize '+currentFile.name;sendAIMessage();}">Summarize current</button>
-        <button class="ai-action-btn" onclick="document.getElementById('ai-input').value='Check completeness across all audit sections';sendAIMessage();">Check completeness</button>
+        <button class="ai-action-btn" onclick="document.getElementById('ai-input').value='Check consistency across all tax computation files';sendAIMessage();">Check consistency</button>
     </div>
     <div class="ai-chat-input-area">
         <textarea id="ai-input" placeholder="Ask about workpapers..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAIMessage();}" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,100)+'px';"></textarea>
@@ -4041,248 +3012,402 @@ toggleAIChat = function() {
 
 ---
 
-## 4. master_data.json
+## Section 2: START_VIEWER.bat Template
 
-```json
-{
-  "_meta": {
-    "version": "1.0",
-    "lastModified": "",
-    "description": "Master data variables for [CLIENT_NAME] FYE [FYE_YEAR]"
-  },
-  "variables": {
-    "company_name": {
-      "value": "",
-      "label": "Company Name",
-      "category": "company",
-      "format": "text"
-    },
-    "company_reg_no": {
-      "value": "",
-      "label": "Company Registration No.",
-      "category": "company",
-      "format": "text"
-    },
-    "fye_date": {
-      "value": "",
-      "label": "Financial Year End",
-      "category": "company",
-      "format": "text"
-    },
-    "fye_year": {
-      "value": "",
-      "label": "FYE Year",
-      "category": "company",
-      "format": "text"
-    },
-    "reporting_framework": {
-      "value": "MPERS",
-      "label": "Reporting Framework",
-      "category": "company",
-      "format": "text"
-    },
-    "registered_address": {
-      "value": "",
-      "label": "Registered Address",
-      "category": "company",
-      "format": "text"
-    },
-    "business_address": {
-      "value": "",
-      "label": "Business Address",
-      "category": "company",
-      "format": "text"
-    },
-    "nature_of_business": {
-      "value": "",
-      "label": "Nature of Business",
-      "category": "company",
-      "format": "text"
-    },
-    "date_of_incorporation": {
-      "value": "",
-      "label": "Date of Incorporation",
-      "category": "company",
-      "format": "text"
-    },
-    "paid_up_capital": {
-      "value": 0,
-      "label": "Paid-up Capital",
-      "category": "company",
-      "format": "currency"
-    },
-    "total_revenue": {
-      "value": 0,
-      "label": "Total Revenue",
-      "category": "financial",
-      "format": "currency"
-    },
-    "total_assets": {
-      "value": 0,
-      "label": "Total Assets",
-      "category": "financial",
-      "format": "currency"
-    },
-    "total_liabilities": {
-      "value": 0,
-      "label": "Total Liabilities",
-      "category": "financial",
-      "format": "currency"
-    },
-    "total_equity": {
-      "value": 0,
-      "label": "Total Equity",
-      "category": "financial",
-      "format": "currency",
-      "formula": "total_assets - total_liabilities"
-    },
-    "net_profit_before_tax": {
-      "value": 0,
-      "label": "Net Profit Before Tax",
-      "category": "financial",
-      "format": "currency"
-    },
-    "net_profit_after_tax": {
-      "value": 0,
-      "label": "Net Profit After Tax",
-      "category": "financial",
-      "format": "currency"
-    },
-    "cost_of_sales": {
-      "value": 0,
-      "label": "Cost of Sales",
-      "category": "financial",
-      "format": "currency"
-    },
-    "gross_profit": {
-      "value": 0,
-      "label": "Gross Profit",
-      "category": "financial",
-      "format": "currency",
-      "formula": "total_revenue - cost_of_sales"
-    },
-    "total_operating_expenses": {
-      "value": 0,
-      "label": "Total Operating Expenses",
-      "category": "financial",
-      "format": "currency"
-    },
-    "cash_and_bank": {
-      "value": 0,
-      "label": "Cash & Bank Balances",
-      "category": "financial",
-      "format": "currency"
-    },
-    "trade_receivables": {
-      "value": 0,
-      "label": "Trade Receivables",
-      "category": "financial",
-      "format": "currency"
-    },
-    "inventory": {
-      "value": 0,
-      "label": "Inventory",
-      "category": "financial",
-      "format": "currency"
-    },
-    "ppe_net": {
-      "value": 0,
-      "label": "PPE (Net Book Value)",
-      "category": "financial",
-      "format": "currency"
-    },
-    "trade_payables": {
-      "value": 0,
-      "label": "Trade Payables",
-      "category": "financial",
-      "format": "currency"
-    },
-    "borrowings": {
-      "value": 0,
-      "label": "Borrowings",
-      "category": "financial",
-      "format": "currency"
-    },
-    "share_capital": {
-      "value": 0,
-      "label": "Share Capital",
-      "category": "financial",
-      "format": "currency"
-    },
-    "retained_earnings": {
-      "value": 0,
-      "label": "Retained Earnings",
-      "category": "financial",
-      "format": "currency"
-    },
-    "auditor_firm": {
-      "value": "",
-      "label": "Audit Firm",
-      "category": "audit",
-      "format": "text"
-    },
-    "engagement_partner": {
-      "value": "",
-      "label": "Engagement Partner",
-      "category": "audit",
-      "format": "text"
-    },
-    "materiality_level": {
-      "value": 0,
-      "label": "Overall Materiality",
-      "category": "audit",
-      "format": "currency"
-    },
-    "performance_materiality": {
-      "value": 0,
-      "label": "Performance Materiality",
-      "category": "audit",
-      "format": "currency"
-    },
-    "trivial_threshold": {
-      "value": 0,
-      "label": "Trivial Threshold (AMPT)",
-      "category": "audit",
-      "format": "currency"
-    },
-    "audit_opinion": {
-      "value": "Unmodified",
-      "label": "Audit Opinion",
-      "category": "audit",
-      "format": "text"
-    },
-    "prior_year_revenue": {
-      "value": 0,
-      "label": "Prior Year Revenue",
-      "category": "financial",
-      "format": "currency"
-    },
-    "prior_year_total_assets": {
-      "value": 0,
-      "label": "Prior Year Total Assets",
-      "category": "financial",
-      "format": "currency"
-    },
-    "prior_year_net_profit": {
-      "value": 0,
-      "label": "Prior Year Net Profit",
-      "category": "financial",
-      "format": "currency"
-    }
-  },
-  "categories": {
-    "company": {
-      "label": "Company Identity",
-      "order": 1
-    },
-    "financial": {
-      "label": "Key Financial Figures",
-      "order": 2
-    },
-    "audit": {
-      "label": "Audit Information",
-      "order": 3
-    }
-  }
-}
+Batch file to launch the HTML viewer with Python HTTP server. Save as `START_VIEWER.bat` in the root of each tax computation folder.
+
+```batch
+@echo off
+title Form C Tax Computation - [CLIENT NAME]
+echo ============================================================
+echo.
+echo   [CLIENT NAME]
+echo   [COMPANY NO.]
+echo.
+echo   FORM C TAX COMPUTATION
+echo   Year of Assessment [YEAR]
+echo   Basis Period: [START DATE] to [END DATE]
+echo.
+echo ============================================================
+echo.
+echo   DELIVERABLES:
+echo   -------------
+echo   [TC]  Main Tax Computation
+echo   [A]   Analysis of Accounts
+echo   [B]   Capital Allowance Schedule
+echo   [C]   Directors Details
+echo   [D]   Shareholders Details
+echo   [E]   Beneficial Ownership
+echo.
+echo ============================================================
+echo.
+echo Starting local server...
+echo.
+
+cd /d "%~dp0"
+
+:: Try to open browser after 2 seconds
+start "" cmd /c "timeout /t 2 >nul && start http://localhost:8000/tax_viewer.html"
+
+:: Start Python server using server.py (supports editing and AI chat)
+echo Server running at: http://localhost:8000/tax_viewer.html
+echo.
+echo Press Ctrl+C to stop the server when done.
+echo ============================================================
+echo.
+
+python server.py
+
+:: If server.py fails, try python3
+if %errorlevel% neq 0 (
+    echo.
+    echo server.py not found or failed. Trying python3...
+    python3 server.py
+)
+
+:: If still fails, fall back to basic HTTP server
+if %errorlevel% neq 0 (
+    echo.
+    echo Falling back to basic HTTP server (no edit/AI support)...
+    python -m http.server 8000
+)
+
+:: If still fails, show error
+if %errorlevel% neq 0 (
+    echo.
+    echo ============================================================
+    echo ERROR: Python is not installed.
+    echo.
+    echo Please install Python from:
+    echo https://www.python.org/downloads/
+    echo ============================================================
+    pause
+)
 ```
+
+---
+
+## Section 3: server.py Template
+
+Python server that serves static files, handles PUT requests to save .md file edits, manages master data, and proxies AI chat requests to the Anthropic API. Save as `server.py` in the root of each tax computation folder.
+
+```python
+"""
+Tax Working Papers Viewer - Local Server
+Serves static files, handles PUT requests to save .md file edits,
+and proxies AI chat requests to the Anthropic API.
+Usage: python server.py
+"""
+
+import http.server
+import json
+import os
+import re
+import urllib.request
+import urllib.error
+import glob as globmod
+from datetime import datetime
+
+
+class TaxViewerHandler(http.server.SimpleHTTPRequestHandler):
+
+    def do_PUT(self):
+        if self.path == '/api/master':
+            try:
+                content_length = int(self.headers.get('Content-Length', 0))
+                body = self.rfile.read(content_length)
+                data = json.loads(body.decode('utf-8'))
+
+                master_path = os.path.join(os.getcwd(), 'master_data.json')
+
+                if '_meta' in data:
+                    data['_meta']['lastModified'] = datetime.now().isoformat()
+
+                with open(master_path, 'w', encoding='utf-8') as f:
+                    json.dump(data, f, indent=2, ensure_ascii=False)
+
+                self._send_json(200, {'status': 'ok'})
+
+            except json.JSONDecodeError:
+                self._send_json(400, {'error': 'Invalid JSON'})
+            except Exception as e:
+                self._send_json(500, {'error': str(e)})
+
+        elif self.path == '/api/save':
+            try:
+                content_length = int(self.headers.get('Content-Length', 0))
+                body = self.rfile.read(content_length)
+                data = json.loads(body.decode('utf-8'))
+
+                folder = data.get('folder', '')
+                filename = data.get('file', '')
+                content = data.get('content', '')
+
+                # Validate folder name pattern (e.g. 01_TAX_COMPUTATION)
+                if not re.match(r'^[0-9]{2}_[A-Z_]+$', folder):
+                    self._send_json(400, {'error': 'Invalid folder name'})
+                    return
+
+                # Validate filename pattern (e.g. TC_02_Main_Tax_Computation.md)
+                if not re.match(r'^[A-Za-z0-9_]+\.md$', filename):
+                    self._send_json(400, {'error': 'Invalid filename'})
+                    return
+
+                filepath = os.path.join(os.getcwd(), folder, filename)
+
+                # Only allow overwriting existing files
+                if not os.path.exists(filepath):
+                    self._send_json(404, {'error': 'File not found'})
+                    return
+
+                with open(filepath, 'w', encoding='utf-8') as f:
+                    f.write(content)
+
+                self._send_json(200, {'status': 'ok'})
+
+            except json.JSONDecodeError:
+                self._send_json(400, {'error': 'Invalid JSON'})
+            except Exception as e:
+                self._send_json(500, {'error': str(e)})
+        else:
+            self._send_json(405, {'error': 'Method not allowed'})
+
+    def do_POST(self):
+        if self.path == '/api/chat':
+            try:
+                content_length = int(self.headers.get('Content-Length', 0))
+                body = self.rfile.read(content_length)
+                data = json.loads(body.decode('utf-8'))
+
+                api_key = data.get('apiKey', '')
+                if not api_key:
+                    self._send_json(400, {'error': 'API key is required'})
+                    return
+
+                # Build request payload for Anthropic API
+                payload = {
+                    'model': data.get('model', 'claude-sonnet-4-20250514'),
+                    'max_tokens': data.get('max_tokens', 8192),
+                    'messages': data.get('messages', []),
+                }
+                if data.get('system'):
+                    payload['system'] = data['system']
+                if data.get('tools'):
+                    payload['tools'] = data['tools']
+
+                req_body = json.dumps(payload).encode('utf-8')
+                req = urllib.request.Request(
+                    'https://api.anthropic.com/v1/messages',
+                    data=req_body,
+                    headers={
+                        'Content-Type': 'application/json',
+                        'x-api-key': api_key,
+                        'anthropic-version': '2023-06-01',
+                    },
+                    method='POST'
+                )
+
+                try:
+                    with urllib.request.urlopen(req, timeout=120) as resp:
+                        result = resp.read().decode('utf-8')
+                        self.send_response(200)
+                        self.send_header('Content-Type', 'application/json')
+                        self.send_header('Access-Control-Allow-Origin', '*')
+                        self.end_headers()
+                        self.wfile.write(result.encode('utf-8'))
+                except urllib.error.HTTPError as e:
+                    error_body = e.read().decode('utf-8')
+                    self._send_json(e.code, {'error': error_body})
+                except urllib.error.URLError as e:
+                    self._send_json(502, {'error': str(e.reason)})
+
+            except json.JSONDecodeError:
+                self._send_json(400, {'error': 'Invalid JSON'})
+            except Exception as e:
+                self._send_json(500, {'error': str(e)})
+        else:
+            self._send_json(405, {'error': 'Method not allowed'})
+
+    def do_GET(self):
+        if self.path == '/api/master':
+            try:
+                master_path = os.path.join(os.getcwd(), 'master_data.json')
+                if os.path.exists(master_path):
+                    with open(master_path, 'r', encoding='utf-8') as f:
+                        data = json.load(f)
+                    self._send_json(200, data)
+                else:
+                    self._send_json(200, {
+                        '_meta': {'version': '1.0'},
+                        'variables': {},
+                        'categories': {}
+                    })
+            except Exception as e:
+                self._send_json(500, {'error': str(e)})
+
+        elif self.path == '/api/files':
+            try:
+                files = []
+                for folder in sorted(os.listdir('.')):
+                    if os.path.isdir(folder) and re.match(r'^[0-9]{2}_', folder):
+                        for fname in sorted(os.listdir(folder)):
+                            if fname.endswith('.md'):
+                                files.append({'folder': folder, 'file': fname})
+                self._send_json(200, {'files': files})
+            except Exception as e:
+                self._send_json(500, {'error': str(e)})
+
+        elif self.path == '/api/skills':
+            try:
+                skills_dir = os.path.join(os.getcwd(), '..', '..', '.claude', 'skills')
+                skills_dir = os.path.normpath(skills_dir)
+                result = []
+                if os.path.isdir(skills_dir):
+                    for name in sorted(os.listdir(skills_dir)):
+                        skill_file = os.path.join(skills_dir, name, 'SKILL.md')
+                        if os.path.isfile(skill_file):
+                            with open(skill_file, 'r', encoding='utf-8') as f:
+                                content = f.read()
+                            lines = content.count('\n') + 1
+                            # Extract first heading as display name
+                            heading = name
+                            for line in content.split('\n'):
+                                if line.startswith('# '):
+                                    heading = line[2:].strip()
+                                    break
+                            result.append({'id': name, 'name': heading, 'lines': lines})
+                self._send_json(200, {'skills': result})
+            except Exception as e:
+                self._send_json(500, {'error': str(e)})
+
+        elif self.path.startswith('/api/skills/'):
+            try:
+                skill_id = self.path[len('/api/skills/'):]
+                if not re.match(r'^[a-z0-9-]+$', skill_id):
+                    self._send_json(400, {'error': 'Invalid skill ID'})
+                    return
+                skills_dir = os.path.join(os.getcwd(), '..', '..', '.claude', 'skills')
+                skill_file = os.path.normpath(os.path.join(skills_dir, skill_id, 'SKILL.md'))
+                if not os.path.isfile(skill_file):
+                    self._send_json(404, {'error': 'Skill not found'})
+                    return
+                with open(skill_file, 'r', encoding='utf-8') as f:
+                    content = f.read()
+                self._send_json(200, {'id': skill_id, 'content': content})
+            except Exception as e:
+                self._send_json(500, {'error': str(e)})
+        else:
+            super().do_GET()
+
+    def end_headers(self):
+        # Disable browser caching so viewer always loads fresh files
+        self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
+        self.send_header('Pragma', 'no-cache')
+        self.send_header('Expires', '0')
+        super().end_headers()
+
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+        self.end_headers()
+
+    def _send_json(self, code, data):
+        self.send_response(code)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.end_headers()
+        self.wfile.write(json.dumps(data).encode('utf-8'))
+
+    def log_message(self, format, *args):
+        # Log all PUT requests and errors
+        super().log_message(format, *args)
+
+
+if __name__ == '__main__':
+    PORT = 8000
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+    server = http.server.ThreadingHTTPServer(('', PORT), TaxViewerHandler)
+    print(f'Tax Viewer Server running on http://localhost:{PORT}')
+    print(f'Serving files from: {os.getcwd()}')
+    print('Press Ctrl+C to stop.')
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print('\nServer stopped.')
+```
+
+---
+
+## Section 4: Placeholders to Replace
+
+When generating templates for a specific tax engagement, replace the following placeholders throughout all three files:
+
+| Placeholder | Description | Example |
+|-------------|-------------|---------|
+| `[CLIENT NAME]` | Full company name | ABC Manufacturing Sdn Bhd |
+| `[COMPANY NO.]` | SSM company registration number | 123456-U |
+| `[YEAR]` | Year of Assessment | 2025 |
+| `[START DATE]` | Basis period start date | 1 January 2024 |
+| `[END DATE]` | Basis period end date | 31 December 2024 |
+| `[CLIENT_NAME]` | Company name with underscores (for file names) | ABC_Manufacturing_Sdn_Bhd |
+
+### Replacement Guide
+
+1. **In tax_viewer.html:**
+   - Replace `[CLIENT NAME]` in the `<title>` tag
+   - Replace `[CLIENT NAME]` in the nav-header `<h1>` tag
+   - Replace `[YEAR]` in the nav-header `<h2>` tag
+   - Replace `[CLIENT NAME]` and `[COMPANY NO.]` in the welcome panel
+   - Replace `[YEAR]` in the welcome panel ("Year of Assessment [YEAR]")
+   - Replace `[START DATE]` and `[END DATE]` in the welcome panel basis period
+   - Replace `[CLIENT NAME]` in the offline download header `<h1>` and `<title>`
+   - Replace `[YEAR]` in the offline download welcome text
+   - Replace `[CLIENT_NAME]` and `[YEAR]` in the download filename
+
+2. **In START_VIEWER.bat:**
+   - Replace all placeholders in the header section
+   - Replace `[CLIENT NAME]` in the window title
+   - Replace `[CLIENT_NAME]` if used in filename references
+
+3. **In server.py:**
+   - No placeholders needed - server.py is identical for all clients
+
+---
+
+## Usage Instructions
+
+1. Copy the complete HTML code and save as `tax_viewer.html` in the root of the tax computation folder
+2. Copy the batch file code and save as `START_VIEWER.bat` in the root of the tax computation folder
+3. Copy the server.py code and save as `server.py` in the root of the tax computation folder
+4. Replace all placeholders with actual client and engagement details
+5. Ensure all markdown files are in their respective subdirectories (01_TAX_COMPUTATION, 02_ANALYSIS_OF_ACCOUNTS, etc.)
+6. Double-click `START_VIEWER.bat` to launch the viewer
+7. The viewer will open at `http://localhost:8000/tax_viewer.html`
+
+---
+
+## Key Features
+
+- Split-panel interface with navigation on left and content on right
+- Full-text search across all documents (Ctrl+F)
+- Expandable/collapsible section navigation
+- Resizable navigation panel (drag the divider)
+- Markdown parsing using marked.js library
+- Professional styling for tax working papers
+- Download All button to generate offline-compatible HTML
+- Auto-opens browser on startup
+- **WYSIWYG Editing** - Toast UI Editor for in-place markdown editing with save to server
+- **Master Data Variables** - Centralized variable system with inline editing and calculated fields
+- **Sign-Off System** - Per-file preparer and reviewer sign-off with history
+- **Review Notes** - Highlight text to add review notes, track open/resolved status
+- **Bulk Sign-Off** - Sign off all files at once as preparer or reviewer
+- **Cross-File Review Summary** - View all review notes across all files in one modal
+- **AI Chat Assistant** - Embedded Claude-powered assistant that can read/update files, manage variables, and reference skill documents
+- **Skill System** - Toggle specialized tax knowledge skills for the AI assistant
+- Python HTTP server with save API, master data API, and AI chat proxy
+
+---
+
+*Last Updated: 2026-03-08*
