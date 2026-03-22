@@ -271,11 +271,19 @@
     font-size: 11px; color: var(--text-secondary); margin-top: 6px;
     text-align: right;
   }
-  .streaming-cursor::after {
-    content: '...'; animation: dotpulse 1.2s ease-in-out infinite;
-    color: var(--agent); font-weight: 600;
+  /* Progress message styling (lighter than normal Claude message) */
+  .msg-box.claude.progress {
+    opacity: 0.7; border-left-color: var(--warning);
+    font-size: 13px;
   }
-  @keyframes dotpulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  .msg-box.claude.progress .msg-sender { color: var(--warning); }
+  /* Processing indicator shown while waiting for Claude's reply */
+  .processing-indicator {
+    color: var(--text-secondary); font-size: 13px;
+    padding: 8px 16px; display: none; align-self: flex-start;
+  }
+  .processing-indicator.active { display: flex; align-items: center; gap: 8px; }
+  .processing-indicator .elapsed { font-variant-numeric: tabular-nums; }
 
   /* HUD / status bar */
   #hud-bar {
@@ -528,8 +536,7 @@
 
   let ws = null;
   let username = '';
-  let currentClaudeBox = null;
-  let claudeTextEl = null;
+  // (streaming vars removed — Channels mode uses complete replies)
   let pendingFiles = [];
   let storedPassword = '';
 
@@ -641,51 +648,56 @@
     return { box, contentEl };
   }
 
-  // -- Start streaming Claude box ---------------
-  function startClaudeStream() {
+  // -- Processing indicator (shown while waiting for Claude) ------
+  let processingEl = null;
+  let processingTimer = null;
+  let processingStart = 0;
+
+  function showProcessing() {
+    if (processingEl) return;
+    processingEl = document.createElement('div');
+    processingEl.className = 'processing-indicator active';
+    processingEl.innerHTML = '<span class="thinking-dots"></span> Processing... <span class="elapsed">0s</span>';
+    processingStart = Date.now();
+    chatArea.appendChild(processingEl);
+    chatArea.scrollTop = chatArea.scrollHeight;
+    processingTimer = setInterval(() => {
+      const el = processingEl?.querySelector('.elapsed');
+      if (el) el.textContent = Math.round((Date.now() - processingStart) / 1000) + 's';
+    }, 1000);
+  }
+
+  function hideProcessing() {
+    if (processingTimer) { clearInterval(processingTimer); processingTimer = null; }
+    if (processingEl) { processingEl.remove(); processingEl = null; }
+  }
+
+  // -- Add Claude reply (complete message, no streaming) ----------
+  function addClaudeReply(content, isProgress) {
+    hideProcessing();
     const box = document.createElement('div');
-    box.className = 'msg-box claude';
+    box.className = 'msg-box claude' + (isProgress ? ' progress' : '');
 
     const senderEl = document.createElement('div');
     senderEl.className = 'msg-sender';
-    senderEl.textContent = 'Audit Agent';
+    senderEl.textContent = isProgress ? 'Audit Agent (progress)' : 'Audit Agent';
 
     const contentEl = document.createElement('div');
-    contentEl.className = 'msg-content streaming-cursor';
+    contentEl.className = 'msg-content';
+    contentEl.innerHTML = formatContent(content);
 
-    box.appendChild(senderEl);
-    box.appendChild(contentEl);
-    chatArea.appendChild(box);
-
-    currentClaudeBox = box;
-    claudeTextEl = contentEl;
-    claudeTextEl._rawText = '';
-    chatArea.scrollTop = chatArea.scrollHeight;
-  }
-
-  function appendClaudeChunk(text) {
-    if (!claudeTextEl) startClaudeStream();
-    claudeTextEl._rawText += text;
-    claudeTextEl.innerHTML = formatContent(claudeTextEl._rawText);
-    claudeTextEl.classList.add('streaming-cursor');
-    chatArea.scrollTop = chatArea.scrollHeight;
-  }
-
-  function finishClaudeStream(finalContent) {
-    if (finalContent && !claudeTextEl) startClaudeStream();
-    if (!claudeTextEl) return;
-    if (finalContent) {
-      claudeTextEl._rawText = finalContent;
-      claudeTextEl.innerHTML = formatContent(finalContent);
-    }
-    claudeTextEl.classList.remove('streaming-cursor');
     const timeEl = document.createElement('div');
     timeEl.className = 'msg-time';
     timeEl.textContent = timeStr(Date.now());
-    currentClaudeBox.appendChild(timeEl);
-    currentClaudeBox = null;
-    claudeTextEl = null;
+
+    box.appendChild(senderEl);
+    box.appendChild(contentEl);
+    box.appendChild(timeEl);
+    chatArea.appendChild(box);
     chatArea.scrollTop = chatArea.scrollHeight;
+
+    // If progress, show processing indicator again for next step
+    if (isProgress) showProcessing();
   }
 
   // -- File Upload ------------------------------
@@ -766,18 +778,16 @@
 
         case 'userMessage':
           addMessage('user', msg.content, msg.username, null, msg.files);
+          showProcessing();
           break;
 
-        case 'claudeChunk':
-          appendClaudeChunk(msg.content);
+        case 'claudeProgress':
+          addClaudeReply(msg.content, true);
           break;
 
-        case 'claudeResponse':
-          if (msg.content) {
-            finishClaudeStream(msg.content);
-          } else {
-            finishClaudeStream();
-          }
+        case 'claudeReply':
+          hideProcessing();
+          addClaudeReply(msg.content, false);
           break;
 
         case 'queueStatus':
@@ -790,6 +800,7 @@
             nowPlaying.textContent = 'Ready';
             botStatus.textContent = 'Ready';
             botDot.className = 'status-dot online';
+            hideProcessing();
           }
           queueDisplay.textContent = 'Pending: ' + (msg.queue?.length || 0);
           break;
@@ -868,10 +879,8 @@
   updateModelButton('opus');
 
   sbModel.addEventListener('click', () => {
-    if (!ws || ws.readyState !== 1) return;
-    const idx = modelCycle.indexOf(currentModel);
-    const newModel = modelCycle[(idx + 1) % modelCycle.length];
-    ws.send(JSON.stringify({ type: 'setModel', model: newModel }));
+    // Model is fixed at startup in Channels mode
+    sbModel.title = 'Model is fixed at startup. Restart Claude Code to change.';
   });
 
   // -- Send message -----------------------------
