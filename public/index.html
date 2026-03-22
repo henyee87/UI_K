@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Audit Assistant</title>
+<title>Tax Assistant</title>
 <link rel="icon" type="image/png" href="/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -380,8 +380,8 @@
 <!-- Login Screen -->
 <div id="login-screen">
   <div class="login-card">
-    <img src="/logo.png" alt="Audit Assistant" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:4px;">
-    <h1>Audit Assistant</h1>
+    <img src="/logo.png" alt="Tax Assistant" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:4px;">
+    <h1>Tax Assistant</h1>
     <p class="subtitle">Sign in to continue</p>
     <div class="login-field">
       <label>Password</label>
@@ -403,18 +403,18 @@
   <div id="sidebar">
     <div id="sidebar-header">
       <img src="/logo.png" alt="">
-      <span class="brand">Audit Assistant</span>
+      <span class="brand">Tax Assistant</span>
     </div>
 
     <div id="user-list-container">
       <div class="sidebar-section">Assistant</div>
       <div class="sidebar-member" id="bot-member">
         <div class="avatar">
-          <img src="/logo.png" alt="Audit Agent">
+          <img src="/logo.png" alt="Tax Agent">
           <span class="status-dot online"></span>
         </div>
         <div class="member-info">
-          <span class="member-name">Audit Agent</span>
+          <span class="member-name">Tax Agent</span>
           <span class="member-status" id="bot-status">Ready</span>
         </div>
       </div>
@@ -433,7 +433,7 @@
     <div id="top-bar">
       <div style="display:flex;align-items:center;gap:10px;">
         <button id="sidebar-toggle">&#9776;</button>
-        <span class="title">Audit Room</span>
+        <span class="title">Tax Room</span>
       </div>
       <div style="display:flex;align-items:center;gap:12px;">
         <a href="/dashboard" style="padding:6px 14px;background:rgba(124,58,237,0.15);color:#a78bfa;border:1px solid rgba(124,58,237,0.3);border-radius:6px;text-decoration:none;font-size:12px;font-weight:500;transition:all 0.2s;white-space:nowrap;" onmouseover="this.style.background='rgba(124,58,237,0.3)'" onmouseout="this.style.background='rgba(124,58,237,0.15)'">Dashboard</a>
@@ -461,11 +461,11 @@
   const LIGHT_ICON = '\u2600\uFE0F'; // sun
   const DARK_ICON = '\u{1F319}';     // moon
   function getTheme() {
-    return localStorage.getItem('audit-theme') || 'light';
+    return localStorage.getItem('tax-theme') || 'light';
   }
   function setTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
-    localStorage.setItem('audit-theme', t);
+    localStorage.setItem('tax-theme', t);
     // Update all toggle buttons
     const icon = t === 'dark' ? LIGHT_ICON : DARK_ICON;
     document.getElementById('theme-toggle').textContent = icon;
@@ -526,12 +526,12 @@
 
   // -- Persistence ------------------------------
   function saveCredentials(pw, user) {
-    localStorage.setItem('audit-pw', pw);
-    localStorage.setItem('audit-user', user);
+    localStorage.setItem('tax-pw', pw);
+    localStorage.setItem('tax-user', user);
   }
   function loadCredentials() {
-    const pw = localStorage.getItem('audit-pw');
-    const user = localStorage.getItem('audit-user');
+    const pw = localStorage.getItem('tax-pw');
+    const user = localStorage.getItem('tax-user');
     if (pw) {
       inputPassword.value = pw;
       storedPassword = pw;
@@ -596,7 +596,7 @@
 
     const senderEl = document.createElement('div');
     senderEl.className = 'msg-sender';
-    senderEl.textContent = type === 'claude' ? 'Audit Agent' : sender;
+    senderEl.textContent = type === 'claude' ? 'Tax Agent' : sender;
     if (type === 'user') senderEl.style.color = userColor(sender);
 
     const contentEl = document.createElement('div');
@@ -664,7 +664,7 @@
 
     const senderEl = document.createElement('div');
     senderEl.className = 'msg-sender';
-    senderEl.textContent = isProgress ? 'Audit Agent (progress)' : 'Audit Agent';
+    senderEl.textContent = isProgress ? 'Tax Agent (progress)' : 'Tax Agent';
 
     const contentEl = document.createElement('div');
     contentEl.className = 'msg-content';

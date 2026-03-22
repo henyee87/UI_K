@@ -133,7 +133,7 @@ app.post('/upload', (req, res) => {
   });
 });
 
-// ── Auditor Dashboard ─────────────────────────────────────────────
+// ── Tax Dashboard ─────────────────────────────────────────────
 const SKILLS_DIR = path.join(__dirname, '.claude', 'skills');
 
 function discoverEngagements() {
@@ -269,7 +269,7 @@ app.get('/dashboard', (req, res) => {
       <div class="card-arrow"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></div></div>`;
   }
 
-  res.send(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Auditor Dashboard</title>
+  res.send(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Tax Dashboard</title>
 <style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f1f5f9;min-height:100vh}
 header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0;padding:32px 40px;border-bottom:3px solid #7c3aed;display:flex;align-items:center;justify-content:space-between}
 header h1{font-size:24px;font-weight:700;color:#fff;margin-bottom:4px}header p{font-size:14px;color:#94a3b8}
@@ -321,7 +321,7 @@ header h1{font-size:24px;font-weight:700;color:#fff;margin-bottom:4px}header p{f
 </style>
 <link rel="stylesheet" href="https://uicdn.toast.com/editor/3.2.2/toastui-editor.min.css" />
 </head>
-<body><header><div><h1>Auditor Dashboard</h1><p>Audit Engagement Portal</p></div><a href="/" class="back-link">&larr; Back to Chatroom</a></header>
+<body><header><div><h1>Tax Dashboard</h1><p>Tax Engagement Portal</p></div><a href="/" class="back-link">&larr; Back to Chatroom</a></header>
 <div class="container">
   <div class="tabs">
     <div class="tab active" onclick="switchTab('engagements')">Engagements (${metas.length})</div>
@@ -346,7 +346,7 @@ header h1{font-size:24px;font-weight:700;color:#fff;margin-bottom:4px}header p{f
     <div id="md-editor"></div>
   </div>
 </div>
-<div class="footer">Powered by UI-K Audit Assistant</div>
+<div class="footer">Powered by UI-K Tax Assistant</div>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://uicdn.toast.com/editor/3.2.2/toastui-editor-all.min.js"></script>
 <script>
