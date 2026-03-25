@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Assistant</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* -- Light Theme (warm, not pure white) ------- */
+  [data-theme="light"] {
+    --primary: #1B2A4A; --accent: #3B82F6; --agent: #8B5CF6;
+    --warning: #F59E0B; --error: #EF4444;
+    --bg: #F0EDE8; --bg-chat: #E8E4DE;
+    --panel: #FAF8F5; --panel-hover: #F0EDE8;
+    --border: #D6D0C6; --text: #1E293B;
+    --text-secondary: #64748B;
+    --msg-user: #E8E1D6; --msg-claude: #FAF8F5;
+    --input-bg: #FAF8F5; --input-placeholder: #94A3B8;
+    --code-bg: #EDE9E3; --code-border: #D6D0C6;
+    --scrollbar: #C4BDB3;
+    --login-gradient: linear-gradient(135deg, #EDE9E3 0%, #F0EDE8 50%, #E8E4DE 100%);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.08);
+    --btn-send-bg: #1B2A4A; --btn-send-hover: #243B5E;
+    --btn-send-disabled-bg: #C4BDB3; --btn-send-disabled-text: #94A3B8;
+    --sidebar-w: 260px;
+    --font: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* -- Dark Theme (navy, not black) ------------- */
+  [data-theme="dark"] {
+    --primary: #93B4E8; --accent: #60A5FA; --agent: #A78BFA;
+    --warning: #FBBF24; --error: #F87171;
+    --bg: #0F1A2E; --bg-chat: #0B1526;
+    --panel: #162036; --panel-hover: #1C2A46;
+    --border: #253352; --text: #E2E8F0;
+    --text-secondary: #94A3B8;
+    --msg-user: #1C2A46; --msg-claude: #162036;
+    --input-bg: #1C2A46; --input-placeholder: #64748B;
+    --code-bg: #1C2A46; --code-border: #253352;
+    --scrollbar: #253352;
+    --login-gradient: linear-gradient(135deg, #0F1A2E 0%, #162036 50%, #0B1526 100%);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.4);
+    --btn-send-bg: #3B82F6; --btn-send-hover: #2563EB;
+    --btn-send-disabled-bg: #253352; --btn-send-disabled-text: #475569;
+    --sidebar-w: 260px;
+    --font: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background: var(--bg); color: var(--text); font-family: var(--font);
+    font-size: 14px; line-height: 1.6; min-height: 100vh;
+    overflow: hidden; transition: background 0.3s, color 0.3s;
+  }
+
+  /* -- Login Screen ----------------------------- */
+  #login-screen {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; height: 100vh; gap: 20px;
+    background: var(--login-gradient);
+  }
+  #login-screen.hidden { display: none; }
+  .login-card {
+    background: var(--panel); border-radius: 16px;
+    box-shadow: var(--shadow-md); border: 1px solid var(--border);
+    padding: 48px 40px; width: 100%; max-width: 400px;
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+  }
+  .login-card h1 {
+    font-size: 24px; font-weight: 600; color: var(--primary);
+    margin-bottom: 0;
+  }
+  .login-card .subtitle {
+    font-size: 14px; color: var(--text-secondary); margin-top: -12px;
+  }
+  .login-field {
+    display: flex; flex-direction: column; gap: 6px; width: 100%;
+  }
+  .login-field label {
+    font-size: 13px; font-weight: 500; color: var(--text-secondary);
+  }
+  .login-field input {
+    background: var(--input-bg); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text); font-family: var(--font);
+    font-size: 14px; padding: 10px 14px; outline: none; width: 100%;
+    transition: border-color 0.2s;
+  }
+  .login-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+  .login-field input::placeholder { color: var(--input-placeholder); }
+  #login-error { color: var(--error); font-size: 13px; min-height: 18px; }
+  #btn-start {
+    background: var(--btn-send-bg); border: none; border-radius: 10px;
+    color: #FFFFFF; font-family: var(--font); font-size: 15px;
+    font-weight: 500; padding: 12px 32px; cursor: pointer;
+    width: 100%; transition: background 0.2s;
+  }
+  #btn-start:hover { background: var(--btn-send-hover); }
+  /* Theme toggle on login */
+  .login-theme-toggle {
+    position: fixed; top: 16px; right: 16px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px; cursor: pointer;
+    font-size: 18px; line-height: 1; transition: background 0.2s;
+    z-index: 10;
+  }
+  .login-theme-toggle:hover { background: var(--panel-hover); }
+
+  /* -- Chat Screen ------------------------------ */
+  #chat-screen {
+    display: none; height: 100vh;
+  }
+  #chat-screen.active { display: flex; }
+
+  /* -- Left Sidebar ----------------------------- */
+  #sidebar {
+    width: var(--sidebar-w); min-width: var(--sidebar-w);
+    background: var(--panel); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow: hidden;
+    transition: background 0.3s;
+  }
+  #sidebar-header {
+    padding: 20px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  #sidebar-header img {
+    width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+  }
+  #sidebar-header .brand {
+    font-size: 16px; font-weight: 600; color: var(--primary);
+  }
+
+  .sidebar-section {
+    padding: 16px 20px 8px; font-size: 11px; font-weight: 600;
+    color: var(--text-secondary); text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .sidebar-member {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 20px; transition: background 0.15s; cursor: default;
+  }
+  .sidebar-member:hover { background: var(--panel-hover); }
+  .sidebar-member .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; color: #FFFFFF;
+    flex-shrink: 0; position: relative;
+  }
+  .sidebar-member .avatar img {
+    width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+  }
+  .sidebar-member .member-info {
+    display: flex; flex-direction: column; min-width: 0;
+  }
+  .sidebar-member .member-name {
+    font-size: 14px; font-weight: 500; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .sidebar-member .member-status {
+    font-size: 12px; color: var(--text-secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .status-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 2px solid var(--panel); position: absolute;
+    bottom: -1px; right: -1px;
+  }
+  .status-dot.online { background: #22C55E; }
+  .status-dot.busy { background: var(--warning); }
+
+  /* -- Active Tasks Panel ----------------------- */
+  #active-tasks-section { display: none; }
+  #active-tasks-section.visible { display: block; }
+  #active-tasks-list { padding: 0 12px 4px; }
+  .task-card {
+    background: var(--panel-hover); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
+    transition: border-color 0.2s;
+  }
+  .task-card:hover { border-color: var(--agent); }
+  .task-card-header {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+  }
+  .task-card-avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+  .task-card-user {
+    font-size: 12px; font-weight: 600; color: var(--text);
+    flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .task-card-time {
+    font-size: 10px; color: var(--text-secondary); white-space: nowrap;
+  }
+  .task-card-activity {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--agent); margin-bottom: 4px;
+  }
+  .task-card-activity .pulse {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--agent);
+    animation: pulse-dot 1.5s ease-in-out infinite; flex-shrink: 0;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+  .task-card-preview {
+    font-size: 10px; color: var(--text-secondary);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .task-card-stats {
+    display: flex; gap: 10px; margin-top: 4px;
+    font-size: 10px; color: var(--text-secondary);
+  }
+  .task-card-stats span { display: flex; align-items: center; gap: 3px; }
+
+  #user-list-container {
+    flex: 1; overflow-y: auto;
+  }
+  #user-list-container::-webkit-scrollbar { width: 4px; }
+  #user-list-container::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 2px; }
+
+  #sidebar-footer {
+    padding: 12px 20px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--text-secondary);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  /* Theme toggle button in sidebar */
+  #theme-toggle {
+    background: var(--panel-hover); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer;
+    font-size: 16px; line-height: 1; transition: background 0.2s;
+  }
+  #theme-toggle:hover { background: var(--border); }
+
+  /* -- Main Chat Column ------------------------- */
+  #chat-main {
+    flex: 1; display: flex; flex-direction: column; min-width: 0;
+  }
+
+  #top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 20px; background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm); transition: background 0.3s;
+  }
+  #top-bar .title { color: var(--primary); font-size: 16px; font-weight: 600; }
+  #top-bar .room-info { color: var(--text-secondary); font-size: 13px; }
+
+  /* Session bar */
+  #session-bar {
+    display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+    padding: 6px 20px;
+    background: var(--panel); border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  /* (session-bar buttons removed — not relevant in Channels mode) */
+
+  /* Chat area */
+  #chat-area {
+    flex: 1; overflow-y: auto; padding: 20px;
+    display: flex; flex-direction: column; gap: 12px;
+    scroll-behavior: smooth; background: var(--bg-chat);
+    transition: background 0.3s;
+  }
+  #chat-area::-webkit-scrollbar { width: 6px; }
+  #chat-area::-webkit-scrollbar-track { background: transparent; }
+  #chat-area::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 3px; }
+
+  .msg-box {
+    padding: 12px 16px; max-width: 90%;
+    word-wrap: break-word; overflow-wrap: break-word;
+    position: relative; border-radius: 12px;
+    transition: background 0.3s;
+  }
+  .msg-box.user {
+    background: var(--msg-user); align-self: flex-start;
+  }
+  .msg-box.claude {
+    background: var(--msg-claude); align-self: flex-start;
+    width: 100%; border-left: 3px solid var(--agent);
+    box-shadow: var(--shadow-sm);
+  }
+  .msg-sender {
+    font-size: 13px; margin-bottom: 4px; font-weight: 500;
+  }
+  .msg-box.user .msg-sender { color: var(--primary); }
+  .msg-box.claude .msg-sender { color: var(--agent); }
+  .msg-content {
+    font-family: var(--font); font-size: 14px;
+    color: var(--text); line-height: 1.6;
+  }
+  .msg-content > *:first-child { margin-top: 0; }
+  .msg-content > *:last-child { margin-bottom: 0; }
+  .msg-content p { margin: 6px 0; }
+  .msg-content h1 { font-size: 1.4em; margin: 14px 0 8px; font-weight: 600; }
+  .msg-content h2 { font-size: 1.2em; margin: 12px 0 6px; font-weight: 600; }
+  .msg-content h3 { font-size: 1.05em; margin: 10px 0 4px; font-weight: 600; }
+  .msg-content h4, .msg-content h5, .msg-content h6 { font-size: 1em; margin: 8px 0 4px; font-weight: 600; }
+  .msg-content ul, .msg-content ol { margin: 6px 0; padding-left: 24px; }
+  .msg-content li { margin: 2px 0; }
+  .msg-content li > ul, .msg-content li > ol { margin: 2px 0; }
+  .msg-content blockquote {
+    border-left: 3px solid var(--accent); margin: 8px 0; padding: 4px 12px;
+    color: var(--text-secondary); background: var(--code-bg); border-radius: 4px;
+  }
+  .msg-content hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+  .msg-content table {
+    border-collapse: collapse; margin: 8px 0; width: 100%;
+    font-size: 13px; overflow-x: auto; display: block;
+  }
+  .msg-content th, .msg-content td {
+    border: 1px solid var(--border); padding: 6px 10px; text-align: left;
+  }
+  .msg-content th {
+    background: var(--code-bg); font-weight: 600;
+  }
+  .msg-content tr:nth-child(even) { background: var(--code-bg); }
+  .msg-content code {
+    background: var(--code-bg); color: var(--text); padding: 2px 6px;
+    font-size: 13px; border-radius: 4px;
+    font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  }
+  .msg-content pre {
+    background: var(--code-bg); border: 1px solid var(--code-border);
+    padding: 12px; margin: 8px 0; overflow-x: auto;
+    color: var(--text); font-size: 13px; border-radius: 8px;
+    font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  }
+  .msg-content pre code {
+    background: none; padding: 0; border-radius: 0; font-size: inherit;
+  }
+  .msg-content img { max-width: 100%; border-radius: 8px; }
+  .msg-time {
+    font-size: 11px; color: var(--text-secondary); margin-top: 6px;
+    text-align: right;
+  }
+  /* Progress message styling (lighter than normal Claude message) */
+  .msg-box.claude.progress {
+    opacity: 0.7; border-left-color: var(--warning);
+    font-size: 13px;
+  }
+  .msg-box.claude.progress .msg-sender { color: var(--warning); }
+  /* Processing indicator shown while waiting for Claude's reply */
+  .processing-indicator {
+    color: var(--text-secondary); font-size: 13px;
+    padding: 8px 16px; display: none; align-self: flex-start;
+  }
+  .processing-indicator.active { display: flex; align-items: center; gap: 8px; }
+  .processing-indicator .elapsed { font-variant-numeric: tabular-nums; }
+
+  /* HUD / status bar */
+  #hud-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 20px; background: var(--panel);
+    border-top: 1px solid var(--border); gap: 10px;
+    transition: background 0.3s;
+  }
+  #queue-display { color: var(--text-secondary); font-size: 13px; white-space: nowrap; position: relative; cursor: default; }
+  #queue-tooltip {
+    display: none; position: absolute; bottom: calc(100% + 8px); left: 0;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 14px; font-size: 12px; color: var(--text);
+    box-shadow: var(--shadow-md); white-space: nowrap; z-index: 100;
+    min-width: 160px;
+  }
+  #queue-display:hover #queue-tooltip { display: block; }
+  #queue-tooltip .qt-title { font-weight: 600; margin-bottom: 6px; color: var(--text-secondary); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  #queue-tooltip .qt-item { padding: 3px 0; display: flex; align-items: center; gap: 8px; }
+  #queue-tooltip .qt-pos { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 10px; font-weight: 600; flex-shrink: 0; }
+  #queue-tooltip .qt-name { color: var(--text); }
+  #queue-tooltip .qt-empty { color: var(--text-secondary); font-style: italic; }
+  #now-playing { color: var(--text-secondary); font-size: 13px; white-space: nowrap; }
+  .thinking-dots::after {
+    content: '...'; animation: dots 1.5s step-end infinite;
+  }
+  @keyframes dots {
+    0% { content: '.'; } 33% { content: '..'; } 66% { content: '...'; }
+  }
+
+  /* Input bar */
+  #input-bar {
+    display: flex; padding: 12px 20px; gap: 10px;
+    background: var(--panel); border-top: 1px solid var(--border);
+    align-items: flex-end; transition: background 0.3s;
+  }
+  #msg-input {
+    flex: 1; background: var(--input-bg); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); font-family: var(--font);
+    font-size: 14px; padding: 10px 14px; outline: none; resize: none;
+    min-height: 42px; max-height: 120px; transition: border-color 0.2s, background 0.3s;
+  }
+  #msg-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+  #msg-input::placeholder { color: var(--input-placeholder); }
+  #btn-attach {
+    background: transparent; border: 1px solid var(--border); color: var(--text-secondary);
+    font-size: 18px; padding: 8px 12px; border-radius: 10px;
+    cursor: pointer; white-space: nowrap; line-height: 1;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  #btn-attach:hover { background: var(--panel-hover); border-color: var(--accent); color: var(--accent); }
+  #btn-send {
+    background: var(--btn-send-bg); color: #FFFFFF; border: none;
+    font-family: var(--font); font-size: 14px; font-weight: 500;
+    padding: 10px 20px; border-radius: 10px;
+    cursor: pointer; white-space: nowrap; transition: background 0.15s;
+  }
+  #btn-send:hover { background: var(--btn-send-hover); }
+  #btn-send:disabled { background: var(--btn-send-disabled-bg); color: var(--btn-send-disabled-text); cursor: not-allowed; }
+  #file-preview {
+    display: none; padding: 8px 20px; background: var(--panel);
+    border-top: 1px solid var(--border); gap: 8px; align-items: center;
+    font-size: 13px; color: var(--text-secondary);
+  }
+  #file-preview.active { display: flex; }
+  #file-preview .thumb {
+    max-height: 40px; max-width: 60px; border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  #file-preview .remove {
+    color: var(--error); cursor: pointer; font-size: 13px;
+    margin-left: 8px; font-weight: 500;
+  }
+  .msg-attachment {
+    margin-top: 8px;
+  }
+  .msg-attachment img {
+    max-width: 300px; max-height: 200px; border: 1px solid var(--border);
+    border-radius: 8px; cursor: pointer;
+  }
+
+  /* Mobile: sidebar toggle */
+  #sidebar-toggle {
+    display: none; background: none; border: none; font-size: 22px;
+    cursor: pointer; color: var(--text); padding: 4px 8px; border-radius: 6px;
+  }
+  #sidebar-toggle:hover { background: var(--panel-hover); }
+
+  /* -- Responsive ------------------------------- */
+  @media (max-width: 768px) {
+    [data-theme="light"], [data-theme="dark"] { --sidebar-w: 240px; }
+    #sidebar {
+      position: fixed; left: 0; top: 0; bottom: 0; z-index: 100;
+      transform: translateX(-100%); transition: transform 0.25s ease, background 0.3s;
+      box-shadow: 4px 0 16px rgba(0,0,0,0.15);
+    }
+    #sidebar.open { transform: translateX(0); }
+    #sidebar-overlay {
+      display: none; position: fixed; inset: 0; z-index: 99;
+      background: rgba(0,0,0,0.3);
+    }
+    #sidebar-overlay.open { display: block; }
+    #sidebar-toggle { display: block; }
+    .msg-box { max-width: 98%; }
+    .login-card { padding: 32px 24px; margin: 0 16px; }
+    .login-card h1 { font-size: 20px; }
+    #input-bar { padding: 8px 12px; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Theme toggle visible on login screen -->
+<button class="login-theme-toggle" id="login-theme-toggle" title="Toggle theme"></button>
+
+<!-- Login Screen -->
+<div id="login-screen">
+  <div class="login-card">
+    <img src="/logo.png" alt="Admin Assistant" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:4px;">
+    <h1>Admin Assistant</h1>
+    <p class="subtitle">Sign in to continue</p>
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="input-password" placeholder="Enter password" autocomplete="off">
+    </div>
+    <div class="login-field">
+      <label>Display Name</label>
+      <input type="text" id="input-username" placeholder="Your name" maxlength="20" autocomplete="off">
+    </div>
+    <div id="login-error"></div>
+    <button id="btn-start">Sign In</button>
+  </div>
+</div>
+
+<!-- Chat Screen -->
+<div id="chat-screen">
+  <div id="sidebar-overlay"></div>
+
+  <div id="sidebar">
+    <div id="sidebar-header">
+      <img src="/logo.png" alt="">
+      <span class="brand">Admin Assistant</span>
+    </div>
+
+    <div id="user-list-container">
+      <div class="sidebar-section">Assistant</div>
+      <div class="sidebar-member" id="bot-member">
+        <div class="avatar">
+          <img src="/logo.png" alt="Admin Agent">
+          <span class="status-dot online"></span>
+        </div>
+        <div class="member-info">
+          <span class="member-name">Admin Agent</span>
+          <span class="member-status" id="bot-status">Ready</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section" id="active-tasks-section">Active Tasks (<span id="active-tasks-count">0</span>)</div>
+      <div id="active-tasks-list"></div>
+
+      <div class="sidebar-section" id="users-section-label">Team members (0)</div>
+      <div id="user-list"></div>
+    </div>
+
+    <div id="sidebar-footer">
+      <span id="queue-display"><span id="queue-text">Pending: 0</span><div id="queue-tooltip"><div class="qt-empty">No pending messages</div></div></span>
+      <button id="theme-toggle" title="Toggle theme"></button>
+    </div>
+  </div>
+
+  <div id="chat-main">
+    <div id="top-bar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button id="sidebar-toggle">&#9776;</button>
+        <span class="title">Admin Room</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="/dashboard" style="padding:6px 14px;background:rgba(124,58,237,0.15);color:#a78bfa;border:1px solid rgba(124,58,237,0.3);border-radius:6px;text-decoration:none;font-size:12px;font-weight:500;transition:all 0.2s;white-space:nowrap;" onmouseover="this.style.background='rgba(124,58,237,0.3)'" onmouseout="this.style.background='rgba(124,58,237,0.15)'">Dashboard</a>
+        <span class="room-info" id="players-online">Online: 0</span>
+        <button id="btn-logout" title="Sign out" style="padding:6px 14px;background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3);border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s;white-space:nowrap;" onmouseover="this.style.background='rgba(239,68,68,0.3)'" onmouseout="this.style.background='rgba(239,68,68,0.15)'">Logout</button>
+      </div>
+    </div>
+    <div id="session-bar"></div>
+    <div id="chat-area"></div>
+    <div id="hud-bar">
+      <span id="now-playing">Ready</span>
+    </div>
+    <div id="file-preview"><span id="file-preview-text"></span><span class="remove" id="file-remove">&#10005;</span></div>
+    <div id="input-bar">
+      <button id="btn-attach" title="Attach file">&#128206;</button>
+      <textarea id="msg-input" placeholder="Type your message..." rows="1"></textarea>
+      <button id="btn-send">Send</button>
+      <input type="file" id="file-input" accept="image/*,.pdf,.txt,.csv,.json,.xlsx,.xls,.doc,.docx,.zip,.xml" style="display:none" multiple>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // -- Theme management -------------------------
+  const LIGHT_ICON = '\u2600\uFE0F'; // sun
+  const DARK_ICON = '\u{1F319}';     // moon
+  function getTheme() {
+    return localStorage.getItem('admin-theme') || 'light';
+  }
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem('admin-theme', t);
+    // Update all toggle buttons
+    const icon = t === 'dark' ? LIGHT_ICON : DARK_ICON;
+    document.getElementById('theme-toggle').textContent = icon;
+    document.getElementById('login-theme-toggle').textContent = icon;
+  }
+  function toggleTheme() {
+    setTheme(getTheme() === 'light' ? 'dark' : 'light');
+  }
+  // Init theme from localStorage
+  setTheme(getTheme());
+  document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+  document.getElementById('login-theme-toggle').addEventListener('click', toggleTheme);
+
+  // -- Elements ---------------------------------
+  const loginScreen = document.getElementById('login-screen');
+  const chatScreen = document.getElementById('chat-screen');
+  const inputPassword = document.getElementById('input-password');
+  const inputUsername = document.getElementById('input-username');
+  const loginError = document.getElementById('login-error');
+  const btnStart = document.getElementById('btn-start');
+  const chatArea = document.getElementById('chat-area');
+  const msgInput = document.getElementById('msg-input');
+  const btnSend = document.getElementById('btn-send');
+  const userListEl = document.getElementById('user-list');
+  const playersOnline = document.getElementById('players-online');
+  const nowPlaying = document.getElementById('now-playing');
+  const queueDisplay = document.getElementById('queue-display');
+  const queueTooltip = document.getElementById('queue-tooltip');
+  const botStatus = document.getElementById('bot-status');
+  const botDot = document.querySelector('#bot-member .status-dot');
+  const usersSectionLabel = document.getElementById('users-section-label');
+
+  // (Opus/New buttons removed — not relevant in Channels mode)
+
+  const btnAttach = document.getElementById('btn-attach');
+  const fileInput = document.getElementById('file-input');
+  const filePreview = document.getElementById('file-preview');
+  const filePreviewText = document.getElementById('file-preview-text');
+  const fileRemove = document.getElementById('file-remove');
+
+  // Sidebar toggle (mobile)
+  const sidebar = document.getElementById('sidebar');
+  const sidebarToggle = document.getElementById('sidebar-toggle');
+  const sidebarOverlay = document.getElementById('sidebar-overlay');
+  sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    sidebarOverlay.classList.toggle('open');
+  });
+  sidebarOverlay.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    sidebarOverlay.classList.remove('open');
+  });
+
+  let ws = null;
+  let username = '';
+  // (streaming vars removed — Channels mode uses complete replies)
+  let pendingFiles = [];
+  let storedPassword = '';
+  let isLoggingOut = false;
+  let activeWorkersList = [];       // tracks active workers for UI
+  var workerBubbles = {};           // username -> DOM element for streaming worker output
+  var recentlyFinalized = {};       // username -> true, tracks workers that just finalized to prevent duplicate bubbles
+
+  // -- Persistence ------------------------------
+  function saveCredentials(pw, user) {
+    localStorage.setItem('admin-pw', pw);
+    localStorage.setItem('admin-user', user);
+  }
+  function loadCredentials() {
+    const pw = localStorage.getItem('admin-pw');
+    const user = localStorage.getItem('admin-user');
+    if (pw) {
+      inputPassword.value = pw;
+      storedPassword = pw;
+    }
+    if (user) {
+      inputUsername.value = user;
+      username = user;
+    }
+    return !!pw;
+  }
+
+  // -- Color from username hash -----------------
+  function userColor(name) {
+    let h = 0;
+    for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h);
+    const colors = ['#6366F1','#3B82F6','#0EA5E9','#14B8A6','#10B981','#F59E0B','#EF4444','#EC4899'];
+    return colors[Math.abs(h) % colors.length];
+  }
+
+  // -- HTML escape ------------------------------
+  function esc(s) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  // -- Configure marked.js for markdown rendering --
+  (function() {
+    const renderer = new marked.Renderer();
+    // Custom link renderer: download links trigger file download
+    renderer.link = function({ href, title, text }) {
+      const isDownload = /\.(xlsx|xls|csv|pdf|docx|doc|zip|txt|xml|png|jpg|jpeg)(\?.*)?$/i.test(href);
+      const titleAttr = title ? ' title="' + esc(title) + '"' : '';
+      if (isDownload) {
+        const fname = href.split('/').pop().replace(/^\d+-/, '');
+        return '<a href="' + href + '" target="_blank" rel="noopener"' + titleAttr + ' onclick="event.preventDefault();var a=document.createElement(\'a\');a.href=\'' + href + '\';a.download=\'' + fname + '\';document.body.appendChild(a);a.click();a.remove();" style="color:var(--accent);text-decoration:underline;font-weight:500;cursor:pointer;">\u{1F4E5} ' + text + '</a>';
+      }
+      return '<a href="' + href + '" target="_blank" rel="noopener"' + titleAttr + ' style="color:var(--accent);text-decoration:underline;">' + text + '</a>';
+    };
+    marked.setOptions({ renderer: renderer, breaks: true, gfm: true });
+  })();
+
+  // -- Format message content (full markdown via marked.js) --
+  function formatContent(text) {
+    // Parse markdown to HTML
+    let s = DOMPurify.sanitize(marked.parse(text), {
+      ADD_ATTR: ['target', 'rel', 'download', 'onclick'],
+      ADD_TAGS: ['img']
+    });
+    // Post-process: bare /uploads/ links not already wrapped in <a>
+    s = s.replace(/\/uploads\/[^\s<)"]+\.[a-zA-Z0-9]+/g, function(url) {
+      if (s.indexOf('href="' + url + '"') !== -1) return url;
+      var name = url.split('/').pop().replace(/^\d+-/, '');
+      return '<a href="' + url + '" target="_blank" rel="noopener" onclick="event.preventDefault();var a=document.createElement(\'a\');a.href=\'' + url + '\';a.download=\'' + name + '\';document.body.appendChild(a);a.click();a.remove();" style="color:var(--accent);text-decoration:underline;cursor:pointer;">\u{1F4E5} ' + name + '</a>';
+    });
+    s = s.replace(/\/downloads\/[^\s<)"]+\.zip/g, function(url) {
+      if (s.indexOf('href="' + url + '"') !== -1) return url;
+      var name = url.split('/').pop();
+      return '<a href="' + url + '" download="' + name + '" style="color:var(--accent);text-decoration:underline;">\u{1F4E5} ' + name + '</a>';
+    });
+    s = s.replace(/Clients\/AWP_[^\s<)"]+\.zip/g, function(match) {
+      var url = '/downloads/' + match.replace('Clients/', '');
+      var name = url.split('/').pop();
+      return '<a href="' + url + '" download="' + name + '" style="color:var(--accent);text-decoration:underline;">\u{1F4E5} ' + name + '</a>';
+    });
+    s = s.replace(/\/AWP_[^\s<)"]+\//g, function(url) {
+      var name = url.replace(/\//g, '').replace(/^AWP_/, '').replace(/_/g, ' ');
+      return '<a href="' + url + '" target="_blank" style="color:#a78bfa;text-decoration:underline;">\u{1F310} ' + name + '</a>';
+    });
+    return s;
+  }
+
+  // -- Time format ------------------------------
+  function timeStr(ts) {
+    const d = new Date(ts);
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  // -- Add message to chat ----------------------
+  function addMessage(type, content, sender, timestamp, files) {
+    const box = document.createElement('div');
+    box.className = 'msg-box ' + type;
+
+    const senderEl = document.createElement('div');
+    senderEl.className = 'msg-sender';
+    senderEl.textContent = type === 'claude' ? 'Admin Agent' : sender;
+    if (type === 'user') senderEl.style.color = userColor(sender);
+
+    const contentEl = document.createElement('div');
+    contentEl.className = 'msg-content';
+    contentEl.innerHTML = formatContent(content);
+
+    box.appendChild(senderEl);
+    box.appendChild(contentEl);
+
+    if (files && files.length > 0) {
+      for (const f of files) {
+        if (/\.(png|jpg|jpeg|gif|webp|bmp|svg)$/i.test(f.filename)) {
+          const att = document.createElement('div');
+          att.className = 'msg-attachment';
+          const img = document.createElement('img');
+          img.src = f.url;
+          img.alt = f.filename;
+          img.title = f.filename;
+          img.onclick = () => window.open(f.url, '_blank');
+          att.appendChild(img);
+          box.appendChild(att);
+        }
+      }
+    }
+
+    const timeEl = document.createElement('div');
+    timeEl.className = 'msg-time';
+    timeEl.textContent = timeStr(timestamp || Date.now());
+
+    box.appendChild(timeEl);
+    chatArea.appendChild(box);
+    chatArea.scrollTop = chatArea.scrollHeight;
+    return { box, contentEl };
+  }
+
+  // -- Processing indicator (shown while waiting for Claude) ------
+  let processingEl = null;
+  let processingTimer = null;
+  let processingStart = 0;
+
+  function showProcessing() {
+    if (processingEl) return;
+    processingEl = document.createElement('div');
+    processingEl.className = 'processing-indicator active';
+    processingEl.innerHTML = '<span class="thinking-dots"></span> Processing... <span class="elapsed">0s</span>';
+    processingStart = Date.now();
+    chatArea.appendChild(processingEl);
+    chatArea.scrollTop = chatArea.scrollHeight;
+    processingTimer = setInterval(() => {
+      const el = processingEl?.querySelector('.elapsed');
+      if (el) el.textContent = Math.round((Date.now() - processingStart) / 1000) + 's';
+    }, 1000);
+  }
+
+  function hideProcessing() {
+    if (processingTimer) { clearInterval(processingTimer); processingTimer = null; }
+    if (processingEl) { processingEl.remove(); processingEl = null; }
+  }
+
+  // -- Add Claude reply (complete message, no streaming) ----------
+  function addClaudeReply(content, isProgress) {
+    hideProcessing();
+    const box = document.createElement('div');
+    box.className = 'msg-box claude' + (isProgress ? ' progress' : '');
+
+    const senderEl = document.createElement('div');
+    senderEl.className = 'msg-sender';
+    senderEl.textContent = isProgress ? 'Admin Agent (progress)' : 'Admin Agent';
+
+    const contentEl = document.createElement('div');
+    contentEl.className = 'msg-content';
+    contentEl.innerHTML = formatContent(content);
+
+    const timeEl = document.createElement('div');
+    timeEl.className = 'msg-time';
+    timeEl.textContent = timeStr(Date.now());
+
+    box.appendChild(senderEl);
+    box.appendChild(contentEl);
+    box.appendChild(timeEl);
+    chatArea.appendChild(box);
+    chatArea.scrollTop = chatArea.scrollHeight;
+
+    // If progress, show processing indicator again for next step
+    if (isProgress) showProcessing();
+  }
+
+  // -- Worker streaming helpers -------------------
+  function appendWorkerChunk(forUser, text) {
+    if (!workerBubbles[forUser]) {
+      // Create a new streaming bubble for this worker
+      hideProcessing();
+      var box = document.createElement('div');
+      box.className = 'msg-box claude';
+      var senderEl = document.createElement('div');
+      senderEl.className = 'msg-sender';
+      senderEl.textContent = 'Admin Agent';
+      var contentEl = document.createElement('div');
+      contentEl.className = 'msg-content';
+      contentEl.setAttribute('data-raw', '');
+      var timeEl = document.createElement('div');
+      timeEl.className = 'msg-time';
+      timeEl.textContent = timeStr(Date.now());
+      box.appendChild(senderEl);
+      box.appendChild(contentEl);
+      box.appendChild(timeEl);
+      chatArea.appendChild(box);
+      workerBubbles[forUser] = { box: box, contentEl: contentEl, raw: '', renderPending: false };
+    }
+    var wb = workerBubbles[forUser];
+    wb.raw += text;
+    // Throttle rendering to avoid re-formatting entire content on every tiny chunk
+    if (!wb.renderPending) {
+      wb.renderPending = true;
+      requestAnimationFrame(function() {
+        if (workerBubbles[forUser]) {
+          wb.contentEl.innerHTML = formatContent(wb.raw);
+          chatArea.scrollTop = chatArea.scrollHeight;
+          wb.renderPending = false;
+        }
+      });
+    }
+  }
+
+  function finalizeWorkerBubble(forUser) {
+    if (workerBubbles[forUser]) {
+      delete workerBubbles[forUser];
+      recentlyFinalized[forUser] = true;
+      // Clear the flag after a short delay (messages arrive within ~100ms)
+      setTimeout(function() { delete recentlyFinalized[forUser]; }, 500);
+    }
+  }
+
+  function formatElapsed(ms) {
+    var secs = Math.round((ms || 0) / 1000);
+    var mins = Math.floor(secs / 60);
+    secs = secs % 60;
+    return mins > 0 ? mins + 'm ' + secs + 's' : secs + 's';
+  }
+
+  var _workerDisplayRAF = null;
+  function updateWorkerDisplay(workers) {
+    activeWorkersList = workers;
+    // Debounce DOM updates using requestAnimationFrame to avoid layout thrashing
+    if (_workerDisplayRAF) cancelAnimationFrame(_workerDisplayRAF);
+    _workerDisplayRAF = requestAnimationFrame(function() { _renderWorkerDisplay(workers); });
+  }
+
+  function _renderWorkerDisplay(workers) {
+    var count = workers.length;
+    document.getElementById('queue-text').textContent = 'Active: ' + count;
+
+    // Update bot status
+    if (count > 0) {
+      botStatus.textContent = count + ' task' + (count > 1 ? 's' : '');
+      botDot.className = 'status-dot busy';
+      var names = workers.map(function(w) { return w.username; }).join(', ');
+      nowPlaying.innerHTML = 'Processing: ' + esc(names) + ' <span class="thinking-dots"></span>';
+    } else {
+      botStatus.textContent = 'Ready';
+      botDot.className = 'status-dot online';
+      nowPlaying.textContent = 'Ready';
+    }
+
+    // Update sidebar Active Tasks section
+    var tasksSection = document.getElementById('active-tasks-section');
+    var tasksList = document.getElementById('active-tasks-list');
+    var tasksCount = document.getElementById('active-tasks-count');
+    tasksCount.textContent = count;
+
+    if (count > 0) {
+      tasksSection.classList.add('visible');
+      var html = '';
+      for (var wi = 0; wi < workers.length; wi++) {
+        var w = workers[wi];
+        var elapsed = formatElapsed(w.elapsed);
+        var activity = esc(w.currentActivity || 'Processing...');
+        var preview = w.taskPreview ? esc(w.taskPreview) : '';
+        // Strip the [USERNAME]: prefix from preview
+        if (preview.indexOf(']:') !== -1) preview = preview.substring(preview.indexOf(']:') + 2).trim();
+        html += '<div class="task-card">';
+        html += '<div class="task-card-header">';
+        html += '<div class="task-card-avatar" style="background:' + userColor(w.username) + ';">' + esc(w.username.charAt(0)) + '</div>';
+        html += '<span class="task-card-user">' + esc(w.username) + '</span>';
+        html += '<span class="task-card-time">' + elapsed + '</span>';
+        html += '</div>';
+        html += '<div class="task-card-activity"><span class="pulse"></span>' + activity + '</div>';
+        if (preview) html += '<div class="task-card-preview">' + preview + '</div>';
+        html += '<div class="task-card-stats">';
+        html += '<span>\u{1F527} ' + (w.toolCalls || 0) + ' tools</span>';
+        html += '<span>\u{1F504} ' + (w.turns || 0) + ' turns</span>';
+        html += '</div>';
+        html += '</div>';
+      }
+      tasksList.innerHTML = html;
+    } else {
+      tasksSection.classList.remove('visible');
+      tasksList.innerHTML = '';
+    }
+
+    // Update footer tooltip
+    if (count === 0) {
+      queueTooltip.innerHTML = '<div class="qt-empty">No active tasks</div>';
+    } else {
+      var tipHtml = '<div class="qt-title">Active Tasks</div>';
+      for (var ti = 0; ti < workers.length; ti++) {
+        tipHtml += '<div class="qt-item"><span class="qt-pos" style="background:var(--agent);">&#9654;</span><span class="qt-name">' + esc(workers[ti].username) + ' <span style="color:var(--text-secondary);font-size:11px;">(' + formatElapsed(workers[ti].elapsed) + ')</span></span></div>';
+      }
+      queueTooltip.innerHTML = tipHtml;
+    }
+  }
+
+  // -- File Upload ------------------------------
+  btnAttach.addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', async () => {
+    const files = Array.from(fileInput.files);
+    if (!files.length) return;
+    filePreviewText.textContent = 'Uploading...';
+    filePreview.classList.add('active');
+
+    pendingFiles = [];
+    for (const file of files) {
+      try {
+        const resp = await fetch('/upload', {
+          method: 'POST',
+          headers: { 'x-password': storedPassword, 'x-filename': file.name },
+          body: file,
+        });
+        if (!resp.ok) throw new Error('Upload failed');
+        const data = await resp.json();
+        pendingFiles.push(data);
+      } catch (err) {
+        console.error('Upload error:', err);
+      }
+    }
+    if (pendingFiles.length > 0) {
+      filePreviewText.textContent = pendingFiles.map(f => f.filename).join(', ');
+    } else {
+      filePreview.classList.remove('active');
+    }
+    fileInput.value = '';
+  });
+
+  fileRemove.addEventListener('click', () => {
+    pendingFiles = [];
+    filePreview.classList.remove('active');
+    fileInput.value = '';
+  });
+
+  // -- WebSocket --------------------------------
+  function connect() {
+    const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    ws = new WebSocket(`${proto}//${location.host}`);
+
+    ws.onopen = () => {
+      reconnectAttempts = 0; // Reset backoff on successful connection
+      storedPassword = inputPassword.value || storedPassword;
+      ws.send(JSON.stringify({ type: 'auth', password: storedPassword }));
+    };
+
+    ws.onmessage = (e) => {
+      const msg = JSON.parse(e.data);
+
+      switch (msg.type) {
+        case 'authResult':
+          if (msg.success) {
+            username = (inputUsername.value.trim() || 'Anonymous').slice(0, 20);
+            saveCredentials(storedPassword, username);
+            ws.send(JSON.stringify({ type: 'join', username }));
+            loginScreen.classList.add('hidden');
+            chatScreen.classList.add('active');
+            document.getElementById('login-theme-toggle').style.display = 'none';
+            msgInput.focus();
+          } else {
+            loginError.textContent = msg.error || 'Authentication failed';
+            inputPassword.focus();
+          }
+          break;
+
+        case 'history':
+          chatArea.innerHTML = '';
+          for (const m of msg.messages) {
+            if (m.type === 'user') addMessage('user', m.content, m.username, m.timestamp, m.files);
+            else if (m.type === 'claude') addMessage('claude', m.content, null, m.timestamp);
+          }
+          break;
+
+        case 'userMessage':
+          addMessage('user', msg.content, msg.username, null, msg.files);
+          showProcessing();
+          break;
+
+        case 'claudeProgress':
+          addClaudeReply(msg.content, true);
+          break;
+
+        case 'claudeReply':
+          hideProcessing();
+          // If a worker bubble already has the streamed content, don't create a duplicate
+          if (msg.for_user && workerBubbles[msg.for_user]) {
+            finalizeWorkerBubble(msg.for_user);
+          } else if (msg.for_user && recentlyFinalized[msg.for_user]) {
+            // workerComplete already finalized the bubble — skip duplicate
+            delete recentlyFinalized[msg.for_user];
+          } else {
+            addClaudeReply(msg.content, false);
+          }
+          break;
+
+        case 'workerStart':
+          // A worker has been dispatched for a user
+          if (msg.for_user === username) {
+            showProcessing();
+          }
+          break;
+
+        case 'workerChunk':
+          // Streaming text from a worker — append to current worker bubble
+          if (msg.for_user) {
+            appendWorkerChunk(msg.for_user, msg.content);
+          }
+          break;
+
+        case 'workerToolUse':
+          // Tool usage indicator from worker
+          if (msg.for_user) {
+            appendWorkerChunk(msg.for_user, '\n\u{1F527} *' + esc(msg.label || msg.tool) + '*\n');
+          }
+          break;
+
+        case 'workerComplete':
+          // Worker finished — final response already broadcast as claudeReply
+          if (msg.for_user === username) {
+            hideProcessing();
+          }
+          finalizeWorkerBubble(msg.for_user);
+          break;
+
+        case 'workerError':
+          if (msg.for_user === username) {
+            hideProcessing();
+          }
+          finalizeWorkerBubble(msg.for_user);
+          break;
+
+        case 'workerStatus':
+          updateWorkerDisplay(msg.workers || []);
+          break;
+
+        case 'queueStatus':
+          // Router queue status (should be mostly empty since router is fast)
+          if (msg.currentUser) {
+            nowPlaying.innerHTML = 'Routing: ' + esc(msg.currentUser) +
+              ' <span class="thinking-dots"></span>';
+          }
+          // Update bot status based on active workers
+          var hasWorkers = activeWorkersList.length > 0;
+          if (hasWorkers || msg.currentUser) {
+            botStatus.textContent = 'Processing...';
+            botDot.className = 'status-dot busy';
+          } else {
+            nowPlaying.textContent = 'Ready';
+            botStatus.textContent = 'Ready';
+            botDot.className = 'status-dot online';
+          }
+          break;
+
+        // (modelChanged removed — no model toggle in Channels mode)
+
+        case 'userList':
+          const userCount = msg.users?.length || 0;
+          playersOnline.textContent = 'Online: ' + userCount;
+          usersSectionLabel.textContent = 'Team members (' + userCount + ')';
+          userListEl.innerHTML = '';
+          for (const u of (msg.users || [])) {
+            const member = document.createElement('div');
+            member.className = 'sidebar-member';
+
+            const av = document.createElement('div');
+            av.className = 'avatar';
+            av.style.background = userColor(u);
+            av.textContent = u.charAt(0).toUpperCase();
+            const dot = document.createElement('span');
+            dot.className = 'status-dot online';
+            av.appendChild(dot);
+
+            const info = document.createElement('div');
+            info.className = 'member-info';
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'member-name';
+            nameSpan.textContent = u;
+            const statusSpan = document.createElement('span');
+            statusSpan.className = 'member-status';
+            statusSpan.textContent = 'Online';
+            info.appendChild(nameSpan);
+            info.appendChild(statusSpan);
+
+            member.appendChild(av);
+            member.appendChild(info);
+            userListEl.appendChild(member);
+          }
+          break;
+      }
+    };
+
+    ws.onerror = (err) => {
+      console.warn('WebSocket error:', err);
+    };
+
+    ws.onclose = () => {
+      if (isLoggingOut) {
+        isLoggingOut = false;
+        return; // Do not reconnect after logout
+      }
+      // Exponential backoff: 1s, 2s, 4s, 8s, ... capped at 30s
+      const delay = Math.min(1000 * Math.pow(2, reconnectAttempts), 30000);
+      reconnectAttempts++;
+      console.log(`WebSocket closed. Reconnecting in ${delay}ms (attempt ${reconnectAttempts})`);
+      setTimeout(connect, delay);
+    };
+  }
+
+  let reconnectAttempts = 0;
+
+  // -- Send message -----------------------------
+  function sendMessage() {
+    const text = msgInput.value.trim();
+    if ((!text && !pendingFiles.length) || !ws || ws.readyState !== 1) return;
+    const payload = { type: 'message', content: text };
+    if (pendingFiles.length > 0) {
+      payload.files = pendingFiles;
+      pendingFiles = [];
+      filePreview.classList.remove('active');
+    }
+    ws.send(JSON.stringify(payload));
+    msgInput.value = '';
+    msgInput.style.height = 'auto';
+  }
+
+  btnSend.addEventListener('click', sendMessage);
+  msgInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+  msgInput.addEventListener('input', () => {
+    msgInput.style.height = 'auto';
+    msgInput.style.height = Math.min(msgInput.scrollHeight, 120) + 'px';
+  });
+
+  // -- Paste image from clipboard ---------------
+  document.addEventListener('paste', (e) => {
+    if (!ws || ws.readyState !== 1) return;
+    const items = Array.from(e.clipboardData?.items || []);
+    const imageItems = items.filter(i => i.type.startsWith('image/'));
+    if (imageItems.length === 0) return;
+    e.preventDefault();
+    for (const item of imageItems) {
+      const file = item.getAsFile();
+      if (!file) continue;
+      uploadFile(file);
+    }
+  });
+
+  // -- Drag and drop ----------------------------
+  const chatMain = document.getElementById('chat-main');
+  chatMain.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+  chatMain.addEventListener('drop', (e) => {
+    e.preventDefault();
+    if (!ws || ws.readyState !== 1) return;
+    for (const file of e.dataTransfer.files) {
+      uploadFile(file);
+    }
+  });
+
+  async function uploadFile(file) {
+    filePreviewText.textContent = 'Uploading...';
+    filePreview.classList.add('active');
+    try {
+      const resp = await fetch('/upload', {
+        method: 'POST',
+        headers: { 'x-password': storedPassword, 'x-filename': file.name || 'screenshot.png' },
+        body: file,
+      });
+      if (!resp.ok) throw new Error('Upload failed');
+      const data = await resp.json();
+      pendingFiles.push(data);
+      filePreviewText.textContent = pendingFiles.map(f => f.filename).join(', ');
+    } catch (err) {
+      console.error('Upload error:', err);
+      if (!pendingFiles.length) filePreview.classList.remove('active');
+    }
+  }
+
+  // -- Logout -----------------------------------
+  document.getElementById('btn-logout').addEventListener('click', () => {
+    isLoggingOut = true;
+    localStorage.removeItem('admin-pw');
+    localStorage.removeItem('admin-user');
+    storedPassword = '';
+    username = '';
+    inputPassword.value = '';
+    inputUsername.value = '';
+    pendingFiles = [];
+    chatArea.innerHTML = '';
+    if (ws) ws.close();
+    chatScreen.classList.remove('active');
+    loginScreen.classList.remove('hidden');
+    document.getElementById('login-theme-toggle').style.display = '';
+    loginError.textContent = '';
+    inputPassword.focus();
+  });
+
+  // -- Login ------------------------------------
+  btnStart.addEventListener('click', connect);
+  inputPassword.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') inputUsername.focus();
+  });
+  inputUsername.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') connect();
+  });
+
+  inputPassword.focus();
+
+  // -- Auto-login if credentials exist ---------
+  if (loadCredentials()) {
+    connect();
+  }
+})();
+</script>
+</body>
+</html>

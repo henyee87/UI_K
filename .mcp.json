@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ui-k-channel": {
+      "command": "node",
+      "args": ["channel.mjs"]
+    }
+  }
+}
