@@ -1,8 +1,8 @@
 """
 MPERS Financial Statements - Low-level formatting utilities.
-All helpers enforce CLAUDE.md formatting specs:
-  - A4, margins 0.5"/0.7"/0.9"/0.7"
-  - Arial font throughout
+Formatting specs (matching YYC firm template):
+  - Letter size (8.5" x 11"), margins 1.0"/1.0"/1.25"/1.25"
+  - Times New Roman 11pt throughout
   - All tables: auto-fit to window, borderless, zero cell spacing
   - Subtotals: bold, top+bottom single border
   - Totals: bold, top single + bottom double border
@@ -22,15 +22,15 @@ from docx.oxml import OxmlElement
 # ---------------------------------------------------------------------------
 
 def create_document():
-    """Create A4 document with CLAUDE.md margins."""
+    """Create Letter-size document with YYC template margins."""
     doc = Document()
     for section in doc.sections:
-        section.page_height = Inches(11.69)
-        section.page_width = Inches(8.27)
-        section.top_margin = Inches(0.5)
-        section.bottom_margin = Inches(0.7)
-        section.left_margin = Inches(0.9)
-        section.right_margin = Inches(0.7)
+        section.page_height = Inches(11.0)
+        section.page_width = Inches(8.5)
+        section.top_margin = Inches(1.0)
+        section.bottom_margin = Inches(1.0)
+        section.left_margin = Inches(1.25)
+        section.right_margin = Inches(1.25)
     return doc
 
 
@@ -44,9 +44,9 @@ def keep_paragraph_with_next(paragraph):
     pPr.append(OxmlElement('w:keepNext'))
 
 
-def add_paragraph_text(doc, text, bold=False, size=10,
+def add_paragraph_text(doc, text, bold=False, size=11,
                        alignment=WD_ALIGN_PARAGRAPH.JUSTIFY,
-                       space_after=6, space_before=0, font_name='Arial',
+                       space_after=6, space_before=0, font_name='Times New Roman',
                        keep_with_next=False, underline=False):
     """Add a formatted paragraph. Default alignment is JUSTIFY."""
     p = doc.add_paragraph()
@@ -76,9 +76,9 @@ def add_centered_title(doc, text, bold=True, size=11, space_after=6,
 
 
 def add_section_heading(doc, text, space_before=12, keep_with_next=True):
-    """Add bold 10pt left-aligned section heading."""
+    """Add bold 11pt left-aligned section heading."""
     return add_paragraph_text(
-        doc, text, bold=True, size=10, space_after=6,
+        doc, text, bold=True, size=11, space_after=6,
         space_before=space_before, keep_with_next=keep_with_next,
         alignment=WD_ALIGN_PARAGRAPH.LEFT,
     )
@@ -159,7 +159,7 @@ def _clear_cell_borders(cell):
 # Cell text helpers
 # ---------------------------------------------------------------------------
 
-def set_cell_text(cell, text, font_name='Arial', size=10, bold=False,
+def set_cell_text(cell, text, font_name='Times New Roman', size=11, bold=False,
                   alignment=WD_ALIGN_PARAGRAPH.LEFT):
     """Set cell content with specified formatting."""
     p = cell.paragraphs[0]
@@ -172,7 +172,7 @@ def set_cell_text(cell, text, font_name='Arial', size=10, bold=False,
     return run
 
 
-def set_cell_number(cell, value, font_name='Arial', size=10, bold=False):
+def set_cell_number(cell, value, font_name='Times New Roman', size=11, bold=False):
     """Format number and right-align in cell."""
     text = format_number(value) if isinstance(value, (int, float)) else str(value)
     return set_cell_text(cell, text, font_name=font_name, size=size,
@@ -231,7 +231,7 @@ def create_bordered_note_table(doc, data, col_widths=None,
     Uses fixed layout so amount columns are narrow and borders fit numbers.
     Col 0 = description (remaining space), Col 1+ = amounts (~1.1" each).
     """
-    PAGE_WIDTH = 8.27 - 0.9 - 0.7  # 6.67"
+    PAGE_WIDTH = 8.5 - 1.25 - 1.25  # 6.0"
     AMT_COL_WIDTH = 1.1
 
     if subtotal_rows is None:
@@ -264,9 +264,9 @@ def create_bordered_note_table(doc, data, col_widths=None,
         for j, val in enumerate(row_data):
             cell = row.cells[j]
             r = cell.paragraphs[0].add_run(str(val))
-            r.font.name = 'Arial'
-            r._element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial')
-            r.font.size = Pt(10)
+            r.font.name = 'Times New Roman'
+            r._element.rPr.rFonts.set(qn('w:eastAsia'), 'Times New Roman')
+            r.font.size = Pt(11)
             r.bold = is_bold
             if j > 0:
                 cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.RIGHT
@@ -340,33 +340,33 @@ def set_table_fixed_layout(table):
 
 def add_page_header(doc, company_name, company_no, page_break_before=False):
     """Add standard page header: Reg No, Company Name, (Incorporated)."""
-    p = add_paragraph_text(doc, f"Registration No. {company_no}", size=10,
+    p = add_paragraph_text(doc, f"Registration No. {company_no}", size=11,
                            space_after=24, alignment=WD_ALIGN_PARAGRAPH.LEFT)
     if page_break_before:
         p.paragraph_format.page_break_before = True
-    add_paragraph_text(doc, company_name, bold=True, size=12, space_after=3,
+    add_paragraph_text(doc, company_name, bold=True, size=11, space_after=3,
                        alignment=WD_ALIGN_PARAGRAPH.LEFT)
-    add_paragraph_text(doc, "(Incorporated in Malaysia)", bold=False,
-                       size=10, space_after=24,
-                       alignment=WD_ALIGN_PARAGRAPH.LEFT)
+    add_paragraph_text(doc, "(Incorporated in Malaysia)", bold=True,
+                       size=11, space_after=24,
+                       alignment=WD_ALIGN_PARAGRAPH.JUSTIFY)
 
 
 def add_page_number(doc, page_num, spacer_lines=0):
     """Add centered page number."""
     for _ in range(spacer_lines):
         doc.add_paragraph()
-    add_centered_title(doc, str(page_num), bold=False, size=10)
+    add_centered_title(doc, str(page_num), bold=False, size=11)
 
 
 def add_fs_footer(doc):
-    """Add standard FS footer note (Arial 9pt italic centered)."""
+    """Add standard FS footer note (Times New Roman 11pt italic centered)."""
     p = doc.add_paragraph()
     run = p.add_run(
         "The accompanying notes form an integral part of the financial statements."
     )
-    run.font.name = 'Arial'
-    run._element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial')
-    run.font.size = Pt(9)
+    run.font.name = 'Times New Roman'
+    run._element.rPr.rFonts.set(qn('w:eastAsia'), 'Times New Roman')
+    run.font.size = Pt(11)
     run.italic = True
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
@@ -383,6 +383,6 @@ def add_notes_page_header(doc, company_name, company_no, fye_date,
     add_paragraph_text(
         doc,
         f"FOR THE FINANCIAL YEAR ENDED {fye_date.upper()}{suffix}",
-        bold=False, size=10, space_after=12,
+        bold=False, size=11, space_after=12,
         alignment=WD_ALIGN_PARAGRAPH.LEFT,
     )

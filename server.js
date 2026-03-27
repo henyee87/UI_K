@@ -462,12 +462,12 @@ document.getElementById('md-modal').addEventListener('click', function(e) {
 
 // Skill/config file APIs
 app.get('/api/skill/:folder', (req, res) => {
-  const sp = path.join(__dirname, '..', '.claude', 'skills', req.params.folder, 'SKILL.md');
+  const sp = path.join(__dirname, '.claude', 'skills', req.params.folder, 'SKILL.md');
   if (!fs.existsSync(sp)) return res.status(404).json({ error: 'Not found' });
   res.json({ name: req.params.folder, content: fs.readFileSync(sp, 'utf8') });
 });
 app.put('/api/skill/:folder', express.json({ limit: '5mb' }), (req, res) => {
-  const sp = path.join(__dirname, '..', '.claude', 'skills', req.params.folder, 'SKILL.md');
+  const sp = path.join(__dirname, '.claude', 'skills', req.params.folder, 'SKILL.md');
   if (!fs.existsSync(sp)) return res.status(404).json({ error: 'Not found' });
   fs.writeFileSync(sp, req.body.content, 'utf8');
   res.json({ status: 'ok' });

@@ -48,7 +48,7 @@ SECTION E - INCOME STATEMENT (SUBSTANTIVE)
 SECTION F - COMPLETION
   F1 - Going Concern       F2 - Subsequent Events
   F3 - Related Party Transactions  F4 - Commitments & Contingencies
-  F5 - Final Analytical Review (ISA 520)   F6 - Summary of Audit Differences (with embedded .xlsx for 4.1 AJE, 4.2 Unadjusted, 4.3 Classification)
+  F5 - Final Analytical Review (ISA 520)   F6 - Summary of Audit Differences (with embedded .xlsx for 4.1 AJE, 4.1A TB After Adjustment, 4.2 Unadjusted, 4.3 Classification)
   F7 - Management Representation Letter (.docx via python-docx + .md wrapper with embedded WYSIWYG preview)
   F8 - Completion Checklist  F9 - Audit Report
 
@@ -640,6 +640,7 @@ Clients/AWP_[Client]_FYE[Year]/
 │   ├── F5_Analytical_Review.md                     ← Final Analytical Review with GL-sourced remarks
 │   ├── F6_Summary_of_Differences.md               ← with embedded download links for .xlsx
 │   ├── F6_4.1_Proposed_Adjustments.xlsx            ← AJE schedule (send to client)
+│   ├── F6_TB_After_Adjustment.xlsx                 ← Original TB + Audit Adj = Adjusted TB (4-column Dr/Cr)
 │   ├── F6_4.2_Unadjusted_Differences.xlsx          ← unadjusted misstatements
 │   ├── F6_4.3_Classification_Differences.xlsx       ← reclassification items
 │   ├── F7_Management_Representation.docx          ← .docx letter (python-docx)
@@ -1080,6 +1081,57 @@ The sub-WPs contain the **actual evidence documentation** — what was inspected
 3. **Pre-populate from GL/source docs** — If GL data is available, pre-fill the document inspection details (invoice numbers, amounts, dates) from the general ledger entries
 4. **Use {{variables}}** — All monetary amounts must use master_data.json variables, not hardcoded numbers
 5. **Include in 00_Index.md** — List all sub-WPs under their parent section in the index
+
+---
+
+## F6 — TB After Adjustment (MANDATORY)
+
+When generating the F6 completion working papers, **always generate `F6_TB_After_Adjustment.xlsx`** alongside the proposed adjustments. This schedule shows the full trial balance with audit adjustments applied.
+
+### Structure (4-column with Dr/Cr)
+
+The Excel file has these column groups:
+
+| Acc No | Description | Original TB Dr | Original TB Cr | Audit Adj Dr | Audit Adj Cr | Adjusted TB Dr | Adjusted TB Cr | AJE Ref |
+
+### Generation Process
+
+1. **Read the original TB** from `source/` using openpyxl — extract all account lines (account code, description, debit, credit)
+2. **Read the proposed adjustments** from `F6_4.1_Proposed_Adjustments.xlsx` or from the AJE data used to generate it — map each AJE entry to the affected account codes (Dr and Cr sides)
+3. **For existing TB accounts** with adjustments — show the original balance plus the adjustment amount in the Adj columns, resulting adjusted balance, and AJE reference
+4. **For new accounts** created by adjustments (e.g., Accruals, new expense accounts not in original TB) — show blank/dash in Original columns, the adjustment amount, and the adjusted balance. Highlight in blue font
+5. **Totals row** — Original TB Dr/Cr should balance, Audit Adj Dr/Cr should balance, Adjusted TB Dr/Cr should balance
+
+### Formatting
+
+- Title: `[Company Name]` / `TRIAL BALANCE AFTER AUDIT ADJUSTMENTS` / `AS AT [FYE Date]`
+- Header row: light blue fill (`#D9E1F2`), bold, centered
+- Group headers row: merged cells for "Original TB (RM)", "Audit Adjustments (RM)", "Adjusted TB (RM)"
+- Number format: `#,##0` (no decimals)
+- New accounts from adjustments: blue font (`#0000CC`)
+- Totals: bold, double-underline border
+- Note row: "Blue entries are proposed audit adjustments"
+- Column widths: Acc No (14), Description (48), amount columns (16 each), AJE Ref (12)
+
+### Embedding in F6 Working Paper
+
+Add section **4.1A Trial Balance After Audit Adjustments** in `F6_Summary_of_Differences.md`, between section 4.1 (Proposed Adjustments) and section 4.2 (Unadjusted Differences):
+
+```markdown
+### 4.1A Trial Balance After Audit Adjustments
+
+<p style="margin: 10px 0;">
+<a href="F_Completion/F6_TB_After_Adjustment.xlsx" download style="display: inline-block; padding: 8px 16px; background: #1a73e8; color: #fff; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 12px;">&#11015; Download F6_TB_After_Adjustment.xlsx</a>
+</p>
+
+Summary of the trial balance showing original TB balances, proposed audit adjustments, and the resulting adjusted TB.
+
+| Section | Debit (RM) | Credit (RM) |
+|---------|-----------|------------|
+| Original TB | [total] | [total] |
+| Audit Adjustments | [total] | [total] |
+| **Adjusted TB** | **[total]** | **[total]** |
+```
 
 ---
 

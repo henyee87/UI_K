@@ -36,14 +36,35 @@ except ImportError:
 # Helpers
 # ======================================================================
 
+def _unflatten_variables(data):
+    """Convert flat {variables: {"a.b.c": {value: X}}} format into nested {a: {b: {c: X}}}.
+    If data is already in nested format (no 'variables' key), return as-is."""
+    if "variables" not in data:
+        return data  # Already nested
+
+    nested = {}
+    for dotkey, entry in data.get("variables", {}).items():
+        val = entry.get("value", entry) if isinstance(entry, dict) else entry
+        parts = dotkey.split(".")
+        current = nested
+        for i, part in enumerate(parts[:-1]):
+            if part not in current or not isinstance(current[part], dict):
+                current[part] = {}
+            current = current[part]
+        current[parts[-1]] = val
+    return nested
+
+
 def load_master_data(engagement_dir):
-    """Load and return master_data.json from the engagement folder."""
+    """Load and return master_data.json from the engagement folder.
+    Auto-detects flat vs nested format and normalizes to nested."""
     md_path = os.path.join(engagement_dir, "master_data.json")
     if not os.path.exists(md_path):
         print(f"ERROR: master_data.json not found in {engagement_dir}")
         sys.exit(1)
     with open(md_path, 'r', encoding='utf-8') as f:
-        return json.load(f)
+        raw = json.load(f)
+    return _unflatten_variables(raw)
 
 
 def safe_get(d, *keys, default=0):
@@ -165,6 +186,8 @@ def _normalize_sofp(md):
             "tax_payable": sofp.get("tax_payable", 0),
             "amount_due_to_directors": sofp.get("amount_due_to_directors", 0),
             "amount_due_to_holding_company": sofp.get("amount_due_to_holding_company", 0),
+            "borrowings": sofp.get("borrowings_cl", 0),
+            "deposit_received": sofp.get("deposit_received", 0),
             "total_current_liabilities": sofp.get("total_current_liabilities", 0),
         },
         "total_assets": sofp.get("total_assets", 0),
@@ -230,6 +253,25 @@ def _get_is_first_year(md):
                                    company.get("first_financial_period", False)))
 
 
+def _get_prior(md, key, default=None):
+    """Get a prior year value from master_data.json prior_year section.
+    Returns default (None) if not found — None means 'no comparative shown'."""
+    py = md.get("prior_year", {})
+    return py.get(key, default)
+
+
+def _prior_val(md, is_first_year, key):
+    """Return the prior year value for a line item.
+    - First year: returns 0 (shown as '-')
+    - Has comparatives: returns the prior year value from master_data, or None if not available."""
+    if is_first_year:
+        return 0
+    val = _get_prior(md, key)
+    if val is not None:
+        return val
+    return None
+
+
 def build_sofp_sections(md, nc):
     """Build SOFP line items for FSEngine from master_data.json."""
     sofp = _normalize_sofp(md)
@@ -245,7 +287,7 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("ppe")
         nca_items.append({
             "type": "item", "desc": "Property, plant and equipment",
-            "note": note_num, "current": total_ppe, "prior": 0 if is_first_year else None
+            "note": note_num, "current": total_ppe, "prior": _prior_val(md, is_first_year, "ppe_nbv")
         })
 
     # Investment properties
@@ -254,7 +296,7 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("investment_properties")
         nca_items.append({
             "type": "item", "desc": "Investment properties",
-            "note": note_num, "current": inv_prop, "prior": 0 if is_first_year else None
+            "note": note_num, "current": inv_prop, "prior": _prior_val(md, is_first_year, "investment_property")
         })
 
     # Intangible assets
@@ -263,13 +305,13 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("intangible_assets")
         nca_items.append({
             "type": "item", "desc": "Intangible assets",
-            "note": note_num, "current": intangibles, "prior": 0 if is_first_year else None
+            "note": note_num, "current": intangibles, "prior": _prior_val(md, is_first_year, "intangible_assets")
         })
 
     total_nca = safe_get(sofp, "non_current_assets", "total_non_current_assets")
     nca_items.append({
         "type": "subtotal", "desc": "",
-        "current": total_nca, "prior": 0 if is_first_year else None
+        "current": total_nca, "prior": _prior_val(md, is_first_year, "total_non_current_assets")
     })
     nca_items.append({"type": "spacer"})
     sections["non_current_assets"] = nca_items
@@ -286,7 +328,7 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("inventories")
         ca_items.append({
             "type": "item", "desc": "Inventories",
-            "note": note_num, "current": inventories, "prior": 0 if is_first_year else None
+            "note": note_num, "current": inventories, "prior": _prior_val(md, is_first_year, "inventories_restated")
         })
 
     # Trade receivables
@@ -295,7 +337,7 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("trade_receivables")
         ca_items.append({
             "type": "item", "desc": "Trade receivables",
-            "note": note_num, "current": trade_rec, "prior": 0 if is_first_year else None
+            "note": note_num, "current": trade_rec, "prior": _prior_val(md, is_first_year, "trade_receivables")
         })
 
     # Other receivables
@@ -304,7 +346,7 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("other_receivables")
         ca_items.append({
             "type": "item", "desc": "Other receivables",
-            "note": note_num, "current": other_rec, "prior": 0 if is_first_year else None
+            "note": note_num, "current": other_rec, "prior": _prior_val(md, is_first_year, "other_receivables")
         })
 
     # Deposits and prepayments
@@ -313,7 +355,7 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("deposits_prepayments")
         ca_items.append({
             "type": "item", "desc": "Deposits and prepayments",
-            "note": note_num, "current": dep_pre, "prior": 0 if is_first_year else None
+            "note": note_num, "current": dep_pre, "prior": _prior_val(md, is_first_year, "deposits_and_prepayments")
         })
 
     # Amount due from related company
@@ -322,7 +364,7 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("due_from_related_company")
         ca_items.append({
             "type": "item", "desc": "Amount due from a related company",
-            "note": note_num, "current": due_from_related, "prior": 0 if is_first_year else None
+            "note": note_num, "current": due_from_related, "prior": _prior_val(md, is_first_year, "due_from_related_company")
         })
 
     # Amount due from director
@@ -331,7 +373,7 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("due_from_director")
         ca_items.append({
             "type": "item", "desc": "Amount due from a Director",
-            "note": note_num, "current": due_from_director, "prior": 0 if is_first_year else None
+            "note": note_num, "current": due_from_director, "prior": _prior_val(md, is_first_year, "due_from_director")
         })
 
     # Cash and bank balances
@@ -340,13 +382,13 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("cash_and_bank")
         ca_items.append({
             "type": "item", "desc": "Cash and bank balances",
-            "note": note_num, "current": cash, "prior": 0 if is_first_year else None
+            "note": note_num, "current": cash, "prior": _prior_val(md, is_first_year, "cash_and_bank")
         })
 
     total_ca = safe_get(ca, "total_current_assets")
     ca_items.append({
         "type": "subtotal", "desc": "",
-        "current": total_ca, "prior": 0 if is_first_year else None
+        "current": total_ca, "prior": _prior_val(md, is_first_year, "total_current_assets")
     })
     ca_items.append({"type": "spacer"})
 
@@ -354,7 +396,7 @@ def build_sofp_sections(md, nc):
     total_assets = safe_get(sofp, "total_assets")
     ca_items.append({
         "type": "total", "desc": "TOTAL ASSETS",
-        "current": total_assets, "prior": 0 if is_first_year else None
+        "current": total_assets, "prior": _prior_val(md, is_first_year, "total_assets")
     })
     ca_items.append({"type": "spacer"})
     sections["current_assets"] = ca_items
@@ -370,20 +412,20 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("share_capital")
         eq_items.append({
             "type": "item", "desc": "Share capital",
-            "note": note_num, "current": share_cap, "prior": 0 if is_first_year else None
+            "note": note_num, "current": share_cap, "prior": _prior_val(md, is_first_year, "share_capital")
         })
 
     re_val = safe_get(equity, "retained_earnings")
     re_label = "Retained earnings/(accumulated losses)" if re_val < 0 else "Retained earnings"
     eq_items.append({
         "type": "item", "desc": re_label,
-        "current": re_val, "prior": 0 if is_first_year else None
+        "current": re_val, "prior": _prior_val(md, is_first_year, "retained_earnings")
     })
 
     total_equity = safe_get(equity, "total_equity")
     eq_items.append({
         "type": "total", "desc": "TOTAL EQUITY",
-        "current": total_equity, "prior": 0 if is_first_year else None
+        "current": total_equity, "prior": _prior_val(md, is_first_year, "total_equity")
     })
     eq_items.append({"type": "spacer"})
     sections["equity"] = eq_items
@@ -402,7 +444,7 @@ def build_sofp_sections(md, nc):
             note_num = nc.assign("due_to_holding_company")
             ncl_items.append({
                 "type": "item", "desc": "Amount due to a holding company",
-                "note": note_num, "current": due_to_holding, "prior": 0 if is_first_year else None
+                "note": note_num, "current": due_to_holding, "prior": _prior_val(md, is_first_year, "due_to_holding_company_ncl")
             })
 
         # Borrowings
@@ -411,7 +453,7 @@ def build_sofp_sections(md, nc):
             note_num = nc.assign("borrowings")
             ncl_items.append({
                 "type": "item", "desc": "Borrowings",
-                "note": note_num, "current": borrowings, "prior": 0 if is_first_year else None
+                "note": note_num, "current": borrowings, "prior": _prior_val(md, is_first_year, "borrowings_ncl")
             })
 
         # HP/Lease
@@ -420,7 +462,7 @@ def build_sofp_sections(md, nc):
             note_num = nc.assign("hire_purchase")
             ncl_items.append({
                 "type": "item", "desc": "Hire purchase payables",
-                "note": note_num, "current": hp, "prior": 0 if is_first_year else None
+                "note": note_num, "current": hp, "prior": _prior_val(md, is_first_year, "hp_ncl")
             })
 
         # Deferred tax
@@ -429,12 +471,12 @@ def build_sofp_sections(md, nc):
             note_num = nc.assign("deferred_tax")
             ncl_items.append({
                 "type": "item", "desc": "Deferred tax liabilities",
-                "note": note_num, "current": dt, "prior": 0 if is_first_year else None
+                "note": note_num, "current": dt, "prior": _prior_val(md, is_first_year, "deferred_tax")
             })
 
         ncl_items.append({
             "type": "subtotal", "desc": "",
-            "current": total_ncl, "prior": 0 if is_first_year else None
+            "current": total_ncl, "prior": _prior_val(md, is_first_year, "total_non_current_liabilities")
         })
         ncl_items.append({"type": "spacer"})
         sections["non_current_liabilities"] = ncl_items
@@ -451,7 +493,7 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("trade_payables")
         cl_items.append({
             "type": "item", "desc": "Trade payables",
-            "note": note_num, "current": trade_pay, "prior": 0 if is_first_year else None
+            "note": note_num, "current": trade_pay, "prior": _prior_val(md, is_first_year, "trade_payables")
         })
 
     other_pay = safe_get(cl, "other_payables_and_accruals")
@@ -459,7 +501,24 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("other_payables")
         cl_items.append({
             "type": "item", "desc": "Other payables and accruals",
-            "note": note_num, "current": other_pay, "prior": 0 if is_first_year else None
+            "note": note_num, "current": other_pay, "prior": _prior_val(md, is_first_year, "other_payables_and_accruals")
+        })
+
+    # Borrowings (current portion)
+    borrowings_cl = safe_get(cl, "borrowings")
+    if borrowings_cl:
+        note_num = nc.assign("borrowings")  # same note as NCL borrowings
+        cl_items.append({
+            "type": "item", "desc": "Borrowings",
+            "note": note_num, "current": borrowings_cl, "prior": _prior_val(md, is_first_year, "borrowings_cl")
+        })
+
+    # Deposit received
+    deposit_rcvd = safe_get(cl, "deposit_received")
+    if deposit_rcvd:
+        cl_items.append({
+            "type": "item", "desc": "Deposit received",
+            "current": deposit_rcvd, "prior": _prior_val(md, is_first_year, "deposit_received")
         })
 
     # Tax payable
@@ -467,7 +526,7 @@ def build_sofp_sections(md, nc):
     if tax_pay:
         cl_items.append({
             "type": "item", "desc": "Tax payable",
-            "current": tax_pay, "prior": 0 if is_first_year else None
+            "current": tax_pay, "prior": _prior_val(md, is_first_year, "tax_payable")
         })
 
     # Amount due to directors
@@ -476,7 +535,7 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("due_to_directors")
         cl_items.append({
             "type": "item", "desc": "Amount due to Directors",
-            "note": note_num, "current": due_to_directors, "prior": 0 if is_first_year else None
+            "note": note_num, "current": due_to_directors, "prior": _prior_val(md, is_first_year, "amount_due_to_directors")
         })
 
     # Amount due to holding company (if classified as current)
@@ -485,18 +544,18 @@ def build_sofp_sections(md, nc):
         note_num = nc.assign("due_to_holding_company")
         cl_items.append({
             "type": "item", "desc": "Amount due to a holding company",
-            "note": note_num, "current": due_to_holding_cl, "prior": 0 if is_first_year else None
+            "note": note_num, "current": due_to_holding_cl, "prior": _prior_val(md, is_first_year, "due_to_holding_company_cl")
         })
 
     if total_cl:
         cl_items.append({
             "type": "subtotal", "desc": "",
-            "current": total_cl, "prior": 0 if is_first_year else None
+            "current": total_cl, "prior": _prior_val(md, is_first_year, "total_current_liabilities")
         })
     else:
         cl_items.append({
             "type": "subtotal", "desc": "",
-            "current": 0, "prior": 0 if is_first_year else None
+            "current": 0, "prior": _prior_val(md, is_first_year, "total_current_liabilities")
         })
 
     cl_items.append({"type": "spacer"})
@@ -505,7 +564,7 @@ def build_sofp_sections(md, nc):
     total_liabilities = safe_get(sofp, "total_liabilities")
     cl_items.append({
         "type": "subtotal", "desc": "TOTAL LIABILITIES",
-        "current": total_liabilities, "prior": 0 if is_first_year else None
+        "current": total_liabilities, "prior": _prior_val(md, is_first_year, "total_liabilities")
     })
     cl_items.append({"type": "spacer"})
 
@@ -513,7 +572,7 @@ def build_sofp_sections(md, nc):
     total_eq_liab = safe_get(sofp, "total_equity_and_liabilities")
     cl_items.append({
         "type": "total", "desc": "TOTAL EQUITY AND LIABILITIES",
-        "current": total_eq_liab, "prior": 0 if is_first_year else None
+        "current": total_eq_liab, "prior": _prior_val(md, is_first_year, "total_equity_and_liabilities")
     })
     sections["current_liabilities"] = cl_items
 
@@ -532,11 +591,12 @@ def build_soci_items(md, nc):
 
     # Revenue
     revenue = safe_get(soci, "revenue")
-    if revenue:
+    py_revenue = _prior_val(md, is_first_year, "revenue")
+    if revenue or (py_revenue and py_revenue != 0):
         note_num = nc.assign("revenue")
         items.append({
             "type": "item", "desc": "Revenue",
-            "note": note_num, "current": revenue, "prior": 0 if is_first_year else None
+            "note": note_num, "current": revenue, "prior": py_revenue
         })
 
     # Cost of sales
@@ -546,7 +606,7 @@ def build_soci_items(md, nc):
         items.append({
             "type": "item", "desc": "Cost of sales",
             "note": note_num, "current": -abs(cos) if cos > 0 else cos,
-            "prior": 0 if is_first_year else None
+            "prior": _prior_val(md, is_first_year, "cost_of_sales")
         })
 
     # Gross profit
@@ -554,7 +614,7 @@ def build_soci_items(md, nc):
     if revenue or cos:
         items.append({
             "type": "subtotal", "desc": "Gross profit/(loss)",
-            "current": gross, "prior": 0 if is_first_year else None
+            "current": gross, "prior": _prior_val(md, is_first_year, "gross_profit")
         })
         items.append({"type": "spacer"})
 
@@ -564,17 +624,18 @@ def build_soci_items(md, nc):
         note_num = nc.assign("other_income")
         items.append({
             "type": "item", "desc": "Other income",
-            "note": note_num, "current": other_income, "prior": 0 if is_first_year else None
+            "note": note_num, "current": other_income, "prior": _prior_val(md, is_first_year, "other_income")
         })
 
     # Administrative expenses
     admin_exp = safe_get(soci, "administrative_expenses", "total_administrative_expenses")
     if admin_exp:
         note_num = nc.assign("admin_expenses")
+        py_admin = _get_prior(md, "administrative_expenses")
         items.append({
             "type": "item", "desc": "Administrative expenses",
             "note": note_num, "current": -abs(admin_exp),
-            "prior": 0 if is_first_year else None
+            "prior": -abs(py_admin) if py_admin and not is_first_year else (0 if is_first_year else None)
         })
 
     # Selling and distribution expenses
@@ -584,17 +645,18 @@ def build_soci_items(md, nc):
         items.append({
             "type": "item", "desc": "Selling and distribution expenses",
             "note": note_num, "current": -abs(sd_exp),
-            "prior": 0 if is_first_year else None
+            "prior": _prior_val(md, is_first_year, "selling_expenses")
         })
 
     # Other expenses
     other_exp = safe_get(soci, "other_expenses", "total_other_expenses")
-    if other_exp:
+    py_other_exp = _get_prior(md, "other_expenses")
+    if other_exp or (py_other_exp and not is_first_year):
         note_num = nc.assign("other_expenses")
         items.append({
             "type": "item", "desc": "Other expenses",
-            "note": note_num, "current": -abs(other_exp),
-            "prior": 0 if is_first_year else None
+            "note": note_num, "current": -abs(other_exp) if other_exp else 0,
+            "prior": -abs(py_other_exp) if py_other_exp and not is_first_year else (0 if is_first_year else None)
         })
 
     # Finance costs
@@ -603,10 +665,11 @@ def build_soci_items(md, nc):
         finance = safe_get(soci, "finance_costs")
     if finance:
         note_num = nc.assign("finance_costs")
+        py_finance = _get_prior(md, "finance_costs")
         items.append({
             "type": "item", "desc": "Finance costs",
             "note": note_num, "current": -abs(finance),
-            "prior": 0 if is_first_year else None
+            "prior": -abs(py_finance) if py_finance and not is_first_year else (0 if is_first_year else None)
         })
 
     items.append({"type": "spacer"})
@@ -616,7 +679,7 @@ def build_soci_items(md, nc):
     pbt_label = "Loss before tax" if pbt < 0 else "Profit before tax"
     items.append({
         "type": "subtotal", "desc": pbt_label,
-        "current": pbt, "prior": 0 if is_first_year else None
+        "current": pbt, "prior": _prior_val(md, is_first_year, "loss_before_tax")
     })
 
     # Tax expense
@@ -625,7 +688,7 @@ def build_soci_items(md, nc):
     items.append({
         "type": "item", "desc": "Tax expense",
         "note": note_num, "current": -abs(tax) if tax else 0,
-        "prior": 0 if is_first_year else None
+        "prior": _prior_val(md, is_first_year, "tax_expense")
     })
 
     items.append({"type": "spacer"})
@@ -636,16 +699,16 @@ def build_soci_items(md, nc):
                                     default=safe_get(soci, "profit_after_tax")))
     if not pat:
         pat = pbt - abs(tax) if tax else pbt
-    pat_label = "Loss for the financial period" if pat < 0 else "Profit for the financial period"
+    pat_label = "Loss for the financial year" if pat < 0 else "Profit for the financial year"
     items.append({
         "type": "subtotal", "desc": pat_label,
-        "current": pat, "prior": 0 if is_first_year else None
+        "current": pat, "prior": _prior_val(md, is_first_year, "loss_for_year")
     })
 
     # Other comprehensive income
     items.append({
         "type": "item", "desc": "Other comprehensive income",
-        "current": 0, "prior": 0 if is_first_year else None
+        "current": 0, "prior": 0 if is_first_year else 0
     })
 
     items.append({"type": "spacer"})
@@ -653,11 +716,11 @@ def build_soci_items(md, nc):
     # Total comprehensive income/(loss)
     tci = safe_get(soci, "total_comprehensive_loss",
                    default=safe_get(soci, "total_comprehensive_income", default=pat))
-    tci_label = "Total comprehensive loss for the financial period" if tci < 0 \
-        else "Total comprehensive income for the financial period"
+    tci_label = "Total comprehensive loss for the financial year" if tci < 0 \
+        else "Total comprehensive income for the financial year"
     items.append({
         "type": "total", "desc": tci_label,
-        "current": tci, "prior": 0 if is_first_year else None
+        "current": tci, "prior": _prior_val(md, is_first_year, "total_comprehensive_loss")
     })
 
     return items
@@ -681,7 +744,9 @@ def build_soce(md):
     tci = safe_get(soci, "total_comprehensive_loss",
                    default=safe_get(soci, "total_comprehensive_income",
                                     default=safe_get(soci, "loss_for_the_period",
-                                                     default=safe_get(soci, "profit_for_the_period"))))
+                                                     default=safe_get(soci, "profit_for_the_period",
+                                                                      default=safe_get(soci, "profit_after_tax",
+                                                                                       default=safe_get(soci, "profit_before_tax"))))))
 
     columns = ["", "Share Capital", "Retained Earnings/\n(Accumulated Losses)", "Total"]
     rows = []
@@ -710,6 +775,13 @@ def build_soce(md):
         opening_re = safe_get(prior_equity, "retained_earnings", default=0)
         opening_total = opening_sc + opening_re
 
+        # Prior year comparative SOCE (opening → prior year movement → closing = current year opening)
+        py_opening_sc = safe_get(prior_equity, "opening_share_capital", default=opening_sc)
+        py_opening_re = safe_get(prior_equity, "opening_retained_earnings", default=0)
+        py_opening_total = py_opening_sc + py_opening_re
+        py_tci = safe_get(prior_equity, "total_comprehensive_loss",
+                         default=safe_get(prior_equity, "profit_loss", default=0))
+
         rows.append({
             "type": "item",
             "desc": "At beginning of financial year",
@@ -723,7 +795,7 @@ def build_soce(md):
 
     rows.append({
         "type": "total",
-        "desc": "At end of financial period",
+        "desc": "At end of financial year",
         "values": [share_capital, retained_earnings, total_equity]
     })
 
@@ -1060,8 +1132,36 @@ def build_notes(md, nc):
         if rates:
             policy_content.append({"type": "depreciation_rates", "rates": rates})
 
-    # 3.2 Financial instruments
-    policy_content.append({"type": "sub_heading", "text": "3.2  Financial Instruments"})
+    # 3.x Investment properties policy (if applicable)
+    inv_prop_nbv = safe_get(sofp, "non_current_assets", "investment_properties_nbv")
+    if inv_prop_nbv:
+        policy_content.append({"type": "sub_heading", "text": "3.2  Investment Properties"})
+        policy_content.append({
+            "type": "paragraph",
+            "text": "Investment properties are properties held to earn rental income and/or "
+                    "for capital appreciation rather than for use in the production or supply "
+                    "of goods or services, for administrative purposes, or for sale in the "
+                    "ordinary course of business."
+        })
+        policy_content.append({
+            "type": "paragraph",
+            "text": "Investment properties are measured initially at cost, including transaction "
+                    "costs. After initial recognition, investment properties are measured using "
+                    "the cost model, at cost less accumulated depreciation and accumulated "
+                    "impairment losses."
+        })
+        policy_content.append({
+            "type": "paragraph",
+            "text": "Freehold land is not depreciated. Depreciation on other investment "
+                    "properties is calculated using the straight-line method to allocate "
+                    "their cost to their residual values over their estimated useful lives."
+        })
+
+    # Renumber remaining policies based on whether inv prop exists
+    _pol_next = 3 if inv_prop_nbv else 2
+
+    # 3.x Financial instruments
+    policy_content.append({"type": "sub_heading", "text": f"3.{_pol_next}  Financial Instruments"})
     policy_content.append({
         "type": "paragraph",
         "text": "Financial instruments are recognised when the Company becomes a party to the "
@@ -1074,7 +1174,7 @@ def build_notes(md, nc):
     })
 
     # 3.3 Revenue recognition
-    policy_content.append({"type": "sub_heading", "text": "3.3  Revenue Recognition"})
+    policy_content.append({"type": "sub_heading", "text": f"3.{_pol_next+1}  Revenue Recognition"})
     policy_content.append({
         "type": "paragraph",
         "text": "Revenue is recognised to the extent that it is probable that the economic "
@@ -1083,7 +1183,7 @@ def build_notes(md, nc):
     })
 
     # 3.4 Income tax
-    policy_content.append({"type": "sub_heading", "text": "3.4  Income Tax"})
+    policy_content.append({"type": "sub_heading", "text": f"3.{_pol_next+2}  Income Tax"})
     policy_content.append({
         "type": "paragraph",
         "text": "Tax expense comprises current tax and deferred tax. Current tax is the expected "
@@ -1094,7 +1194,7 @@ def build_notes(md, nc):
     })
 
     # 3.5 Employee benefits
-    policy_content.append({"type": "sub_heading", "text": "3.5  Employee Benefits"})
+    policy_content.append({"type": "sub_heading", "text": f"3.{_pol_next+3}  Employee Benefits"})
     policy_content.append({
         "type": "paragraph",
         "text": "Short-term employee benefits are measured on an undiscounted basis and are "
@@ -1146,22 +1246,133 @@ def build_notes(md, nc):
                 ]
             })
 
+    # ---- Investment Properties note (cost model with movement schedule) ----
+    inv_prop_nbv = safe_get(sofp, "non_current_assets", "investment_properties_nbv")
+    if inv_prop_nbv:
+        note_num = nc.get("investment_properties")
+        if note_num:
+            ip_content = []
+
+            # Build investment properties data from master_data
+            properties = md.get("properties", {})
+            sofp_raw = md.get("sofp", {})
+
+            # Component breakdown
+            shoplot_cost = safe_get(sofp_raw, "investment_property_shoplot", default=0)
+            platino_cost = safe_get(sofp_raw, "investment_property_platino", default=0)
+            total_ip_cost = safe_get(sofp_raw, "investment_property", default=inv_prop_nbv)
+
+            # Investment properties are at cost model with no depreciation
+            # (freehold land and building held at cost)
+            # Build a movement schedule
+            prior_ip = _prior_val(md, is_first_year, "investment_property")
+
+            # Simple schedule: Cost only (no depreciation for investment properties at cost)
+            ip_schedule_data = []
+            year_str = fye_date.strip().split()[-1] if fye_date else ""
+
+            if is_first_year:
+                ip_schedule_data.append(["", "Freehold", "Building", "Total"])
+                ip_schedule_data.append(["", "Land", "", ""])
+                ip_schedule_data.append(["", "RM", "RM", "RM"])
+                ip_schedule_data.append([""] * 4)
+                ip_schedule_data.append(["Cost"] + [""] * 3)
+                ip_schedule_data.append(["At beginning of financial year", fmt(shoplot_cost), fmt(platino_cost), fmt(total_ip_cost)])
+                ip_schedule_data.append(["Additions", fmt(0), fmt(0), fmt(0)])
+                subtotal_cost_idx = len(ip_schedule_data)
+                ip_schedule_data.append(["At end of financial year", fmt(shoplot_cost), fmt(platino_cost), fmt(total_ip_cost)])
+                ip_schedule_data.append([""] * 4)
+                ip_schedule_data.append(["Accumulated Depreciation"] + [""] * 3)
+                ip_schedule_data.append(["At beginning of financial year", fmt(0), fmt(0), fmt(0)])
+                ip_schedule_data.append(["Charge for the financial year", fmt(0), fmt(0), fmt(0)])
+                subtotal_depr_idx = len(ip_schedule_data)
+                ip_schedule_data.append(["At end of financial year", fmt(0), fmt(0), fmt(0)])
+                ip_schedule_data.append([""] * 4)
+                total_nbv_idx = len(ip_schedule_data)
+                ip_schedule_data.append(["Net Carrying Amount", fmt(shoplot_cost), fmt(platino_cost), fmt(total_ip_cost)])
+            else:
+                ip_schedule_data.append(["", year_str, str(int(year_str)-1) if year_str.isdigit() else ""])
+                ip_schedule_data.append(["", "RM", "RM"])
+                ip_schedule_data.append([""] * 3)
+                ip_schedule_data.append(["At cost:"] + [""] * 2)
+                ip_schedule_data.append(["  Shoplot", fmt(shoplot_cost), fmt(shoplot_cost)])
+                ip_schedule_data.append(["  Serviced apartment", fmt(platino_cost), fmt(platino_cost)])
+                subtotal_cost_idx = len(ip_schedule_data)
+                ip_schedule_data.append(["", fmt(total_ip_cost), fmt(prior_ip if prior_ip else total_ip_cost)])
+                ip_schedule_data.append([""] * 3)
+                ip_schedule_data.append(["Less: Accumulated depreciation", fmt(0), fmt(0)])
+                ip_schedule_data.append([""] * 3)
+                total_nbv_idx = len(ip_schedule_data)
+                ip_schedule_data.append(["Net carrying amount", fmt(total_ip_cost), fmt(prior_ip if prior_ip else total_ip_cost)])
+                subtotal_depr_idx = -1  # not used in this layout
+
+            ip_content.append({
+                "type": "ppe_schedule",
+                "data": ip_schedule_data,
+                "header_rows": 3 if is_first_year else 2,
+                "subtotal_rows": [subtotal_cost_idx] + ([subtotal_depr_idx] if subtotal_depr_idx >= 0 else []),
+                "total_rows": [total_nbv_idx],
+                "font_size": 8,
+                "bold_values": ["Cost", "Accumulated Depreciation", "Net Carrying Amount",
+                                "At cost:", "Less: Accumulated depreciation", "Net carrying amount"]
+            })
+
+            ip_content.append({
+                "type": "paragraph",
+                "text": "Investment properties are measured using the cost model in accordance "
+                        "with Section 16 of MPERS. The properties are held to earn rental "
+                        "income and/or for capital appreciation."
+            })
+
+            # Security paragraph
+            term_loans_ip = md.get("term_loans", {})
+            security_details = []
+            if term_loans_ip:
+                for tl_key in sorted(term_loans_ip.keys()):
+                    if tl_key.endswith("_security"):
+                        bank_key = tl_key.replace("_security", "_bank")
+                        bank_name = term_loans_ip.get(bank_key, "a financial institution")
+                        security_details.append(f"{term_loans_ip[tl_key]} (charged to {bank_name})")
+
+            if security_details:
+                ip_content.append({
+                    "type": "paragraph",
+                    "text": "The investment properties are pledged as security for banking "
+                            "facilities granted to the Company (Note " +
+                            str(nc.get("borrowings", "[X]")) + ")."
+                })
+
+            notes.append({
+                "number": note_num, "title": "INVESTMENT PROPERTIES",
+                "new_page": True, "content": ip_content
+            })
+
     # ---- Dynamic notes for non-zero SOFP items ----
 
-    # Other receivables
+    # Other receivables — with detailed breakdown
     other_rec = safe_get(sofp, "current_assets", "other_receivables")
     if other_rec:
         note_num = nc.get("other_receivables")
         if note_num:
+            sofp_raw = md.get("sofp", {})
+            or_prepayment = sofp_raw.get("other_receivables_prepayment", 0)
+            or_deposit = sofp_raw.get("other_receivables_deposit", 0)
+            or_items = []
+            if or_prepayment or or_deposit:
+                if or_prepayment:
+                    or_items.append(("Prepayment", or_prepayment,
+                                     _prior_val(md, is_first_year, "prepayments")))
+                if or_deposit:
+                    or_items.append(("Deposits", or_deposit,
+                                     _prior_val(md, is_first_year, "deposits")))
+            else:
+                or_items = [("Other receivables", other_rec, 0 if is_first_year else None)]
             notes.append({
                 "number": note_num, "title": "OTHER RECEIVABLES", "new_page": False,
                 "content": [
                     {"type": "table", "header_rows": 2,
                      "subtotal_rows": [], "total_rows": [-1],
-                     "data": _build_simple_note_table(
-                         [("Other receivables", other_rec, 0 if is_first_year else None)],
-                         fye_date, is_first_year
-                     )}
+                     "data": _build_simple_note_table(or_items, fye_date, is_first_year)}
                 ]
             })
 
@@ -1178,16 +1389,17 @@ def build_notes(md, nc):
                     if k.startswith("total") or not isinstance(v, (int, float)):
                         continue
                     label = k.replace("_", " ").title()
-                    dep_items.append((label, v, 0 if is_first_year else None))
+                    dep_items.append((label, v, _prior_val(md, is_first_year, f"deposits_{k}")))
             prepayments = dep_pre_data.get("prepayments", {})
             if isinstance(prepayments, dict):
                 for k, v in prepayments.items():
                     if k.startswith("total") or not isinstance(v, (int, float)):
                         continue
                     label = k.replace("_", " ").title()
-                    dep_items.append((label, v, 0 if is_first_year else None))
+                    dep_items.append((label, v, _prior_val(md, is_first_year, f"prepayments_{k}")))
             if not dep_items:
-                dep_items = [("Deposits and prepayments", dep_pre_total, 0 if is_first_year else None)]
+                dep_items = [("Deposits and prepayments", dep_pre_total,
+                              _prior_val(md, is_first_year, "deposits_and_prepayments"))]
             notes.append({
                 "number": note_num, "title": "DEPOSITS AND PREPAYMENTS", "new_page": False,
                 "content": [
@@ -1254,11 +1466,11 @@ def build_notes(md, nc):
             cash_at_bank = safe_get(ca, "cash_at_bank")
             cash_in_hand = safe_get(ca, "cash_in_hand")
             if cash_at_bank:
-                cash_items.append(("Cash at bank", cash_at_bank, 0 if is_first_year else None))
+                cash_items.append(("Cash at bank", cash_at_bank, _prior_val(md, is_first_year, "cash_and_bank")))
             if cash_in_hand:
                 cash_items.append(("Cash in hand", cash_in_hand, 0 if is_first_year else None))
             if not cash_items:
-                cash_items = [("Cash and bank balances", cash, 0 if is_first_year else None)]
+                cash_items = [("Cash and bank balances", cash, _prior_val(md, is_first_year, "cash_and_bank"))]
             notes.append({
                 "number": note_num, "title": "CASH AND BANK BALANCES", "new_page": False,
                 "content": [
@@ -1268,24 +1480,50 @@ def build_notes(md, nc):
                 ]
             })
 
-    # Share capital
+    # Share capital — with number of shares table and paragraph
     share_cap = safe_get(sofp, "equity", "share_capital")
     if share_cap:
         note_num = nc.get("share_capital")
         if note_num:
             num_shares = safe_get(sofp, "equity", "share_capital_ordinary_shares",
                                   default=int(share_cap))
+            sc_content = []
+            # Table showing number of shares and RM value
+            year_str = fye_date.strip().split()[-1] if fye_date else ""
+            py_shares = num_shares  # shares unchanged
+            py_cap = _prior_val(md, is_first_year, "share_capital")
+
+            if is_first_year:
+                sc_table = [
+                    ["", "Number of", ""],
+                    ["", "shares", "RM"],
+                    ["Issued and fully paid:", "", ""],
+                    ["Ordinary shares", fmt(num_shares), fmt(share_cap)],
+                ]
+            else:
+                prior_year_str = str(int(year_str) - 1) if year_str.isdigit() else ""
+                sc_table = [
+                    ["", "Number of", "", "Number of", ""],
+                    ["", "shares", "RM", "shares", "RM"],
+                    ["Issued and fully paid:", "", "", "", ""],
+                    ["Ordinary shares", fmt(num_shares), fmt(share_cap),
+                     fmt(py_shares), fmt(py_cap) if py_cap is not None else "-"],
+                ]
+            sc_content.append({
+                "type": "table", "header_rows": 2,
+                "subtotal_rows": [], "total_rows": [],
+                "data": sc_table
+            })
+            sc_content.append({
+                "type": "paragraph",
+                "text": "The holders of ordinary shares are entitled to receive dividends "
+                        "as declared from time to time, and are entitled to one vote per "
+                        "share at meetings of the Company. All ordinary shares rank equally "
+                        "with regard to the Company's residual assets."
+            })
             notes.append({
                 "number": note_num, "title": "SHARE CAPITAL", "new_page": False,
-                "content": [
-                    {"type": "table", "header_rows": 2,
-                     "subtotal_rows": [], "total_rows": [-1],
-                     "data": _build_simple_note_table(
-                         [(f"Issued and fully paid:\n{fmt(num_shares)} ordinary shares",
-                           share_cap, 0 if is_first_year else None)],
-                         fye_date, is_first_year
-                     )}
-                ]
+                "content": sc_content
             })
 
     # Amount due to holding company
@@ -1313,17 +1551,273 @@ def build_notes(md, nc):
                 ]
             })
 
+    # ---- Borrowings note ----
+    sofp_raw = md.get("sofp", {})
+    total_borrowings = safe_get(sofp_raw, "total_borrowings", default=0)
+    borrowings_ncl_val = safe_get(sofp, "non_current_liabilities", "borrowings")
+    borrowings_cl_val = safe_get(sofp, "current_liabilities", "borrowings")
+    if not total_borrowings:
+        total_borrowings = borrowings_ncl_val + borrowings_cl_val
+    if total_borrowings:
+        note_num = nc.get("borrowings")
+        if note_num:
+            borr_content = []
+            term_loans = md.get("term_loans", {})
+
+            # Build current/non-current breakdown table
+            borr_items_current = []
+            borr_items_noncurrent = []
+
+            # Extract individual loan details (tl1, tl2, etc.)
+            import re as _re
+            tl_keys = set()
+            for k in term_loans.keys():
+                m = _re.match(r'(tl\d+)', k)
+                if m:
+                    tl_keys.add(m.group(1))
+
+            for tl_prefix in sorted(tl_keys):
+                bank = term_loans.get(f"{tl_prefix}_bank", "Bank")
+                balance = term_loans.get(f"{tl_prefix}_balance", 0)
+                # Get current/non-current split from sofp
+                # Try matching by bank name
+                if "public" in bank.lower() or "pbb" in bank.lower():
+                    cl_amt = sofp_raw.get("term_loan_pbb_current", 0)
+                    ncl_amt = sofp_raw.get("term_loan_pbb_non_current", 0)
+                elif "cimb" in bank.lower():
+                    cl_amt = sofp_raw.get("term_loan_cimb_current", 0)
+                    ncl_amt = sofp_raw.get("term_loan_cimb_non_current", 0)
+                else:
+                    cl_amt = 0
+                    ncl_amt = balance
+
+                if cl_amt:
+                    borr_items_current.append((f"Term loan - {bank}", cl_amt, None))
+                if ncl_amt:
+                    borr_items_noncurrent.append((f"Term loan - {bank}", ncl_amt, None))
+
+            # If no detailed breakdown, use totals
+            if not borr_items_current and borrowings_cl_val:
+                borr_items_current = [("Secured bank borrowings", borrowings_cl_val,
+                                       _prior_val(md, is_first_year, "borrowings_cl"))]
+            if not borr_items_noncurrent and borrowings_ncl_val:
+                borr_items_noncurrent = [("Secured bank borrowings", borrowings_ncl_val,
+                                          _prior_val(md, is_first_year, "borrowings_ncl"))]
+
+            # Build combined table
+            year_str = fye_date.strip().split()[-1] if fye_date else ""
+            borr_table = []
+            if is_first_year:
+                borr_table.append(["", year_str])
+                borr_table.append(["", "RM"])
+            else:
+                prior_year_str = str(int(year_str) - 1) if year_str.isdigit() else ""
+                borr_table.append(["", year_str, prior_year_str])
+                borr_table.append(["", "RM", "RM"])
+
+            borr_table.append(["Current:", "", ""] if not is_first_year else ["Current:", ""])
+            for desc, amt, py_amt in borr_items_current:
+                if is_first_year:
+                    borr_table.append([f"  {desc}", fmt(amt)])
+                else:
+                    borr_table.append([f"  {desc}", fmt(amt), fmt(py_amt) if py_amt is not None else "-"])
+
+            # Current subtotal
+            c_total = sum(x[1] for x in borr_items_current if isinstance(x[1], (int, float)))
+            py_c_total = _prior_val(md, is_first_year, "borrowings_cl")
+            if is_first_year:
+                borr_table.append(["", fmt(c_total)])
+            else:
+                borr_table.append(["", fmt(c_total), fmt(py_c_total) if py_c_total is not None else "-"])
+
+            borr_table.append([""] * (2 if is_first_year else 3))
+            borr_table.append(["Non-current:", "", ""] if not is_first_year else ["Non-current:", ""])
+            for desc, amt, py_amt in borr_items_noncurrent:
+                if is_first_year:
+                    borr_table.append([f"  {desc}", fmt(amt)])
+                else:
+                    borr_table.append([f"  {desc}", fmt(amt), fmt(py_amt) if py_amt is not None else "-"])
+
+            nc_total = sum(x[1] for x in borr_items_noncurrent if isinstance(x[1], (int, float)))
+            py_nc_total = _prior_val(md, is_first_year, "borrowings_ncl")
+            if is_first_year:
+                borr_table.append(["", fmt(nc_total)])
+            else:
+                borr_table.append(["", fmt(nc_total), fmt(py_nc_total) if py_nc_total is not None else "-"])
+
+            borr_content.append({
+                "type": "table", "header_rows": 2,
+                "subtotal_rows": [], "total_rows": [],
+                "data": borr_table
+            })
+
+            # Security details
+            security_lines = []
+            for tl_prefix in sorted(tl_keys):
+                security = term_loans.get(f"{tl_prefix}_security", "")
+                bank = term_loans.get(f"{tl_prefix}_bank", "Bank")
+                if security:
+                    security_lines.append(f"- {bank}: Secured by charge over {security}")
+            if security_lines:
+                borr_content.append({
+                    "type": "paragraph",
+                    "text": "The bank borrowings are secured by:\n" + "\n".join(security_lines)
+                })
+            else:
+                borr_content.append({
+                    "type": "paragraph",
+                    "text": "The bank borrowings are secured by a charge over the investment "
+                            "properties of the Company."
+                })
+
+            notes.append({
+                "number": note_num, "title": "BORROWINGS",
+                "new_page": False, "content": borr_content
+            })
+
+    # ---- Other payables and accruals note ----
+    other_pay_total = safe_get(sofp, "current_liabilities", "other_payables_and_accruals")
+    if other_pay_total:
+        note_num = nc.get("other_payables")
+        if note_num:
+            sofp_raw_op = md.get("sofp", {})
+            accruals_val = sofp_raw_op.get("accruals", 0)
+            other_pay_val = sofp_raw_op.get("other_payables", 0)
+            deposit_rcvd_val = sofp_raw_op.get("deposit_received", 0)
+
+            op_items = []
+            if accruals_val:
+                op_items.append(("Accruals", accruals_val,
+                                 _prior_val(md, is_first_year, "accruals")))
+            if other_pay_val:
+                op_items.append(("Other payables", other_pay_val,
+                                 _prior_val(md, is_first_year, "other_payables")))
+            if not op_items:
+                op_items = [("Other payables and accruals", other_pay_total,
+                             _prior_val(md, is_first_year, "other_payables_and_accruals"))]
+
+            notes.append({
+                "number": note_num, "title": "OTHER PAYABLES AND ACCRUALS",
+                "new_page": False,
+                "content": [
+                    {"type": "table", "header_rows": 2,
+                     "subtotal_rows": [], "total_rows": [-1],
+                     "data": _build_simple_note_table(op_items, fye_date, is_first_year)}
+                ]
+            })
+
+    # ---- Amount due to Directors note ----
+    due_to_dirs = safe_get(sofp, "current_liabilities", "amount_due_to_directors")
+    if due_to_dirs:
+        note_num = nc.get("due_to_directors")
+        if note_num:
+            dir_content = [
+                {"type": "paragraph",
+                 "text": "The amount due to Directors is unsecured, interest-free and "
+                         "repayable on demand."},
+            ]
+
+            # Show breakdown by director if available
+            directors_data = md.get("directors", {})
+            dir_items = []
+            if isinstance(directors_data, dict):
+                for key in sorted(directors_data.keys()):
+                    if isinstance(directors_data[key], dict) and "name" in directors_data[key]:
+                        d = directors_data[key]
+                        # Look for aod (amount owing to director) in master_data
+                        aod_key = key.replace("director_", "director_") + "_aod"
+                        aod_key2 = f"directors.{key}_aod"
+                        aod_val = directors_data.get(f"{key}_aod", 0)
+                        if not aod_val:
+                            aod_val = directors_data.get(aod_key, 0)
+                        # Check flat format
+                        if not aod_val:
+                            flat_sofp = md.get("sofp", {})
+                            # Try from directors section
+                            for dk, dv in directors_data.items():
+                                if dk.endswith("_aod") and dk.startswith(key.replace(".name", "").replace("name", "")):
+                                    aod_val = dv if isinstance(dv, (int, float)) else 0
+                                    break
+
+            # If we have individual director amounts from master_data
+            dir_aod_items = []
+            for i in range(1, 10):
+                d_name = directors_data.get(f"director_{i}_name",
+                         directors_data.get(f"director_{i}", {}).get("name", "") if isinstance(directors_data.get(f"director_{i}"), dict) else "")
+                d_aod = directors_data.get(f"director_{i}_aod", 0)
+                if d_name and d_aod:
+                    dir_aod_items.append((d_name, d_aod, None))
+
+            if dir_aod_items:
+                dir_content.append({
+                    "type": "table", "header_rows": 2,
+                    "subtotal_rows": [], "total_rows": [-1],
+                    "data": _build_simple_note_table(dir_aod_items, fye_date, is_first_year)
+                })
+            else:
+                dir_content.append({
+                    "type": "table", "header_rows": 2,
+                    "subtotal_rows": [], "total_rows": [-1],
+                    "data": _build_simple_note_table(
+                        [("Amount due to Directors", due_to_dirs,
+                          _prior_val(md, is_first_year, "amount_due_to_directors"))],
+                        fye_date, is_first_year)
+                })
+
+            notes.append({
+                "number": note_num, "title": "AMOUNT DUE TO DIRECTORS",
+                "new_page": False, "content": dir_content
+            })
+
+    # ---- Revenue note ----
+    soci_raw = md.get("soci", {})
+    revenue_total = safe_get(soci_raw, "revenue", default=0)
+    if revenue_total:
+        note_num = nc.get("revenue")
+        if note_num:
+            rev_items = []
+            # Look for revenue breakdown in master_data
+            shop_rental = soci_raw.get("revenue_shop_rental", 0)
+            accommodation_total = soci_raw.get("revenue_accommodation_total", 0)
+            return_inwards = soci_raw.get("return_inwards", 0)
+
+            if shop_rental or accommodation_total:
+                if shop_rental:
+                    rev_items.append(("Rental income", shop_rental,
+                                      _prior_val(md, is_first_year, "rental_income")))
+                if accommodation_total:
+                    rev_items.append(("Accommodation income", accommodation_total, None))
+                if return_inwards:
+                    rev_items.append(("Less: Return inwards", -abs(return_inwards), None))
+            else:
+                # Fallback: single line
+                rev_items = [("Revenue", revenue_total,
+                              _prior_val(md, is_first_year, "revenue"))]
+
+            notes.append({
+                "number": note_num, "title": "REVENUE", "new_page": False,
+                "content": [
+                    {"type": "table", "header_rows": 2,
+                     "subtotal_rows": [], "total_rows": [-1],
+                     "data": _build_simple_note_table(rev_items, fye_date, is_first_year)}
+                ]
+            })
+
     # ---- Other income note ----
     other_income_data = soci.get("other_income", {})
     if isinstance(other_income_data, dict) and safe_get(other_income_data, "total_other_income"):
         note_num = nc.get("other_income")
         if note_num:
             oi_items = []
+            py = md.get("prior_year", {}) if not is_first_year else {}
             for k, v in other_income_data.items():
                 if k.startswith("total") or not isinstance(v, (int, float)):
                     continue
                 label = k.replace("_", " ").title()
-                oi_items.append((label, v, 0 if is_first_year else None))
+                # Try to find matching prior year value
+                py_key = f"expenses_{k}" if k != "interest_income" else k
+                py_val_note = py.get(k, py.get(py_key, 0 if is_first_year else None))
+                oi_items.append((label, v, py_val_note))
             if oi_items:
                 notes.append({
                     "number": note_num, "title": "OTHER INCOME", "new_page": False,
@@ -1340,11 +1834,14 @@ def build_notes(md, nc):
         note_num = nc.get("admin_expenses")
         if note_num:
             admin_items = []
+            py = md.get("prior_year", {}) if not is_first_year else {}
             for k, v in admin_data.items():
                 if k.startswith("total") or not isinstance(v, (int, float)):
                     continue
                 label = k.replace("_", " ").title()
-                admin_items.append((label, v, 0 if is_first_year else None))
+                # Try to find matching prior year expense detail
+                py_val_note = py.get(f"expenses_{k}", 0 if is_first_year else None)
+                admin_items.append((label, v, py_val_note))
             if admin_items:
                 notes.append({
                     "number": note_num, "title": "ADMINISTRATIVE EXPENSES", "new_page": False,
@@ -1355,27 +1852,107 @@ def build_notes(md, nc):
                     ]
                 })
 
+    # ---- Profit/(Loss) before tax note ----
+    soci_raw_pbt = md.get("soci", {})
+    pbt_val = safe_get(soci_raw_pbt, "profit_before_tax",
+                       default=safe_get(soci_raw_pbt, "loss_before_tax", default=0))
+    if pbt_val or True:  # Always generate this note
+        note_num = nc.assign("profit_before_tax")
+        pbt_title = "LOSS BEFORE TAX" if pbt_val < 0 else "PROFIT BEFORE TAX"
+        pbt_content = [
+            {"type": "paragraph",
+             "text": f"{pbt_title.title()} is arrived at after charging/(crediting):"},
+        ]
+
+        # Key items to disclose
+        pbt_items = []
+        # Auditors' remuneration
+        audit_fee = soci_raw_pbt.get("expenses_professional_fees", 0)
+        if audit_fee:
+            pbt_items.append(("Auditors' remuneration", audit_fee,
+                              _prior_val(md, is_first_year, "expenses_audit_fee")))
+
+        # Depreciation (investment properties - zero for cost model at cost)
+        # Directors' remuneration - from directors section
+        directors_data_pbt = md.get("directors", {})
+        total_aod_movement = 0  # placeholder
+        dir_rem = directors_data_pbt.get("total_remuneration", 0)
+        if dir_rem:
+            pbt_items.append(("Directors' remuneration", dir_rem, None))
+
+        # Interest expense on borrowings
+        finance_costs_val = soci_raw_pbt.get("finance_costs", 0)
+        if finance_costs_val:
+            pbt_items.append(("Interest expense on borrowings", finance_costs_val,
+                              _prior_val(md, is_first_year, "finance_costs")))
+
+        # Rental expense
+        rental_exp = soci_raw_pbt.get("expenses_rental_total", 0)
+        if rental_exp:
+            pbt_items.append(("Rental expense", rental_exp, None))
+
+        if pbt_items:
+            pbt_content.append({
+                "type": "table", "header_rows": 2,
+                "subtotal_rows": [], "total_rows": [],
+                "data": _build_simple_note_table(pbt_items, fye_date, is_first_year)
+            })
+
+        notes.append({
+            "number": note_num, "title": pbt_title,
+            "new_page": False, "content": pbt_content
+        })
+
     # ---- Tax expense note ----
     tax = md.get("tax", {})
     note_num = nc.get("tax_expense")
     if note_num:
-        tax_content = [
-            {"type": "paragraph",
-             "text": tax.get("tax_note",
-                             "The Company incurred a loss for the financial period. "
-                             "No tax payable for the current financial period.")}
-        ]
+        pbt_for_tax = safe_get(soci_raw_pbt, "profit_before_tax",
+                               default=safe_get(soci_raw_pbt, "loss_before_tax", default=0))
+        tax_content = []
         current_tax = safe_get(tax, "current_tax")
+        under_over = safe_get(tax, "under_over_provision")
         deferred_tax_amt = safe_get(tax, "deferred_tax")
+        total_tax = safe_get(soci_raw_pbt, "tax_expense", default=0)
+
         tax_items = [
-            ("Current tax", current_tax, 0 if is_first_year else None),
-            ("Deferred tax", deferred_tax_amt, 0 if is_first_year else None),
+            ("Current tax", current_tax, _prior_val(md, is_first_year, "tax_expense")),
         ]
+        if under_over:
+            tax_items.append(("Under/(over) provision in prior year", under_over, 0))
+        if deferred_tax_amt:
+            tax_items.append(("Deferred tax", deferred_tax_amt, 0))
+
         tax_content.append({
             "type": "table", "header_rows": 2,
             "subtotal_rows": [], "total_rows": [-1],
             "data": _build_simple_note_table(tax_items, fye_date, is_first_year)
         })
+
+        # Tax reconciliation paragraph
+        if pbt_for_tax > 0 and total_tax == 0:
+            tax_content.append({
+                "type": "paragraph",
+                "text": "The Company's effective tax rate for the current financial year "
+                        "differs from the Malaysian statutory tax rate of 24% as a result "
+                        "of the following:"
+            })
+            tax_content.append({
+                "type": "paragraph",
+                "text": "[Tax reconciliation details to be confirmed — expected items: "
+                        "non-deductible expenses, capital allowances, tax losses utilised]"
+            })
+        elif pbt_for_tax <= 0:
+            tax_content.append({
+                "type": "paragraph",
+                "text": tax.get("tax_note",
+                                "No tax is payable as the Company incurred a tax loss "
+                                "for the current financial year. The unabsorbed tax losses "
+                                "and capital allowances are available for offset against "
+                                "future taxable profits, subject to the provisions of the "
+                                "Income Tax Act 1967.")
+            })
+
         notes.append({
             "number": note_num, "title": "TAX EXPENSE", "new_page": False,
             "content": tax_content
@@ -1812,7 +2389,12 @@ def build_fs_data(md):
                 director_names.append(d["name"])
 
     # Note counter for cross-referencing
+    # Pre-assign notes 1-4 for standard sections so SOFP/SOCI items get note 5+
     nc = NoteCounter()
+    nc.assign("general_info")          # Note 1
+    nc.assign("basis_of_preparation")  # Note 2
+    nc.assign("accounting_policies")   # Note 3
+    nc.assign("critical_judgements")   # Note 4
 
     # Company dict
     fs_company = {
@@ -1888,7 +2470,7 @@ ACCOUNT_MAPPINGS = [
     (["furniture", "fittings"], "SOFP", "Property, plant and equipment", "C1"),
     (["renovation"], "SOFP", "Property, plant and equipment", "C1"),
     # Assets - Investment properties
-    (["investment propert"], "SOFP", "Investment properties", "C2"),
+    (["investment propert", "shoplot", "ser.ap", "apartment"], "SOFP", "Investment properties", "C2"),
     # Assets - Intangibles
     (["intangible", "goodwill", "software"], "SOFP", "Intangible assets", "C3"),
     # Assets - Investments
@@ -1898,61 +2480,86 @@ ACCOUNT_MAPPINGS = [
     # Assets - Trade receivables
     (["trade receivable", "trade debtor"], "SOFP", "Trade receivables", "C6"),
     # Assets - Other receivables
-    (["other receivable", "other debtor", "deposit", "prepayment", "prepaid"],
+    (["other receivable", "other debtor", "deposit", "prepayment", "prepaid", "prepay"],
      "SOFP", "Other receivables, deposits and prepayments", "C7"),
     # Assets - Related party (asset)
     (["due from related", "due from director", "intercompany receivable",
       "related company receivable", "amount due from"],
      "SOFP", "Amount due from related parties", "C8"),
     # Assets - Cash
-    (["cash", "bank", "fixed deposit", "petty cash"], "SOFP", "Cash and bank balances", "C9"),
+    (["cash", "bank", "fixed deposit", "petty cash", "pbb [", "cimb ["],
+     "SOFP", "Cash and bank balances", "C9"),
     # Assets - Tax receivable
     (["tax recoverable", "tax refund", "tax asset"], "SOFP", "Tax recoverable", "C10"),
     # Equity
-    (["share capital", "ordinary share", "issued capital"], "SOFP", "Share capital", "D1"),
+    (["share capital", "ordinary share", "issued capital", "capital"],
+     "SOFP", "Share capital", "D1"),
     (["reserve"], "SOFP", "Reserves", "D2"),
     (["retained earning", "accumulated loss", "accumulated profit"],
      "SOFP", "Retained earnings", "D3"),
-    # Liabilities - Borrowings
-    (["borrowing", "loan", "term loan", "overdraft", "holding company"],
+    # Liabilities - Borrowings (must be before "int [" finance costs check)
+    (["borrowing", "loan", "term loan", "overdraft", "holding company", "tl0"],
      "SOFP", "Borrowings", "D5"),
     (["hire purchase", "lease", "right of use"], "SOFP", "Hire purchase/Lease payables", "D6"),
     # Liabilities - Trade payables
     (["trade payable", "trade creditor"], "SOFP", "Trade payables", "D7"),
-    # Liabilities - Other payables
-    (["other payable", "other creditor", "accrual", "accrued"],
+    # Liabilities - Other payables & accruals
+    (["other payable", "other creditor", "accrual", "accrued", "accr-", "dep.rcd"],
      "SOFP", "Other payables and accruals", "D8"),
     # Liabilities - Directors
-    (["due to director", "director payable", "director advance"],
+    (["due to director", "director payable", "director advance", "aod "],
      "SOFP", "Amount due to Directors", "D9"),
     # Liabilities - Tax
     (["tax payable", "provision for tax", "income tax"], "SOFP", "Tax payable", "D11"),
     (["deferred tax"], "SOFP", "Deferred tax", "D12"),
     # Income
     (["revenue", "sales"], "SOCI", "Revenue", "E1"),
+    (["return inward"], "SOCI", "Revenue", "E1"),
     (["cost of sale", "cost of good", "cogs", "direct cost"],
      "SOCI", "Cost of sales", "E2"),
-    (["other income", "interest income", "gain on disposal", "miscellaneous income"],
+    (["other income", "interest income", "gain on disposal", "miscellaneous income",
+      "interest earn"],
      "SOCI", "Other income", "E3"),
-    # Expenses
+    # Expenses - Finance costs (must be before admin to catch "int [" before generic "ins.")
+    (["finance cost", "interest expense", "bank interest", "int ["],
+     "SOCI", "Finance costs", "E7"),
+    # Expenses - Administrative
     (["admin", "general expense", "office expense", "depreciation", "salary",
-      "wage", "rental", "utilities", "telephone", "insurance", "professional fee",
-      "secretarial", "subscription", "maintenance", "repair", "entertainment",
-      "travel", "postage", "printing", "cleaning", "water", "electric",
-      "internet", "road tax", "upkeep", "hostel", "penalty", "agent fee",
-      "design fee", "quit rent", "assessment", "tax fee", "bank charge"],
+      "wage", "rental", "utilities", "telephone", "insurance", "ins.",
+      "professional fee", "secretary", "secretarial", "subscription",
+      "maintenance", "repair", "entertainment", "travel", "postage", "printing",
+      "cleaning", "water", "electric", "internet", "road tax", "upkeep",
+      "hostel", "penalty", "agent fee", "design fee", "quit rent", "assessment",
+      "tax fee", "tax service", "bank charge", "service tax", "base service",
+      "mfee", "sfund", "swfee", "operator", "profit sharing", "str ",
+      "stationery"],
      "SOCI", "Administrative expenses", "E4"),
     (["selling", "marketing", "advertising", "commission", "promotion"],
      "SOCI", "Selling and distribution expenses", "E5"),
     (["other expense"], "SOCI", "Other expenses", "E6"),
-    (["finance cost", "interest expense", "bank interest"],
-     "SOCI", "Finance costs", "E7"),
     (["tax expense", "income tax expense"], "SOCI", "Tax expense", "E8"),
 ]
 
 
-def classify_account(account_name):
-    """Classify an account name using keyword matching. Returns (fs_section, fs_caption, wp_ref) or None."""
+def classify_account(account_name, account_code=""):
+    """Classify an account using code prefix (priority) then keyword matching.
+    Returns (fs_section, fs_caption, wp_ref) or None."""
+    # Code-prefix overrides: disambiguate accounts where keywords would misfire
+    code = str(account_code).strip()
+    CODE_PREFIX_MAP = {
+        "9": None,   # 9xx = expenses, fall through to keyword matching
+        "920": ("SOCI", "Finance costs", "E7"),          # INT [TLxx] interest expense
+        "904": ("SOCI", "Administrative expenses", "E4"),  # BANK CHARGES
+    }
+    # Check 3-digit prefix first, then 1-digit
+    for prefix_len in (3, 1):
+        prefix = code[:prefix_len]
+        if prefix in CODE_PREFIX_MAP:
+            result = CODE_PREFIX_MAP[prefix]
+            if result is not None:
+                return result
+            break  # None means fall through to keyword matching
+
     name_lower = account_name.lower()
     for keywords, fs_section, fs_caption, wp_ref in ACCOUNT_MAPPINGS:
         for kw in keywords:
@@ -2074,7 +2681,7 @@ def generate_tb_mapping(md, output_path, engagement_dir):
     if tb_data:
         # Use actual TB data
         for row_idx, (code, name, debit, credit, balance) in enumerate(tb_data, 2):
-            classification = classify_account(name)
+            classification = classify_account(name, code)
 
             ws.cell(row=row_idx, column=1, value=code).font = data_font
             ws.cell(row=row_idx, column=2, value=name).font = data_font

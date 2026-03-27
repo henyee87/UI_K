@@ -13,7 +13,39 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const require = createRequire(import.meta.url);
-const Database = require('better-sqlite3');
+
+// ── SQLite (optional — graceful fallback if native module unavailable) ──
+let db = null;
+let logInsert = null;
+try {
+  const Database = require('better-sqlite3');
+  const DB_PATH = path.join(__dirname, 'logs.db');
+  db = new Database(DB_PATH);
+  db.pragma('journal_mode = WAL');
+  db.pragma('synchronous = NORMAL');
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS logs (
+      id          INTEGER PRIMARY KEY AUTOINCREMENT,
+      ts          TEXT    DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now','localtime')),
+      level       TEXT    NOT NULL DEFAULT 'info',
+      category    TEXT    NOT NULL,
+      username    TEXT,
+      session_id  TEXT,
+      message     TEXT    NOT NULL,
+      data        TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_logs_ts       ON logs(ts);
+    CREATE INDEX IF NOT EXISTS idx_logs_category ON logs(category);
+    CREATE INDEX IF NOT EXISTS idx_logs_level    ON logs(level);
+    CREATE INDEX IF NOT EXISTS idx_logs_session  ON logs(session_id);
+  `);
+  logInsert = db.prepare(`
+    INSERT INTO logs (level, category, username, session_id, message, data)
+    VALUES (@level, @category, @username, @session_id, @message, @data)
+  `);
+} catch (e) {
+  process.stderr.write(`[WARN] better-sqlite3 unavailable (${e.message}). Logging to stderr only.\n`);
+}
 
 const PORT = process.env.PORT || 8080;
 const PASSWORD = process.env.UI_K_PASSWORD || 'changeme';
@@ -21,42 +53,16 @@ const MAX_HISTORY = 100;
 const UPLOAD_DIR = path.join(__dirname, 'uploads');
 if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
-// ── SQLite Logging ────────────────────────────────────────────────
-const DB_PATH = path.join(__dirname, 'logs.db');
-const db = new Database(DB_PATH);
-db.pragma('journal_mode = WAL');
-db.pragma('synchronous = NORMAL');
-
-db.exec(`
-  CREATE TABLE IF NOT EXISTS logs (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    ts          TEXT    DEFAULT (strftime('%Y-%m-%d %H:%M:%f','now','localtime')),
-    level       TEXT    NOT NULL DEFAULT 'info',
-    category    TEXT    NOT NULL,
-    username    TEXT,
-    session_id  TEXT,
-    message     TEXT    NOT NULL,
-    data        TEXT
-  );
-  CREATE INDEX IF NOT EXISTS idx_logs_ts       ON logs(ts);
-  CREATE INDEX IF NOT EXISTS idx_logs_category ON logs(category);
-  CREATE INDEX IF NOT EXISTS idx_logs_level    ON logs(level);
-  CREATE INDEX IF NOT EXISTS idx_logs_session  ON logs(session_id);
-`);
-
-const logInsert = db.prepare(`
-  INSERT INTO logs (level, category, username, session_id, message, data)
-  VALUES (@level, @category, @username, @session_id, @message, @data)
-`);
-
 function log(level, category, message, extra = {}) {
   const { username = null, session_id = null, data = null } = extra;
-  try {
-    logInsert.run({
-      level, category, username, session_id, message,
-      data: data != null ? (typeof data === 'string' ? data : JSON.stringify(data)) : null,
-    });
-  } catch (e) { /* don't let logging crash the server */ }
+  if (logInsert) {
+    try {
+      logInsert.run({
+        level, category, username, session_id, message,
+        data: data != null ? (typeof data === 'string' ? data : JSON.stringify(data)) : null,
+      });
+    } catch (e) { /* don't let logging crash the server */ }
+  }
   const tag = `[${level.toUpperCase()}] [${category}]`;
   const userTag = username ? ` [${username}]` : '';
   // Write to stderr so it doesn't interfere with MCP stdio on stdout
@@ -73,6 +79,7 @@ app.use('/downloads', express.static(CLIENTS_DIR));
 
 // ── Logs Viewer API ───────────────────────────────────────────────
 app.get('/api/logs', (req, res) => {
+  if (!db) return res.json({ total: 0, rows: [], note: 'SQLite unavailable' });
   const authPw = req.query.password || req.headers['x-password'];
   if (authPw !== PASSWORD) return res.status(401).json({ error: 'Unauthorized' });
   const limit    = Math.min(parseInt(req.query.limit) || 100, 1000);
@@ -93,6 +100,7 @@ app.get('/api/logs', (req, res) => {
 });
 
 app.get('/api/logs/stats', (req, res) => {
+  if (!db) return res.json({ total: 0, errors: 0, warnings: 0, claude_events: 0, uploads: 0, auth_events: 0, note: 'SQLite unavailable' });
   const authPw = req.query.password || req.headers['x-password'];
   if (authPw !== PASSWORD) return res.status(401).json({ error: 'Unauthorized' });
   const stats = db.prepare(`
@@ -363,12 +371,12 @@ document.getElementById('md-modal').addEventListener('click',function(e){if(e.ta
 
 // Skill/config file APIs
 app.get('/api/skill/:folder', (req, res) => {
-  const sp = path.join(__dirname, '..', '.claude', 'skills', req.params.folder, 'SKILL.md');
+  const sp = path.join(__dirname, '.claude', 'skills', req.params.folder, 'SKILL.md');
   if (!fs.existsSync(sp)) return res.status(404).json({ error: 'Not found' });
   res.json({ name: req.params.folder, content: fs.readFileSync(sp, 'utf8') });
 });
 app.put('/api/skill/:folder', express.json({ limit: '5mb' }), (req, res) => {
-  const sp = path.join(__dirname, '..', '.claude', 'skills', req.params.folder, 'SKILL.md');
+  const sp = path.join(__dirname, '.claude', 'skills', req.params.folder, 'SKILL.md');
   if (!fs.existsSync(sp)) return res.status(404).json({ error: 'Not found' });
   fs.writeFileSync(sp, req.body.content, 'utf8');
   res.json({ status: 'ok' });
@@ -805,13 +813,13 @@ export function startWebServer(state) {
   });
 
   // ── Graceful Shutdown ───────────────────────────────────────────
-  process.on('SIGINT', () => { log('info', 'server', 'Shutting down (SIGINT)'); db.close(); process.exit(0); });
-  process.on('SIGTERM', () => { log('info', 'server', 'Shutting down (SIGTERM)'); db.close(); process.exit(0); });
+  process.on('SIGINT', () => { log('info', 'server', 'Shutting down (SIGINT)'); if (db) db.close(); process.exit(0); });
+  process.on('SIGTERM', () => { log('info', 'server', 'Shutting down (SIGTERM)'); if (db) db.close(); process.exit(0); });
 
   // ── Start ───────────────────────────────────────────────────────
   server.listen(PORT, () => {
     log('info', 'server', `Channel web server started on port ${PORT}`, {
-      data: { port: PORT, password_set: PASSWORD !== 'changeme', db_path: DB_PATH },
+      data: { port: PORT, password_set: PASSWORD !== 'changeme', db: db ? 'sqlite' : 'stderr-only' },
     });
     process.stderr.write(`[UI-K Channel] Web UI: http://localhost:${PORT}\n`);
     process.stderr.write(`[UI-K Channel] Password: ${PASSWORD === 'changeme' ? 'Using default "changeme"' : 'Custom password set'}\n`);

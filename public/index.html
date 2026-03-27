@@ -561,25 +561,52 @@
   // -- Format message content (basic markdown) --
   function formatContent(text) {
     let s = esc(text);
+    // Protect code blocks and inline code from further processing
+    const codeBlocks = [];
     s = s.replace(/```[\s\S]*?```/g, (m) => {
       const inner = m.slice(3, -3).replace(/^[a-z]*\n?/, '');
-      return '<pre>' + inner + '</pre>';
+      codeBlocks.push('<pre>' + inner + '</pre>');
+      return `\x00CB${codeBlocks.length - 1}\x00`;
     });
-    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/`([^`]+)`/g, (_, inner) => {
+      codeBlocks.push('<code>' + inner + '</code>');
+      return `\x00CB${codeBlocks.length - 1}\x00`;
+    });
     s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-    s = s.replace(/\/downloads\/[^\s<)"]+\.zip/g, (url) => {
-      const name = url.split('/').pop();
-      return `<a href="${url}" download="${name}" style="color:var(--accent);text-decoration:underline;">\u{1F4E5} ${name}</a>`;
+
+    // Collect all links into placeholders to prevent regex interference
+    const links = [];
+    function pushLink(html) { links.push(html); return `\x00LN${links.length - 1}\x00`; }
+
+    // 1. Markdown links: [text](url)
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, url) => {
+      const isDownload = /\.(zip|xlsx|xls|docx|doc|pdf|csv)$/i.test(url);
+      if (isDownload) {
+        return pushLink(`<a href="${url}" download="${url.split('/').pop()}" style="color:var(--accent);text-decoration:underline;">\u{1F4E5} ${text}</a>`);
+      }
+      return pushLink(`<a href="${url}" target="_blank" style="color:var(--accent);text-decoration:underline;">${text}</a>`);
     });
+    // 2. Auto-linkify bare /downloads/ paths (all file types)
+    s = s.replace(/\/downloads\/[^\s<)"]+\.[a-z]{2,4}/gi, (url) => {
+      const name = url.split('/').pop();
+      return pushLink(`<a href="${url}" download="${name}" style="color:var(--accent);text-decoration:underline;">\u{1F4E5} ${name}</a>`);
+    });
+    // 3. Clients/AWP_...zip paths
     s = s.replace(/Clients\/AWP_[^\s<)"]+\.zip/g, (match) => {
       const url = '/downloads/' + match.replace('Clients/', '');
       const name = url.split('/').pop();
-      return `<a href="${url}" download="${name}" style="color:var(--accent);text-decoration:underline;">\u{1F4E5} ${name}</a>`;
+      return pushLink(`<a href="${url}" download="${name}" style="color:var(--accent);text-decoration:underline;">\u{1F4E5} ${name}</a>`);
     });
+    // 4. Viewer URLs: /AWP_.../
     s = s.replace(/\/AWP_[^\s<)"]+\//g, (url) => {
       const name = url.replace(/\//g, '').replace(/^AWP_/, '').replace(/_/g, ' ');
-      return `<a href="${url}" target="_blank" style="color:#a78bfa;text-decoration:underline;">\u{1F310} ${name}</a>`;
+      return pushLink(`<a href="${url}" target="_blank" style="color:#a78bfa;text-decoration:underline;">\u{1F310} ${name}</a>`);
     });
+
+    // Restore link placeholders
+    s = s.replace(/\x00LN(\d+)\x00/g, (_, i) => links[parseInt(i)]);
+    // Restore code placeholders
+    s = s.replace(/\x00CB(\d+)\x00/g, (_, i) => codeBlocks[parseInt(i)]);
     return s;
   }
 

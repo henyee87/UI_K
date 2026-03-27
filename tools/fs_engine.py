@@ -124,7 +124,7 @@ class FSEngine:
 
     def _build_cover_page(self):
         doc = self.doc
-        add_paragraph_text(doc, f"Registration No. {self._no}", size=10,
+        add_paragraph_text(doc, f"Registration No. {self._no}", size=11,
                            space_after=0, alignment=WD_ALIGN_PARAGRAPH.LEFT)
         # Top spacer — push company name to upper-middle of page
         for _ in range(6):
@@ -155,15 +155,15 @@ class FSEngine:
         run = p.add_run(
             "These financial statements and reports of the Company were circulated on"
         )
-        run.font.name = 'Arial'
-        run.font.size = Pt(10)
+        run.font.name = 'Times New Roman'
+        run.font.size = Pt(11)
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
         doc.add_paragraph()
 
         p = doc.add_paragraph()
         run = p.add_run("_____________________________")
-        run.font.name = 'Arial'
+        run.font.name = 'Times New Roman'
         run.font.size = Pt(11)
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
@@ -180,11 +180,11 @@ class FSEngine:
     def _build_contents_page(self):
         doc = self.doc
         # Contents page keeps centered alignment for header and titles
-        add_paragraph_text(doc, f"Registration No. {self._no}", size=10,
+        add_paragraph_text(doc, f"Registration No. {self._no}", size=11,
                            space_after=24, alignment=WD_ALIGN_PARAGRAPH.LEFT)
         add_centered_title(doc, self._name, bold=True, size=12, space_after=3)
         add_centered_title(doc, "(Incorporated in Malaysia)", bold=False,
-                           size=10, space_after=24)
+                           size=11, space_after=24)
         add_centered_title(doc, "REPORTS AND FINANCIAL STATEMENTS", bold=True,
                            size=11, space_after=3)
         add_centered_title(
@@ -301,7 +301,7 @@ class FSEngine:
             f"The Directors hereby submit their report together with the "
             f"unaudited financial statements of the Company for the financial "
             f"year ended {self._fye}.",
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         add_section_heading(doc, "PRINCIPAL ACTIVITIES", space_before=12)
@@ -309,13 +309,13 @@ class FSEngine:
             doc,
             dr.get("principal_activities_desc",
                     f"The Company is principally engaged in {self.co.get('principal_activities', '[ACTIVITIES]')}."),
-            size=10, space_after=12,
+            size=11, space_after=12,
         )
         add_paragraph_text(
             doc,
             "There have been no significant changes in the nature of these "
             "activities during the financial year.",
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         add_section_heading(doc, "FINANCIAL RESULTS", space_before=12)
@@ -342,7 +342,7 @@ class FSEngine:
                     "since the end of the previous financial year and the "
                     "directors do not recommend any dividend for the current "
                     "financial year."),
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         add_section_heading(doc, "RESERVES AND PROVISIONS", space_before=12)
@@ -351,7 +351,7 @@ class FSEngine:
             dr.get("reserves_text",
                     "There were no material transfers to or from reserves or "
                     "provisions during the financial year."),
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         add_section_heading(doc, "ISSUES OF SHARES AND DEBENTURES",
@@ -361,7 +361,7 @@ class FSEngine:
             dr.get("shares_text",
                     "There were no issues of shares or debentures during the "
                     "financial year."),
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         add_section_heading(doc, "SHARE OPTIONS", space_before=12)
@@ -370,7 +370,7 @@ class FSEngine:
             dr.get("share_options_text",
                     "There were no share options granted to any person to take "
                     "up unissued shares in the Company during the financial year."),
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         add_page_number(doc, "1")
@@ -387,15 +387,15 @@ class FSEngine:
             "The directors of the Company in office at any time during the "
             "financial year and since the end of the financial year up to the "
             "date of this report are:",
-            size=10, space_after=12,
+            size=11, space_after=12,
         )
 
         for director in self._directors:
             p = doc.add_paragraph()
             p.paragraph_format.left_indent = Inches(0.5)
             run = p.add_run(director)
-            run.font.name = 'Arial'
-            run.font.size = Pt(10)
+            run.font.name = 'Times New Roman'
+            run.font.size = Pt(11)
             p.paragraph_format.space_after = Pt(3)
 
         doc.add_paragraph()
@@ -408,7 +408,7 @@ class FSEngine:
             "objects of enabling directors of the Company to acquire benefits "
             "by means of the acquisition of shares in, or debentures of, the "
             "Company or any other body corporate.",
-            size=10, space_after=12,
+            size=11, space_after=12,
         )
         add_paragraph_text(
             doc,
@@ -419,7 +419,7 @@ class FSEngine:
                     "corporation with the director or with a firm of which the "
                     "director is a member, or with a company in which the "
                     "director has a substantial financial interest."),
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         add_section_heading(doc, "DIRECTORS' REMUNERATIONS", space_before=12)
@@ -429,7 +429,7 @@ class FSEngine:
                     "The amounts of the remuneration of the directors of the "
                     "Company during the financial year are disclosed in the "
                     "notes to the financial statements."),
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         add_section_heading(doc, "INDEMNITY AND INSURANCE COSTS",
@@ -438,7 +438,7 @@ class FSEngine:
             doc,
             "No indemnity was given to or insurance effected for any directors "
             "or officers of the Company.",
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         add_page_number(doc, "2")
@@ -456,7 +456,7 @@ class FSEngine:
             "interests of directors in office at the end of the financial year "
             "in the ordinary shares of the Company during the financial year "
             "are as follows:",
-            size=10, space_after=12,
+            size=11, space_after=12,
         )
 
         # Directors' interests - from data or default
@@ -470,7 +470,7 @@ class FSEngine:
                         "The directors do not have any direct or indirect "
                         "interest in shares of the Company during the "
                         "financial year."),
-                size=10, space_after=18,
+                size=11, space_after=18,
             )
 
         doc.add_paragraph()
@@ -480,7 +480,7 @@ class FSEngine:
             doc,
             "Before the financial statements were made out, the directors "
             "took reasonable steps:",
-            size=10, space_after=12,
+            size=11, space_after=12,
         )
 
         for item in [
@@ -498,8 +498,8 @@ class FSEngine:
             p = doc.add_paragraph()
             p.paragraph_format.left_indent = Inches(0.3)
             run = p.add_run(item)
-            run.font.name = 'Arial'
-            run.font.size = Pt(10)
+            run.font.name = 'Times New Roman'
+            run.font.size = Pt(11)
             p.paragraph_format.space_after = Pt(12)
             p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 
@@ -507,7 +507,7 @@ class FSEngine:
             doc,
             "At the date of this report, the directors are not aware of any "
             "circumstances:",
-            size=10, space_after=12,
+            size=11, space_after=12,
         )
 
         for item in [
@@ -526,8 +526,8 @@ class FSEngine:
             p = doc.add_paragraph()
             p.paragraph_format.left_indent = Inches(0.3)
             run = p.add_run(item)
-            run.font.name = 'Arial'
-            run.font.size = Pt(10)
+            run.font.name = 'Times New Roman'
+            run.font.size = Pt(11)
             p.paragraph_format.space_after = Pt(12)
             p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 
@@ -544,7 +544,7 @@ class FSEngine:
         add_paragraph_text(
             doc,
             "At the date of this report, there does not exist:",
-            size=10, space_after=12,
+            size=11, space_after=12,
         )
 
         for item in [
@@ -557,8 +557,8 @@ class FSEngine:
             p = doc.add_paragraph()
             p.paragraph_format.left_indent = Inches(0.3)
             run = p.add_run(item)
-            run.font.name = 'Arial'
-            run.font.size = Pt(10)
+            run.font.name = 'Times New Roman'
+            run.font.size = Pt(11)
             p.paragraph_format.space_after = Pt(12)
             p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 
@@ -569,11 +569,11 @@ class FSEngine:
             "after the end of the financial year which, in the opinion of the "
             "directors, will or may affect the ability of the Company to meet "
             "its obligations when they fall due.",
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         add_paragraph_text(
-            doc, "In the opinion of the directors:", size=10, space_after=12,
+            doc, "In the opinion of the directors:", size=11, space_after=12,
         )
 
         for item in [
@@ -589,8 +589,8 @@ class FSEngine:
             p = doc.add_paragraph()
             p.paragraph_format.left_indent = Inches(0.3)
             run = p.add_run(item)
-            run.font.name = 'Arial'
-            run.font.size = Pt(10)
+            run.font.name = 'Times New Roman'
+            run.font.size = Pt(11)
             p.paragraph_format.space_after = Pt(12)
             p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 
@@ -601,21 +601,21 @@ class FSEngine:
                     "The Company is exempt from audit for the financial year "
                     "in accordance with the audit exemption criteria under "
                     "Section 267(2) of the Companies Act 2016."),
-            size=10, space_after=24,
+            size=11, space_after=24,
         )
 
         add_paragraph_text(
             doc,
             "Signed in accordance with a resolution of the directors.",
-            size=10, space_after=36,
+            size=11, space_after=36,
         )
 
         self._build_signature_block()
 
         doc.add_paragraph()
-        add_paragraph_text(doc, self._place, size=10, space_after=3,
+        add_paragraph_text(doc, self._place, size=11, space_after=3,
                            alignment=WD_ALIGN_PARAGRAPH.LEFT)
-        add_paragraph_text(doc, f"Dated: {self._report_date}", size=10,
+        add_paragraph_text(doc, f"Dated: {self._report_date}", size=11,
                            space_after=18, alignment=WD_ALIGN_PARAGRAPH.LEFT)
 
         add_page_number(doc, "4")
@@ -670,7 +670,7 @@ class FSEngine:
         add_paragraph_text(
             doc,
             "Pursuant to Section 251(2) of the Companies Act 2016",
-            bold=True, size=10, space_after=18,
+            bold=True, size=11, space_after=18,
             alignment=WD_ALIGN_PARAGRAPH.LEFT,
         )
 
@@ -683,21 +683,21 @@ class FSEngine:
             f"in Malaysia so as to give a true and fair view of the financial "
             f"position of the Company as of {self._fye} and of its financial "
             f"performance and cash flows for the financial year then ended.",
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         add_paragraph_text(
             doc,
             "Signed in accordance with a resolution of the directors.",
-            size=10, space_after=30,
+            size=11, space_after=30,
         )
 
         self._build_signature_block()
 
         doc.add_paragraph()
-        add_paragraph_text(doc, self._place, size=10, space_after=3,
+        add_paragraph_text(doc, self._place, size=11, space_after=3,
                            alignment=WD_ALIGN_PARAGRAPH.LEFT)
-        add_paragraph_text(doc, f"Dated: {self._report_date}", size=10,
+        add_paragraph_text(doc, f"Dated: {self._report_date}", size=11,
                            space_after=30, alignment=WD_ALIGN_PARAGRAPH.LEFT)
 
     # ------------------------------------------------------------------
@@ -711,7 +711,7 @@ class FSEngine:
         add_paragraph_text(
             doc,
             "Pursuant to Section 251(1)(b) of the Companies Act 2016",
-            bold=True, size=10, space_after=18,
+            bold=True, size=11, space_after=18,
             alignment=WD_ALIGN_PARAGRAPH.LEFT,
         )
 
@@ -724,7 +724,7 @@ class FSEngine:
             f"declaration conscientiously believing the same to be true, and "
             f"by virtue of the provisions of the Statutory Declarations Act, "
             f"1960.",
-            size=10, space_after=18,
+            size=11, space_after=18,
         )
 
         # Declaration table
@@ -749,11 +749,11 @@ class FSEngine:
                               bold=True)
 
         doc.add_paragraph()
-        add_paragraph_text(doc, "Before me,", size=10, space_after=30,
+        add_paragraph_text(doc, "Before me,", size=11, space_after=30,
                            alignment=WD_ALIGN_PARAGRAPH.LEFT)
-        add_paragraph_text(doc, "_____________________________", size=10,
+        add_paragraph_text(doc, "_____________________________", size=11,
                            space_after=3, alignment=WD_ALIGN_PARAGRAPH.LEFT)
-        add_paragraph_text(doc, "COMMISSIONER FOR OATHS", bold=True, size=10,
+        add_paragraph_text(doc, "COMMISSIONER FOR OATHS", bold=True, size=11,
                            space_after=18, alignment=WD_ALIGN_PARAGRAPH.LEFT)
 
         add_page_number(doc, "5")
@@ -771,7 +771,7 @@ class FSEngine:
         add_section_heading(doc, "ACCOUNTANTS' COMPILATION REPORT",
                             space_before=0)
         add_paragraph_text(doc, f"TO THE MEMBERS OF {self._name}",
-                           bold=True, size=10, space_after=18,
+                           bold=True, size=11, space_after=18,
                            alignment=WD_ALIGN_PARAGRAPH.LEFT)
 
         paragraphs = cr.get("paragraphs", [
@@ -810,22 +810,22 @@ class FSEngine:
         ])
 
         for para in paragraphs:
-            add_paragraph_text(doc, para, size=10, space_after=12)
+            add_paragraph_text(doc, para, size=11, space_after=12)
 
-        add_paragraph_text(doc, "_____________________________", size=10,
+        add_paragraph_text(doc, "_____________________________", size=11,
                            space_after=3, alignment=WD_ALIGN_PARAGRAPH.LEFT)
         add_paragraph_text(doc, cr.get("firm_name", "[FIRM NAME]"),
-                           bold=True, size=10, space_after=3,
+                           bold=True, size=11, space_after=3,
                            alignment=WD_ALIGN_PARAGRAPH.LEFT)
         add_paragraph_text(doc, cr.get("firm_no", "[FIRM NO.]"),
-                           size=10, space_after=3,
+                           size=11, space_after=3,
                            alignment=WD_ALIGN_PARAGRAPH.LEFT)
-        add_paragraph_text(doc, "Chartered Accountants", size=10,
+        add_paragraph_text(doc, "Chartered Accountants", size=11,
                            space_after=18, alignment=WD_ALIGN_PARAGRAPH.LEFT)
 
-        add_paragraph_text(doc, self._place, size=10, space_after=3,
+        add_paragraph_text(doc, self._place, size=11, space_after=3,
                            alignment=WD_ALIGN_PARAGRAPH.LEFT)
-        add_paragraph_text(doc, f"Date: {self._report_date}", size=10,
+        add_paragraph_text(doc, f"Date: {self._report_date}", size=11,
                            space_after=18, alignment=WD_ALIGN_PARAGRAPH.LEFT)
 
         page_label = cr.get("page_number", "6")
@@ -843,7 +843,7 @@ class FSEngine:
                            size=11, space_after=3, underline=True,
                            alignment=WD_ALIGN_PARAGRAPH.LEFT)
         add_paragraph_text(doc, f"AS AT {self._fye.upper()}", bold=False,
-                           size=10, space_after=24,
+                           size=11, space_after=24,
                            alignment=WD_ALIGN_PARAGRAPH.LEFT)
 
         sofp = self.data["sofp"]
@@ -906,7 +906,7 @@ class FSEngine:
         add_paragraph_text(
             doc,
             f"FOR THE FINANCIAL YEAR ENDED {self._fye.upper()}",
-            bold=False, size=10, space_after=24,
+            bold=False, size=11, space_after=24,
             alignment=WD_ALIGN_PARAGRAPH.LEFT,
         )
 
@@ -958,7 +958,7 @@ class FSEngine:
         add_paragraph_text(
             doc,
             f"FOR THE FINANCIAL YEAR ENDED {self._fye.upper()}",
-            bold=False, size=10, space_after=24,
+            bold=False, size=11, space_after=24,
             alignment=WD_ALIGN_PARAGRAPH.LEFT,
         )
 
@@ -1045,7 +1045,7 @@ class FSEngine:
             add_paragraph_text(
                 doc,
                 f"FOR THE FINANCIAL YEAR ENDED {self._fye.upper()}",
-                bold=False, size=10, space_after=24,
+                bold=False, size=11, space_after=24,
                 alignment=WD_ALIGN_PARAGRAPH.LEFT,
             )
 
@@ -1238,7 +1238,7 @@ class FSEngine:
 
         elif ctype == "depreciation_rates":
             for rate_line in item.get("rates", []):
-                add_paragraph_text(doc, rate_line, size=10, space_after=3,
+                add_paragraph_text(doc, rate_line, size=11, space_after=3,
                                    alignment=WD_ALIGN_PARAGRAPH.LEFT)
 
         elif ctype == "bullet_list":
@@ -1247,8 +1247,8 @@ class FSEngine:
                 p.paragraph_format.left_indent = Inches(
                     item.get("indent", 0.3))
                 run = p.add_run(bullet)
-                run.font.name = 'Arial'
-                run.font.size = Pt(10)
+                run.font.name = 'Times New Roman'
+                run.font.size = Pt(11)
                 p.paragraph_format.space_after = Pt(
                     item.get("space_after", 12))
                 p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -1259,8 +1259,8 @@ class FSEngine:
                 p.paragraph_format.left_indent = Inches(
                     item.get("indent", 0.3))
                 run = p.add_run(list_item)
-                run.font.name = 'Arial'
-                run.font.size = Pt(10)
+                run.font.name = 'Times New Roman'
+                run.font.size = Pt(11)
                 p.paragraph_format.space_after = Pt(
                     item.get("space_after", 12))
                 p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -1268,9 +1268,9 @@ class FSEngine:
         elif ctype == "signature_block":
             self._build_signature_block()
             doc.add_paragraph()
-            add_paragraph_text(doc, self._place, size=10, space_after=3,
+            add_paragraph_text(doc, self._place, size=11, space_after=3,
                                alignment=WD_ALIGN_PARAGRAPH.LEFT)
-            add_paragraph_text(doc, f"Date: {self._report_date}", size=10,
+            add_paragraph_text(doc, f"Date: {self._report_date}", size=11,
                                space_after=18,
                                alignment=WD_ALIGN_PARAGRAPH.LEFT)
 
@@ -1316,8 +1316,8 @@ class FSEngine:
             for j, val in enumerate(row_data):
                 cell = row.cells[j]
                 r = cell.paragraphs[0].add_run(str(val))
-                r.font.name = 'Arial'
-                r._element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial')
+                r.font.name = 'Times New Roman'
+                r._element.rPr.rFonts.set(qn('w:eastAsia'), 'Times New Roman')
                 r.font.size = Pt(font_size)
 
                 if i < header_rows or val in bold_values or is_subtotal or is_total:
@@ -1348,8 +1348,8 @@ class FSEngine:
     # FS table builder (SOFP / SOCI)
     # ------------------------------------------------------------------
 
-    # Available table width: A4 (8.27") minus margins (0.9" + 0.7") = 6.67"
-    _TABLE_WIDTH = 8.27 - 0.9 - 0.7  # 6.67"
+    # Available table width: Letter (8.5") minus margins (1.25" + 1.25") = 6.0"
+    _TABLE_WIDTH = 8.5 - 1.25 - 1.25  # 6.0"
 
     def _build_fs_table(self, items, num_cols, has_comp):
         """Build a standard FS table (SOFP or SOCI style)."""
